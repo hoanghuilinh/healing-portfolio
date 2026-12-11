@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { notFoundRewrites } from "./src/lib/known-slugs";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -16,6 +17,10 @@ const nextConfig: NextConfig = {
       { source: "/lab", destination: "/du-an-ca-nhan", permanent: true },
       { source: "/en/lab", destination: "/en/side-projects", permanent: true },
     ]
+  },
+  // Slug lạ ở trang chi tiết trả 404 thật thay vì 200 (xem src/lib/known-slugs.ts).
+  async rewrites() {
+    return { beforeFiles: notFoundRewrites(), afterFiles: [], fallback: [] }
   },
   turbopack: {
     rules: {
