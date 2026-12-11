@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import { useState } from "react"
+import { ArrowsExpandDiagonalIcon } from "@healing-icons/react"
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 
 const LABELS = {
@@ -35,7 +36,7 @@ export function FigureZoom({
         <button
           type="button"
           onClick={() => setLang(document.documentElement.lang.startsWith("en") ? "en" : "vi")}
-          className="block w-full cursor-zoom-in rounded-block outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="group relative block w-full cursor-zoom-in rounded-block outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <Image
             src={src}
@@ -45,6 +46,13 @@ export function FigureZoom({
             sizes="(min-width: 1024px) 896px, 100vw"
             className={className}
           />
+          {/* Dấu hiệu bấm để phóng to: hiện khi rê chuột hoặc focus; máy cảm ứng (không có hover) luôn hiện. */}
+          <span
+            aria-hidden="true"
+            className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full border border-border bg-background/90 text-foreground opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none [@media(hover:none)]:opacity-100"
+          >
+            <ArrowsExpandDiagonalIcon size={18} />
+          </span>
         </button>
       </DialogTrigger>
       <DialogContent
