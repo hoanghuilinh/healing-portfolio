@@ -89,6 +89,7 @@ export async function Video({
           poster={poster}
           label={label}
           chapters={chapters}
+          zoomable={!portrait}
           width={width}
           height={height}
           className={cn("block h-auto w-full border border-border bg-muted", portrait ? "rounded-[2rem]" : "rounded-block")}
