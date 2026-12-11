@@ -69,7 +69,7 @@ export async function ShotDetail({ locale, slug }: { locale: Locale; slug: strin
             height={sizes[k].height}
             priority={k === 0}
             sizes="(min-width: 1280px) 1088px, 100vw"
-            className="h-auto w-full rounded-[20px] border border-border bg-muted"
+            className="h-auto w-full rounded-block border border-border bg-muted"
           />
         ))}
       </div>

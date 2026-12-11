@@ -1,20 +1,19 @@
 import Image from "next/image"
 import Link from "next/link"
-import { getCv, getEducation, getExperience, getLab, getPosts, getProfile, getProjects, getShots, readingTime } from "@/lib/content"
-import { formatMonth, formatRange, getDict, pick } from "@/i18n"
+import { getCv, getExperience, getLab, getPosts, getProfile, getProjects, getShots, readingTime } from "@/lib/content"
+import { getDict, pick } from "@/i18n"
 import { href, type Locale } from "@/lib/routes"
 import { CONTAINER } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 import { LabCard, MoreLink, PostRow, ProjectCard, ShotCard } from "@/components/cards"
 import { SectionTitle } from "@/components/PageHeader"
-import { ArrowRightIcon, DownloadIcon, GraduationCapIcon, StarIcon } from "@healing-icons/react"
+import { ArrowRightIcon, DownloadIcon } from "@healing-icons/react"
 
 export async function HomePage({ locale }: { locale: Locale }) {
   const t = getDict(locale)
-  const [profile, experience, education, cv, projects, lab, shots, posts] = await Promise.all([
+  const [profile, experience, cv, projects, lab, shots, posts] = await Promise.all([
     getProfile(),
     getExperience(),
-    getEducation(),
     getCv(),
     getProjects(locale),
     getLab(),
@@ -70,38 +69,20 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* Công ty: danh sách logo như Framer, thêm vai trò và thời gian */}
-      <section aria-labelledby="companies">
-        <SectionTitle id="companies" action={<MoreLink to={href(locale, "about")}>{t.nav.about}</MoreLink>}>
+      {/* Nơi đã làm: hàng logo gọn, chi tiết ở trang Giới thiệu */}
+      <section aria-labelledby="companies" className="-mt-6 flex flex-col gap-3 sm:-mt-8">
+        <h2 id="companies" className="text-sm text-muted-foreground">
           {t.home.companies}
-        </SectionTitle>
-        <ul className="flex flex-col">
+        </h2>
+        <ul className="flex flex-wrap gap-x-5 gap-y-3">
           {experience.items.map((e) => (
-            <li key={e.company} className="flex items-center gap-3 border-b border-border py-3 last:border-b-0">
-              {e.logo ? (
-                <Image src={e.logo} alt="" width={40} height={40} className="size-10 rounded-xl" />
-              ) : (
-                <span className="size-10 rounded-xl bg-muted" />
-              )}
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-medium">{e.company}</p>
-                <p className="truncate text-sm text-muted-foreground">{pick(e.role, locale)}</p>
-              </div>
-              <p className="shrink-0 text-right text-xs text-muted-foreground tabular-nums">
-                {e.end ? formatRange(e.start, e.end, locale, t.ui.present) : <span className="font-medium text-brand-foreground">/{t.home.current}</span>}
-              </p>
+            <li key={e.company} className="flex items-center gap-2 text-sm font-medium">
+              {e.logo ? <Image src={e.logo} alt="" width={28} height={28} className="size-7 rounded-lg" /> : <span className="size-7 rounded-lg bg-muted" />}
+              {e.company}
+              {!e.end && <span className="text-xs font-normal text-brand-foreground">/{t.home.current}</span>}
             </li>
           ))}
         </ul>
-        <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {profile.stats.map((s) => (
-            <div key={s.value + s.label.vi} className="rounded-2xl bg-muted p-4">
-              <dt className="sr-only">{pick(s.label, locale)}</dt>
-              <dd className="text-2xl font-semibold tracking-tight">{s.value}</dd>
-              <dd className="mt-0.5 text-xs text-muted-foreground">{pick(s.label, locale)}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       {/* Dự án tiêu biểu */}
@@ -118,28 +99,14 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* Cách làm việc */}
-      <section aria-labelledby="process">
-        <SectionTitle id="process">{t.home.process}</SectionTitle>
-        <ol className="grid gap-3 sm:grid-cols-2">
-          {profile.process.map((s, i) => (
-            <li key={i} className="rounded-2xl border border-border p-4">
-              <span className="font-mono text-xs text-brand-foreground">{String(i + 1).padStart(2, "0")}</span>
-              <p className="mt-1 font-semibold">{pick(s.title, locale)}</p>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{pick(s.text, locale)}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Lab */}
+      {/* Dự án cá nhân (Lab) */}
       <section aria-labelledby="lab">
         <SectionTitle id="lab" action={<MoreLink to={href(locale, "lab")}>{t.ui.viewAll}</MoreLink>}>
           {t.home.lab}
         </SectionTitle>
         <p className="-mt-2 mb-4 text-sm text-muted-foreground">{t.home.labIntro}</p>
         <div className="grid gap-4 sm:grid-cols-2">
-          {lab.slice(0, 4).map((l) => (
+          {lab.slice(0, 2).map((l) => (
             <LabCard key={l.slug} l={l} locale={locale} />
           ))}
         </div>
@@ -171,37 +138,6 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </section>
       )}
 
-      {/* Học vấn và chứng chỉ */}
-      <section aria-labelledby="edu">
-        <SectionTitle id="edu">{t.home.education}</SectionTitle>
-        <ul className="flex flex-col">
-          {education.schools.map((s) => (
-            <li key={s.school.vi} className="flex items-center gap-3 border-b border-border py-3">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-muted">
-                <GraduationCapIcon size={20} />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="font-medium">{pick(s.school, locale)}</p>
-                <p className="text-sm text-muted-foreground">{pick(s.degree, locale)}</p>
-              </div>
-              <p className="shrink-0 text-xs text-muted-foreground tabular-nums">{formatRange(s.start, s.end, locale, t.ui.present)}</p>
-            </li>
-          ))}
-          {education.certifications.map((c) => (
-            <li key={c.name} className="flex items-center gap-3 border-b border-border py-3 last:border-b-0">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-muted">
-                <StarIcon size={20} />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="font-medium">{c.name}</p>
-                <p className="text-sm text-muted-foreground">{c.issuer}</p>
-              </div>
-              <p className="shrink-0 text-xs text-muted-foreground tabular-nums">{formatMonth(c.date, locale)}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <ContactCta locale={locale} />
     </div>
   )
@@ -210,7 +146,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
 export function ContactCta({ locale }: { locale: Locale }) {
   const t = getDict(locale)
   return (
-    <section className="relative overflow-hidden rounded-[20px] bg-sidebar p-6 text-sidebar-foreground sm:p-10">
+    <section className="relative overflow-hidden rounded-block bg-sidebar p-6 text-sidebar-foreground sm:p-10">
       <div aria-hidden className="shell-glow absolute inset-0 opacity-90" />
       <div className="relative flex flex-col gap-3">
         <h2 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{t.home.ctaTitle}</h2>

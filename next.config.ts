@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
     // CSS Tailwind nhỏ: nhúng thẳng vào HTML để bỏ một lượt tải chặn hiển thị (LCP mobile).
     inlineCss: true,
   },
+  // Lab đổi tên thành Dự án cá nhân / Side projects (11/12/2026)
+  async redirects() {
+    return [
+      { source: "/lab", destination: "/du-an-ca-nhan", permanent: true },
+      { source: "/en/lab", destination: "/en/side-projects", permanent: true },
+    ]
+  },
   turbopack: {
     rules: {
       "*.css": {

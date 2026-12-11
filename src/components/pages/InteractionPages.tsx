@@ -49,7 +49,7 @@ export async function InteractionDetail({ locale, slug }: { locale: Locale; slug
         <p className="mt-3 leading-relaxed text-pretty text-muted-foreground">{pick(it.lead, locale)}</p>
       </div>
       <div className={`${CONTAINER_WIDE} mt-8`}>
-        <section aria-label={t.interactions.demo} className="flex min-h-80 items-center justify-center rounded-[20px] border border-border bg-muted p-6 sm:p-12">
+        <section aria-label={t.interactions.demo} className="flex min-h-80 items-center justify-center rounded-block border border-border bg-muted p-6 sm:p-12">
           <Demo name={it.demo} />
         </section>
         <p className="mt-3 hidden text-center text-xs text-muted-foreground motion-reduce:block">{t.interactions.reduced}</p>

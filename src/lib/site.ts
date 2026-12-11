@@ -31,11 +31,11 @@ export const NAV: NavGroup[] = [
     label: "groupShare",
     items: [
       { key: "posts", icon: "feather" },
+      { key: "lab", icon: "flask" },
     ],
   },
   {
     items: [
-      { key: "lab", icon: "flask" },
       { key: "about", icon: "user" },
       { key: "cv", icon: "file-content" },
     ],

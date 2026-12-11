@@ -75,7 +75,7 @@ export async function ProjectDetail({ locale, slug }: { locale: Locale; slug: st
       </div>
 
       <div className={`${CONTAINER_WIDE} mt-8`}>
-        <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] border border-border bg-muted">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-block border border-border bg-muted">
           <Image src={p.cover} alt={pick(p.coverAlt, locale)!} fill priority sizes="(min-width: 1280px) 1088px, 100vw" className="object-cover" />
         </div>
       </div>
