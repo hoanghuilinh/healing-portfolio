@@ -67,8 +67,10 @@ export async function Video({
   poster,
   label,
   caption,
+  chapters,
 }: {
   src: string
+  chapters?: { at: number; label: string }[]
   webm?: string
   poster: string
   /** Mô tả nội dung video cho trình đọc màn hình. */
@@ -86,6 +88,7 @@ export async function Video({
           webm={webm}
           poster={poster}
           label={label}
+          chapters={chapters}
           width={width}
           height={height}
           className={cn("block h-auto w-full border border-border bg-muted", portrait ? "rounded-[2rem]" : "rounded-block")}
