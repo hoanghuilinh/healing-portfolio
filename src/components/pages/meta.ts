@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { getInteractions, getPosts, getProjects, getShots } from "@/lib/content"
 import { getDict, pick } from "@/i18n"
 import { pageMetadata } from "@/lib/seo"
+import { imageSize } from "@/lib/image-size"
 import type { Locale, SectionKey } from "@/lib/routes"
 
 export type Detail = "projects" | "shots" | "interactions" | "posts"
@@ -33,7 +34,7 @@ export function listMeta(locale: Locale, section: SectionKey): Metadata {
 export async function detailItems(locale: Locale, section: Detail) {
   switch (section) {
     case "projects":
-      return (await getProjects(locale)).map((p) => ({ slug: p.slug, title: pick(p.title, locale)!, lead: pick(p.lead, locale), image: p.ogImage ?? p.cover }))
+      return (await getProjects(locale)).map((p) => ({ slug: p.slug, title: pick(p.title, locale)!, lead: pick(p.lead, locale), image: p.ogImage ?? p.cover, video: firstVideo(pick(p.body, locale)) }))
     case "shots":
       return (await getShots(locale)).map((s) => ({ slug: s.slug, title: pick(s.title, locale)!, lead: s.note ? pick(s.note, locale) : undefined, image: s.media[0].image }))
     case "interactions":
@@ -41,6 +42,14 @@ export async function detailItems(locale: Locale, section: Detail) {
     case "posts":
       return (await getPosts(locale)).map((s) => ({ slug: s.slug, title: pick(s.title, locale)!, lead: pick(s.lead, locale), image: s.cover }))
   }
+}
+
+/** Video đầu tiên trong bài (thẻ <Video src="..." poster="...">), dùng cho og:video khi chia sẻ link. */
+function firstVideo(body?: string) {
+  const tag = body?.match(/<Video\b[^>]*>/)?.[0]
+  const src = tag?.match(/\bsrc="([^"]+)"/)?.[1]
+  const poster = tag?.match(/\bposter="([^"]+)"/)?.[1]
+  return src && poster ? { src, poster } : undefined
 }
 
 export async function staticSlugs(locale: Locale, section: Detail) {
@@ -53,5 +62,7 @@ export async function detailMeta(locale: Locale, section: Detail, slug: string):
   if (!item) return {}
   const other: Locale = locale === "vi" ? "en" : "vi"
   const hasOther = (await detailItems(other, section)).some((i) => i.slug === slug)
-  return pageMetadata(locale, section, { title: item.title, description: item.lead, slug, hasOther })
+  const v = (item as { video?: { src: string; poster: string } }).video
+  const video = v ? { url: v.src, ...(await imageSize(v.poster)) } : undefined
+  return pageMetadata(locale, section, { title: item.title, description: item.lead, slug, hasOther, video })
 }

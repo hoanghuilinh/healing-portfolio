@@ -25,7 +25,7 @@ export function ogPath(locale: Locale, section: SectionKey, slug?: string) {
 export function pageMetadata(
   locale: Locale,
   section: SectionKey,
-  opts: { title?: string; description?: string; slug?: string; hasOther?: boolean } = {},
+  opts: { title?: string; description?: string; slug?: string; hasOther?: boolean; video?: { url: string; width: number; height: number } } = {},
 ): Metadata {
   const path = href(locale, section, opts.slug)
   const other: Locale = locale === "vi" ? "en" : "vi"
@@ -46,6 +46,8 @@ export function pageMetadata(
       url: path,
       // Ảnh OG vẽ sẵn lúc build cho mọi trang (src/app/og/...).
       images: [{ url: ogPath(locale, section, opts.slug), width: 1200, height: 630, alt: opts.title ?? "" }],
+      // Video ngắn trong bài (nếu có): vài nền tảng phát ngay trong bản xem trước link.
+      ...(opts.video && { videos: [{ ...opts.video, url: new URL(opts.video.url, SITE_URL).href, type: "video/mp4" }] }),
     },
     twitter: { card: "summary_large_image" },
   }
