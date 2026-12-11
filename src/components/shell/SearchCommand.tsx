@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/command";
 import { ArrowUpRightIcon, MagnifierIcon } from "@healing-icons/react";
 import type { Locale } from "@/lib/routes";
+import { editDistance } from "@/lib/suggest";
 import type { SearchItem } from "@/app/search-index/[locale]/route";
 
 type Labels = {
@@ -34,6 +35,21 @@ const fold = (s: string) =>
     .replace(/đ/g, "d")
     .replace(/Đ/g, "D")
     .toLowerCase();
+
+/**
+ * Điểm khớp một từ gõ vào: 1 nếu có nguyên văn, 0.5 nếu gõ nhầm (từ 4 chữ: lệch 1 chữ; từ 7 chữ: lệch 2), 0 nếu không.
+ * Từ gõ nhầm so với từng từ trong tên, so cả phần đầu cùng độ dài để gõ dở vẫn khớp ("heling ic" ra "Healing Icons").
+ */
+function wordScore(w: string, hay: string, words: string[]) {
+  if (hay.includes(w)) return 1;
+  if (w.length < 4) return 0;
+  const max = w.length >= 7 ? 2 : 1;
+  return words.some(
+    (x) => editDistance(w, x) <= max || (x.length > w.length && editDistance(w, x.slice(0, w.length)) <= max),
+  )
+    ? 0.5
+    : 0;
+}
 
 const cache: Partial<Record<Locale, Promise<SearchItem[]>>> = {};
 const load = (locale: Locale) =>
@@ -92,15 +108,17 @@ export function SearchCommand({
         className="sm:max-w-xl"
       >
         <Command
-          // Lọc theo chữ đã bỏ dấu, khớp mọi từ gõ vào (thứ tự tự do).
+          // Lọc theo chữ đã bỏ dấu, khớp mọi từ gõ vào (thứ tự tự do), chịu được gõ nhầm vài chữ.
+          // Khớp nguyên văn xếp trên khớp gần đúng.
           filter={(_value, search, keywords) => {
             const hay = keywords?.join(" ") ?? "";
-            return fold(search)
+            const words = hay.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+            const scores = fold(search)
               .split(/\s+/)
               .filter(Boolean)
-              .every((w) => hay.includes(w))
-              ? 1
-              : 0;
+              .map((w) => wordScore(w, hay, words));
+            if (!scores.length) return 1;
+            return scores.every((x) => x > 0) ? Math.min(...scores) : 0;
           }}
         >
           <CommandInput
