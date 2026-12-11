@@ -8,24 +8,19 @@ My input was the Android SRS v2.17.0 and the test cases for iOS 2.0.0 and Androi
 
 A multi-host live has three roles with very different needs:
 
-- **Artists who are live** perform, read comments and approve fans who ask to join, all at once. Every secondary action has to take one or two taps.
-- **Artists who are only watching** need to see who is on air and be able to go live at any moment.
-- **Fans** want to see their favourite artist clearly. When invited, they must understand what happens next: their video and voice will reach every viewer.
+* **Artists who are live** perform, read comments and approve fans who ask to join, all at once. Every secondary action has to take one or two taps.
+* **Artists who are only watching** need to see who is on air and be able to go live at any moment.
+* **Fans** want to see their favourite artist clearly. When invited, they must understand what happens next: their video and voice will reach every viewer.
 
 <Callout tone="insight">
-The biggest risk was not the most beautiful screen but the moment a fan goes on air: a stranger with a microphone in front of the whole audience. Every safety decision had to be made before drawing the interface.
+  The biggest risk was not the most beautiful screen but the moment a fan goes on air: a stranger with a microphone in front of the whole audience. Every safety decision had to be made before drawing the interface.
 </Callout>
 
 ## Process
 
 I flipped the usual order: **HTML prototype first**, Figma second. The prototype runs in a phone browser, with iPhone and Android frames, landscape mode, an open keyboard and a Japanese and English switch on every screen. The client reviewed the prototype; only approved versions were synced to Figma.
 
-<Steps items={[
-  { title: "Read the SRS, set the stage rules", text: "How many people, who may join, who can mute whom. Written as a decision table with screen IDs." },
-  { title: "Bilingual HTML prototype", text: "Every state is a case with an ID (A8, D4...). All copy lives in one JA and EN string table." },
-  { title: "Versioned reviews with the client", text: "Each change gets a v1.x number and a log entry. From v1.0 to v1.7 the client settled terminology, camera and mic permission copy, and link sharing." },
-  { title: "Sync to Figma with the [HL] Design System", text: "Strings became JA and EN variables; 7 local components; a manifest maps every case to its frame." }
-]} />
+<Steps items={[{"title":"Read the SRS, set the stage rules","text":"How many people, who may join, who can mute whom. Written as a decision table with screen IDs."},{"title":"Bilingual HTML prototype","text":"Every state is a case with an ID (A8, D4...). All copy lives in one JA and EN string table."},{"title":"Versioned reviews with the client","text":"Each change gets a v1.x number and a log entry. From v1.0 to v1.7 the client settled terminology, camera and mic permission copy, and link sharing."},{"title":"Sync to Figma with the [HL] Design System","text":"Strings became JA and EN variables; 7 local components; a manifest maps every case to its frame."}]} />
 
 ## Solution
 
@@ -41,29 +36,22 @@ I flipped the usual order: **HTML prototype first**, Figma second. The prototype
 
 <Figure src="/images/projects/fanplus-live/stage.webp" alt="Three fan screens: waiting for a request to be approved, receiving an invitation with camera and mic, on stage with a status banner" caption="Fan side: ask to join, accept with explicit consent, and an 'On stage' banner so nobody forgets they are live." size="wide" frame="none" />
 
-<Video src="/videos/projects/fanplus-live/invite-to-stage.mp4" captions="/videos/projects/fanplus-live/invite-to-stage.en.vtt" poster="/images/projects/fanplus-live/invite-to-stage-poster.webp" label="Screen recording of the prototype: the artist taps Invite on a viewer in the participants sheet, about 3 seconds later the guest appears in the grid; then on the fan side the invitation shows a camera and mic preview, the fan taps Join and is on stage" caption="Recorded from the real prototype: the artist invites a viewer and the guest joins the grid; on the fan side, consent and onto the stage (13 seconds, no sound)." />
+<Video src="/videos/projects/fanplus-live/invite-to-stage.mp4" poster="/images/projects/fanplus-live/invite-to-stage-poster.webp" label="Screen recording of the prototype: the artist taps Invite on a viewer in the participants sheet, about 3 seconds later the guest appears in the grid; then on the fan side the invitation shows a camera and mic preview, the fan taps Join and is on stage" caption="Recorded from the real prototype: the artist invites a viewer and the guest joins the grid; on the fan side, consent and onto the stage (13 seconds, no sound)." cues={[{"start":0,"end":1.5,"text":"The artist opens the participants sheet"},{"start":1.5,"end":3,"text":"Tap Invite on a viewer"},{"start":3,"end":4.8,"text":"Close the sheet and wait for the fan"},{"start":4.8,"end":7.4,"text":"The guest joins the grid, stage 6/12"},{"start":7.4,"end":9.7,"text":"Fan side: the invitation previews camera and mic"},{"start":9.7,"end":13.2,"text":"Tap Join: the fan is on stage"}]} />
 
 **Rewriting parts of the SRS.** A missing camera permission is no longer a blocking dialog (ERR-002) but a state shown right on the preview. Switching from the waiting video to the camera uses a 3-second countdown instead of an extra screen. A dropped connection shows a non-blocking banner for the first 10 seconds and only then raises ERR-008. Outdated app versions get a button that opens the store directly.
 
-<Gallery columns="2" items={[
-  { src: "/images/projects/fanplus-live/fan-view.webp", alt: "A fan watching the composite video: the main artist in a large tile, three others in small tiles, and an 出演中 row listing who is performing" },
-  { src: "/images/projects/fanplus-live/reconnect.webp", alt: "An artist losing connection: a 'Reconnecting' banner that does not cover the video while the stream continues" }
-]} caption="Left: fans watch the composite video, with the artist always in the featured tile. Right: a brief network drop does not interrupt the stream." />
+<Gallery columns="2" caption="Left: fans watch the composite video, with the artist always in the featured tile. Right: a brief network drop does not interrupt the stream." items={[{"src":"/images/projects/fanplus-live/fan-view.webp","alt":"A fan watching the composite video: the main artist in a large tile, three others in small tiles, and an 出演中 row listing who is performing"},{"src":"/images/projects/fanplus-live/reconnect.webp","alt":"An artist losing connection: a 'Reconnecting' banner that does not cover the video while the stream continues"}]} />
 
 **Motion with numbers.** Sheets slide up in 320 ms, video tiles swap in 360 ms, toasts hide after 2.8 seconds. When the device asks for reduced motion, every effect turns off and states change instantly. The full table sits on the Flow & Reference page for developers.
 
 ## Results
 
-<Metrics items={[
-  { value: "12", label: "people on one stage, with 2 seats kept for artists" },
-  { value: "54", label: "screens on the flow map, across 3 roles" },
-  { value: "JA + EN", label: "one shared string set for prototype and Figma" }
-]} />
+<Metrics items={[{"value":"12","label":"people on one stage, with 2 seats kept for artists"},{"value":"54","label":"screens on the flow map, across 3 roles"},{"value":"JA + EN","label":"one shared string set for prototype and Figma"}]} />
 
-The handoff includes the HTML prototype, a Figma file built on the [HL] Design System and a client-facing flow map with 59 connections. Developers get the agreed decisions, the screen list and the motion specs in one place.
+The handoff includes the HTML prototype, a Figma file built on the \[HL] Design System and a client-facing flow map with 59 connections. Developers get the agreed decisions, the screen list and the motion specs in one place.
 
 ## Lessons
 
-- A working prototype is the best review document for Japanese clients: they try it, then comment on the exact screen and the exact words.
-- One source of truth (HTML) and one shared string table keep Figma from ever drifting from the content.
-- For a feature that puts strangers on air, design the safety first and the interface second.
+* A working prototype is the best review document for Japanese clients: they try it, then comment on the exact screen and the exact words.
+* One source of truth (HTML) and one shared string table keep Figma from ever drifting from the content.
+* For a feature that puts strangers on air, design the safety first and the interface second.

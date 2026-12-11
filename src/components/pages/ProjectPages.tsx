@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getProject, getProjects, headings } from "@/lib/content";
 import { formatRange, getDict, pick } from "@/i18n";
 import { href, type Locale } from "@/lib/routes";
-import { CONTAINER, CONTAINER_WIDE } from "@/lib/site";
+import { CONTAINER, CONTAINER_WIDE, WIDE_IMAGE_SIZES } from "@/lib/site";
 import { ReadingProgress, TocNav } from "@/components/TocNav";
 import { MDX } from "@/components/mdx/MDX";
 import { FilterGrid } from "@/components/FilterGrid";
@@ -102,8 +102,9 @@ export async function ProjectDetail({
             src={p.cover}
             alt={pick(p.coverAlt, locale)!}
             fill
-            priority
-            sizes="(min-width: 1280px) 1088px, 100vw"
+            preload
+            fetchPriority="high"
+            sizes={WIDE_IMAGE_SIZES}
             className="object-cover"
           />
         </div>

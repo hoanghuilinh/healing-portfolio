@@ -64,7 +64,7 @@ export async function PostDetail({ locale, slug }: { locale: Locale; slug: strin
       <p className="mt-4 text-lg leading-relaxed text-pretty text-muted-foreground">{pick(p.lead, locale)}</p>
       {p.cover && (
         <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-block bg-muted">
-          <Image src={p.cover} alt={pick(p.coverAlt, locale) ?? ""} fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
+          <Image src={p.cover} alt={pick(p.coverAlt, locale) ?? ""} fill preload fetchPriority="high" sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
         </div>
       )}
       {toc.length > 2 && (

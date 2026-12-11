@@ -30,7 +30,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       {/* Hero, giữ tinh thần Framer: avatar, lời chào, tên chuyển màu, giới thiệu, triết lý */}
       <section aria-labelledby="hello" className="flex flex-col gap-6">
         <div className="flex items-center gap-4">
-          <Image src={profile.avatar} alt={pick(profile.avatarAlt, locale)!} width={72} height={72} priority className="size-16 rounded-block object-cover sm:size-[72px]" />
+          <Image src={profile.avatar} alt={pick(profile.avatarAlt, locale)!} width={72} height={72} loading="eager" className="size-16 rounded-block object-cover sm:size-[72px]" />
           {profile.availability !== "busy" && (
             <p className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs font-medium">
               <span className="relative flex size-2">

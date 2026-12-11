@@ -13,8 +13,6 @@ const LABELS = {
  * Video ngắn không tiếng, lặp lại. Tự phát khi lọt vào màn hình, trừ khi máy bật
  * giảm chuyển động; luôn có nút tạm dừng (WCAG 2.2.2).
  */
-const captionLang = (file: string) => (file.includes(".en.") ? "en" : "vi")
-
 export function VideoPlayer({
   src,
   webm,
@@ -32,7 +30,7 @@ export function VideoPlayer({
   label: string
   width: number
   height: number
-  /** File phụ đề WebVTT (một file mỗi ngôn ngữ, tên có .vi. hoặc .en.). Câu hiện phía trên video theo thời điểm. */
+  /** Phụ đề WebVTT (đường dẫn hoặc data URL). Câu hiện phía trên video theo thời điểm. */
   captions?: string
   /** Có nút xem cỡ lớn trong Dialog (video ngang, nhiều chi tiết nhỏ trên màn hẹp). */
   zoomable?: boolean
@@ -137,15 +135,7 @@ export function VideoPlayer({
         >
           {webm && <source src={webm} type="video/webm" />}
           <source src={src} type="video/mp4" />
-          {captions && (
-            <track
-              ref={trackRef}
-              kind="captions"
-              src={captions}
-              srcLang={captionLang(captions)}
-              label={captionLang(captions).toUpperCase()}
-            />
-          )}
+          {captions && <track ref={trackRef} kind="captions" src={captions} srcLang={lang} label={lang.toUpperCase()} />}
         </video>
         <div className="absolute right-3 bottom-3 flex gap-2">
           {zoomable && (
@@ -184,15 +174,7 @@ export function VideoPlayer({
                   >
                     <source src={src} type="video/mp4" />
                     {/* Có thanh điều khiển nên dùng phụ đề của trình duyệt, bật sẵn. */}
-                    {captions && (
-                      <track
-                        kind="captions"
-                        src={captions}
-                        srcLang={captionLang(captions)}
-                        label={captionLang(captions).toUpperCase()}
-                        default
-                      />
-                    )}
+                    {captions && <track kind="captions" src={captions} srcLang={lang} label={lang.toUpperCase()} default />}
                   </video>
                 </div>
               </DialogContent>

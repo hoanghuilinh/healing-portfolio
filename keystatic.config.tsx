@@ -74,6 +74,23 @@ const components = {
       frame: fields.select({ label: "Khung", options: [{ label: "Nền mềm", value: "soft" }, { label: "Không khung", value: "none" }], defaultValue: "soft" }),
     },
   }),
+  Video: block({
+    label: "Video",
+    schema: {
+      src: fields.text({ label: "Đường dẫn video mp4", description: "/videos/projects/<slug>/ten-video.mp4 (dưới 1 MB; quay lại bằng npm run video:record)" }),
+      poster: fields.text({ label: "Ảnh poster", description: "/images/projects/<slug>/ten-video-poster.webp; kích thước video lấy theo ảnh này" }),
+      label: fields.text({ label: "Mô tả video cho trình đọc màn hình", multiline: true }),
+      caption: fields.text({ label: "Chú thích dưới video" }),
+      cues: fields.array(
+        fields.object({
+          start: fields.number({ label: "Bắt đầu (giây)", step: 0.1, validation: { isRequired: true, min: 0 } }),
+          end: fields.number({ label: "Kết thúc (giây)", step: 0.1, validation: { isRequired: true, min: 0 } }),
+          text: fields.text({ label: "Câu phụ đề" }),
+        }),
+        { label: "Phụ đề", itemLabel: (p) => `${p.fields.start.value ?? 0}s: ${p.fields.text.value}` },
+      ),
+    },
+  }),
   Compare: block({
     label: "So sánh trước / sau",
     schema: {

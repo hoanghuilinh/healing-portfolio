@@ -61,17 +61,27 @@ export async function Figure({
 }
 
 /** Video ngắn không tiếng (mp4, thêm webm nếu có); kích thước lấy theo ảnh poster. */
+/** Phụ đề dạng data URL WebVTT: không cần file .vtt riêng, câu chữ nằm cùng bài. */
+function toVttDataUrl(cues: { start: number; end: number; text: string }[]) {
+  const time = (s: number) => {
+    const m = Math.floor(s / 60)
+    return `${String(m).padStart(2, "0")}:${(s - m * 60).toFixed(3).padStart(6, "0")}`
+  }
+  const body = cues.map((c, i) => `${i + 1}\n${time(c.start)} --> ${time(c.end)}\n${c.text}`).join("\n\n")
+  return `data:text/vtt;charset=utf-8,${encodeURIComponent(`WEBVTT\n\n${body}\n`)}`
+}
+
 export async function Video({
   src,
   webm,
   poster,
   label,
   caption,
-  captions,
+  cues,
 }: {
   src: string
-  /** Phụ đề WebVTT của đúng ngôn ngữ bài, ví dụ /videos/.../ten.vi.vtt. */
-  captions?: string
+  /** Phụ đề theo giây, viết ngay trong bài (sửa được trong Keystatic); đổi thành WebVTT khi dựng trang. */
+  cues?: { start: number; end: number; text: string }[]
   webm?: string
   poster: string
   /** Mô tả nội dung video cho trình đọc màn hình. */
@@ -80,6 +90,7 @@ export async function Video({
 }) {
   const { width, height } = await imageSize(poster)
   const portrait = height > width
+  const captions = cues?.length ? toVttDataUrl(cues) : undefined
   return (
     <figure className="not-prose">
       <div className={cn("mx-auto", portrait ? "max-w-72" : "w-full")}>
