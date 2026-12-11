@@ -15,6 +15,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Khung cố định như Framer (từ lg: tấm nền cách mép 8px, header đứng yên, nội dung cuộn bên trong, `PanelScroll` nhớ vị trí khi Back / Forward theo Navigation API). Đã bỏ mục Tài nguyên (59 trang) và khối "Từ Lab" ở sidebar.
 - Đã làm theo rà soát: C1 trang chủ 6 khối, C2 menu mới (Chia sẻ: Bài viết, Dự án cá nhân), B1 Lab đổi tên Dự án cá nhân / Side projects (`/lab` chuyển hướng 308), tấm nền bo 12px (token `rounded-panel`, `rounded-block`). Trang duyệt app v02: https://claude.ai/artifact/DEYK1gpshCC8NvKF5W7pey
 - Đã làm thêm: D1 (component shadcn), D3 (bo góc 12px qua token), C4 (mục lục dính, thanh tiến độ, bỏ số liệu lặp ở đầu case study). Trang duyệt app v03: https://claude.ai/artifact/H7FoR2Vq2Uj6NFuLoaXXVS
+- Đã làm thêm: C3 (header hiện tên trang khi cuộn qua tiêu đề), E2 (hover thẻ thống nhất), E4 (đường kẻ dưới header khi cuộn), C5 (xem ảnh Khoảnh khắc tại chỗ, phím ←/→). Trang duyệt app v04: https://claude.ai/artifact/EpgRzJ3uG2rj2U5Njhs5os
 - Rà soát UX/UI v01 (16 đề xuất): `reviews/ux-review_v01.html`, bản web https://claude.ai/artifact/5G5D2qu4YY8HkLQZ42xknB
 - Repo GitHub: https://github.com/hoanghuilinh/healing-portfolio (đang public, Linh tạo nhầm; chờ Linh quyết định chuyển private). Đã merge #1 (Analytics, Speed Insights) và #2 (Healing Icons 1.0.4).
 - GitHub từ phiên cloud: dùng `env -u GH_TOKEN gh api ...` (REST, không GraphQL); biến `GH_TOKEN` của môi trường bị hỏng. Proxy chặn ghi cài đặt repo, luật bảo vệ nhánh và xoá nhánh: những việc này Linh làm tay.
@@ -23,6 +24,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 11/12/2026 | Khoảnh khắc mở ảnh tại chỗ bằng Dialog nhưng vẫn giữ trang riêng cho từng shot | Xem nhanh không rời lưới; trang riêng để chia sẻ link và cho SEO |
 | 11/12/2026 | Lab đổi tên Dự án cá nhân / Side projects; trang chủ 6 khối; tấm nền bo 12px | Theo đề xuất trong rà soát v01, Linh duyệt "theo đề xuất của bạn" (các mục khác của rà soát vẫn chờ duyệt) |
 | 11/12/2026 | Bỏ mục Tài nguyên; tài nguyên là các web trong Lab | Linh yêu cầu: trùng với Lab |
 | 11/12/2026 | Khung cố định chỉ từ lg; điện thoại cuộn cả trang | Cuộn trong khung trên điện thoại làm hỏng thanh địa chỉ và kéo để tải lại |
@@ -42,11 +44,11 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 ## Việc Linh cần làm
 
-- Duyệt app v03 (https://claude.ai/artifact/H7FoR2Vq2Uj6NFuLoaXXVS) và các mục còn lại của rà soát UX/UI v01 (https://claude.ai/artifact/5G5D2qu4YY8HkLQZ42xknB; B1, C1, C2, C4, D1, D3 đã làm), bấm Copy kết quả, dán vào chat.
+- Duyệt app v04 (https://claude.ai/artifact/EpgRzJ3uG2rj2U5Njhs5os), app v03 (https://claude.ai/artifact/H7FoR2Vq2Uj6NFuLoaXXVS) và các mục còn lại của rà soát UX/UI v01 (https://claude.ai/artifact/5G5D2qu4YY8HkLQZ42xknB; B1, C1 đến C5, D1, D3, E2, E4 đã làm; còn E1, E3, F1 ⌘K, F2, F3, D2), bấm Copy kết quả, dán vào chat.
 - Quyết định repo public hay private: https://github.com/hoanghuilinh/healing-portfolio/settings (Danger Zone). GitHub Free không áp dụng luật bảo vệ nhánh cho repo private.
 - Repo: bật "Automatically delete head branches" ở https://github.com/hoanghuilinh/healing-portfolio/settings
 - Bảo vệ `main` (nếu giữ public): https://github.com/hoanghuilinh/healing-portfolio/settings/branches, nhánh `main`, tick "Require status checks to pass", chọn `check`.
-- Xoá 2 nhánh đã merge `claude/speed-insights`, `claude/icons-1-0-4`: https://github.com/hoanghuilinh/healing-portfolio/branches
+- Xoá các nhánh `claude/...` đã merge: https://github.com/hoanghuilinh/healing-portfolio/branches
 - Bật Analytics và Speed Insights: https://vercel.com/hoanghuilinhs-projects/healing-portfolio/analytics và https://vercel.com/hoanghuilinhs-projects/healing-portfolio/speed-insights
 - Đo Lighthouse bản thật ở https://pagespeed.web.dev (mobile và desktop), gửi kết quả.
 - Khoảng 1 tháng nữa: mua tên miền, rồi tạo Resend (https://resend.com/signup) và Cloudflare Turnstile (https://dash.cloudflare.com/?to=/:account/turnstile).
@@ -54,7 +56,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 ## Việc tiếp theo
 
-1. Nhận kết quả duyệt app v01 và rà soát UX/UI v01, làm các mục được duyệt.
+1. Nhận kết quả duyệt app v04 và rà soát UX/UI v01, làm các mục được duyệt.
 2. Đọc kết quả Lighthouse và Speed Insights trên bản thật; quyết định có cần tự host hoặc thu nhỏ font Inter không.
 3. Gắn Keystatic (spike với Next 16), làm mờ ảnh cho dự án NDA (chưa làm: ảnh mẫu đang là hình trừu tượng).
 4. OG image, RSS, tìm kiếm ⌘K (P3).

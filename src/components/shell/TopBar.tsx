@@ -3,7 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { SidebarNav } from "@/components/shell/SidebarNav"
@@ -11,6 +11,7 @@ import { ThemeToggle } from "@/components/shell/ThemeToggle"
 import { LanguageSwitch } from "@/components/shell/LanguageSwitch"
 import { MenuIcon } from "@healing-icons/react"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
+import { cn } from "@/lib/utils"
 import { href, parsePath, type Locale } from "@/lib/routes"
 import type { Dict } from "@/i18n/vi"
 
@@ -26,9 +27,38 @@ export function TopBar({ locale, labels }: { locale: Locale; labels: Labels }) {
   const { section, slug } = parsePath(pathname)
   const [open, setOpen] = useState(false)
   const sectionLabel = labels.nav[section]
+  const [scrolled, setScrolled] = useState(false)
+  // Tên trang chi tiết: lấy từ h1 của trang, chỉ hiện khi h1 đã cuộn khỏi khung.
+  const [title, setTitle] = useState<{ path: string; text: string; shown: boolean } | null>(null)
+
+  // E4: đường kẻ dưới header khi nội dung đã cuộn (cuộn trong tấm nền từ lg, cuộn trang dưới lg).
+  useEffect(() => {
+    const scroller = document.querySelector<HTMLElement>("[data-panel-scroll]")
+    const read = () => setScrolled((scroller && scroller.scrollTop > 0) || window.scrollY > 0)
+    read()
+    document.addEventListener("scroll", read, { capture: true, passive: true })
+    return () => document.removeEventListener("scroll", read, { capture: true })
+  }, [pathname])
+
+  // C3: theo dõi h1 của trang chi tiết.
+  useEffect(() => {
+    if (!slug) return
+    const h1 = document.querySelector<HTMLElement>("#main h1")
+    if (!h1) return
+    const top = document.querySelector("header")?.getBoundingClientRect().bottom ?? 56
+    const io = new IntersectionObserver(
+      ([e]) => setTitle({ path: pathname, text: h1.textContent?.trim() ?? "", shown: !e.isIntersecting }),
+      { rootMargin: `-${Math.round(top)}px 0px 0px 0px` },
+    )
+    io.observe(h1)
+    return () => io.disconnect()
+  }, [pathname, slug])
+  const current = title?.path === pathname ? title : null
 
   return (
-    <header className="sticky top-0 z-30 shrink-0 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70 lg:static lg:bg-background lg:backdrop-blur-none print:hidden">
+    <header
+      data-scrolled={scrolled || undefined}
+      className="sticky top-0 z-30 shrink-0 border-b border-transparent bg-background/85 transition-colors duration-200 data-[scrolled]:border-border motion-reduce:transition-none backdrop-blur-md supports-[backdrop-filter]:bg-background/70 lg:static lg:bg-background lg:backdrop-blur-none print:hidden">
       <div className="flex h-14 items-center gap-2 px-3 sm:px-5">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
@@ -56,9 +86,16 @@ export function TopBar({ locale, labels }: { locale: Locale; labels: Labels }) {
                     <Link href={href(locale, section)}>{sectionLabel}</Link>
                   </BreadcrumbLink>
                 </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem className="min-w-0">
-                  <BreadcrumbPage className="max-w-[40ch] truncate font-medium">{labels.detail}</BreadcrumbPage>
+                <BreadcrumbSeparator
+                  className={cn("transition-opacity duration-200 motion-reduce:transition-none", !current?.shown && "opacity-0")}
+                />
+                <BreadcrumbItem
+                  className={cn(
+                    "min-w-0 transition-[opacity,translate] duration-200 motion-reduce:transition-none",
+                    !current?.shown && "translate-y-1 opacity-0 motion-reduce:translate-y-0",
+                  )}
+                >
+                  <BreadcrumbPage className="max-w-[48ch] truncate font-medium">{current?.text || labels.detail}</BreadcrumbPage>
                 </BreadcrumbItem>
               </>
             ) : (

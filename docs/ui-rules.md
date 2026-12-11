@@ -47,7 +47,10 @@ Phiên bản: v01 (11/12/2026). Nguồn gốc: bản Framer dang dở của Linh
 ## Component shadcn đang dùng (11/12/2026)
 
 - Thẻ (dự án, khoảnh khắc, hiệu ứng, dự án cá nhân): `Card`, cả thẻ bấm được nhờ link phủ đặt trên tiêu đề (tên link là tiêu đề, không đọc cả thẻ).
-- Header: `Breadcrumb`. Callout trong MDX: `Alert` (`role="note"`). 404: `Empty`.
+- Header: `Breadcrumb` "Mục › Tên trang"; tên trang lấy từ `h1`, chỉ hiện dần (200ms) khi `h1` đã cuộn khỏi khung, trước đó chỉ ghi mục. Đường kẻ `border-border` dưới header khi nội dung đã cuộn (`data-scrolled`).
+- Hover thẻ: một kiểu cho mọi thẻ (`CARD`, `CARD_IMG` trong `cards.tsx`): nhấc 2px, bóng, viền `ring-foreground/15`, ảnh phóng 1.03, 200ms; tắt khi giảm chuyển động.
+- Khoảnh khắc: bấm thẻ mở `Dialog` xem ảnh lớn tại chỗ (`ShotGallery` + `ShotLightbox`), ←/→ chuyển trong các thẻ đang hiện, Esc đóng, focus về thẻ đang xem; Ctrl/Cmd + bấm và nút "Mở trang riêng" vẫn mở trang riêng. `DialogContent` nhận `closeLabel` để nút đóng có tên theo ngôn ngữ.
+- Callout trong MDX: `Alert` (`role="note"`). 404: `Empty`.
 - Form Cộng tác: `Field`, `FieldLabel`, `FieldError`, `FieldSet`; Dịch vụ `Checkbox`, Ngân sách `RadioGroup` dạng ô chọn.
 - Không dùng `Avatar` vì cần `next/image` để tối ưu ảnh chân dung (LCP).
 - Case study từ 1280px: mục lục dính cột phải (`TocNav`, sáng mục đang đọc), thanh tiến độ đọc dưới header (`ReadingProgress`); ảnh khổ rộng không tràn sang cột mục lục.
