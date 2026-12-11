@@ -7,6 +7,7 @@ import { CONTAINER } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 import { LabCard, MoreLink, PostRow, ProjectCard, ShotCard } from "@/components/cards"
 import { SectionTitle } from "@/components/PageHeader"
+import { ShotGallery } from "@/components/ShotGallery"
 import { ArrowRightIcon, DownloadIcon } from "@healing-icons/react"
 
 export async function HomePage({ locale }: { locale: Locale }) {
@@ -117,11 +118,13 @@ export async function HomePage({ locale }: { locale: Locale }) {
         <SectionTitle id="shots" action={<MoreLink to={href(locale, "shots")}>{t.ui.viewAll}</MoreLink>}>
           {t.home.shots}
         </SectionTitle>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {shots.slice(0, 6).map((s) => (
-            <ShotCard key={s.slug} s={s} locale={locale} />
-          ))}
-        </div>
+        <ShotGallery shots={shots.slice(0, 6)} locale={locale}>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {shots.slice(0, 6).map((s, i) => (
+              <ShotCard key={s.slug} s={s} locale={locale} index={i} />
+            ))}
+          </div>
+        </ShotGallery>
       </section>
 
       {/* Bài viết */}

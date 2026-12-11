@@ -10,7 +10,10 @@ import { Chip } from "@/components/PageHeader"
 import { Card } from "@/components/ui/card"
 
 /** Thẻ dùng Card của shadcn, bo `rounded-block`; cả thẻ bấm được nhờ link phủ (STRETCH) đặt trên tiêu đề. */
-const CARD = "group relative gap-0 rounded-block py-0 text-base transition-[translate,box-shadow] hover:-translate-y-0.5 hover:shadow-md has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+/** Ảnh trong thẻ: phóng nhẹ cùng một nhịp với thẻ khi rê chuột. */
+const CARD_IMG = "object-cover transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+
+const CARD = "group relative gap-0 rounded-block py-0 text-base transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-foreground/15 dark:hover:ring-foreground/25 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0"
 const STRETCH = "outline-none after:absolute after:inset-0 after:content-['']"
 
 export function clientName(p: Project, locale: Locale) {
@@ -28,7 +31,7 @@ export function ProjectCard({ p, locale, priority, large }: { p: Entry<Project>;
           fill
           priority={priority}
           sizes={large ? "(min-width: 1024px) 720px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
+          className={CARD_IMG}
         />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
@@ -64,16 +67,16 @@ export function ProjectCard({ p, locale, priority, large }: { p: Entry<Project>;
   )
 }
 
-export function ShotCard({ s, locale }: { s: Entry<Shot>; locale: Locale }) {
+export function ShotCard({ s, locale, index }: { s: Entry<Shot>; locale: Locale; index?: number }) {
   const t = getDict(locale)
   const m = s.media[0]
   return (
     <Card className={cn(CARD, "bg-muted")}>
       <div className="relative aspect-[4/3] overflow-hidden">
-        <Image src={m.image} alt={pick(m.alt, locale)!} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />
+        <Image src={m.image} alt={pick(m.alt, locale)!} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className={CARD_IMG} />
       </div>
       <div className="flex items-center justify-between gap-2 bg-card px-4 py-3">
-        <Link href={href(locale, "shots", s.slug)} className={cn(STRETCH, "truncate text-sm font-medium")}>
+        <Link href={href(locale, "shots", s.slug)} data-shot={index} className={cn(STRETCH, "truncate text-sm font-medium")}>
           {pick(s.title, locale)}
         </Link>
         <span className="shrink-0 text-xs text-muted-foreground">{t.enums.shotKind[s.kind]}</span>
@@ -86,7 +89,7 @@ export function InteractionCard({ it, locale }: { it: Entry<Interaction>; locale
   return (
     <Card className={CARD}>
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
-        <Image src={it.thumbnail} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+        <Image src={it.thumbnail} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className={CARD_IMG} />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <h3 className="font-semibold tracking-tight">
@@ -133,7 +136,7 @@ export function LabCard({ l, locale }: { l: Entry<LabItem>; locale: Locale }) {
   return (
     <Card className={CARD}>
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
-        <Image src={l.thumbnail} alt={pick(l.thumbnailAlt, locale)!} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+        <Image src={l.thumbnail} alt={pick(l.thumbnailAlt, locale)!} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className={CARD_IMG} />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="flex items-center justify-between gap-2">

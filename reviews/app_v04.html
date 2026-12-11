@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duyệt app v04</title>
+<meta name="claude:search" content="Bảng duyệt bản app Next.js thứ tư của Healing Portfolio: header hiện tên trang khi cuộn và có đường kẻ, hover thẻ thống nhất, xem ảnh Khoảnh khắc ngay tại chỗ bằng hộp xem ảnh có phím mũi tên. Người xem đổi khổ 375 hoặc 1280 và sáng tối, bấm Ổn hoặc Cần sửa kèm ghi chú rồi copy kết quả. Song ngữ Việt Anh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bảng duyệt nội bộ, gọn, tin cậy, như khung Healing
+   IDEA: giống chính app: sidebar tối bên trái liệt kê trang, khung trắng bo 20px bên phải
+   PICTURE: ảnh chụp trang là trung tâm, chiếm gần hết màn đầu
+   COLOUR and TYPE: nền tối 0.145, xanh Healing, Inter
+   LAYOUT: sidebar trang + khung xem; dưới 900px sidebar thành hàng cuộn ngang */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f4,#0f1110);--panel:light-dark(#ffffff,#1b1d1c);--ink:light-dark(#1a1a1a,#ededed);--mute:light-dark(#5f6361,#a3a8a5);--line:light-dark(#e3e5e4,#2c2f2d);--side:#111312;--sideInk:#f2f2f2;--sideMute:#9ea39f;--green:#047857;--greenSoft:light-dark(#e3f6ee,#16332a);--greenInk:light-dark(#046c4e,#5fe0b0);--warn:light-dark(#b4410f,#ffb089);--warnSoft:light-dark(#fdeee5,#3a2418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100dvh}
+.side{background:var(--side);color:var(--sideInk);padding:20px 14px;position:sticky;top:0;height:100dvh;overflow:auto;background-image:radial-gradient(70% 30% at 20% 100%,rgba(16,185,129,.45),transparent 70%),radial-gradient(60% 25% at 90% 105%,rgba(37,99,235,.35),transparent 70%)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;padding:4px 8px 16px}
+.dot{width:22px;height:22px;border-radius:50%;background:conic-gradient(#34d399,#059669,#0ea5a4,#34d399)}
+.lang{display:flex;gap:4px;margin:0 8px 16px}
+.lang button{flex:1;border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--sideMute);border-radius:999px;padding:6px 0;font-size:13px}
+.lang button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.list button{width:100%;display:flex;align-items:center;gap:8px;text-align:left;border:0;background:transparent;color:var(--sideInk);padding:9px 10px;border-radius:12px;font-size:14px;min-height:40px}
+.list button[aria-current=true]{background:#2a2d2b}
+.st{margin-left:auto;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--sideMute);white-space:nowrap}
+.st.ok{background:#065f46;color:#d1fae5}.st.fix{background:#7c2d12;color:#ffedd5}
+.copy{margin:18px 8px 0;width:calc(100% - 16px);border:0;border-radius:999px;padding:11px;background:#34d399;color:#062a1e;font-weight:600}
+.sum{margin:10px 8px 0;font-size:12px;color:var(--sideMute)}
+.main{padding:8px}
+.panel{background:var(--panel);border-radius:20px;min-height:calc(100dvh - 16px);padding:clamp(16px,3vw,32px)}
+.head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.path{font-size:13px;color:var(--mute);margin-top:4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--mute);border-radius:999px;padding:7px 14px;font-size:13px;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--green);color:#fff}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px}
+.note{margin:14px 0 0;color:var(--mute);max-width:70ch}
+.stage{margin-top:20px;background:light-dark(#eceeed,#121413);border-radius:16px;padding:clamp(12px,2vw,24px);display:flex;justify-content:center;max-height:78vh;overflow:auto}
+.stage img{display:block;height:auto;border-radius:10px;box-shadow:0 6px 30px rgba(0,0,0,.18);background:#fff}
+.stage.w375 img{width:375px;max-width:100%}.stage.w1280 img{width:100%;max-width:1280px}
+.verdict{margin-top:18px;display:grid;gap:10px;max-width:760px}
+.vbtn{display:flex;gap:8px;flex-wrap:wrap}
+.vbtn button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 18px;min-height:44px;font-weight:500}
+.vbtn button.ok[aria-pressed=true]{background:var(--greenSoft);border-color:var(--green);color:var(--greenInk)}
+.vbtn button.fix[aria-pressed=true]{background:var(--warnSoft);border-color:var(--warn);color:var(--warn)}
+textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:16px/1.5 Inter,system-ui,sans-serif;background:transparent;color:var(--ink);resize:vertical}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.sample{font-size:12px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.list{flex-direction:row;overflow-x:auto;padding-bottom:4px}.list li{flex:none}.list button{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><span class="dot" aria-hidden="true"></span>Healing</div>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <ul class="list" id="list"></ul>
+    <button type="button" class="copy" id="copy"></button>
+    <p class="sum" id="sum"></p>
+  </aside>
+  <main class="main">
+    <div class="panel">
+      <div class="head">
+        <div><h1 id="title"></h1><div class="path" id="path"></div></div>
+        <div class="ctrls">
+          <div class="seg" role="group" id="segW"><button type="button" data-w="1280">1280</button><button type="button" data-w="375">375</button></div>
+          <div class="seg" role="group" id="segC"><button type="button" data-c="light"></button><button type="button" data-c="dark"></button></div>
+        </div>
+      </div>
+      <p class="note" id="note"></p>
+      <div class="stage" id="stage"><img id="shot" alt=""></div>
+      <div class="verdict">
+        <div class="vbtn"><button type="button" class="ok" id="ok"></button><button type="button" class="fix" id="fix"></button></div>
+        <label class="path" for="cmt" id="cmtL"></label>
+        <textarea id="cmt"></textarea>
+      </div>
+      <p class="sample" id="sample"></p>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const P=[
+ {k:'header-top',path:'/du-an/creator-hub',vi:['Header ở đầu trang','Đầu case study: header chỉ ghi mục (Dự án thực tế), chưa có đường kẻ vì tiêu đề lớn còn trong khung. Trên điện thoại header hiện logo như cũ.'],en:['Header at the top','Top of a case study: the header shows only the section (Projects), no hairline yet because the big title is still in view. On phones the header shows the logo as before.']},
+ {k:'header-scrolled',path:'/du-an/creator-hub',vi:['Header khi đã cuộn (C3, E4)','Cuộn qua tiêu đề lớn: tên trang hiện dần sau dấu ›, thay cho chữ "Chi tiết" (200ms, tắt khi máy bật giảm chuyển động). Có đường kẻ mảnh dưới header ngay khi nội dung bắt đầu cuộn, ở mọi trang.'],en:['Header after scrolling (C3, E4)','Past the big title: the page name fades in after ›, replacing the word "Detail" (200ms, off under reduced motion). A hairline appears under the header as soon as content scrolls, on every page.']},
+ {k:'card-hover',path:'/',vi:['Hover thẻ thống nhất (E2)','Mọi loại thẻ (dự án, khoảnh khắc, hiệu ứng, dự án cá nhân) cùng một nhịp: nhấc 2px, đổ bóng, viền đậm hơn, ảnh phóng 1.03, 200ms. Ảnh chụp đang rê chuột lên thẻ thứ hai. Trên điện thoại không có hover.'],en:['Unified card hover (E2)','Every card type (projects, moments, interactions, side projects) shares one motion: lift 2px, shadow, stronger border, image zoom 1.03, 200ms. Captured hovering the second card. Phones have no hover.']},
+ {k:'lightbox',path:'/khoanh-khac',vi:['Xem ảnh tại chỗ (C5)','Bấm một khoảnh khắc mở hộp xem ảnh lớn ngay trên trang (trang chủ và trang Khoảnh khắc). Phím ←/→ hoặc 2 nút tròn để chuyển, Esc hoặc nút X để đóng, focus quay lại đúng thẻ. Khi đang lọc chỉ chuyển giữa các thẻ đang hiện. Nút "Mở trang riêng" và Ctrl/Cmd + bấm vẫn mở trang riêng để chia sẻ link.'],en:['In-place viewer (C5)','Clicking a moment opens a large viewer right on the page (Home and Moments). Use ←/→ or the 2 round buttons to move, Esc or X to close, focus returns to the right card. With a filter on, it only moves between visible cards. "Open page" and Ctrl/Cmd + click still open the page for sharing.']}
+];
+const T={vi:{copy:'Copy kết quả',ok:'Ổn',fix:'Cần sửa',none:'chưa duyệt',light:'Sáng',dark:'Tối',cmt:'Ghi chú (không bắt buộc)',copied:'Đã copy kết quả',copyFail:'Không copy được, hãy chọn và copy tay',sample:'Toàn bộ chữ, số liệu, khách hàng và ảnh trong app là nội dung mẫu (trừ ảnh chân dung, logo và Healing Icons). Thay bằng thông tin thật trước khi công khai.',sum:(a,b,n)=>`${a} ổn, ${b} cần sửa, ${n} chưa duyệt`,head:'Kết quả duyệt app v04'},
+ en:{copy:'Copy results',ok:'Looks good',fix:'Needs changes',none:'not reviewed',light:'Light',dark:'Dark',cmt:'Note (optional)',copied:'Results copied',copyFail:'Copy failed, please select and copy by hand',sample:'All text, numbers, clients and images in the app are samples (except the portrait, logos and Healing Icons). Replace them with real content before going public.',sum:(a,b,n)=>`${a} good, ${b} need changes, ${n} not reviewed`,head:'App v04 review results'}};
+let lang='vi',cur=0,w=1280,c='light';
+const st={};
+try{Object.assign(st,JSON.parse(localStorage.getItem('hp-app-v04')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('hp-app-v04',JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function list(){
+  const t=T[lang];
+  $('list').innerHTML=P.map((p,i)=>{const v=st[p.k]?.v;return `<li><button type="button" data-i="${i}" aria-current="${i===cur}">${esc(p[lang][0])}<span class="st ${v||''}">${v==='ok'?t.ok:v==='fix'?t.fix:t.none}</span></button></li>`}).join('');
+  const vals=P.map(p=>st[p.k]?.v);
+  $('sum').textContent=t.sum(vals.filter(v=>v==='ok').length,vals.filter(v=>v==='fix').length,vals.filter(v=>!v).length);
+}
+function view(){
+  const t=T[lang],p=P[cur],s=st[p.k]||{};
+  document.documentElement.lang=lang;
+  $('title').textContent=p[lang][0];$('path').textContent=p.path;$('note').textContent=p[lang][1];
+  $('shot').src=`app_v04/${p.k}-${w}-${c}.webp`;
+  $('shot').alt=`${p[lang][0]}, ${w}px, ${c==='light'?t.light:t.dark}`;
+  $('stage').className='stage w'+w;
+  for(const b of $('segW').children)b.setAttribute('aria-pressed',String(+b.dataset.w===w));
+  for(const b of $('segC').children){b.setAttribute('aria-pressed',String(b.dataset.c===c));b.textContent=t[b.dataset.c]}
+  $('ok').textContent=t.ok;$('fix').textContent=t.fix;
+  $('ok').setAttribute('aria-pressed',String(s.v==='ok'));$('fix').setAttribute('aria-pressed',String(s.v==='fix'));
+  $('cmtL').textContent=t.cmt;$('cmt').value=s.n||'';
+  $('copy').textContent=t.copy;$('sample').textContent=t.sample;
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
+  list();
+}
+function setV(v){const k=P[cur].k;st[k]={...(st[k]||{}),v:st[k]?.v===v?undefined:v};save();view()}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;view();$('stage').scrollTop=0});
+$('segW').addEventListener('click',e=>{const b=e.target.closest('button');if(b){w=+b.dataset.w;view()}});
+$('segC').addEventListener('click',e=>{const b=e.target.closest('button');if(b){c=b.dataset.c;view()}});
+$('ok').addEventListener('click',()=>setV('ok'));$('fix').addEventListener('click',()=>setV('fix'));
+$('cmt').addEventListener('input',e=>{const k=P[cur].k;st[k]={...(st[k]||{}),n:e.target.value};save()});
+for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>{lang=b.dataset.lang;view()});
+let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),1800)}
+$('copy').addEventListener('click',async()=>{
+  const t=T[lang];
+  const txt=[t.head,...P.map(p=>{const s=st[p.k]||{};return `- ${p[lang][0]} (${p.path}): ${s.v==='ok'?t.ok:s.v==='fix'?t.fix:t.none}${s.n?`. ${s.n.trim()}`:''}`})].join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(t.copied)}catch(e){toast(t.copyFail)}
+});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){cur=(cur+(e.key==='ArrowDown'?1:P.length-1))%P.length;view()}});
+view();
+}
+</script>
+</body>
+</html>
