@@ -6,7 +6,7 @@ import type { SectionKey } from "@/lib/routes"
  */
 const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? (vercelProd ? `https://${vercelProd}` : "https://healing-portfolio.vercel.app")
+  process.env.NEXT_PUBLIC_SITE_URL ?? (vercelProd ? `https://${vercelProd}` : "https://healing-portfolio-rho.vercel.app")
 ).replace(/\/$/, "")
 
 /** Khung nội dung: cột đọc (Framer gốc 512px, nâng lên 768px) và cột rộng cho lưới. */
