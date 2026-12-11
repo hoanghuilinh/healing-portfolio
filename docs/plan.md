@@ -1,15 +1,16 @@
 # Kế hoạch Healing Portfolio
 
-Phiên bản: v01 (11/12/2026). Trạng thái: **chờ Linh duyệt**. Duyệt xong mới bắt đầu P0.
+Phiên bản: v02 (11/12/2026). Trạng thái: **đã duyệt** (Linh: "Duyệt tất cả theo đề xuất của bạn", 11/12/2026). P0 bắt đầu khi có repo GitHub; token màu và chữ chờ kết quả `reviews/moodboard_v01.html`, bố cục chờ `reviews/wireframe_v01.html`. Bản cũ: `docs/archive/plan_v01.md`.
 
 Changelog
 - v01 (11/12/2026): bản đầu, theo brief và 7 quyết định Linh chọn trong phiên.
+- v02 (11/12/2026): mua tên miền trước P1 (để Resend gửi mail tự trả lời); form thêm trường Dịch vụ lấy từ Framer; P4 rút gọn vì Framer gần như chưa có nội dung (`docs/framer-inventory.md`); P0 lấy token từ moodboard; P1 thử content model bằng case study thật theo `docs/case-study-brief.md`.
 
 ## 1. Quyết định đã chốt trong phiên này
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
-| 11/12/2026 | Ra mắt bằng `healing-portfolio.vercel.app`, mua tên miền riêng ở P4 | Chưa cần tốn phí khi chưa có nội dung; đổi tên miền trên Vercel không ảnh hưởng code |
+| 11/12/2026 | Ra mắt bằng `healing-portfolio.vercel.app`; **mua tên miền trước P1**, trỏ web sang ở P4 | Resend cần tên miền đã xác minh mới gửi được mail tự trả lời; link gửi khách ổn định sớm |
 | 11/12/2026 | VI và EN ngay từ P1; không làm JA | Khách Nhật đọc tiếng Anh; JA tốn công dịch và duy trì mà lợi ích thấp |
 | 11/12/2026 | Màu trung tính + 1 accent ấm (terracotta), font Inter + Geist Mono | Tác phẩm là nhân vật chính; accent chỉ để trang trí nhỏ. Inter đọc tốt tiếng Việt |
 | 11/12/2026 | Token shadcn mặc định, không đồng bộ từ [HL] Design System | Nhanh, độc lập với Figma; chỉnh dần trong `globals.css` |
@@ -251,6 +252,7 @@ Demo là code, không thể nằm trong CMS. Entry trỏ tới một component �
 | Email | có | Kiểm tra định dạng |
 | Công ty / tổ chức | không | |
 | Loại hợp tác | có | Từ `site.contactTypes`: dự án freelance, tuyển dụng, tư vấn, nói chuyện / khác |
+| Dịch vụ cần | không, chọn nhiều | Lấy từ form Framer: thiết kế website / app, nghiên cứu người dùng, content / UX writing, design system, khác. Ẩn khi Loại hợp tác là tuyển dụng |
 | Ngân sách | không | Khoảng chọn sẵn |
 | Thời gian mong muốn | không | |
 | Nội dung | có | Tối thiểu 20 ký tự |
@@ -260,7 +262,7 @@ Demo là code, không thể nằm trong CMS. Entry trỏ tới một component �
 
 Server action: kiểm tra dữ liệu (zod), xác minh Turnstile, gửi 2 mail qua Resend (mail về Linh có `reply-to` là khách; mail tự trả lời theo ngôn ngữ trang). Thành công hiện trạng thái cảm ơn tại chỗ, lỗi có thông báo và vẫn giữ dữ liệu đã nhập.
 
-Lưu ý: Resend chỉ gửi được cho người lạ khi đã xác minh tên miền riêng. Với `.vercel.app` thì mail về Linh vẫn chạy (gửi tới email của tài khoản Resend), còn **mail tự trả lời phải chờ có tên miền**. Xem mục 7.
+Lưu ý: Resend chỉ gửi được cho người lạ khi đã xác minh tên miền riêng. Vì vậy tên miền được mua trước P1 và xác minh trên Resend ngay (gửi mail từ tên miền, kể cả khi web vẫn chạy ở `.vercel.app`). Xem mục 7.
 
 ### 4.9 Block MDX cho case study (và bài viết)
 
@@ -290,7 +292,7 @@ Tiêu chí chất lượng chung cho mọi giai đoạn (gọi tắt **QA chuẩ
 
 Việc:
 - Repo GitHub, Next 16 (App Router, Turbopack), TypeScript, Tailwind 4, shadcn (style `radix-rhea`, base `neutral`, như Healing Icons), `cn`, tw-animate-css, next-themes, sonner, `@healing-icons/react`.
-- Token: shadcn mặc định, chỉnh `--muted-foreground` đạt 4.5:1, thêm `--brand` terracotta (sáng và tối) chỉ cho trang trí nhỏ. Font Inter (`latin` + `vietnamese`) + Geist Mono.
+- Token: shadcn theo nền Linh chọn ở moodboard (đề xuất `stone`), chỉnh `--muted-foreground` đạt 4.5:1, thêm `--brand` theo accent đã chọn (sáng và tối) chỉ cho trang trí nhỏ. Thang chữ theo moodboard (đề xuất S2). Font Inter (`latin` + `vietnamese`) + Geist Mono.
 - Khung i18n: `[locale]`, `src/lib/routes.ts`, `proxy.ts`, `src/i18n/{vi,en}.ts`, nút đổi ngôn ngữ đúng trang.
 - Layout: `CONTAINER`, SiteHeader (menu như mục 2, NavigationMenu, Sheet trên mobile), SiteFooter, ThemeToggle, 404 hai ngôn ngữ, trang chủ tạm.
 - `docs/ui-rules.md`, `docs/HANDOFF.md`, `README.md`, mục Lệnh trong `CLAUDE.md`.
@@ -305,6 +307,7 @@ Xong khi:
 ### P1 MVP thay Framer
 
 Việc:
+- Trước khi dựng schema: viết 1 case study thật theo `docs/case-study-brief.md` thành file MDX, sửa content model nếu lệch.
 - Spike Keystatic với Next 16 (mục 4); dựng schema `projects` + singleton `profile`, `experience`, `education`, `cv`, `site`. Local mode khi dev, GitHub mode khi chạy thật.
 - Block MDX mục 4.9 (trừ `CodeBlock` nếu chưa cần).
 - Trang chủ đủ các khối của mục 2, trừ Lab, Khoảnh khắc, Bài viết (ẩn khi collection rỗng, tự hiện khi có).
@@ -315,8 +318,9 @@ Việc:
 - Nội dung: Linh cung cấp 3 đến 4 case study nổi bật (VI + EN), profile, kinh nghiệm, học vấn, 2 file PDF CV.
 
 Xong khi:
+- Mail tự trả lời gửi từ tên miền riêng đã xác minh trên Resend.
 - Linh sửa một case study ở `/keystatic` trên bản chạy thật, Keystatic commit vào `main`, Vercel build lại và thay đổi hiện trên web.
-- Gửi form ở VI và EN: mail về Linh đến nơi; spam thử (honeypot có giá trị, thiếu Turnstile) bị chặn. Mail tự trả lời: đạt khi có tên miền, nếu chưa thì ghi vào HANDOFF là chờ.
+- Gửi form ở VI và EN: mail về Linh và mail tự trả lời đều đến nơi; spam thử (honeypot có giá trị, thiếu Turnstile) bị chặn.
 - Ít nhất 3 case study đủ VI và EN, 1 dự án NDA hiển thị đúng ẩn danh.
 - Không còn trang nào thiếu bản EN trong menu. QA chuẩn đạt trên trang chủ, case study, Cộng tác.
 
@@ -350,8 +354,8 @@ Xong khi:
 ### P4 Chuyển nhà
 
 Việc:
-- Kiểm kê nội dung Framer (bảng: trang, nội dung, đã chuyển hay chưa), chuyển hết.
-- Mua tên miền, trỏ về Vercel, xác minh tên miền trên Resend (bật mail tự trả lời), Turnstile thêm hostname mới, Search Console.
+- Framer gần như chưa có nội dung (`docs/framer-inventory.md`): chỉ chuyển lời giới thiệu, danh sách công ty và form, phần lớn đã làm ở P1.
+- Trỏ tên miền (đã mua trước P1) về Vercel, Turnstile thêm hostname mới, Search Console.
 - Cập nhật link trên LinkedIn, Behance, Dribbble, chữ ký email, CV PDF.
 - Framer: để 2 tuần trang thông báo đã chuyển (link sang web mới), rồi tắt.
 
@@ -371,6 +375,6 @@ Xong khi:
 |---|---|
 | Keystatic chưa chạy ổn với Next 16 / React 19 | Spike đầu P1; phương án B: Keystatic chạy ở route riêng hoặc chuyển sang sửa MDX qua GitHub + Claude |
 | Lưu nhiều field MDX song ngữ trong một entry | Spike; phương án B ở mục 4 |
-| Resend cần tên miền để gửi mail tự trả lời | Mua tên miền sớm (dùng cho mail trước, web chuyển ở P4), hoặc chấp nhận P1 chưa có mail tự trả lời |
+| Resend cần tên miền để gửi mail tự trả lời | Đã chốt: mua tên miền trước P1 |
 | Tên `healing-portfolio.vercel.app` có thể đã có người dùng | Vercel tự thêm hậu tố; chọn tên dự phòng khi tạo project |
 | Vercel Hobby chặn deploy khi tác giả commit không phải chủ project | Commit bằng email GitHub của Linh (cần Linh xác nhận email) |

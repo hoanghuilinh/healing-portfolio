@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healing Portfolio · Moodboard v01</title>
+<meta name="claude:search" content="Bảng duyệt moodboard cho một portfolio thiết kế: chọn sắc độ màu accent terracotta, nền trung tính và thang cỡ chữ, xem trước ở chế độ sáng và tối kèm tỉ lệ tương phản. Người xem chọn phương án, bấm Ổn hoặc Cần sửa, đổi VI/EN và copy kết quả.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&subset=vietnamese&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:15px/1.55 Inter,ui-sans-serif,system-ui,sans-serif;background:#f4f4f3;color:#1c1c1c}
+.ico{width:16px;height:16px;flex:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #1c1c1c;outline-offset:2px}
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e4e4e2}
+.bar-in{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 24px}
+.bar h1{font-size:15px;margin:0;font-weight:600}
+.bar nav{display:flex;gap:4px;flex-wrap:wrap}
+.bar nav a{padding:6px 10px;border-radius:8px;color:#444;text-decoration:none}
+.bar nav a:hover{background:#f1f1ef}
+.grow{flex:1}
+.seg{display:inline-flex;border:1px solid #d6d6d3;border-radius:10px;padding:2px;gap:2px}
+.seg button{border:0;background:transparent;padding:5px 10px;border-radius:8px;font-weight:500}
+.seg button[aria-pressed="true"]{background:#1c1c1c;color:#fff}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #1c1c1c;background:#1c1c1c;color:#fff;border-radius:10px;padding:7px 12px;font-weight:500}
+main{max-width:1400px;margin:0 auto;padding:24px}
+.card{background:#fff;border:1px solid #e4e4e2;border-radius:16px;padding:20px 24px}
+.intro{margin-bottom:28px}
+.intro h2{margin:0 0 6px;font-size:18px}
+.intro p,.intro li{color:#444;margin:4px 0}
+section.blk{margin:0 0 40px;scroll-margin-top:80px}
+section.blk>h2{font-size:20px;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.id{font:600 12px/1 "Geist Mono",ui-monospace,monospace;background:#1c1c1c;color:#fff;border-radius:999px;padding:5px 8px}
+section.blk>p.sub{margin:0 0 16px;color:#555;max-width:900px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.opt{position:relative;text-align:left;background:#fff;border:2px solid #e4e4e2;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:flex-start;width:100%}
+.pair{display:grid}
+.opt[aria-pressed="true"]{border-color:#1c1c1c;box-shadow:0 0 0 3px rgba(28,28,28,.12)}
+.opt .name{font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rec{font-size:11px;font-weight:600;border:1px solid #1c1c1c;border-radius:999px;padding:1px 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pane{border-radius:12px;padding:12px;font-size:13px;border:1px solid}
+.sw{height:44px;border-radius:9px;margin-bottom:8px}
+.ratio{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px;font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;line-height:1.7}
+.pass{font-weight:600}
+.blk{display:block}
+.code{font-family:"Geist Mono",ui-monospace,monospace;font-size:11.5px;opacity:.8;overflow-wrap:anywhere}
+.review{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin-top:14px;background:#fff;border:1px solid #e4e4e2;border-radius:14px;padding:12px 14px}
+.review.ok{border-color:#7aa37a}.review.fix{border-color:#c2410c}
+.review .acts{display:flex;gap:8px}
+.review .acts button{display:inline-flex;align-items:center;gap:6px;border:1px solid #d6d6d3;background:#fff;border-radius:9px;padding:6px 10px}
+.review .acts button.ok[aria-pressed="true"]{background:#2f6b2f;border-color:#2f6b2f;color:#fff}
+.review .acts button.fix[aria-pressed="true"]{background:#c2410c;border-color:#c2410c;color:#fff}
+.review label{flex:1 1 320px;display:grid;gap:4px;font-size:13px;color:#666}
+.review textarea{min-height:44px;border:1px solid #d6d6d3;border-radius:9px;padding:8px 10px;font:inherit;font-size:15px;resize:vertical;color:#1c1c1c}
+.review .picked{font-size:13px;color:#444;flex-basis:100%}
+.type-demo{border-radius:12px;padding:18px;border:1px solid #e7e7e5;margin-top:10px;overflow:hidden}
+.type-demo .h1{font-weight:600;letter-spacing:-.025em;line-height:1.08;margin:0 0 10px;text-wrap:balance}
+.type-demo .h2{font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:14px 0 6px}
+.type-demo p{margin:0;color:#555}
+.scale{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;color:#555;margin-top:10px;line-height:1.7}
+.prev{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){.prev{grid-template-columns:1fr}}
+.site{border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--bg);color:var(--fg)}
+.site .hd{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--border);font-size:14px}
+.site .logo{font-weight:700;font-size:17px}
+.site .logo b{color:var(--brand)}
+.site .nav{display:flex;gap:16px;color:var(--fg)}
+.site .b{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--border);font-weight:500;font-size:14px;white-space:nowrap}
+.site .b.pri{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.site .bd{padding:28px 22px}
+.site .eb{font-size:13px;color:var(--mfg);display:flex;gap:8px;align-items:center}
+.site .dot{width:8px;height:8px;border-radius:50%;background:#4d8a4d}
+.site .h1{font-weight:600;letter-spacing:-.025em;line-height:1.08;margin:12px 0 12px;text-wrap:balance}
+.site .lead{color:var(--mfg);margin:0 0 18px;max-width:560px}
+.site .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.site .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.site .cc{background:var(--muted);border-radius:14px;padding:12px}
+.site .ph{aspect-ratio:16/10;border-radius:10px;background:var(--card);border:1px solid var(--border)}
+.site .meta{font-size:12px;color:var(--mfg);margin-top:8px;display:flex;gap:6px;align-items:center}
+.site .chip{font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--brand);color:var(--brand);font-weight:500}
+.site .t{font-weight:600;margin-top:2px}
+.site .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.site .st{border-top:2px solid var(--fg);padding-top:10px;font-size:14px}
+.site .st i{font-style:normal;color:var(--brand);font-weight:600;font-family:"Geist Mono",ui-monospace,monospace}
+.site .st span{display:block;color:var(--mfg);font-size:13px}
+.site .call{margin-top:22px;border-left:3px solid var(--brand);background:var(--muted);border-radius:10px;padding:12px 14px;font-size:14px}
+.site .lnk{text-decoration:underline;text-decoration-color:var(--brand);text-underline-offset:4px;text-decoration-thickness:2px;font-weight:500}
+.site .focus{outline:2px solid var(--brand);outline-offset:2px}
+.site .mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;color:var(--mfg)}
+.legend{font-size:13px;color:#555;margin:10px 0 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1c1c1c;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.foot{color:#666;font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:600px){.site .grid,.site .steps{grid-template-columns:1fr}.site .nav{display:none}main{padding:16px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 18 18"><polyline points="2.75 9.25 6.75 14.25 15.25 3.75" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+<symbol id="i-pen" viewBox="0 0 18 18"><path d="M2.75,15.25s3.599-.568,4.546-1.515c.947-.947,7.327-7.327,7.327-7.327,.837-.837,.837-2.194,0-3.03-.837-.837-2.194-.837-3.03,0,0,0-6.38,6.38-7.327,7.327s-1.515,4.546-1.515,4.546h0Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 18 18"><path d="M2.25 6.75V13.25C2.25 14.355 3.145 15.25 4.25 15.25H11.75" style="stroke:var(--hl-c2,currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M7.25 12.25H13.75C14.8546 12.25 15.75 11.355 15.75 10.25V4.75C15.75 3.645 14.8546 2.75 13.75 2.75H7.25C6.1454 2.75 5.25 3.645 5.25 4.75V10.25C5.25 11.355 6.1454 12.25 7.25 12.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 18 18"><line x1="15.25" y1="9" x2="2.75" y2="9" fill="none" style="stroke:var(--hl-c2,currentColor)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><polyline points="11 4.75 15.25 9 11 13.25" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+<symbol id="i-download" viewBox="0 0 18 18"><path d="M12 6.25H12.335C13.3 6.25 14.127 6.939 14.302 7.888L15.315 13.388C15.541 14.617 14.598 15.75 13.348 15.75H4.65199C3.40199 15.75 2.45899 14.617 2.68499 13.388L3.69799 7.888C3.87299 6.939 4.69999 6.25 5.66499 6.25H5.99999" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M12 9.5L9 12.5L6 9.5" style="stroke:var(--hl-c2,currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M9 12.5V1.25" style="stroke:var(--hl-c2,currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+
+
+
+</defs></svg>
+<div class="bar"><div class="bar-in">
+  <h1>Healing Portfolio · Moodboard v01</h1>
+  <nav id="nav" aria-label="Sections"></nav>
+  <span class="grow"></span>
+  <span id="progress" aria-live="polite" style="color:#666"></span>
+  <div class="seg" role="group" aria-label="Language">
+    <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <button type="button" class="btn" id="copy"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span></span></button>
+</div></div>
+<main id="app"></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const STORE = 'hp:review:moodboard_v01';
+let lang = 'vi', state = {};
+try { lang = localStorage.getItem(STORE + ':lang') || 'vi'; state = JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (e) {}
+const T = (vi, en) => (lang === 'vi' ? vi : en);
+const ic = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* Màu oklch -> độ sáng tương đối (WCAG) */
+function lum(str) {
+  const [L, C, h] = str.match(/[\d.]+/g).map(Number);
+  const a = C * Math.cos(h * Math.PI / 180), b = C * Math.sin(h * Math.PI / 180);
+  const l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3;
+  const c = v => Math.min(1, Math.max(0, v));
+  const R = c(4.0767416621 * l - 3.3077115913 * m + .2309699292 * s), G = c(-1.2684380046 * l + 2.6097574011 * m - .3413193965 * s), B = c(-.0041960863 * l - .7034186147 * m + 1.707614701 * s);
+  return .2126 * R + .7152 * G + .0722 * B;
+}
+const ratio = (x, y) => { const a = lum(x), b = lum(y); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); };
+
+const ACCENTS = [
+  { id: 'A', name: ['Đất nung', 'Terracotta'], light: 'oklch(0.56 0.15 40)', dark: 'oklch(0.72 0.14 45)', rec: true },
+  { id: 'B', name: ['Gạch nung đậm', 'Deep brick'], light: 'oklch(0.50 0.14 32)', dark: 'oklch(0.68 0.13 35)' },
+  { id: 'C', name: ['Cam đất sáng', 'Bright clay'], light: 'oklch(0.62 0.16 52)', dark: 'oklch(0.78 0.13 60)' },
+  { id: 'D', name: ['Hồng đất', 'Dusty rose clay'], light: 'oklch(0.57 0.12 22)', dark: 'oklch(0.74 0.10 22)' },
+];
+const BASES = [
+  { id: 'neutral', name: ['Neutral (xám trung tính)', 'Neutral (pure gray)'], desc: ['Như Healing Icons. Sạch, lạnh hơn khi đi với accent ấm.', 'Same as Healing Icons. Clean, a little cool next to a warm accent.'],
+    light: { bg: 'oklch(1 0 0)', fg: 'oklch(0.145 0 0)', muted: 'oklch(0.97 0 0)', mfg: 'oklch(0.52 0 0)', border: 'oklch(0.922 0 0)', card: 'oklch(0.985 0 0)' },
+    dark: { bg: 'oklch(0.145 0 0)', fg: 'oklch(0.985 0 0)', muted: 'oklch(0.269 0 0)', mfg: 'oklch(0.708 0 0)', border: 'oklch(0.3 0 0)', card: 'oklch(0.205 0 0)' } },
+  { id: 'stone', name: ['Stone (xám ấm)', 'Stone (warm gray)'], desc: ['Xám pha chút nâu, hợp với terracotta, vẫn đủ trung tính để ảnh dự án nổi.', 'Gray with a hint of brown, pairs with terracotta, still neutral enough for project images.'], rec: true,
+    light: { bg: 'oklch(1 0 0)', fg: 'oklch(0.147 0.004 49.25)', muted: 'oklch(0.97 0.001 106.4)', mfg: 'oklch(0.52 0.013 58.1)', border: 'oklch(0.923 0.003 48.7)', card: 'oklch(0.985 0.001 106.4)' },
+    dark: { bg: 'oklch(0.147 0.004 49.25)', fg: 'oklch(0.985 0.001 106.4)', muted: 'oklch(0.268 0.007 34.3)', mfg: 'oklch(0.709 0.01 56.3)', border: 'oklch(0.3 0.007 34.3)', card: 'oklch(0.216 0.006 56)' } },
+];
+const SCALES = [
+  { id: 'S1', name: ['Gọn', 'Compact'], d: [48, 30, 20, 16, 13], m: [32, 24, 18, 16, 13] },
+  { id: 'S2', name: ['Cân bằng', 'Balanced'], d: [60, 36, 20, 17, 14], m: [36, 26, 18, 16, 13], rec: true },
+  { id: 'S3', name: ['Poster', 'Poster'], d: [80, 44, 22, 18, 14], m: [44, 30, 19, 16, 13] },
+];
+const ITEMS = [
+  { id: 'M1', key: 'accent', list: ACCENTS, def: 'A', name: ['Màu accent', 'Accent color'] },
+  { id: 'M2', key: 'base', list: BASES, def: 'stone', name: ['Nền trung tính', 'Neutral base'] },
+  { id: 'M3', key: 'scale', list: SCALES, def: 'S2', name: ['Thang cỡ chữ', 'Type scale'] },
+  { id: 'M4', key: null, name: ['Tổng thể', 'Overall'] },
+];
+const pick = it => (state[it.id] && state[it.id].p) || it.def;
+const get = (it) => it.list.find(o => o.id === pick(it));
+
+function review(it) {
+  const s = state[it.id] || {};
+  return `<div class="review ${s.s || ''}" id="rv-${it.id}">
+    <div class="acts" role="group" aria-label="${it.id}">
+      <button type="button" class="ok" data-id="${it.id}" data-s="ok" aria-pressed="${s.s === 'ok'}">${ic('check')} ${T('Ổn', 'OK')}</button>
+      <button type="button" class="fix" data-id="${it.id}" data-s="fix" aria-pressed="${s.s === 'fix'}">${ic('pen')} ${T('Cần sửa', 'Needs changes')}</button>
+    </div>
+    <label>${T('Ghi chú', 'Note')}<textarea data-note="${it.id}" placeholder="${T('Muốn chỉnh gì, vì sao...', 'What to adjust, and why...')}">${esc(s.n || '')}</textarea></label>
+  </div>`;
+}
+function badge(r, need) { return `<span class="pass">${r.toFixed(2)}:1 ${r >= need ? T('đạt', 'pass') : T('chưa đạt', 'fail')}</span>`; }
+
+function accentBlock() {
+  const base = get(ITEMS[1]);
+  return ACCENTS.map(a => {
+    const rows = mode => {
+      const b = base[mode], c = a[mode];
+      return `<span class="pane blk" style="background:${b.bg};color:${b.fg};border-color:${b.border}">
+        <span class="sw blk" style="background:${c}"></span>
+        <span class="blk" style="color:${c};font-weight:600">01 · NDA · ${T('Chữ accent', 'Accent text')}</span>
+        <span class="ratio"><span>${T('trên nền', 'on bg')}</span>${badge(ratio(c, b.bg), 4.5)}</span>
+        <span class="ratio"><span>${T('trên muted', 'on muted')}</span>${badge(ratio(c, b.muted), 4.5)}</span>
+        <span class="code blk">${c}</span></span>`;
+    };
+    return `<button type="button" class="opt" data-pick="M1" data-v="${a.id}" aria-pressed="${pick(ITEMS[0]) === a.id}">
+      <span class="name">${a.id}. ${T(a.name[0], a.name[1])}${a.rec ? `<span class="rec">${T('Đề xuất', 'Recommended')}</span>` : ''}</span>
+      <span class="pair">${rows('light')}${rows('dark')}</span></button>`;
+  }).join('');
+}
+function baseBlock() {
+  return BASES.map(b => {
+    const pane = mode => { const v = b[mode]; return `<span class="pane blk" style="background:${v.bg};color:${v.fg};border-color:${v.border}">
+      <b>${mode === 'light' ? T('Sáng', 'Light') : T('Tối', 'Dark')}</b>
+      <span class="blk" style="background:${v.muted};border-radius:8px;padding:8px;margin:8px 0;color:${v.mfg}">muted · ${T('chữ phụ', 'secondary text')}</span>
+      <span class="blk" style="background:${v.card};border:1px solid ${v.border};border-radius:8px;padding:8px">card</span>
+      <span class="ratio" style="margin-top:6px"><span>${T('chữ phụ / nền', 'secondary / bg')}</span>${badge(ratio(v.mfg, v.bg), 4.5)}</span>
+      <span class="ratio"><span>${T('chữ phụ / muted', 'secondary / muted')}</span>${badge(ratio(v.mfg, v.muted), 4.5)}</span></span>`; };
+    return `<button type="button" class="opt" data-pick="M2" data-v="${b.id}" aria-pressed="${pick(ITEMS[1]) === b.id}">
+      <span class="name">${T(b.name[0], b.name[1])}${b.rec ? `<span class="rec">${T('Đề xuất', 'Recommended')}</span>` : ''}</span>
+      <span style="display:block;color:#555;font-size:13px;margin-top:4px">${T(b.desc[0], b.desc[1])}</span>
+      <span class="pair">${pane('light')}${pane('dark')}</span></button>`;
+  }).join('');
+}
+function scaleBlock() {
+  return SCALES.map(s => `<button type="button" class="opt" data-pick="M3" data-v="${s.id}" aria-pressed="${pick(ITEMS[2]) === s.id}">
+    <span class="name">${s.id}. ${T(s.name[0], s.name[1])}${s.rec ? `<span class="rec">${T('Đề xuất', 'Recommended')}</span>` : ''}</span>
+    <span class="type-demo" style="display:block">
+      <span class="h1" style="display:block;font-size:${s.d[0] * .6}px">${T('Thiết kế để người dùng không phải nghĩ.', 'Design so users never have to think.')}</span>
+      <span class="h2" style="display:block;font-size:${s.d[1] * .6}px">${T('Dự án tiêu biểu', 'Featured projects')}</span>
+      <p style="font-size:${s.d[3]}px">${T('Đoạn văn thân bài: tiếng Việt có dấu đọc rõ ở cỡ này.', 'Body copy: Vietnamese diacritics stay legible at this size.')}</p>
+    </span>
+    <span class="scale" style="display:block">${T('Desktop', 'Desktop')} H1 ${s.d[0]} · H2 ${s.d[1]} · H3 ${s.d[2]} · body ${s.d[3]} · small ${s.d[4]}<br>Mobile H1 ${s.m[0]} · H2 ${s.m[1]} · H3 ${s.m[2]} · body ${s.m[3]} · small ${s.m[4]}<br><span style="opacity:.75">${T('Khung xem thử thu nhỏ H1, H2 còn 60%', 'Preview shrinks H1 and H2 to 60%')}</span></span>
+  </button>`).join('');
+}
+function preview(mode) {
+  const a = get(ITEMS[0]), b = get(ITEMS[1])[mode], s = get(ITEMS[2]);
+  const vars = `--bg:${b.bg};--fg:${b.fg};--muted:${b.muted};--mfg:${b.mfg};--border:${b.border};--card:${b.card};--brand:${a[mode]}`;
+  return `<div><p style="margin:0 0 6px;font-weight:600;color:#555;font-size:13px">${mode === 'light' ? T('Sáng', 'Light') : T('Tối', 'Dark')}</p>
+  <div class="site" style="${vars}">
+    <div class="hd"><span class="logo">Linh<b>.</b></span><span class="nav"><span>${T('Dự án', 'Projects')}</span><span>${T('Sáng tạo', 'Create')}</span><span>${T('Giới thiệu', 'About')}</span></span><span class="grow"></span><span class="b">CV</span><span class="b pri">${T('Cộng tác', 'Work with me')}</span></div>
+    <div class="bd">
+      <div class="eb"><span class="dot"></span>${T('Đang nhận dự án từ 01/2027', 'Available from Jan 2027')}</div>
+      <div class="h1" style="font-size:clamp(${s.m[0] * .8}px,4.2vw,${s.d[0] * .7}px)">${T('Mình là Linh, UX/UI Designer với 10 năm làm sản phẩm số.', 'I\'m Linh, a UX/UI designer with 10 years of building digital products.')}</div>
+      <p class="lead" style="font-size:${s.d[3]}px">${T('Thiết kế ứng dụng web và mobile dễ dùng cho khách hàng Việt Nam và Nhật Bản.', 'I design easy-to-use web and mobile apps for clients in Vietnam and Japan.')}</p>
+      <div class="row"><span class="b pri">${T('Xem dự án', 'View projects')} ${ic('arrow-right')}</span><span class="b">${ic('download')} ${T('Tải CV', 'Download CV')}</span><span class="b focus">${T('Vòng focus', 'Focus ring')}</span></div>
+      <div class="grid">
+        <div class="cc"><div class="ph"></div><div class="meta">Fintech · iOS</div><div class="t">${T('Ví điện tử cho người lớn tuổi', 'E-wallet for older adults')}</div></div>
+        <div class="cc"><div class="ph"></div><div class="meta">E-commerce <span class="chip">NDA</span></div><div class="t">${T('Ứng dụng TMĐT Nhật Bản', 'Japanese e-commerce app')}</div></div>
+      </div>
+      <div class="steps">${[['Hiểu vấn đề', 'Understand'], ['Thử sớm', 'Test early'], ['Có hệ thống', 'Systemize']].map((x, i) => `<div class="st"><i>0${i + 1}</i><b style="display:block">${T(x[0], x[1])}</b><span>${T('Một câu mô tả ngắn.', 'One short line.')}</span></div>`).join('')}</div>
+      <div class="call"><b>${T('Phát hiện', 'Insight')}</b> · ${T('7/10 người không tìm thấy nút chuyển tiền.', '7 of 10 people could not find the transfer button.')} <span class="lnk">${T('Đọc case study', 'Read the case study')}</span></div>
+      <p class="mono" style="margin:16px 0 0">Geist Mono · npm i @healing-icons/react</p>
+    </div></div></div>`;
+}
+function render() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  document.querySelector('#copy span').textContent = T('Copy kết quả', 'Copy results');
+  document.getElementById('nav').innerHTML = ITEMS.map(i => `<a href="#b-${i.id}">${i.id} ${T(i.name[0], i.name[1])}</a>`).join('');
+  const subs = {
+    M1: T('Accent chỉ để trang trí nhỏ: chấm logo, số thứ tự bước, chip NDA, viền Callout, gạch chân link, vòng focus. Không dùng cho nút chính hay đoạn chữ dài. Chữ accent cỡ nhỏ cần từ 4.5:1 (đạt). Bấm thẻ để chọn; khung Tổng thể đổi theo.', 'The accent is for small touches only: logo dot, step numbers, NDA chip, callout border, link underline, focus ring. Never primary buttons or long text. Small accent text needs 4.5:1 or more (pass). Click a card to pick it; the Overall preview follows.'),
+    M2: T('Màu nền, khối muted, viền và chữ phụ. Chữ phụ đã chỉnh để đạt 4.5:1 trên cả nền và muted, như quy tắc ở Healing Icons.', 'Background, muted surfaces, borders and secondary text. Secondary text is tuned to reach 4.5:1 on both background and muted, as in Healing Icons.'),
+    M3: T('Font Inter (có tiếng Việt) cho mọi chữ, Geist Mono cho số liệu và code. Tiêu đề đậm 600, giãn chữ -0.025em.', 'Inter (with Vietnamese) for all text, Geist Mono for numbers and code. Headings weight 600, tracking -0.025em.'),
+    M4: T('Ba lựa chọn ở trên ghép lại, xem ở chế độ sáng và tối. Đây chưa phải thiết kế trang, chỉ để cảm nhận màu và chữ.', 'The three picks combined, in light and dark. Not a page design yet, just a feel for color and type.'),
+  };
+  const body = { M1: `<div class="opts">${accentBlock()}</div>`, M2: `<div class="opts">${baseBlock()}</div>`, M3: `<div class="opts">${scaleBlock()}</div>`, M4: `<div class="prev">${preview('light')}${preview('dark')}</div>` };
+  document.getElementById('app').innerHTML = `
+  <div class="card intro"><h2>${T('Cách duyệt', 'How to review')}</h2>
+    <p>${T('Chọn một phương án ở M1, M2, M3 (mặc định là phương án đề xuất), xem khung Tổng thể ở M4, rồi bấm Ổn hoặc Cần sửa cho từng mục. Kết quả lưu trong trình duyệt này; xong bấm Copy kết quả và dán vào chat.', 'Pick one option in M1, M2 and M3 (the recommended one is preselected), check the Overall preview in M4, then mark each item OK or Needs changes. Results are saved in this browser; press Copy results and paste them into the chat.')}</p>
+    <p>${T('Màu chưa phải cuối cùng: sau khi chốt, mình đưa vào token shadcn trong globals.css ở P0 và kiểm tra lại bằng axe.', 'Colors are not final: once picked, they go into the shadcn tokens in globals.css during P0 and get checked again with axe.')}</p></div>
+  ${ITEMS.map(it => `<section class="blk" id="b-${it.id}"><h2><span class="id">${it.id}</span>${T(it.name[0], it.name[1])}</h2><p class="sub">${subs[it.id]}</p>${body[it.id]}${review(it)}</section>`).join('')}
+  <p class="foot">${T('Changelog: v01 (11/12/2026) bản đầu, 4 accent, 2 nền, 3 thang chữ.', 'Changelog: v01 (11 Dec 2026) first draft, 4 accents, 2 bases, 3 type scales.')}</p>`;
+  progress();
+}
+function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+function progress() { const d = ITEMS.filter(i => state[i.id] && state[i.id].s).length; document.getElementById('progress').textContent = T(`Đã duyệt ${d}/${ITEMS.length}`, `Reviewed ${d}/${ITEMS.length}`); }
+function resultText() {
+  const out = [T('Kết quả duyệt Moodboard v01 (reviews/moodboard_v01.html)', 'Moodboard v01 review results (reviews/moodboard_v01.html)'), ''];
+  ITEMS.forEach(it => {
+    const s = state[it.id] || {};
+    let line = `[${it.id}] ${T(it.name[0], it.name[1])}`;
+    if (it.list) { const o = get(it); line += `: ${T('chọn', 'picked')} ${o.id} ${T(o.name[0], o.name[1])}`; if (o.light && typeof o.light === 'string') line += ` (light ${o.light}, dark ${o.dark})`; if (o.d) line += ` (desktop ${o.d.join('/')}, mobile ${o.m.join('/')})`; }
+    line += `. ${s.s === 'ok' ? T('Ổn', 'OK') : s.s === 'fix' ? T('Cần sửa', 'Needs changes') : T('Chưa duyệt', 'Not reviewed')}`;
+    if (s.n) line += `. ${T('Ghi chú', 'Note')}: ${s.n}`;
+    out.push(line);
+  });
+  return out.join('\n');
+}
+function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800); }
+document.addEventListener('click', async e => {
+  const l = e.target.closest('[data-lang]');
+  if (l) { lang = l.dataset.lang; try { localStorage.setItem(STORE + ':lang', lang); } catch (x) {} const y = scrollY; render(); scrollTo(0, y); return; }
+  const o = e.target.closest('[data-pick]');
+  if (o) { const id = o.dataset.pick; state[id] = state[id] || {}; state[id].p = o.dataset.v; save(); const y = scrollY; render(); scrollTo(0, y); document.querySelector(`[data-pick="${id}"][data-v="${o.dataset.v}"]`).focus({ preventScroll: true }); return; }
+  const b = e.target.closest('button[data-s]');
+  if (b) { const id = b.dataset.id; state[id] = state[id] || {}; state[id].s = state[id].s === b.dataset.s ? '' : b.dataset.s; save();
+    const r = document.getElementById('rv-' + id); r.className = 'review ' + (state[id].s || '');
+    r.querySelectorAll('button[data-s]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.s === state[id].s))); progress(); return; }
+  if (e.target.closest('#copy')) {
+    const text = resultText();
+    try { await navigator.clipboard.writeText(text); toast(T('Đã copy kết quả', 'Results copied')); }
+    catch (x) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); toast(ok ? T('Đã copy kết quả', 'Results copied') : T('Không copy được, hãy chọn chữ và copy tay', 'Copy failed, select the text manually')); }
+  }
+});
+document.addEventListener('input', e => { const id = e.target.dataset && e.target.dataset.note; if (!id) return; state[id] = state[id] || {}; state[id].n = e.target.value; save(); });
+render();
+}
+</script>
+</body>
+</html>
