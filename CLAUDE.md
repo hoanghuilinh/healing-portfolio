@@ -47,7 +47,7 @@ Portfolio cá nhân của Linh (Hoàng Huy Linh), UX/UI Designer 10 năm kinh ng
 - Việc lớn: đề xuất kế hoạch, chờ Linh duyệt. Việc nhỏ: cứ làm.
 - "Duyệt tất cả theo đề xuất của bạn" nghĩa là làm hết mục "Đề xuất thêm" gần nhất.
 - Mỗi việc một nhánh `claude/<chủ-đề>`, PR nháp; CI (lint, typecheck, build, Vercel) xanh hết mới chuyển ready và squash merge.
-- Tác giả commit: tên và email của Linh, cuối commit có dòng `Co-Authored-By` của Claude. Lời commit và PR tiếng Việt, ngắn, nói thay đổi gì và vì sao.
+- Tác giả commit: Hoàng Huy Linh <hoanghuilinh123@gmail.com> (email chủ tài khoản GitHub và Vercel; Vercel Hobby chặn deploy nếu người commit không phải chủ project), cuối commit có dòng `Co-Authored-By` của Claude. Lời commit và PR tiếng Việt, ngắn, nói thay đổi gì và vì sao.
 - Báo cáo tiếng Việt, thuật ngữ kỹ thuật giữ tiếng Anh: rõ cái đã xong và đã kiểm tra, cái chưa thử thật, cái bị chặn và vì sao. Việc Linh phải tự làm trên dịch vụ ngoài: gửi link thẳng tới trang cài đặt.
 - Luôn kết thúc báo cáo bằng **Đề xuất thêm**: 2 đến 4 cải tiến, mỗi mục có lý do ngắn.
 - Trước commit, các lệnh kiểm tra ở mục 4 của `docs/handoff-tham-khao.md` phải không ra kết quả.

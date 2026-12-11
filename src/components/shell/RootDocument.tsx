@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import { ThemeProvider } from "@/components/shell/ThemeProvider"
 import { SiteShell } from "@/components/shell/SiteShell"
 import { geistMono, inter } from "@/lib/fonts"
@@ -12,6 +14,9 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
         <ThemeProvider>
           <SiteShell locale={locale}>{children}</SiteShell>
         </ThemeProvider>
+        {/* Chỉ gửi số liệu khi chạy trên Vercel; bật ở tab Analytics và Speed Insights của project. */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )
