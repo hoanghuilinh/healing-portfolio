@@ -11,13 +11,13 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Healing Icons 1.0.4 đã lên npm (gói React có `"use client"`). Đã bỏ file bọc `src/components/icons.ts`, import thẳng `@healing-icons/react`.
 - Địa chỉ production: **https://healing-portfolio-rho.vercel.app** (tên `healing-portfolio.vercel.app` là của người khác; Vercel tự thêm `-rho`).
 - Vercel: Linh đã tạo project và deploy production (11/12/2026). `SITE_URL` tự lấy `VERCEL_PROJECT_PRODUCTION_URL`; chỉ đặt `NEXT_PUBLIC_SITE_URL` khi có tên miền riêng.
-- Keystatic đã gắn (`/keystatic`): chạy `npm run dev` là sửa nội dung trên giao diện, lưu thẳng vào file. Đã thử: mở được cả 27 mục, lưu thật một case study rồi site đọc lại đúng (Keystatic viết lại định dạng MDX, giữ nguyên nội dung). Bản chạy thật (GitHub mode) chờ Linh tạo GitHub App; chưa có thì `/keystatic` trả 404.
+- Keystatic đã gắn (`/keystatic`): chạy `npm run dev` là sửa nội dung trên giao diện, lưu thẳng vào file. GitHub mode đã chạy trên production (11/12/2026): Linh đăng nhập được https://healing-portfolio-rho.vercel.app/keystatic, thấy đủ các mục. GitHub App `healing-portfolio-cms` (Client ID `Iv23liZQ5mtFwhHorw70`), cài riêng cho repo này. Mỗi lần Save là một commit vào `main`.
 - Case study thật đầu tiên: `content/projects/fanplus-live` (FanPlus Live nhiều người phát), viết từ tài liệu và file Figma thật của dự án (fileKey `rJftj3mnYYh99tKvBdRb0N`); 6 ảnh xuất từ Figma 2x. Không có số liệu sau ra mắt (tính năng chưa phát hành), kết quả là phạm vi bàn giao. Chờ Linh xác nhận vai trò, thời gian, tên khách.
-- Case study thật thứ hai: `content/projects/healing-icons`, số liệu đếm thẳng từ gói `@healing-icons/react` 1.0.4 (3.505 icon × 4 kiểu, 1.518 icon có keyframe làm tay, 6 preset), ngày phát hành lấy từ npm. 4 ảnh sinh bằng chính SVG của gói (script ở scratchpad, không commit). Thứ tự dự án: FanPlus Live, Healing Icons, rồi 2 dự án mẫu.
+- Case study thật thứ hai: `content/projects/healing-icons`, số liệu đếm thẳng từ gói `@healing-icons/react` 1.0.4 (3.505 icon × 4 kiểu, 1.518 icon có keyframe làm tay, 6 preset), ngày phát hành lấy từ npm. 4 ảnh sinh bằng chính SVG của gói (script ở scratchpad, không commit). Hai dự án mẫu `creator-hub` và `dat-lich-phong-kham` đã chuyển `status: draft` (ẩn khỏi web, file vẫn giữ); trang Dự án chỉ còn 2 case study thật.
 - Hồ sơ: link GitHub đã đổi sang `github.com/hoanghuilinh`; các link mạng xã hội khác vẫn là `example`.
 - Đã bỏ hẳn NDA (Linh chốt: mọi dự án đều công khai): bỏ field `confidentiality`, `clientAlias`, huy hiệu NDA, Callout `nda`, script `nda:blur`, `check:nda` và dự án mẫu ví Nhật.
 - Lighthouse bản build trên máy cloud (11/12/2026, sau khi thêm ⌘K, chuyển động, OG): desktop 99 đến 100, mobile 89 đến 97, Accessibility 100; Best Practices 96 chỉ vì script Vercel Analytics 404 khi chạy ngoài Vercel; SEO 69 do cố ý chặn index.
-- Chưa thử thật: gửi mail (chưa có Resend), Keystatic GitHub mode. Lighthouse trên bản Vercel chưa đo (mạng phiên cloud chặn `*.vercel.app`).
+- Chưa thử thật: gửi mail (chưa có Resend). Lighthouse trên bản Vercel chưa đo (mạng phiên cloud chặn `*.vercel.app`).
 - Trang duyệt: `reviews/app_v01.html`, bản web https://claude.ai/artifact/TEgXV6hR2aJfHNrmbmmaGe
 - Khung cố định như Framer (từ lg: tấm nền cách mép 8px, header đứng yên, nội dung cuộn bên trong, `PanelScroll` nhớ vị trí khi Back / Forward theo Navigation API). Đã bỏ mục Tài nguyên (59 trang) và khối "Từ Lab" ở sidebar.
 - Đã làm theo rà soát: C1 trang chủ 6 khối, C2 menu mới (Chia sẻ: Bài viết, Dự án cá nhân), B1 Lab đổi tên Dự án cá nhân / Side projects (`/lab` chuyển hướng 308), tấm nền bo 12px (token `rounded-panel`, `rounded-block`). Trang duyệt app v02: https://claude.ai/artifact/DEYK1gpshCC8NvKF5W7pey
@@ -53,6 +53,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 | 11/12/2026 | Giữ tạm 4 logo công ty và ảnh chân dung thật từ Framer | Linh xác nhận |
 | 11/12/2026 | i18n bằng 2 root layout `(vi)` và `(en)/en`, không `[locale]`, không proxy | Trang tĩnh hết, VI ở gốc `/` |
 | 11/12/2026 | Nội dung YAML + MDX trong `content/`, Keystatic gắn sau | Chưa có repo GitHub |
+| 11/12/2026 | Ẩn 2 dự án mẫu (`status: draft`), chỉ hiện case study thật | Linh duyệt |
 | 11/12/2026 | Web chặn index tới khi đặt `ALLOW_INDEX=1` | Nội dung đang là mẫu |
 | (phiên 1) | VI + EN, không JA; token shadcn; NDA ẩn danh + làm mờ; không testimonials; form có Dịch vụ | Xem `docs/plan.md` |
 
@@ -66,19 +67,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Bật Analytics và Speed Insights: https://vercel.com/hoanghuilinhs-projects/healing-portfolio/analytics và https://vercel.com/hoanghuilinhs-projects/healing-portfolio/speed-insights
 - Đo Lighthouse bản thật ở https://pagespeed.web.dev (mobile và desktop), gửi kết quả.
 - Khoảng 1 tháng nữa: mua tên miền, rồi tạo Resend (https://resend.com/signup) và Cloudflare Turnstile (https://dash.cloudflare.com/?to=/:account/turnstile).
-- Bật Keystatic trên web (GitHub mode), làm một lần:
-  1. Tạo GitHub App: https://github.com/settings/apps/new
-     - GitHub App name: `Healing Portfolio CMS` (tên phải duy nhất trên GitHub; trùng thì thêm hậu tố). Mô tả: để trống.
-     - Homepage URL: `https://healing-portfolio-rho.vercel.app`
-     - Redirect URI (Callback URL): `https://healing-portfolio-rho.vercel.app/api/keystatic/github/oauth/callback`. Không tick "Allow wildcard matching".
-     - Giữ tick "Expire user authorization tokens". Không tick "Request user authorization (OAuth) during installation", "Enable Device Flow".
-     - Setup URL: để trống. Webhook: **bỏ tick Active** (khi đó ô Webhook URL hết bắt buộc).
-     - Permissions, mở Repository permissions: Contents "Read and write" (Metadata tự thành "Read-only"). Các nhóm khác để "No access". Subscribe to events: không tick.
-     - Where can this GitHub App be installed: "Only on this account". Bấm Create GitHub App.
-     - Trang app vừa tạo: chép Client ID; bấm "Generate a new client secret" và chép ngay (chỉ hiện một lần). Slug của app là phần cuối URL trang app.
-     - Menu trái "Install App", Install, chọn "Only select repositories", chọn `healing-portfolio`.
-  2. Thêm 4 biến ở https://vercel.com/hoanghuilinhs-projects/healing-portfolio/settings/environment-variables (Production): `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` (chuỗi ngẫu nhiên dài, ví dụ tạo ở https://generate-secret.vercel.app/64), `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` (tên app trong URL của app). Rồi Redeploy.
-  3. Mở `https://healing-portfolio-rho.vercel.app/keystatic`, đăng nhập GitHub. Mỗi lần Save là một commit vào `main` và Vercel tự deploy. Khi có tên miền: sửa 2 URL ở bước 1.
+- Keystatic trên web: nếu chưa đổi client secret từng lộ trong ảnh chụp, tạo secret mới ở https://github.com/settings/apps/healing-portfolio-cms (Generate a new client secret), dán vào `KEYSTATIC_GITHUB_CLIENT_SECRET` ở https://vercel.com/hoanghuilinhs-projects/healing-portfolio/settings/environment-variables, Redeploy, rồi xoá secret cũ. Khi có tên miền: sửa Homepage URL và Callback URL của app.
 - Đọc case study FanPlus Live (`/du-an/fanplus-live`) và xác nhận: vai trò (đang ghi UX/UI Designer), thời gian (đang ghi 11/2026 đến nay), tên khách (đang ghi FanPlus), quy mô đội (đang bỏ trống), có link công khai nào không.
 - Gửi link LinkedIn, Behance, Dribbble (nếu có), email liên hệ muốn hiện trên web, và xác nhận các con số ở trang chủ (năm kinh nghiệm, số dự án, số khách Nhật) để thay `profile.yaml`.
 - Quay một đoạn khoảng 10 giây prototype FanPlus Live (ô video đổi chỗ, bảng mời) để gắn vào case study.
@@ -88,6 +77,6 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 1. Nhận kết quả duyệt app v06 và rà soát UX/UI v01, làm các mục được duyệt.
 2. Đọc kết quả Lighthouse và Speed Insights trên bản thật; quyết định có cần tự host hoặc thu nhỏ font Inter không.
-3. Sau khi Linh tạo GitHub App: thử Keystatic GitHub mode (đăng nhập, lưu thành commit, Vercel deploy).
+3. Viết case study Healing UI ([HL] Design System) từ dữ liệu Figma thật.
 4. Thử ảnh OG thật bằng công cụ xem trước link khi có tên miền.
 5. Sau khi có tên miền: Resend, mail tự trả lời, Turnstile, `SITE_URL`, Search Console.

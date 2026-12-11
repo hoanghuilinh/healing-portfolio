@@ -23,5 +23,6 @@ metrics:
   - { value: "+18", label: { vi: điểm NPS của nhãn hàng, en: brand NPS points } }
 links:
   - { label: { vi: Xem trên Behance, en: View on Behance }, url: "https://www.behance.net/example" }
+status: draft
 featured: true
 order: 3
