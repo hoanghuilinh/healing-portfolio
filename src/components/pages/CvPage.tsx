@@ -4,7 +4,7 @@ import { formatDate, formatMonth, formatRange, getDict, pick } from "@/i18n"
 import type { Locale } from "@/lib/routes"
 import { SITE_URL } from "@/lib/site"
 import { Button } from "@/components/ui/button"
-import { DownloadIcon } from "@/components/icons"
+import { DownloadIcon } from "@healing-icons/react"
 import { PrintButton } from "@/components/PrintButton"
 
 /** CV bản web: một tờ A4 gọn, in ra giữ nguyên bố cục (xem @media print trong globals.css). */

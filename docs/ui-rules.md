@@ -35,7 +35,7 @@ Phiên bản: v01 (11/12/2026). Nguồn gốc: bản Framer dang dở của Linh
 - Bộ lọc: `FilterGrid`, nút tròn, mục chọn nền `bg-primary`. Thẻ dựng ở server, client chỉ ẩn hiện.
 - Chip: `rounded-full border text-xs`.
 - Nội dung mẫu: nhãn `SampleBadge` ("Mẫu" / "Sample") ở trang chi tiết.
-- Icon: `@healing-icons/react` qua `@/components/icons`; cỡ 16 trong nút, 18 ở menu, 20 đến 24 cho icon trang trí.
+- Icon: import thẳng `@healing-icons/react` (từ 1.0.4 có sẵn `"use client"`); cỡ 16 trong nút, 18 ở menu, 20 đến 24 cho icon trang trí.
 
 ## Truy cập
 

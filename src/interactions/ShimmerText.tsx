@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { RefreshIcon } from "@/components/icons"
+import { RefreshIcon } from "@healing-icons/react"
 
 /** Chữ chuyển màu quét một lần, giống tên trên trang chủ. Bấm để chạy lại. */
 export default function ShimmerText() {

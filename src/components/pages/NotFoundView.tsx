@@ -3,7 +3,7 @@ import { getDict } from "@/i18n"
 import { href, type Locale } from "@/lib/routes"
 import { CONTAINER } from "@/lib/site"
 import { Button } from "@/components/ui/button"
-import { ArrowLeftIcon } from "@/components/icons"
+import { ArrowLeftIcon } from "@healing-icons/react"
 
 export function NotFoundView({ locale }: { locale: Locale }) {
   const t = getDict(locale)

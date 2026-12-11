@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef } from "react"
-import { SparkleIcon } from "@/components/icons"
+import { SparkleIcon } from "@healing-icons/react"
 
 /** Đèn rọi theo con trỏ: chỉ đổi biến CSS, không render lại React. */
 export default function SpotlightCard() {

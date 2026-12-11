@@ -5,7 +5,7 @@ import type { Interaction, LabItem, Post, Project, Resource, Shot } from "@/lib/
 import { formatDate, formatMonth, getDict, pick } from "@/i18n"
 import { href, type Locale } from "@/lib/routes"
 import { cn } from "@/lib/utils"
-import { ArrowRightIcon, ArrowUpRightIcon, LockIcon } from "@/components/icons"
+import { ArrowRightIcon, ArrowUpRightIcon, LockIcon } from "@healing-icons/react"
 import { Chip } from "@/components/PageHeader"
 
 const CARD = "group flex flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground transition-[translate,box-shadow] outline-none hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0"

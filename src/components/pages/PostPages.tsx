@@ -9,7 +9,7 @@ import { MDX } from "@/components/mdx/MDX"
 import { FilterGrid } from "@/components/FilterGrid"
 import { Chip, PageHeader, SampleBadge } from "@/components/PageHeader"
 import { PostRow } from "@/components/cards"
-import { ArrowLeftIcon } from "@/components/icons"
+import { ArrowLeftIcon } from "@healing-icons/react"
 import { ContactCta } from "@/components/pages/HomePage"
 
 export async function PostsPage({ locale }: { locale: Locale }) {

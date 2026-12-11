@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/routes"
 import { CONTAINER } from "@/lib/site"
 import { MDX } from "@/components/mdx/MDX"
 import { Chip, PageHeader, SectionTitle } from "@/components/PageHeader"
-import { MapPinIcon } from "@/components/icons"
+import { MapPinIcon } from "@healing-icons/react"
 import { ContactCta } from "@/components/pages/HomePage"
 
 export async function AboutPage({ locale }: { locale: Locale }) {

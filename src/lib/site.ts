@@ -1,6 +1,13 @@
 import type { SectionKey } from "@/lib/routes"
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://healing-portfolio.vercel.app").replace(/\/$/, "")
+/**
+ * Địa chỉ gốc cho sitemap, canonical, link trong CV. Thứ tự: NEXT_PUBLIC_SITE_URL (đặt khi có tên miền riêng),
+ * rồi địa chỉ production Vercel tự cung cấp lúc build, cuối cùng là giá trị mặc định.
+ */
+const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? (vercelProd ? `https://${vercelProd}` : "https://healing-portfolio.vercel.app")
+).replace(/\/$/, "")
 
 /** Khung nội dung: cột đọc (Framer gốc 512px, nâng lên 768px) và cột rộng cho lưới. */
 export const CONTAINER = "mx-auto w-full max-w-3xl px-5 sm:px-8"

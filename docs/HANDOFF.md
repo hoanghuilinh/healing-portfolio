@@ -8,11 +8,12 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Giao diện bám bản Framer: sidebar tối, ánh xanh ở đáy, tấm nền bo 20px, tên "Linh" chuyển màu. Brand xanh Healing.
 - Đã kiểm tra: `lint`, `typecheck`, `build` (69 trang tĩnh), `check:rules` sạch; axe 0 lỗi trên 14 trang × 375/1280 × sáng/tối; không lỗi console.
 - Lighthouse (đo trên máy cloud, bản `npm start`, 11/12/2026): desktop 99 đến 100 hiệu năng; mobile 87 đến 97 (dao động giữa các lần đo); Accessibility 100, Best Practices 100; SEO 69 chỉ vì cố ý chặn index (`is-crawlable`), bật `ALLOW_INDEX=1` thì hết. LCP mobile chậm do chờ 4 file font Inter (khoảng 160 KB); đã bật `inlineCss`, bỏ Toaster và TooltipProvider chưa dùng, không tải trước Geist Mono, favicon 44 KB còn 12 KB. Đo lại trên Vercel trước khi kết luận.
-- Healing Icons: nhánh `claude/react-use-client` (gói React 1.0.4 có `"use client"`), đã thử build Next với Server Component import thẳng: bản 1.0.3 lỗi, bản mới chạy. Chờ PR, merge và Release; khi có 1.0.4 trên npm thì bỏ file bọc `src/components/icons.ts`.
+- Healing Icons 1.0.4 đã lên npm (gói React có `"use client"`). Đã bỏ file bọc `src/components/icons.ts`, import thẳng `@healing-icons/react`.
+- Vercel: Linh đã tạo project và deploy production (11/12/2026). `SITE_URL` tự lấy `VERCEL_PROJECT_PRODUCTION_URL`; chỉ đặt `NEXT_PUBLIC_SITE_URL` khi có tên miền riêng.
 - Chưa thử thật: gửi mail (chưa có Resend), Keystatic (chưa có repo), Vercel.
 - Trang duyệt: `reviews/app_v01.html`, bản web https://claude.ai/artifact/TEgXV6hR2aJfHNrmbmmaGe
-- Repo GitHub: https://github.com/hoanghuilinh/healing-portfolio (public), `main` đã đẩy. Nhánh `claude/speed-insights`: Vercel Analytics + Speed Insights, chờ PR.
-- `gh` trong môi trường cloud báo token không hợp lệ: Claude đẩy nhánh được nhưng chưa tự mở PR, merge hay chạy workflow.
+- Repo GitHub: https://github.com/hoanghuilinh/healing-portfolio (đang public, Linh tạo nhầm; chờ Linh quyết định chuyển private). Analytics + Speed Insights đã merge (#1).
+- GitHub từ phiên cloud: dùng `env -u GH_TOKEN gh api ...` (REST, không GraphQL); biến `GH_TOKEN` của môi trường bị hỏng.
 
 ## Quyết định đã chốt
 
@@ -35,8 +36,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 - Duyệt app v01 tại https://claude.ai/artifact/TEgXV6hR2aJfHNrmbmmaGe, bấm Copy kết quả, dán vào chat.
 - Repo: bật "Automatically delete head branches" ở https://github.com/hoanghuilinh/healing-portfolio/settings
-- Tạo project Vercel từ repo: https://vercel.com/new/import?s=https://github.com/hoanghuilinh/healing-portfolio , rồi bật Analytics và Speed Insights trong project.
-- Sửa quyền GitHub cho Claude: kết nối lại tại https://claude.ai/connect-github
+- Bật Analytics và Speed Insights trong project Vercel.
 - Khoảng 1 tháng nữa: mua tên miền, rồi tạo Resend (https://resend.com/signup) và Cloudflare Turnstile (https://dash.cloudflare.com/?to=/:account/turnstile).
 - Dần thay nội dung mẫu: `npm run check:sample` liệt kê file cần thay. Case study gửi theo `docs/case-study-brief.md`.
 

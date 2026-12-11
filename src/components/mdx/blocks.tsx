@@ -2,7 +2,7 @@ import Image from "next/image"
 import { cn } from "@/lib/utils"
 import { imageSize } from "@/lib/image-size"
 import { slugify } from "@/lib/text"
-import { CircleInfoIcon, LightbulbIcon, LockIcon, QuoteIcon } from "@/components/icons"
+import { CircleInfoIcon, LightbulbIcon, LockIcon, QuoteIcon } from "@healing-icons/react"
 import { Compare } from "@/components/mdx/Compare"
 
 const TONES = {

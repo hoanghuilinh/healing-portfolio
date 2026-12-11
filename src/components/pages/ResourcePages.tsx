@@ -10,7 +10,7 @@ import { MDX } from "@/components/mdx/MDX"
 import { FilterGrid } from "@/components/FilterGrid"
 import { Chip, PageHeader, SampleBadge } from "@/components/PageHeader"
 import { ResourceCard } from "@/components/cards"
-import { ArrowLeftIcon, DownloadIcon, ExternalLinkIcon } from "@/components/icons"
+import { ArrowLeftIcon, DownloadIcon, ExternalLinkIcon } from "@healing-icons/react"
 
 export async function ResourcesPage({ locale }: { locale: Locale }) {
   const t = getDict(locale)
