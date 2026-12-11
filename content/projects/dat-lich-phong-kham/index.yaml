@@ -21,5 +21,6 @@ metrics:
   - { value: "68%", label: { vi: lịch hẹn đặt online, en: appointments booked online } }
   - { value: "-42%", label: { vi: cuộc gọi đặt lịch, en: booking phone calls } }
   - { value: "-23%", label: { vi: tỉ lệ bỏ hẹn, en: no-show rate } }
+status: draft
 featured: true
 order: 4
