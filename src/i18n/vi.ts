@@ -47,7 +47,6 @@ export const vi = {
     all: "Tất cả",
     minRead: "phút đọc",
     updated: "Cập nhật",
-    nda: "NDA",
     present: "nay",
     empty: "Chưa có nội dung ở mục này.",
     onThisPage: "Trong bài",

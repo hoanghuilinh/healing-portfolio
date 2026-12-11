@@ -14,7 +14,6 @@ Phiên bản v01 (11/12/2026). Dùng khi Linh gửi một case study cho Claude 
 |---|---|---|
 | Tên dự án | Ví điện tử cho người lớn tuổi | có |
 | Khách hàng | Ngân hàng A | có |
-| Có NDA không | Không / Có (ghi mô tả thay tên: "Bán lẻ Nhật Bản") | có |
 | Vai trò của Linh | Lead UX/UI Designer | có |
 | Thời gian | 03/2024 đến 11/2024 | có |
 | Nhóm | 2 designer, 6 dev, 1 PM | không |
@@ -48,7 +47,6 @@ Tuỳ chọn: 1 đến 2 câu trích lời người dùng từ research (ghi vai
 | Trước / sau | 2 ảnh cùng cỡ, cùng khung | `Compare` |
 | Ảnh quy trình (wireframe, sticky note) | tuỳ | `Figure` |
 
-Với dự án NDA: làm mờ hoặc vẽ lại tên, logo, dữ liệu thật **trước khi gửi**; Claude kiểm tra lại một lượt nhưng không thay được việc này. Sau khi ảnh vào repo, Claude chạy `npm run nda:blur` cho các vùng còn lộ (logo, tên, số liệu); CI chặn nếu ảnh NDA chưa qua bước này.
 
 ## 4. Claude trả lại
 

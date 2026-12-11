@@ -49,7 +49,6 @@ export const en: Dict = {
     all: "All",
     minRead: "min read",
     updated: "Updated",
-    nda: "NDA",
     present: "now",
     empty: "Nothing here yet.",
     onThisPage: "On this page",

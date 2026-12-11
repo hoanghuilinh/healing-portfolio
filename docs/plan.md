@@ -23,7 +23,7 @@ Changelog
 | 11/12/2026 | VI và EN ngay từ P1; không làm JA | Khách Nhật đọc tiếng Anh; JA tốn công dịch và duy trì mà lợi ích thấp |
 | 11/12/2026 | Màu trung tính + 1 accent ấm (terracotta), font Inter + Geist Mono | Tác phẩm là nhân vật chính; accent chỉ để trang trí nhỏ. Inter đọc tốt tiếng Việt |
 | 11/12/2026 | Token shadcn mặc định, không đồng bộ từ [HL] Design System | Nhanh, độc lập với Figma; chỉnh dần trong `globals.css` |
-| 11/12/2026 | Dự án NDA: ẩn danh tên khách và làm mờ ảnh, vẫn công khai | Giữ được nhiều case study mà không vi phạm NDA; không cần mật khẩu nên mọi trang vẫn SSG |
+| 11/12/2026 | (Đã bỏ cùng ngày: Linh chỉ đưa dự án được công khai) Dự án NDA: ẩn danh tên khách và làm mờ ảnh, vẫn công khai | Giữ được nhiều case study mà không vi phạm NDA; không cần mật khẩu nên mọi trang vẫn SSG |
 | 11/12/2026 | Không làm phần nhận xét (testimonials) | Bỏ khỏi trang chủ và content model |
 | 11/12/2026 | CMS Keystatic, GitHub mode khi chạy thật | Theo `CLAUDE.md` |
 

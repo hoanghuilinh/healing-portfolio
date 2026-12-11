@@ -11,9 +11,7 @@
     "check:rules": "bash scripts/check-rules.sh",
     "sample:images": "node scripts/gen-sample-images.ts",
     "check:sample": "grep -rl \"^sample: true\" content | sort",
-    "cv:pdf": "node scripts/cv-pdf.mjs",
-    "nda:blur": "node scripts/nda-blur.ts",
-    "check:nda": "node scripts/check-nda.ts"
+    "cv:pdf": "node scripts/cv-pdf.mjs"
   },
   "dependencies": {
     "@healing-icons/react": "^1.0.4",

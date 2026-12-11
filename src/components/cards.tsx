@@ -5,7 +5,7 @@ import type { Interaction, LabItem, Post, Project, Shot } from "@/lib/schema"
 import { formatDate, formatMonth, getDict, pick } from "@/i18n"
 import { href, type Locale } from "@/lib/routes"
 import { cn } from "@/lib/utils"
-import { ArrowRightIcon, ArrowUpRightIcon, LockIcon } from "@healing-icons/react"
+import { ArrowRightIcon, ArrowUpRightIcon } from "@healing-icons/react"
 import { Chip } from "@/components/PageHeader"
 import { Card } from "@/components/ui/card"
 
@@ -15,10 +15,6 @@ const CARD_IMG = "object-cover transition-transform duration-200 group-hover:sca
 
 const CARD = "group relative gap-0 rounded-block py-0 text-base transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-foreground/15 dark:hover:ring-foreground/25 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0"
 const STRETCH = "outline-none after:absolute after:inset-0 after:content-['']"
-
-export function clientName(p: Project, locale: Locale) {
-  return p.confidentiality === "anonymized" && p.clientAlias ? pick(p.clientAlias, locale)! : p.client
-}
 
 export function ProjectCard({ p, locale, priority, large }: { p: Entry<Project>; locale: Locale; priority?: boolean; large?: boolean }) {
   const t = getDict(locale)
@@ -36,12 +32,7 @@ export function ProjectCard({ p, locale, priority, large }: { p: Entry<Project>;
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <span className="font-medium text-foreground">{clientName(p, locale)}</span>
-          {p.confidentiality === "anonymized" && (
-            <Chip className="py-0">
-              <LockIcon size={12} /> {t.ui.nda}
-            </Chip>
-          )}
+          <span className="font-medium text-foreground">{p.client}</span>
           <span aria-hidden>·</span>
           <span>{t.enums.industry[p.industry]}</span>
         </div>

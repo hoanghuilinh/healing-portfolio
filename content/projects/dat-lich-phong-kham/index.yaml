@@ -6,7 +6,6 @@ title:
 lead:
   vi: Chuỗi 12 phòng khám An Tâm nhận gần 70% lịch hẹn qua điện thoại, giờ cao điểm khách chờ máy hơn 5 phút. Mình thiết kế hệ thống đặt lịch trên web và app kèm màn hình điều phối cho lễ tân; sau 4 tháng, 68% lịch hẹn được đặt online và tỉ lệ bỏ hẹn giảm 23%.
   en: The 12 An Tam clinics took almost 70% of appointments by phone, with callers waiting more than 5 minutes at peak hours. I designed online booking for web and mobile plus a scheduling screen for receptionists; four months later, 68% of appointments were booked online and no-shows fell 23%.
-confidentiality: public
 client: Phòng khám An Tâm (hư cấu)
 role: { vi: UX/UI Designer, en: UX/UI Designer }
 team: { vi: "2 designer, 5 dev, 1 BA", en: "2 designers, 5 developers, 1 business analyst" }

@@ -9,8 +9,8 @@ import { ReadingProgress, TocNav } from "@/components/TocNav";
 import { MDX } from "@/components/mdx/MDX";
 import { FilterGrid } from "@/components/FilterGrid";
 import { PageHeader, SampleBadge } from "@/components/PageHeader";
-import { ProjectCard, clientName } from "@/components/cards";
-import { ArrowLeftIcon, ArrowRightIcon, LockIcon } from "@healing-icons/react";
+import { ProjectCard } from "@/components/cards";
+import { ArrowLeftIcon, ArrowRightIcon } from "@healing-icons/react";
 import { ContactCta } from "@/components/pages/HomePage";
 
 export async function ProjectsPage({ locale }: { locale: Locale }) {
@@ -53,7 +53,7 @@ export async function ProjectDetail({
   const body = pick(p.body, locale) ?? "";
   const toc = headings(body);
   const meta: [string, string][] = [
-    [t.projects.client, clientName(p, locale)],
+    [t.projects.client, p.client],
     [t.projects.role, pick(p.role, locale)!],
     [t.projects.timeline, formatRange(p.start, p.end, locale, t.ui.present)],
     ...(p.team
@@ -82,16 +82,10 @@ export async function ProjectDetail({
         </Link>
         <div className="mt-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <span className="font-medium text-foreground">
-            {clientName(p, locale)}
+            {p.client}
           </span>
           <span aria-hidden>·</span>
           <span>{t.enums.industry[p.industry]}</span>
-          {p.confidentiality === "anonymized" && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 text-xs">
-              <LockIcon size={12} />
-              {t.ui.nda}
-            </span>
-          )}
           {p.sample && <SampleBadge locale={locale} />}
         </div>
         <h1 className="mt-3 text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-[2.5rem]">
