@@ -9,6 +9,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Đã kiểm tra: `lint`, `typecheck`, `build` (69 trang tĩnh), `check:rules` sạch; axe 0 lỗi trên 14 trang × 375/1280 × sáng/tối; không lỗi console.
 - Lighthouse (đo trên máy cloud, bản `npm start`, 11/12/2026): desktop 99 đến 100 hiệu năng; mobile 87 đến 97 (dao động giữa các lần đo); Accessibility 100, Best Practices 100; SEO 69 chỉ vì cố ý chặn index (`is-crawlable`), bật `ALLOW_INDEX=1` thì hết. LCP mobile chậm do chờ 4 file font Inter (khoảng 160 KB); đã bật `inlineCss`, bỏ Toaster và TooltipProvider chưa dùng, không tải trước Geist Mono, favicon 44 KB còn 12 KB. Đo lại trên Vercel trước khi kết luận.
 - Healing Icons 1.0.4 đã lên npm (gói React có `"use client"`). Đã bỏ file bọc `src/components/icons.ts`, import thẳng `@healing-icons/react`.
+- Địa chỉ production: **https://healing-portfolio-rho.vercel.app** (tên `healing-portfolio.vercel.app` là của người khác; Vercel tự thêm `-rho`).
 - Vercel: Linh đã tạo project và deploy production (11/12/2026). `SITE_URL` tự lấy `VERCEL_PROJECT_PRODUCTION_URL`; chỉ đặt `NEXT_PUBLIC_SITE_URL` khi có tên miền riêng.
 - Keystatic đã gắn (`/keystatic`): chạy `npm run dev` là sửa nội dung trên giao diện, lưu thẳng vào file. Đã thử: mở được cả 27 mục, lưu thật một case study rồi site đọc lại đúng (Keystatic viết lại định dạng MDX, giữ nguyên nội dung). Bản chạy thật (GitHub mode) chờ Linh tạo GitHub App; chưa có thì `/keystatic` trả 404.
 - Case study thật đầu tiên: `content/projects/fanplus-live` (FanPlus Live nhiều người phát), viết từ tài liệu và file Figma thật của dự án (fileKey `rJftj3mnYYh99tKvBdRb0N`); 6 ảnh xuất từ Figma 2x. Không có số liệu sau ra mắt (tính năng chưa phát hành), kết quả là phạm vi bàn giao. Chờ Linh xác nhận vai trò, thời gian, tên khách.
@@ -68,8 +69,8 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Bật Keystatic trên web (GitHub mode), làm một lần:
   1. Tạo GitHub App: https://github.com/settings/apps/new
      - GitHub App name: `Healing Portfolio CMS` (tên phải duy nhất trên GitHub; trùng thì thêm hậu tố). Mô tả: để trống.
-     - Homepage URL: `https://healing-portfolio.vercel.app`
-     - Redirect URI (Callback URL): `https://healing-portfolio.vercel.app/api/keystatic/github/oauth/callback`. Không tick "Allow wildcard matching".
+     - Homepage URL: `https://healing-portfolio-rho.vercel.app`
+     - Redirect URI (Callback URL): `https://healing-portfolio-rho.vercel.app/api/keystatic/github/oauth/callback`. Không tick "Allow wildcard matching".
      - Giữ tick "Expire user authorization tokens". Không tick "Request user authorization (OAuth) during installation", "Enable Device Flow".
      - Setup URL: để trống. Webhook: **bỏ tick Active** (khi đó ô Webhook URL hết bắt buộc).
      - Permissions, mở Repository permissions: Contents "Read and write" (Metadata tự thành "Read-only"). Các nhóm khác để "No access". Subscribe to events: không tick.
@@ -77,7 +78,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
      - Trang app vừa tạo: chép Client ID; bấm "Generate a new client secret" và chép ngay (chỉ hiện một lần). Slug của app là phần cuối URL trang app.
      - Menu trái "Install App", Install, chọn "Only select repositories", chọn `healing-portfolio`.
   2. Thêm 4 biến ở https://vercel.com/hoanghuilinhs-projects/healing-portfolio/settings/environment-variables (Production): `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` (chuỗi ngẫu nhiên dài, ví dụ tạo ở https://generate-secret.vercel.app/64), `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` (tên app trong URL của app). Rồi Redeploy.
-  3. Mở `https://healing-portfolio.vercel.app/keystatic`, đăng nhập GitHub. Mỗi lần Save là một commit vào `main` và Vercel tự deploy. Khi có tên miền: sửa 2 URL ở bước 1.
+  3. Mở `https://healing-portfolio-rho.vercel.app/keystatic`, đăng nhập GitHub. Mỗi lần Save là một commit vào `main` và Vercel tự deploy. Khi có tên miền: sửa 2 URL ở bước 1.
 - Đọc case study FanPlus Live (`/du-an/fanplus-live`) và xác nhận: vai trò (đang ghi UX/UI Designer), thời gian (đang ghi 11/2026 đến nay), tên khách (đang ghi FanPlus), quy mô đội (đang bỏ trống), có link công khai nào không.
 - Gửi link LinkedIn, Behance, Dribbble (nếu có), email liên hệ muốn hiện trên web, và xác nhận các con số ở trang chủ (năm kinh nghiệm, số dự án, số khách Nhật) để thay `profile.yaml`.
 - Quay một đoạn khoảng 10 giây prototype FanPlus Live (ô video đổi chỗ, bảng mời) để gắn vào case study.
