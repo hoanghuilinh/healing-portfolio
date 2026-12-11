@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { SidebarNav, type LabLink } from "@/components/shell/SidebarNav"
+import { SidebarNav } from "@/components/shell/SidebarNav"
 import { ThemeToggle } from "@/components/shell/ThemeToggle"
 import { LanguageSwitch } from "@/components/shell/LanguageSwitch"
 import { ChevronRightIcon, MenuIcon } from "@healing-icons/react"
@@ -15,20 +15,19 @@ import type { Dict } from "@/i18n/vi"
 
 type Labels = {
   nav: Dict["nav"]
-  newTab: string
   theme: string
   switchTo: string
   detail: string
 }
 
-export function TopBar({ locale, labels, labLinks }: { locale: Locale; labels: Labels; labLinks: LabLink[] }) {
+export function TopBar({ locale, labels }: { locale: Locale; labels: Labels }) {
   const pathname = usePathname()
   const { section, slug } = parsePath(pathname)
   const [open, setOpen] = useState(false)
   const sectionLabel = labels.nav[section]
 
   return (
-    <header className="sticky top-0 z-30 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70 lg:rounded-t-[20px]">
+    <header className="sticky top-0 z-30 shrink-0 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70 lg:static lg:bg-background lg:backdrop-blur-none print:hidden">
       <div className="flex h-14 items-center gap-2 px-3 sm:px-5">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
@@ -38,7 +37,7 @@ export function TopBar({ locale, labels, labLinks }: { locale: Locale; labels: L
           </SheetTrigger>
           <SheetContent side="left" className="w-72 border-sidebar-border bg-sidebar p-0 text-sidebar-foreground shell-glow [&>[data-slot=sheet-close]]:text-sidebar">
             <SheetTitle className="sr-only">{labels.nav.primary}</SheetTitle>
-            <SidebarNav locale={locale} nav={labels.nav} newTab={labels.newTab} labLinks={labLinks} onNavigate={() => setOpen(false)} />
+            <SidebarNav locale={locale} nav={labels.nav} onNavigate={() => setOpen(false)} />
           </SheetContent>
         </Sheet>
 

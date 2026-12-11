@@ -8,7 +8,6 @@ export const SECTIONS = {
   shots: { vi: "/khoanh-khac", en: "/en/moments" },
   interactions: { vi: "/hieu-ung", en: "/en/interactions" },
   posts: { vi: "/bai-viet", en: "/en/writing" },
-  resources: { vi: "/tai-nguyen", en: "/en/resources" },
   lab: { vi: "/lab", en: "/en/lab" },
   about: { vi: "/gioi-thieu", en: "/en/about" },
   cv: { vi: "/cv", en: "/en/cv" },

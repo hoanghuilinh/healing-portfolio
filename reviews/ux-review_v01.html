@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rà soát UX/UI v01</title>
+<meta name="claude:search" content="Trang duyệt các đề xuất UX/UI cho một website portfolio thiết kế: bố cục, component, chuyển động và tên mục. Mỗi đề xuất có nút Ổn hoặc Cần sửa kèm ghi chú, chọn tên cho một mục, rồi copy kết quả. Giao diện như một bảng kiểm duyệt gọn, chuyển được tiếng Việt và tiếng Anh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bảng duyệt công việc, bình tĩnh, rõ ràng.
+   IDEA: tờ phiếu duyệt thiết kế, mỗi đề xuất là một dòng ký duyệt.
+   PICTURE: thanh tiến độ duyệt và các nhóm thẻ đề xuất.
+   COLOUR and TYPE: nền trắng, mực đen, xanh Healing làm điểm nhấn; Inter.
+   LAYOUT: một cột 760px, nhóm theo chủ đề, thanh kết quả dính đáy. */
+:root{color-scheme:light dark;--bg:light-dark(#fcfcfc,#111);--card:light-dark(#fff,#1a1a1a);--ink:light-dark(#141414,#f2f2f2);--muted:light-dark(#5f5f5f,#a8a8a8);--line:light-dark(#e6e6e6,#2c2c2c);--brand:light-dark(#047857,#34d399);--brand-soft:light-dark(#e8f6ef,#123227);--warn:light-dark(#b45309,#fbbf24);--warn-soft:light-dark(#fdf3e3,#33270f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:780px;margin:0 auto;padding:32px max(4vw,16px) 140px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance;letter-spacing:-.02em}
+.lead{color:var(--muted);margin:0;max-width:62ch}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.lang button{border:0;background:none;color:var(--muted);font:600 14px Inter,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.progress{margin:28px 0 8px;display:flex;gap:16px;align-items:center;font-size:14px;color:var(--muted)}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+h2{font-size:20px;margin:40px 0 4px;letter-spacing:-.01em}
+.gdesc{color:var(--muted);margin:0 0 14px;font-size:15px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px}
+.item[data-s=ok]{border-color:var(--brand)}
+.item[data-s=fix]{border-color:var(--warn)}
+.top{display:flex;gap:10px;align-items:baseline}
+.id{font:600 13px Inter,sans-serif;color:var(--muted);flex:none}
+.item h3{font-size:17px;margin:0;line-height:1.35}
+.tag{flex:none;margin-left:auto;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
+.tag.done{background:var(--line);color:var(--muted)}
+.item p{margin:8px 0 0;font-size:15px}
+.why{color:var(--muted)}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:15px}
+.opt:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.opt input{margin-top:4px;accent-color:var(--brand);width:18px;height:18px;flex:none}
+.opt small{display:block;color:var(--muted);font-size:13px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acts button{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;padding:0 16px;min-height:40px;border-radius:999px;cursor:pointer}
+.acts button[data-v=ok][aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.acts button[data-v=fix][aria-pressed=true]{background:var(--warn);border-color:var(--warn);color:#fff}
+textarea{display:none;width:100%;margin-top:10px;min-height:72px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:16px/1.5 Inter,sans-serif;background:var(--bg);color:var(--ink)}
+.item[data-s=fix] textarea{display:block}
+button:focus-visible,textarea:focus-visible,.opt:has(input:focus-visible){outline:3px solid var(--brand);outline-offset:2px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.dock div{max-width:780px;margin:0 auto;padding:12px max(4vw,16px);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.dock span{font-size:14px;color:var(--muted)}
+.copy{border:0;background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;padding:0 20px;min-height:44px;border-radius:999px;cursor:pointer}
+.note{font-size:13px;color:var(--muted);margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 data-i18n="title"></h1>
+      <p class="lead" data-i18n="lead"></p>
+    </div>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+  <div class="progress"><div class="bar"><i id="bar"></i></div><span id="count"></span></div>
+  <div id="groups"></div>
+  <p class="note" data-i18n="note"></p>
+</div>
+<div class="dock"><div><span id="dockText"></span><button type="button" class="copy" id="copy"></button></div></div>
+<script>
+{
+const T = {
+  vi: { title: "Rà soát UX/UI, bản 01", lead: "Healing Portfolio sau khi làm khung cố định như Framer. Phần A đã làm xong, cần Linh xem lại. Các phần còn lại là đề xuất: bấm Ổn để duyệt, Cần sửa để ghi góp ý, rồi Copy kết quả dán vào chat.", ok: "Ổn", fix: "Cần sửa", ph: "Ghi góp ý...", done: "Đã làm", prop: "Đề xuất", reviewed: (a,b) => `Đã duyệt ${a}/${b}`, copy: "Copy kết quả", copied: "Đã copy", note: "Ảnh chụp và số liệu lấy từ bản build ngày 11/12/2026. Nội dung trên web vẫn là mẫu.", pick: "Chọn một tên" },
+  en: { title: "UX/UI review, v01", lead: "Healing Portfolio after the Framer-style fixed frame. Part A is already done and needs a second look. The rest are proposals: press OK to approve, Needs changes to leave a note, then Copy results into the chat.", ok: "OK", fix: "Needs changes", ph: "Your note...", done: "Done", prop: "Proposal", reviewed: (a,b) => `Reviewed ${a}/${b}`, copy: "Copy results", copied: "Copied", note: "Screenshots and figures come from the 11/12/2026 build. Site content is still sample content.", pick: "Pick one name" }
+};
+const G = [
+ { id: "A", vi: ["Đã làm trong bản này", "Đã chạy thật: lint, typecheck, build, axe 0 lỗi trên 56 lượt (14 trang, 375 và 1280px, sáng và tối)."], en: ["Done in this round", "Verified: lint, typecheck, build, axe 0 issues across 56 runs (14 pages, 375 and 1280px, light and dark)."], items: [
+  { id: "A1", done: 1, vi: ["Khung trắng cố định, chỉ nội dung cuộn", "Từ 1024px: tấm nền cách mép 8px cả trên, phải, dưới; header đứng yên; nội dung và footer cuộn bên trong, như Framer. Back / Forward trả về đúng chỗ đang đọc. Điện thoại: cả trang cuộn như thường, header dính trên cùng.", "Cuộn trong khung trên điện thoại làm hỏng thanh địa chỉ thu gọn và kéo để tải lại. Một hạn chế nhỏ trên desktop: vừa mở trang, phím PageDown chỉ chạy sau khi bấm vào nội dung (hoặc dùng link Bỏ qua tới nội dung)."], en: ["Fixed white frame, only content scrolls", "From 1024px: the panel sits 8px from the top, right and bottom edges; the header stays put; content and footer scroll inside, like Framer. Back / Forward restore the reading position. Phones: the whole page scrolls normally with a sticky header.", "Scrolling inside a frame on phones breaks the collapsing address bar and pull to refresh. One small desktop limit: right after load, PageDown works once you click into the content (or use the Skip link)."] },
+  { id: "A2", done: 1, vi: ["Bỏ mục Tài nguyên", "Gỡ trang danh sách, 3 trang chi tiết (2 ngôn ngữ), schema, ảnh mẫu, file tải và mục menu. Web còn 59 trang.", "Tài nguyên sẽ là các web trong Lab."], en: ["Removed Resources", "Removed the list page, 3 detail pages (both languages), schema, sample images, downloads and the menu item. The site now has 59 pages.", "Resources will live as sites inside the Lab."] },
+  { id: "A3", done: 1, vi: ["Bỏ khối \"Từ Lab\" ở chân sidebar", "Hai nút trắng Healing Icons, Healing UI đã bỏ; Lab vẫn ở menu.", "Trùng với mục Lab."], en: ["Removed the \"From the Lab\" block", "The two white buttons are gone; Lab stays in the menu.", "It duplicated the Lab section."] }
+ ]},
+ { id: "B", vi: ["Tên mục Lab", "Lab hiện chứa các web Linh vibe code và chia sẻ (Healing Icons, Healing UI...), giờ thêm vai trò Tài nguyên. Với khách, nhất là khách Nhật đọc tiếng Anh, \"Lab\" chưa nói rõ bên trong có gì."], en: ["Naming the Lab", "Lab holds the sites Linh vibe codes and shares (Healing Icons, Healing UI...) and now also plays the Resources role. For clients, especially Japanese clients reading English, \"Lab\" does not say what is inside."], items: [
+  { id: "B1", choice: [
+     { k: "side", vi: ["Dự án cá nhân / Side projects (khuyên dùng)", "Từ quen thuộc nhất trên portfolio; tách rõ với Dự án thực tế làm cho khách."], en: ["Dự án cá nhân / Side projects (recommended)", "The most familiar term on portfolios; clearly separate from client work."] },
+     { k: "tools", vi: ["Công cụ miễn phí / Free tools", "Nói thẳng lợi ích cho người xem; hợp Healing Icons, Gradient Maker, kém hợp Claude Cert Prep."], en: ["Công cụ miễn phí / Free tools", "States the benefit directly; fits Healing Icons and Gradient Maker, less so Claude Cert Prep."] },
+     { k: "products", vi: ["Sản phẩm / Products", "Như menu Framer cũ; dễ lẫn với dự án làm cho khách."], en: ["Sản phẩm / Products", "Like the old Framer menu; easy to confuse with client work."] },
+     { k: "lab", vi: ["Giữ Lab, thêm dòng mô tả dưới tên trong menu", "Ngắn, cá tính; cần câu phụ \"Web mình tự làm, dùng miễn phí\" để rõ nghĩa."], en: ["Keep Lab, add a short line under it in the menu", "Short and personal; needs a helper line \"Sites I built, free to use\"."] }
+   ], vi: ["Chọn tên mới", "Đổi cả menu, tiêu đề trang, đường dẫn (/lab giữ chuyển hướng sang tên mới), sitemap."], en: ["Choose the new name", "Changes the menu, page title, URL (/lab keeps a redirect), sitemap."] }
+ ]},
+ { id: "C", vi: ["Bố cục", "Mục tiêu: khách hiểu Linh là ai và làm được gì trong 10 giây."], en: ["Layout", "Goal: a client understands who Linh is and what they do within 10 seconds."], items: [
+  { id: "C1", vi: ["Trang chủ gọn từ 10 khối còn 6", "Giữ: Giới thiệu đầu trang (thêm hàng logo 4 công ty nhỏ ngay dưới), Dự án tiêu biểu, Lab 3 mục, Khoảnh khắc 6 ảnh, Bài viết 3, Cộng tác. Chuyển sang Giới thiệu: danh sách Công ty chi tiết, 4 số liệu, Cách mình làm việc, Học vấn.", "Trang chủ đang dài khoảng 5.500px ở 1280px; khách phải cuộn qua 3 khối thông tin cá nhân mới thấy dự án."], en: ["Home from 10 sections down to 6", "Keep: intro (with a small row of the 4 company logos right under it), Featured projects, 3 Lab items, 6 Shots, 3 Posts, Contact. Move to About: the detailed company list, 4 stats, How I work, Education.", "Home is about 5,500px tall at 1280px; clients scroll past 3 personal blocks before reaching any project."] },
+  { id: "C2", vi: ["Sắp lại menu: nhóm Chia sẻ còn một mục", "Tác phẩm: Dự án thực tế, Khoảnh khắc, Hiệu ứng. Chia sẻ: Bài viết, Lab (tên mới ở B1). Rồi Giới thiệu, CV.", "Bỏ Tài nguyên xong, nhóm Chia sẻ chỉ còn Bài viết; Lab cũng là thứ Linh chia sẻ nên về chung nhóm."], en: ["Regroup the menu: Share now has one item", "Work: Projects, Shots, Interactions. Share: Posts, Lab (new name from B1). Then About, CV.", "With Resources gone, Share only holds Posts; Lab is also something Linh shares, so it belongs there."] },
+  { id: "C3", vi: ["Header hiện tên trang khi cuộn qua tiêu đề", "Breadcrumb đang ghi \"Chi tiết\"; đổi thành \"Dự án thực tế / Creator Hub\", tên hiện dần khi tiêu đề lớn đã cuộn khỏi khung.", "Header giờ luôn đứng yên nên là chỗ tốt để biết mình đang đọc gì."], en: ["Header shows the page name after scrolling past the title", "The breadcrumb says \"Detail\"; change it to \"Projects / Creator Hub\", fading in once the big title leaves the frame.", "The header now always stays put, a good place to show what you are reading."] },
+  { id: "C4", vi: ["Case study: mục lục dính bên phải, bỏ lặp số liệu", "Từ 1280px: mục lục dính cột phải, tự sáng mục đang đọc, kèm thanh tiến độ mảnh dưới header. Bỏ khối 3 số liệu ở đầu bài vì mục Kết quả đã có (hoặc giữ đầu bài, bỏ ở Kết quả).", "Case study dài khoảng 5.900px; mục lục ngang hiện chỉ thấy ở đầu bài."], en: ["Case study: sticky side table of contents, no repeated metrics", "From 1280px: a sticky TOC in the right column that highlights the current section, plus a thin progress bar under the header. Drop the 3 metrics at the top since Results repeats them (or keep the top, drop Results).", "Case studies are about 5,900px tall; the inline TOC is only visible at the top."] },
+  { id: "C5", vi: ["Khoảnh khắc: xem ảnh lớn ngay tại chỗ", "Bấm ảnh mở Dialog toàn màn, phím ←/→ chuyển ảnh, Esc đóng; vẫn giữ trang riêng cho link chia sẻ.", "Shot là để xem nhanh nhiều ảnh, sang trang mới rồi quay lại làm đứt mạch."], en: ["Shots: view large in place", "Clicking opens a full-screen Dialog, ←/→ to move, Esc to close; individual pages stay for sharing.", "Shots are for browsing many images quickly; opening a page and coming back breaks the flow."] }
+ ]},
+ { id: "D", vi: ["Component và token (shadcn, Tailwind)", "Hiện trạng: mọi màu qua token shadcn, đã dùng Button, Sheet, ToggleGroup, Input, Textarea, Checkbox, Label, Badge, Dialog, Tooltip, Separator. Preset b27Ljdmy (giải mã được): style rhea, nền Neutral, font Inter, bo góc mặc định, menu Default + Subtle, theme teal. Dự án đã trùng mọi thứ, chỉ khác màu chủ đạo (xanh Healing thay teal)."], en: ["Components and tokens (shadcn, Tailwind)", "Today: every colour goes through shadcn tokens; Button, Sheet, ToggleGroup, Input, Textarea, Checkbox, Label, Badge, Dialog, Tooltip, Separator are in use. Preset b27Ljdmy (decoded): rhea style, Neutral base, Inter, default radius, Default + Subtle menu, teal theme. The project matches all of it except the main colour (Healing green instead of teal)."], items: [
+  { id: "D1", vi: ["Thay phần tự dựng bằng component shadcn", "Card cho mọi thẻ, Breadcrumb cho header, Alert cho Callout trong case study, RadioGroup cho Ngân sách, Field cho form Cộng tác, Avatar cho ảnh chân dung và logo, Empty cho trang trống và 404, Kbd cho phím tắt.", "Một nguồn cho trạng thái hover, focus, disabled; sửa một chỗ đổi mọi nơi."], en: ["Replace hand-built parts with shadcn components", "Card for every card, Breadcrumb in the header, Alert for case study callouts, RadioGroup for Budget, Field for the contact form, Avatar for the portrait and logos, Empty for empty states and 404, Kbd for shortcuts.", "One source for hover, focus and disabled states; change once, applies everywhere."] },
+  { id: "D2", vi: ["Giữ xanh Healing, không đổi sang teal của preset", "Màu chủ đạo vẫn khớp logo và bản Framer; teal của preset chỉ dùng ở điểm phụ (đã có sẵn trong dải màu chữ \"Linh\").", "Đổi sang teal làm lệch logo; mọi phần còn lại của preset đã trùng."], en: ["Keep Healing green rather than the preset's teal", "The main colour still matches the logo and the Framer site; the preset's teal stays a secondary accent (already in the \"Linh\" gradient).", "Teal would clash with the logo; everything else in the preset already matches."] },
+  { id: "D3", vi: ["Token cho bo góc và thang chữ", "11 chỗ viết tay rounded-[20px] và 4 chỗ text-[2.5rem] đổi thành token (--radius-panel, các cỡ tiêu đề display, h1, h2). Cân nhắc bo tấm nền 12px như Framer thay vì 20px.", "Đổi cả hệ trong một dòng; ghi rõ trong ui-rules."], en: ["Tokens for radius and type scale", "11 hand-written rounded-[20px] and 4 text-[2.5rem] become tokens (--radius-panel, display, h1, h2 sizes). Consider a 12px panel radius like Framer instead of 20px.", "Change the system in one line; documented in ui-rules."] }
+ ]},
+ { id: "E", vi: ["Chuyển động", "Nhẹ, nhanh (150 đến 250ms), cùng một đường cong; tắt hết khi máy bật giảm chuyển động."], en: ["Motion", "Light and quick (150 to 250ms), one shared easing; all off when reduced motion is on."], items: [
+  { id: "E1", vi: ["Chuyển trang mềm trong khung", "View Transitions: nội dung mờ dần 150ms khi đổi trang, khung, sidebar, header đứng yên.", "Khung cố định giúp đổi trang cảm giác như một ứng dụng, không bị nháy trắng."], en: ["Soft page change inside the frame", "View Transitions: content cross-fades for 150ms, frame, sidebar and header stay still.", "With a fixed frame, page changes feel like an app instead of a white flash."] },
+  { id: "E2", vi: ["Hover thẻ thống nhất", "Mọi thẻ nâng 2px, ảnh phóng 1.03, viền đậm hơn, 200ms; hiện mỗi loại thẻ một kiểu.", "Nhất quán là dấu hiệu chuyên nghiệp dễ thấy nhất."], en: ["One hover style for cards", "Every card lifts 2px, its image scales to 1.03, border deepens, 200ms; today each card type differs.", "Consistency is the most visible sign of polish."] },
+  { id: "E3", vi: ["Hiện dần khi cuộn tới, chỉ một lần", "Khối mới hiện bằng mờ sang rõ và trượt 8px, mỗi khối một lần.", "Tạo nhịp cho trang dài mà không làm chậm người đọc."], en: ["Reveal on first scroll into view", "New sections fade in and rise 8px, once each.", "Gives long pages rhythm without slowing readers."] },
+  { id: "E4", vi: ["Header có đường kẻ khi nội dung đã cuộn", "Đường kẻ mảnh dưới header chỉ hiện khi vùng nội dung không ở đầu.", "Cho biết có nội dung đang nằm dưới header."], en: ["Header hairline once content has scrolled", "A thin line under the header appears only when the content is not at the top.", "Signals there is content under the header."] }
+ ]},
+ { id: "F", vi: ["Trải nghiệm khác", ""], en: ["Other experience", ""], items: [
+  { id: "F1", vi: ["Tìm nhanh ⌘K", "Hộp tìm kiếm (Command của shadcn) qua dự án, bài viết, Lab, hiệu ứng; mở bằng ⌘K hoặc nút trên header.", "Kho sẽ lớn dần theo năm; khách tìm đúng ngành của họ nhanh hơn."], en: ["Quick search ⌘K", "A search box (shadcn Command) across projects, posts, Lab and interactions; opens with ⌘K or a header button.", "The archive grows every year; clients find their industry faster."] },
+  { id: "F2", vi: ["Form Cộng tác rõ ràng hơn", "Thêm nút copy email cạnh form, câu thời gian phản hồi ngay trên nút gửi, trạng thái đang gửi và lỗi theo từng trường.", "Khách Nhật quen gửi email; cho họ cả hai đường."], en: ["Clearer contact form", "Add a copy-email button next to the form, a response time line above Send, a sending state and per-field errors.", "Japanese clients often prefer email; give them both paths."] },
+  { id: "F3", vi: ["Ảnh chia sẻ (OG) cho từng trang", "Mỗi dự án, bài viết có ảnh 1200x630 tự sinh: tiêu đề, ảnh bìa, logo Healing.", "Link gửi qua Messenger, LinkedIn, Slack trông chuyên nghiệp hơn."], en: ["Share images (OG) per page", "Each project and post gets a generated 1200x630 image: title, cover, Healing logo.", "Links shared on Messenger, LinkedIn, Slack look more professional."] }
+ ]}
+];
+const all = G.flatMap(g => g.items);
+const KEY = "ux-review-v01";
+let st; try { st = JSON.parse(localStorage.getItem(KEY)) || {} } catch { st = {} }
+st.s ||= {}; st.n ||= {}; st.c ||= {}; st.lang ||= "vi";
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const box = document.getElementById("groups");
+function render() {
+  const L = st.lang, t = T[L];
+  document.documentElement.lang = L;
+  document.querySelectorAll("[data-i18n]").forEach(e => e.textContent = t[e.dataset.i18n]);
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === L));
+  box.innerHTML = G.map(g => `<section><h2>${g.id}. ${esc(g[L][0])}</h2>${g[L][1] ? `<p class="gdesc">${esc(g[L][1])}</p>` : ""}${g.items.map(it => {
+    const [h, body, why] = it[L], s = st.s[it.id] || "";
+    const opts = it.choice ? `<div class="opts" role="radiogroup" aria-label="${esc(t.pick)}">${it.choice.map(o => `<label class="opt"><input type="radio" name="c-${it.id}" value="${o.k}" ${st.c[it.id] === o.k ? "checked" : ""}><span>${esc(o[L][0])}<small>${esc(o[L][1])}</small></span></label>`).join("")}</div>` : "";
+    return `<article class="item" data-id="${it.id}" data-s="${s}"><div class="top"><span class="id">${it.id}</span><h3>${esc(h)}</h3><span class="tag ${it.done ? "done" : ""}">${it.done ? t.done : t.prop}</span></div><p>${esc(body)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}${opts}<div class="acts"><button type="button" data-v="ok" aria-pressed="${s === "ok"}">${t.ok}</button><button type="button" data-v="fix" aria-pressed="${s === "fix"}">${t.fix}</button></div><textarea aria-label="${esc(t.fix)} ${it.id}" placeholder="${esc(t.ph)}">${esc(st.n[it.id] || "")}</textarea></article>`;
+  }).join("")}</section>`).join("");
+  stats();
+}
+function stats() {
+  const t = T[st.lang], n = all.filter(i => st.s[i.id]).length;
+  document.getElementById("bar").style.width = (n / all.length * 100) + "%";
+  document.getElementById("count").textContent = t.reviewed(n, all.length);
+  document.getElementById("dockText").textContent = t.reviewed(n, all.length);
+  document.getElementById("copy").textContent = t.copy;
+}
+box.addEventListener("click", e => {
+  const b = e.target.closest("button[data-v]"); if (!b) return;
+  const art = b.closest(".item"), id = art.dataset.id;
+  st.s[id] = st.s[id] === b.dataset.v ? "" : b.dataset.v;
+  art.dataset.s = st.s[id];
+  art.querySelectorAll("button[data-v]").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === st.s[id]));
+  if (st.s[id] === "fix") art.querySelector("textarea").focus();
+  save(); stats();
+});
+box.addEventListener("input", e => {
+  const art = e.target.closest(".item"); if (!art) return;
+  if (e.target.tagName === "TEXTAREA") st.n[art.dataset.id] = e.target.value;
+  if (e.target.type === "radio") st.c[art.dataset.id] = e.target.value;
+  save();
+});
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => { st.lang = b.dataset.lang; save(); render(); }));
+document.getElementById("copy").addEventListener("click", async () => {
+  const L = st.lang, t = T[L];
+  const lines = [`${t.title}`];
+  for (const it of all) {
+    const s = st.s[it.id], c = it.choice && st.c[it.id] ? it.choice.find(o => o.k === st.c[it.id])[L][0] : "";
+    lines.push(`${it.id} ${it[L][0]}: ${s === "ok" ? t.ok : s === "fix" ? t.fix : "-"}${c ? ` [${c}]` : ""}${s === "fix" && st.n[it.id] ? ` (${st.n[it.id].trim()})` : ""}`);
+  }
+  const btn = document.getElementById("copy");
+  try { await navigator.clipboard.writeText(lines.join("\n")); btn.textContent = t.copied; setTimeout(stats, 1500) } catch { btn.textContent = "Clipboard?" }
+});
+render();
+}
+</script>
+</body>
+</html>

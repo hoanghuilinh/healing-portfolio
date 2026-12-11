@@ -1,5 +1,5 @@
 /**
- * Sinh ảnh MẪU cho nội dung mẫu (case study, shot, Lab, tài nguyên).
+ * Sinh ảnh MẪU cho nội dung mẫu (case study, shot, Lab).
  * Chạy: npm run sample:images
  * Ảnh thật của Linh sẽ thay các file này; xoá script khi không còn nội dung mẫu.
  */
@@ -284,22 +284,6 @@ async function main() {
     return s
   })())))
 
-  // Tài nguyên, 1600x1000
-  await save("resources/healing-icons-figma/cover.webp", canvas(W, H, THEMES.healing, iconGrid(ICONS_A, 8, 180, 140, 155, "#052e16", "#ffffff", "#a7f3d0")))
-  const gradientPack = [["#059669", "#0ea5e9", "#6366f1"], ["#f97316", "#ec4899", "#8b5cf6"], ["#0f172a", "#1d4ed8", "#22d3ee"], ["#fef3c7", "#fda4af", "#c4b5fd"]]
-  await save("resources/gradient-backgrounds/cover.webp", canvas(W, H, THEMES.dusk, gradientPack.map((g, i) => `<linearGradient id="gp${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset="0.5" stop-color="${g[1]}"/><stop offset="1" stop-color="${g[2]}"/></linearGradient>` + rect(130 + (i % 2) * 690, 110 + Math.floor(i / 2) * 400, 650, 370, 24, `url(#gp${i})`)).join("")))
-  await save("resources/mau-case-study/cover.webp", canvas(W, H, THEMES.fintech, (() => {
-    let s = ""
-    for (let i = 0; i < 3; i++) s += rect(170 + i * 440, 140 + (i === 1 ? -30 : 0), 380, 720, 20, "#ffffff") + rect(200 + i * 440, 180 + (i === 1 ? -30 : 0), 320, 180, 12, ["#dbeafe", "#bbf7d0", "#fde68a"][i]) + bars(200 + i * 440, 400 + (i === 1 ? -30 : 0), [240, 300, 280, 200, 260, 150], THEMES.fintech, 12, 30)
-    return s
-  })()))
-
-  // Bộ gradient để tải (PNG 1920x1080)
-  mkdirSync(path.join(process.cwd(), "public", "downloads", "healing-gradients"), { recursive: true })
-  for (const [i, g] of gradientPack.entries()) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${g[0]}"/><stop offset="0.5" stop-color="${g[1]}"/><stop offset="1" stop-color="${g[2]}"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#a)"/></svg>`
-    await sharp(Buffer.from(svg)).png().toFile(path.join(process.cwd(), "public", "downloads", "healing-gradients", `healing-gradient-${i + 1}.png`))
-  }
   writeFileSync(path.join(OUT, ".sample"), "Ảnh trong thư mục này (trừ brand, companies, profile) là ảnh mẫu sinh bởi scripts/gen-sample-images.ts\n")
 }
 

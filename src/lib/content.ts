@@ -14,7 +14,6 @@ import {
   PostSchema,
   ProfileSchema,
   ProjectSchema,
-  ResourceSchema,
   ShotSchema,
 } from "@/lib/schema"
 
@@ -99,11 +98,6 @@ export async function getPosts(locale: Locale) {
   return (await loadCollection("posts", PostSchema))
     .filter((p) => locale === "vi" || (p.title.en && p.body.en))
     .sort(byDate)
-}
-
-export async function getResources(locale: Locale) {
-  "use cache"
-  return (await loadCollection("resources", ResourceSchema)).filter((s) => hasLocale(s, locale)).sort(byDate)
 }
 
 export async function getLab() {

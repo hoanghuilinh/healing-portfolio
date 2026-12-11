@@ -1,10 +1,10 @@
 import type { Metadata } from "next"
-import { getInteractions, getPosts, getProjects, getResources, getShots } from "@/lib/content"
+import { getInteractions, getPosts, getProjects, getShots } from "@/lib/content"
 import { getDict, pick } from "@/i18n"
 import { pageMetadata } from "@/lib/seo"
 import type { Locale, SectionKey } from "@/lib/routes"
 
-type Detail = "projects" | "shots" | "interactions" | "posts" | "resources"
+type Detail = "projects" | "shots" | "interactions" | "posts"
 
 export function listMeta(locale: Locale, section: SectionKey): Metadata {
   const t = getDict(locale)
@@ -13,7 +13,6 @@ export function listMeta(locale: Locale, section: SectionKey): Metadata {
     shots: t.shots,
     interactions: t.interactions,
     posts: t.posts,
-    resources: t.resources,
     lab: t.lab,
     about: { title: t.about.title },
     cv: { title: t.cv.title, lead: t.cv.lead },
@@ -34,8 +33,6 @@ async function items(locale: Locale, section: Detail) {
       return (await getInteractions(locale)).map((s) => ({ slug: s.slug, title: pick(s.title, locale)!, lead: pick(s.lead, locale), image: s.thumbnail }))
     case "posts":
       return (await getPosts(locale)).map((s) => ({ slug: s.slug, title: pick(s.title, locale)!, lead: pick(s.lead, locale), image: s.cover }))
-    case "resources":
-      return (await getResources(locale)).map((s) => ({ slug: s.slug, title: pick(s.title, locale)!, lead: pick(s.lead, locale), image: s.cover }))
   }
 }
 

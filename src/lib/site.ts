@@ -31,7 +31,6 @@ export const NAV: NavGroup[] = [
     label: "groupShare",
     items: [
       { key: "posts", icon: "feather" },
-      { key: "resources", icon: "gift" },
     ],
   },
   {
