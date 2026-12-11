@@ -3,6 +3,7 @@ import { getProfile } from "@/lib/content"
 import { getDict } from "@/i18n"
 import { href, type Locale } from "@/lib/routes"
 import { CONTAINER_WIDE } from "@/lib/site"
+import { rssPath } from "@/lib/rss"
 
 const SOCIAL_LABEL = {
   linkedin: "LinkedIn",
@@ -40,6 +41,11 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
               </a>
             </li>
           ))}
+          <li>
+            <a href={rssPath(locale)} aria-label={t.footer.rss} className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+              RSS
+            </a>
+          </li>
           <li>
             <Link href={href(locale, "contact")} className="font-medium text-brand-foreground underline-offset-4 hover:underline">
               {t.nav.contact}

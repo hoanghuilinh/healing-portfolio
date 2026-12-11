@@ -75,7 +75,7 @@ async function renderOg(l: string, s: string, slug: string): Promise<Uint8Array 
           gap: 48,
           color: OG.fg,
           backgroundColor: OG.bg,
-          backgroundImage: `radial-gradient(70% 70% at 10% 120%, ${OG.brand}, transparent 70%), radial-gradient(60% 60% at 60% 125%, ${OG.brand2}, transparent 70%), radial-gradient(55% 55% at 105% 120%, ${OG.brand3}, transparent 70%)`,
+          backgroundImage: `radial-gradient(75% 65% at 12% 108%, ${OG.brand}, transparent 72%), radial-gradient(60% 55% at 62% 112%, ${OG.brand2}, transparent 72%), radial-gradient(55% 50% at 102% 108%, ${OG.brand3}, transparent 72%)`,
           fontFamily: "Inter",
         }}
       >

@@ -12,7 +12,7 @@ import { sendContact } from "@/lib/actions/contact"
 import type { Dict } from "@/i18n/vi"
 import type { Locale } from "@/lib/routes"
 import { cn } from "@/lib/utils"
-import { CircleCheckIcon, LoaderIcon, PaperPlaneIcon } from "@healing-icons/react"
+import { CircleCheckIcon, ClockIcon, LoaderIcon, PaperPlaneIcon } from "@healing-icons/react"
 
 type Field = "name" | "email" | "message" | "link"
 
@@ -27,7 +27,7 @@ function validate(fd: FormData) {
   return errs
 }
 
-export function ContactForm({ locale, t }: { locale: Locale; t: Dict["contact"] }) {
+export function ContactForm({ locale, t, email }: { locale: Locale; t: Dict["contact"]; email: string }) {
   const [errors, setErrors] = useState<Partial<Record<Field, true>>>({})
   const [result, setResult] = useState<ContactResult | null>(null)
   const [pending, start] = useTransition()
@@ -52,6 +52,14 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dict["contact"] 
     })
   }
 
+  // Sau lần gửi lỗi đầu tiên: sửa đúng ô nào thì lỗi ô đó tự mất (không báo thêm lỗi mới khi đang gõ).
+  function onInput(e: React.FormEvent<HTMLFormElement>) {
+    if (!Object.keys(errors).length) return
+    const now = validate(new FormData(e.currentTarget))
+    const kept = Object.fromEntries(Object.keys(errors).filter((f) => now[f as Field]).map((f) => [f, true])) as Partial<Record<Field, true>>
+    if (Object.keys(kept).length !== Object.keys(errors).length) setErrors(kept)
+  }
+
   if (result?.ok) {
     return (
       <div role="status" className="flex flex-col items-start gap-3 rounded-block bg-brand-soft p-6 sm:p-8">
@@ -59,7 +67,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dict["contact"] 
         <p className="text-xl font-semibold">{t.successTitle}</p>
         <p className="text-muted-foreground">{t.successText}</p>
         <Button variant="outline" className="mt-2 rounded-full" onClick={() => setResult(null)}>
-          {t.submit}
+          {t.another}
         </Button>
       </div>
     )
@@ -75,7 +83,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dict["contact"] 
   const optional = <span className="font-normal text-muted-foreground">({t.optional})</span>
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
+    <form ref={formRef} onSubmit={onSubmit} onInput={onInput} noValidate aria-busy={pending || undefined} className="flex flex-col gap-5">
       <input type="hidden" name="locale" value={locale} />
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>
@@ -91,7 +99,10 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dict["contact"] 
       )}
       {result && !result.ok && result.server && (
         <p role="alert" className="rounded-lg border border-destructive/40 px-4 py-3 text-sm text-destructive">
-          {t.serverError}
+          {t.serverError}{" "}
+          <a href={`mailto:${email}`} className="font-medium underline underline-offset-4">
+            {email}
+          </a>
         </p>
       )}
 
@@ -164,7 +175,13 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dict["contact"] 
       </FormField>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-muted-foreground">{t.privacy}</p>
+        <div className="flex flex-col gap-1 text-xs text-muted-foreground">
+          <p className="inline-flex items-center gap-1.5 font-medium text-foreground">
+            <ClockIcon size={14} />
+            {t.response}
+          </p>
+          <p>{t.privacy}</p>
+        </div>
         <Button type="submit" size="lg" disabled={pending} className={cn("rounded-full px-6")}>
           {pending ? <LoaderIcon size={16} className="animate-spin" /> : <PaperPlaneIcon size={16} />}
           {pending ? t.sending : t.submit}

@@ -155,6 +155,9 @@ export const en: Dict = {
     successText: "I will reply by email within 2 business days.",
     error: "Not sent yet. Please check the highlighted fields.",
     serverError: "Something went wrong. Please try again, or email me directly.",
+    copyEmail: "Copy email",
+    copied: "Copied",
+    another: "Send another request",
     orEmail: "Or email me directly",
     response: "Replies within 2 business days",
     serviceOptions: { web: "Website design", app: "App design", research: "User research", system: "Design system", content: "Content / UX writing", other: "Other" },
@@ -183,6 +186,7 @@ export const en: Dict = {
     home: "Back to home",
   },
   footer: {
+    rss: "Follow via RSS",
     rights: "Designed and coded by Hoang Huy Linh.",
     icons: "Icons from Healing Icons.",
   },
