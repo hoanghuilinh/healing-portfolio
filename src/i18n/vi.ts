@@ -153,6 +153,9 @@ export const vi = {
     successText: "Mình sẽ trả lời qua email trong 2 ngày làm việc.",
     error: "Chưa gửi được. Kiểm tra lại các ô được đánh dấu.",
     serverError: "Có lỗi khi gửi. Bạn thử lại, hoặc gửi email trực tiếp cho mình.",
+    copyEmail: "Copy email",
+    copied: "Đã copy",
+    another: "Gửi yêu cầu khác",
     orEmail: "Hoặc gửi email trực tiếp",
     response: "Trả lời trong 2 ngày làm việc",
     serviceOptions: { web: "Thiết kế website", app: "Thiết kế app", research: "Nghiên cứu người dùng", system: "Design system", content: "Content / UX writing", other: "Khác" },
@@ -181,6 +184,7 @@ export const vi = {
     home: "Về trang chủ",
   },
   footer: {
+    rss: "Theo dõi qua RSS",
     rights: "Thiết kế và code bởi Hoàng Huy Linh.",
     icons: "Icon từ Healing Icons.",
   },

@@ -54,6 +54,9 @@ Phiên bản: v01 (11/12/2026). Nguồn gốc: bản Framer dang dở của Linh
 - Tìm kiếm ⌘K / Ctrl+K: `CommandDialog` (`SearchCommand`), chỉ mục JSON tạo lúc build ở `/search-index/{vi,en}`, tải khi mở lần đầu; lọc theo chữ đã bỏ dấu.
 - Ảnh OG: vẽ lúc build ở `/og/{locale}/{section}/{slug|index}` (`next/og`, font Inter trong `src/assets/fonts`), màu ở `src/lib/og-theme.ts` (bản rgb của token, Satori không đọc biến CSS; đổi token thì đổi luôn ở đây).
 - Chuyển động: đổi trang mờ dần 100/150ms qua `ViewTransition` bọc `main` (sidebar, header đứng yên); khối có lớp `reveal` hiện dần một lần khi cuộn tới (`RevealOnScroll`, 400ms, trượt 8px). Cả hai tắt khi giảm chuyển động; không có JS thì nội dung hiện sẵn.
+- Nút chính (`Button` default, `Badge` có link) khi rê chuột: đậm lên 14% ở nền sáng, sáng lên 14% ở nền tối (`color-mix` với token). Không dùng `bg-primary/80`: nhạt đi chỉ đạt tương phản 3.56:1.
+- Form Cộng tác: nút "Copy email" (`CopyButton`, báo qua `aria-live`), dòng thời gian phản hồi ngay trên nút gửi; sau lần gửi lỗi, ô nào sửa đúng thì lỗi tự mất; lỗi máy chủ kèm email để gửi tay.
+- RSS Bài viết: `/bai-viet/rss.xml`, `/en/writing/rss.xml` (tạo lúc build, `src/lib/rss.ts`), có thẻ `link rel="alternate"` trên mọi trang và link ở chân trang.
 - Callout trong MDX: `Alert` (`role="note"`). 404: `Empty`.
 - Form Cộng tác: `Field`, `FieldLabel`, `FieldError`, `FieldSet`; Dịch vụ `Checkbox`, Ngân sách `RadioGroup` dạng ô chọn.
 - Không dùng `Avatar` vì cần `next/image` để tối ưu ảnh chân dung (LCP).

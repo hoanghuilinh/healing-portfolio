@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { getDict } from "@/i18n"
 import { href, type Locale, type SectionKey } from "@/lib/routes"
 import { SITE_URL } from "@/lib/site"
+import { rssPath } from "@/lib/rss"
 
 export function siteMetadata(locale: Locale): Metadata {
   const t = getDict(locale)
@@ -33,7 +34,12 @@ export function pageMetadata(
   return {
     title: opts.title,
     description: opts.description,
-    alternates: { canonical: path, languages },
+    alternates: {
+      canonical: path,
+      languages,
+      // Báo trình đọc RSS có nguồn Bài viết (mọi trang, để tự phát hiện).
+      types: { "application/rss+xml": [{ url: rssPath(locale), title: getDict(locale).posts.title }] },
+    },
     openGraph: {
       title: opts.title,
       description: opts.description,
