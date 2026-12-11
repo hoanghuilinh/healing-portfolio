@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getProject, getProjects, headings } from "@/lib/content";
 import { formatRange, getDict, pick } from "@/i18n";
 import { href, type Locale } from "@/lib/routes";
-import { CONTAINER, CONTAINER_WIDE, WIDE_IMAGE_SIZES } from "@/lib/site";
+import { CONTAINER, CONTAINER_WIDE, COVER_QUALITY, WIDE_IMAGE_SIZES } from "@/lib/site";
 import { ReadingProgress, TocNav } from "@/components/TocNav";
 import { MDX } from "@/components/mdx/MDX";
 import { FilterGrid } from "@/components/FilterGrid";
@@ -105,6 +105,7 @@ export async function ProjectDetail({
             preload
             fetchPriority="high"
             sizes={WIDE_IMAGE_SIZES}
+            quality={COVER_QUALITY}
             className="object-cover"
           />
         </div>

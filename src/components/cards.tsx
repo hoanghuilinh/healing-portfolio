@@ -92,7 +92,7 @@ export function InteractionCard({ it, locale }: { it: Entry<Interaction>; locale
         <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">{pick(it.lead, locale)}</p>
         <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
           {it.tech.map((x) => (
-            <Chip key={x} className="font-mono">
+            <Chip key={x} className="tabular-nums">
               {x}
             </Chip>
           ))}

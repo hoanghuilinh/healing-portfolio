@@ -57,7 +57,7 @@ export async function InteractionDetail({ locale, slug }: { locale: Locale; slug
       <div className={`${CONTAINER} mt-6 flex flex-col gap-8`}>
         <div className="flex flex-wrap items-center gap-2">
           {it.tech.map((x) => (
-            <Chip key={x} className="font-mono">
+            <Chip key={x} className="tabular-nums">
               {x}
             </Chip>
           ))}

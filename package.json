@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "check:rules": "bash scripts/check-rules.sh",
+    "check:content": "node scripts/check-content.mjs",
     "sample:images": "node scripts/gen-sample-images.ts",
     "check:sample": "grep -rl \"^sample: true\" content | sort",
     "cv:pdf": "node scripts/cv-pdf.mjs",

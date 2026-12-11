@@ -32,7 +32,7 @@ export function Chip({ children, className }: { children: React.ReactNode; class
 /** Nhãn "Nội dung mẫu": hiện khi mục đang là dữ liệu giả, nhắc thay trước khi công khai. */
 export function SampleBadge({ locale }: { locale: "vi" | "en" }) {
   return (
-    <span className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 font-mono text-[10px] tracking-wide text-muted-foreground uppercase">
+    <span className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium tracking-wide tabular-nums text-muted-foreground uppercase">
       {locale === "vi" ? "Mẫu" : "Sample"}
     </span>
   )

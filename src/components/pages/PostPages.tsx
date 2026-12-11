@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import { getPosts, headings, readingTime } from "@/lib/content"
 import { formatDate, getDict, pick } from "@/i18n"
 import { href, type Locale } from "@/lib/routes"
-import { CONTAINER } from "@/lib/site"
+import { CONTAINER, COVER_QUALITY } from "@/lib/site"
 import { MDX } from "@/components/mdx/MDX"
 import { FilterGrid } from "@/components/FilterGrid"
 import { Chip, PageHeader, SampleBadge } from "@/components/PageHeader"
@@ -64,7 +64,7 @@ export async function PostDetail({ locale, slug }: { locale: Locale; slug: strin
       <p className="mt-4 text-lg leading-relaxed text-pretty text-muted-foreground">{pick(p.lead, locale)}</p>
       {p.cover && (
         <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-block bg-muted">
-          <Image src={p.cover} alt={pick(p.coverAlt, locale) ?? ""} fill preload fetchPriority="high" sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
+          <Image src={p.cover} alt={pick(p.coverAlt, locale) ?? ""} fill preload fetchPriority="high" quality={COVER_QUALITY} sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
         </div>
       )}
       {toc.length > 2 && (

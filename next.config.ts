@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // 75 mặc định; 60 cho ảnh bìa lớn (ảnh LCP), mắt khó thấy khác ở cỡ hiển thị mà nhẹ hơn khoảng 25%.
+  images: { qualities: [60, 75] },
   experimental: {
     globalNotFound: true,
     // CSS Tailwind nhỏ: nhúng thẳng vào HTML để bỏ một lượt tải chặn hiển thị (LCP mobile).
