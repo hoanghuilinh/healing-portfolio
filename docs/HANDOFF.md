@@ -11,7 +11,8 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Healing Icons 1.0.4 đã lên npm (gói React có `"use client"`). Đã bỏ file bọc `src/components/icons.ts`, import thẳng `@healing-icons/react`.
 - Vercel: Linh đã tạo project và deploy production (11/12/2026). `SITE_URL` tự lấy `VERCEL_PROJECT_PRODUCTION_URL`; chỉ đặt `NEXT_PUBLIC_SITE_URL` khi có tên miền riêng.
 - Keystatic đã gắn (`/keystatic`): chạy `npm run dev` là sửa nội dung trên giao diện, lưu thẳng vào file. Đã thử: mở được cả 27 mục, lưu thật một case study rồi site đọc lại đúng (Keystatic viết lại định dạng MDX, giữ nguyên nội dung). Bản chạy thật (GitHub mode) chờ Linh tạo GitHub App; chưa có thì `/keystatic` trả 404.
-- Ảnh NDA: `npm run nda:blur` làm mờ toàn ảnh hoặc từng vùng và ghi dấu; CI chạy `npm run check:nda`. Ảnh mẫu của dự án ví Nhật đã làm mờ dải đầu ảnh để minh hoạ.
+- Case study thật đầu tiên: `content/projects/fanplus-live` (FanPlus Live nhiều người phát), viết từ tài liệu và file Figma thật của dự án (fileKey `rJftj3mnYYh99tKvBdRb0N`); 6 ảnh xuất từ Figma 2x. Không có số liệu sau ra mắt (tính năng chưa phát hành), kết quả là phạm vi bàn giao. Chờ Linh xác nhận vai trò, thời gian, tên khách.
+- Đã bỏ hẳn NDA (Linh chốt: mọi dự án đều công khai): bỏ field `confidentiality`, `clientAlias`, huy hiệu NDA, Callout `nda`, script `nda:blur`, `check:nda` và dự án mẫu ví Nhật.
 - Lighthouse bản build trên máy cloud (11/12/2026, sau khi thêm ⌘K, chuyển động, OG): desktop 99 đến 100, mobile 89 đến 97, Accessibility 100; Best Practices 96 chỉ vì script Vercel Analytics 404 khi chạy ngoài Vercel; SEO 69 do cố ý chặn index.
 - Chưa thử thật: gửi mail (chưa có Resend), Keystatic GitHub mode. Lighthouse trên bản Vercel chưa đo (mạng phiên cloud chặn `*.vercel.app`).
 - Trang duyệt: `reviews/app_v01.html`, bản web https://claude.ai/artifact/TEgXV6hR2aJfHNrmbmmaGe
@@ -30,7 +31,8 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 | Ngày | Quyết định | Lý do |
 |---|---|---|
 | 11/12/2026 | Keystatic giữ nguyên định dạng `content/` (thêm field `handle` làm tên định danh); trang quản trị chỉ mở khi dev hoặc đã có GitHub App | Không phải chuyển dữ liệu; không lộ trang quản trị trống trên web |
-| 11/12/2026 | Ảnh NDA làm mờ ở file (không bằng CSS) và đánh dấu EXIF, CI kiểm | Repo public: làm mờ bằng CSS vẫn tải được ảnh gốc |
+| 11/12/2026 | Không có dự án NDA; bỏ toàn bộ phần ẩn danh và làm mờ ảnh (thay quyết định NDA trước đó) | Linh chỉ chọn dự án được công khai |
+| 11/12/2026 | Case study thật chỉ dùng dữ kiện có trong tài liệu dự án; chưa có số liệu thì nêu phạm vi bàn giao, không ước đoán | Portfolio cho khách thật đọc |
 | 11/12/2026 | D2: giữ xanh Healing làm màu chủ đạo, không đổi sang teal của preset shadcn `b27Ljdmy`; teal chỉ là màu phụ (`--brand-2`) | Khớp logo và bản Framer; mọi phần khác của preset đã trùng |
 | 11/12/2026 | Ảnh OG vẽ lúc build bằng `next/og`, không dùng ảnh bìa thô; font Inter TTF để trong repo | Link chia sẻ có thương hiệu và tiêu đề rõ; không phụ thuộc mạng khi build |
 | 11/12/2026 | Khoảnh khắc mở ảnh tại chỗ bằng Dialog nhưng vẫn giữ trang riêng cho từng shot | Xem nhanh không rời lưới; trang riêng để chia sẻ link và cho SEO |
@@ -62,9 +64,19 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Đo Lighthouse bản thật ở https://pagespeed.web.dev (mobile và desktop), gửi kết quả.
 - Khoảng 1 tháng nữa: mua tên miền, rồi tạo Resend (https://resend.com/signup) và Cloudflare Turnstile (https://dash.cloudflare.com/?to=/:account/turnstile).
 - Bật Keystatic trên web (GitHub mode), làm một lần:
-  1. Tạo GitHub App: https://github.com/settings/apps/new . Homepage URL: `https://healing-portfolio.vercel.app`. Callback URL: `https://healing-portfolio.vercel.app/api/keystatic/github/oauth/callback`. Bỏ tick Webhook. Repository permissions: Contents "Read and write", Metadata "Read-only". Tạo xong: ghi Client ID, bấm "Generate a new client secret", rồi "Install App" vào repo `healing-portfolio`.
+  1. Tạo GitHub App: https://github.com/settings/apps/new
+     - GitHub App name: `Healing Portfolio CMS` (tên phải duy nhất trên GitHub; trùng thì thêm hậu tố). Mô tả: để trống.
+     - Homepage URL: `https://healing-portfolio.vercel.app`
+     - Redirect URI (Callback URL): `https://healing-portfolio.vercel.app/api/keystatic/github/oauth/callback`. Không tick "Allow wildcard matching".
+     - Giữ tick "Expire user authorization tokens". Không tick "Request user authorization (OAuth) during installation", "Enable Device Flow".
+     - Setup URL: để trống. Webhook: **bỏ tick Active** (khi đó ô Webhook URL hết bắt buộc).
+     - Permissions, mở Repository permissions: Contents "Read and write" (Metadata tự thành "Read-only"). Các nhóm khác để "No access". Subscribe to events: không tick.
+     - Where can this GitHub App be installed: "Only on this account". Bấm Create GitHub App.
+     - Trang app vừa tạo: chép Client ID; bấm "Generate a new client secret" và chép ngay (chỉ hiện một lần). Slug của app là phần cuối URL trang app.
+     - Menu trái "Install App", Install, chọn "Only select repositories", chọn `healing-portfolio`.
   2. Thêm 4 biến ở https://vercel.com/hoanghuilinhs-projects/healing-portfolio/settings/environment-variables (Production): `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` (chuỗi ngẫu nhiên dài, ví dụ tạo ở https://generate-secret.vercel.app/64), `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` (tên app trong URL của app). Rồi Redeploy.
   3. Mở `https://healing-portfolio.vercel.app/keystatic`, đăng nhập GitHub. Mỗi lần Save là một commit vào `main` và Vercel tự deploy. Khi có tên miền: sửa 2 URL ở bước 1.
+- Đọc case study FanPlus Live (`/du-an/fanplus-live`) và xác nhận: vai trò (đang ghi UX/UI Designer), thời gian (đang ghi 11/2026 đến nay), tên khách (đang ghi FanPlus), quy mô đội (đang bỏ trống), có link công khai nào không.
 - Dần thay nội dung mẫu: `npm run check:sample` liệt kê file cần thay. Case study gửi theo `docs/case-study-brief.md`.
 
 ## Việc tiếp theo

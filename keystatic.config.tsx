@@ -59,7 +59,6 @@ const components = {
         options: [
           { label: "Ghi chú", value: "note" },
           { label: "Phát hiện", value: "insight" },
-          { label: "NDA", value: "nda" },
         ],
         defaultValue: "note",
       }),
@@ -145,17 +144,7 @@ export default config({
         handle,
         title: bi("Tên dự án"),
         lead: bi("Đoạn dẫn (2 đến 3 câu)", { multiline: true }),
-        confidentiality: fields.select({
-          label: "Bảo mật",
-          description: "Ẩn danh: ẩn tên khách, hiện huy hiệu NDA. Ảnh phải làm mờ bằng npm run nda:blur trước khi đưa lên.",
-          options: [
-            { label: "Công khai", value: "public" },
-            { label: "Ẩn danh (NDA)", value: "anonymized" },
-          ],
-          defaultValue: "public",
-        }),
-        client: fields.text({ label: "Tên khách thật", validation: { length: { min: 1 } } }),
-        clientAlias: biOptional("Tên ẩn danh (bắt buộc khi NDA)"),
+        client: fields.text({ label: "Khách hàng", validation: { length: { min: 1 } } }),
         role: bi("Vai trò"),
         team: biOptional("Đội ngũ"),
         start: month("Bắt đầu"),

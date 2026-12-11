@@ -178,22 +178,6 @@ async function main() {
   const W = 1600
   const H = 1000
 
-  // Dự án 1: ví điện tử (NDA)
-  const f = THEMES.fintech
-  await save("projects/vi-dien-tu-ngan-hang-nhat/cover.webp", canvas(W, H, f, phone(270, 150, 330, "home", f, -6) + phone(640, 90, 340, "transfer", f) + phone(1010, 150, 330, "confirm", f, 6)))
-  await save("projects/vi-dien-tu-ngan-hang-nhat/flow.webp", canvas(W, H, f, phone(250, 120, 320, "home", f) + phone(640, 120, 320, "transfer", f) + phone(1030, 120, 320, "confirm", f), true))
-  await save("projects/vi-dien-tu-ngan-hang-nhat/before.webp", canvas(W, H, { ...f, accent: "#64748b", accent2: "#94a3b8", soft: "#e2e8f0" }, phone(560, 70, 400, "list", { ...f, accent: "#64748b", accent2: "#94a3b8", soft: "#e2e8f0" }), true))
-  await save("projects/vi-dien-tu-ngan-hang-nhat/after.webp", canvas(W, H, f, phone(560, 70, 400, "transfer", f), true))
-  await save("projects/vi-dien-tu-ngan-hang-nhat/research.webp", canvas(W, H, f, (() => {
-    let s = ""
-    const colors = ["#fef08a", "#bbf7d0", "#bfdbfe", "#fecaca", "#e9d5ff"]
-    for (let c = 0; c < 4; c++) {
-      s += rect(120 + c * 350, 120, 320, 760, 24, "#ffffff", 'opacity="0.12"') + rect(150 + c * 350, 150, 160, 18, 9, "#ffffff", 'opacity="0.8"')
-      for (let r = 0; r < 4 + (c % 2); r++) s += rect(150 + c * 350 + (r % 2) * 20, 200 + r * 130, 240, 110, 10, colors[(c + r) % 5], `transform="rotate(${((c + r) % 3) - 1} ${270 + c * 350} ${255 + r * 130})"`) + bars(170 + c * 350 + (r % 2) * 20, 225 + r * 130, [180, 140, 90], f, 9, 20, "#00000030")
-    }
-    return s
-  })()), 0)
-
   // Dự án 2: Creator Hub (web)
   const c = THEMES.creator
   await save("projects/creator-hub/cover.webp", canvas(W, H, c, browser(140, 120, 1180, 740, c, dashboard(1180, 700, c)) + phone(1160, 300, 280, "list", c)))

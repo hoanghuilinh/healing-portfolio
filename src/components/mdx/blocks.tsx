@@ -2,14 +2,13 @@ import Image from "next/image"
 import { cn } from "@/lib/utils"
 import { imageSize } from "@/lib/image-size"
 import { slugify } from "@/lib/text"
-import { CircleInfoIcon, LightbulbIcon, LockIcon, QuoteIcon } from "@healing-icons/react"
+import { CircleInfoIcon, LightbulbIcon, QuoteIcon } from "@healing-icons/react"
 import { Compare } from "@/components/mdx/Compare"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 
 const TONES = {
   insight: { icon: LightbulbIcon, cls: "border-brand/30 bg-brand-soft" },
   note: { icon: CircleInfoIcon, cls: "border-border bg-muted" },
-  nda: { icon: LockIcon, cls: "border-border bg-muted" },
 } as const
 
 export function Callout({ tone = "note", children }: { tone?: keyof typeof TONES; children: React.ReactNode }) {

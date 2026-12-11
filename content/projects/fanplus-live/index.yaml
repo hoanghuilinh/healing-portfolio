@@ -1,0 +1,24 @@
+handle: "FanPlus Live: nghệ sĩ và fan cùng lên sân khấu"
+title:
+  vi: "FanPlus Live: nghệ sĩ và fan cùng lên sân khấu"
+  en: "FanPlus Live: artists and fans on one stage"
+lead:
+  vi: "FanPlus muốn buổi live không còn là một nghệ sĩ nói và rất đông người xem: nhiều nghệ sĩ cùng phát, fan được mời lên sân khấu. Mình thiết kế toàn bộ trải nghiệm cho ba vai trò, từ màn chuẩn bị đến lúc mất mạng, và bàn giao 54 màn kèm prototype song ngữ Nhật, Anh."
+  en: "FanPlus wanted live streams to stop being one artist talking to a crowd of viewers: several artists go live together, and fans get invited on stage. I designed the full experience for three roles, from the preparation screen to a dropped connection, and handed over 54 screens with a Japanese and English prototype."
+client: FanPlus
+role: { vi: UX/UI Designer, en: UX/UI Designer }
+start: "2026-11"
+platforms: [ios, android]
+industry: entertainment
+services: [ux, ui, prototype, motion]
+tools: [Figma, "[HL] Design System", HTML/CSS, Claude]
+cover: /images/projects/fanplus-live/cover.webp
+coverAlt:
+  vi: "Ba màn hình FanPlus Live: fan xem hình ghép, nghệ sĩ phát cùng 6 người, fan nhận lời mời lên sân khấu"
+  en: "Three FanPlus Live screens: a fan watching the composite video, an artist live with 6 others, a fan receiving a stage invitation"
+metrics:
+  - { value: "12", label: { vi: người trên một sân khấu, en: people on one stage } }
+  - { value: "54", label: { vi: màn trên bản đồ luồng, en: screens on the flow map } }
+  - { value: "JA + EN", label: { vi: một bộ chuỗi cho prototype và Figma, en: one string set for prototype and Figma } }
+featured: true
+order: 1

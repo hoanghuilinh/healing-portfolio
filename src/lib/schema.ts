@@ -9,13 +9,10 @@ const Day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "YYYY-MM-DD")
 const Status = z.enum(["draft", "published"]).default("published")
 const Img = z.string().startsWith("/images/")
 
-export const ProjectSchema = z
-  .object({
+export const ProjectSchema = z.object({
     title: Text2,
     lead: Text2,
-    confidentiality: z.enum(["public", "anonymized"]).default("public"),
     client: z.string().min(1),
-    clientAlias: Text2.optional(),
     role: Text2,
     team: Text.optional(),
     start: Month,
@@ -32,9 +29,6 @@ export const ProjectSchema = z
     order: z.number().int().default(100),
     status: Status,
     sample: z.boolean().default(false),
-  })
-  .refine((p) => p.confidentiality === "public" || p.clientAlias, {
-    message: "clientAlias bắt buộc khi confidentiality là anonymized",
   })
 
 export const ShotSchema = z.object({

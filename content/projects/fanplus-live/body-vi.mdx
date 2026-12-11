@@ -1,0 +1,67 @@
+## Bối cảnh
+
+FanPlus là app kết nối nghệ sĩ với fan ở Nhật Bản. Khách muốn mở rộng tính năng live thành **live nhiều người phát**: vài nghệ sĩ cùng lên sóng trong một chương trình, fan xem, thả tim, bình luận, và nghệ sĩ có thể mời fan lên sân khấu nói chuyện trực tiếp.
+
+Đầu vào mình nhận là SRS bản Android v2.17.0 và bộ test case iOS 2.0.0, Android 1.2.0. Tài liệu mô tả đủ chức năng, nhưng chưa trả lời câu hỏi quan trọng nhất: khi 12 người cùng xuất hiện, mỗi người nhìn thấy gì và bấm vào đâu.
+
+## Vấn đề
+
+Một buổi live nhiều người có ba vai trò với nhu cầu khác hẳn nhau:
+
+- **Nghệ sĩ đang phát** vừa diễn, vừa đọc bình luận, vừa duyệt fan xin lên sân khấu. Mọi thao tác phụ phải xong trong một hai chạm.
+- **Nghệ sĩ chỉ xem** cần biết ai đang trên sóng và vào phát bất cứ lúc nào.
+- **Fan** cần thấy rõ nghệ sĩ mình thích, và khi được mời thì phải hiểu chuyện gì sắp xảy ra: hình và tiếng của mình sẽ phát tới mọi người xem.
+
+<Callout tone="insight">
+Rủi ro lớn nhất không nằm ở màn đẹp nhất mà ở khoảnh khắc fan lên sóng: một người lạ có mic, trước toàn bộ người xem. Mọi quyết định về an toàn phải có trước khi vẽ giao diện.
+</Callout>
+
+## Quy trình
+
+Mình đổi thứ tự quen thuộc: dựng **prototype HTML trước**, Figma sau. Prototype chạy trên trình duyệt điện thoại, có khung iPhone và Android, xoay ngang, bàn phím mở, chuyển Nhật và Anh ngay trên màn. Khách duyệt trên prototype; chỉ bản đã duyệt mới được đồng bộ sang Figma.
+
+<Steps items={[
+  { title: "Đọc SRS, chốt luật sân khấu", text: "Bao nhiêu người, ai được lên, ai có quyền tắt mic. Ghi thành bảng quyết định có mã màn đi kèm." },
+  { title: "Prototype HTML song ngữ", text: "Mỗi trạng thái là một case có mã (A8, D4...). Toàn bộ chữ nằm trong một bảng chuỗi JA, EN." },
+  { title: "Duyệt với khách theo phiên bản", text: "Mỗi lần sửa có mã v1.x và nhật ký. Từ v1.0 đến v1.7 khách chốt thuật ngữ, câu xin quyền camera và mic, cách chia sẻ link." },
+  { title: "Đồng bộ sang Figma bằng [HL] Design System", text: "Chuỗi thành biến JA, EN; 7 component cục bộ; một manifest ghi case nào ứng với frame nào." }
+]} />
+
+## Giải pháp
+
+<Figure src="/images/projects/fanplus-live/host.webp" alt="Ba màn của nghệ sĩ: chuẩn bị phát với camera và thanh mức âm, đang phát cùng 4 người, đang phát 7 người có 2 khách" caption="Phía nghệ sĩ: màn chuẩn bị kiểm tra mạng và mic, rồi lưới video tự sắp lại khi có người vào." size="wide" frame="none" />
+
+**Luật sân khấu rõ ràng.** Tối đa 12 người gồm nghệ sĩ và fan; cùng lúc tối đa 4 fan; luôn giữ 2 chỗ cho nghệ sĩ. Thanh chỗ ngồi trong bảng 参加者 (người tham gia) cho nghệ sĩ thấy ngay còn bao nhiêu chỗ trước khi mời.
+
+**Mỗi ô video tự nói trạng thái.** Ô hiện tên, mic tắt, viền sáng khi đang nói, nhãn GUEST cho fan. Nghệ sĩ xuống nền thì ô tối nhưng vẫn giữ tên, để người xem không tưởng buổi live bị lỗi.
+
+<Figure src="/images/projects/fanplus-live/control.webp" alt="Mời fan từ menu của một bình luận, và bảng 参加者 với thanh chỗ ngồi, ba tab và danh sách yêu cầu" caption="Hai đường mời fan: chọn một bình luận, hoặc duyệt trong bảng 参加者 có thanh chỗ ngồi." size="wide" frame="none" />
+
+**An toàn trước khi lên sóng.** Fan nhận lời mời trong một bảng riêng: xem trước camera, bật tắt camera và mic, đọc một câu nói rõ hình và tiếng sẽ phát tới mọi người xem, rồi mới bấm "Đồng ý và tham gia". Lời mời tự hết hạn có đếm ngược. Nghệ sĩ tắt mic hoặc mời fan rời chỉ bằng một chạm; mọi thao tác đều ghi log cho đội vận hành.
+
+<Figure src="/images/projects/fanplus-live/stage.webp" alt="Ba màn của fan: đang chờ duyệt yêu cầu, nhận lời mời có camera và mic, đang trên sân khấu với dải thông báo" caption="Phía fan: xin lên, nhận lời mời có đồng ý rõ ràng, và dải 'Đang trên sân khấu' để không bao giờ quên mình đang phát." size="wide" frame="none" />
+
+**Sửa lại vài chỗ của SRS.** Thiếu quyền camera không còn là một dialog chặn (ERR-002) mà là trạng thái ngay trên vùng xem trước. Chuyển từ video chờ sang camera có đếm ngược 3 giây thay cho màn trung gian. Mất mạng hiện dải báo không chặn trong 10 giây đầu, quá ngưỡng mới hiện lỗi ERR-008. App bản cũ có nút mở thẳng store.
+
+<Gallery columns="2" items={[
+  { src: "/images/projects/fanplus-live/fan-view.webp", alt: "Fan xem hình ghép: nghệ sĩ chính ở ô lớn, ba người còn lại ở ô nhỏ, hàng 出演中 liệt kê người đang diễn" },
+  { src: "/images/projects/fanplus-live/reconnect.webp", alt: "Nghệ sĩ mất kết nối: dải 'Đang kết nối lại' không che video, buổi phát vẫn tiếp tục" }
+]} caption="Trái: fan xem hình ghép, nghệ sĩ luôn ở ô nổi bật. Phải: mất mạng tạm thời không làm gián đoạn buổi phát." />
+
+**Chuyển động có thông số.** Sheet trượt lên 320 ms, ô video đổi chỗ 360 ms, toast tự ẩn sau 2,8 giây. Khi máy bật giảm chuyển động, mọi hiệu ứng tắt và trạng thái đổi ngay. Bảng thông số nằm trên trang Flow & Reference để dev làm theo.
+
+## Kết quả
+
+<Metrics items={[
+  { value: "12", label: "người trên một sân khấu, giữ 2 chỗ cho nghệ sĩ" },
+  { value: "54", label: "màn trên bản đồ luồng, chia 3 vai trò" },
+  { value: "JA + EN", label: "một bộ chuỗi dùng chung cho prototype và Figma" }
+]} />
+
+Bàn giao gồm prototype HTML, file Figma dựng bằng [HL] Design System và bản đồ luồng 59 dây nối cho khách đọc. Dev có cả quyết định đã chốt, danh sách màn và thông số chuyển động ở cùng một chỗ.
+
+## Bài học
+
+- Prototype chạy được là tài liệu duyệt tốt nhất với khách Nhật: họ bấm thử, rồi góp ý đúng màn, đúng chữ.
+- Một nguồn chuẩn duy nhất (HTML) và một bảng chuỗi chung giúp Figma không bao giờ lệch nội dung.
+- Với tính năng có người lạ lên sóng, thiết kế an toàn trước, giao diện sau.
