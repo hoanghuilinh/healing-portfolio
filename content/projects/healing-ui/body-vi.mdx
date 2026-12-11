@@ -1,0 +1,60 @@
+## Bối cảnh
+
+Mỗi dự án mới, mình lại dựng lại những thứ giống nhau: nút bấm, ô nhập, bảng màu, cỡ chữ. Bản đầu của Healing UI (v1.x, trước 10/2026) dựa trên cấu trúc Untitled UI và chưa có quy ước đặt tên thống nhất, nên càng dùng càng khó tìm và khó sửa.
+
+Từ bản 2.0.0 (27/10/2026), mình làm lại thành một design system dùng lâu dài cho mọi lĩnh vực và mọi thiết bị: một file Figma duy nhất, publish thành thư viện cho các file dự án. Case study FanPlus Live cũng được dựng bằng hệ thống này.
+
+## Vấn đề
+
+- **Một bộ component phải mặc được nhiều thương hiệu.** Mỗi khách một màu, có dự án cần chế độ tối, có dự án cần tiếng Nhật.
+- **Designer kéo ra là dùng đúng.** Không detach, không tự chọn mã màu, không đoán size.
+- **AI cũng phải dùng đúng.** Mình dựng màn hình cùng Claude, nên quy tắc phải viết ra đủ rõ để máy đọc và làm theo, không nằm trong đầu mình.
+
+## Quy trình
+
+<Steps items={[
+  { title: "Audit trước khi sửa", text: "Chấm file theo 12 trục, mỗi trục 10 điểm: kiến trúc trang, token, màu, chữ, khoảng cách, icon, component, đặt tên, tài liệu, sẵn sàng cho AI, đa nền tảng, vệ sinh file." },
+  { title: "Token ba tầng", text: "Bảng màu gốc lấy từ Tailwind CSS v4 (OKLCH chuyển sang sRGB), qua tầng thương hiệu, rồi tới tầng semantic là tầng duy nhất designer nhìn thấy." },
+  { title: "Component đặt tên như code", text: "Property camelCase, giá trị kebab-case, boolean show + Tên, để mỗi component map 1:1 sang React." },
+  { title: "Tài liệu cho người và cho AI", text: "Readme cho designer, trang AI Guide làm nguồn sự thật cho AI, Changelog ghi từng thay đổi." }
+]} />
+
+## Giải pháp
+
+**Đổi thương hiệu bằng một lần đổi mode.** Toàn bộ màu đi qua biến semantic như `text-primary`, `bg-brand-solid`, `border-secondary`. Một khung màn hình đổi được 10 màu thương hiệu, 5 tông xám, sáng hoặc tối, 3 khổ thiết bị, 10 font và nội dung mẫu bằng tiếng Latin, Việt hoặc Nhật, chỉ bằng cách đổi mode trong panel Variables. Các tầng biến gốc bị ẩn khỏi picker, nên designer không thể chọn nhầm.
+
+<Metrics items={[
+  { value: "1.565", label: "biến trong 16 collection" },
+  { value: "80", label: "text style, cỡ chữ đổi theo khổ thiết bị" },
+  { value: "82", label: "effect style: bóng, vòng focus, làm mờ nền" }
+]} />
+
+**Component có hệ thống size và state chung.** Cùng một size thì cùng chiều cao ở mọi control, từ 16 px (5xs) tới 48 px (xl). State dùng chung một bộ tên: default, hover, focused, active, disabled, loading. Riêng Button có 576 biến thể: 12 cấp bậc (primary tới glass, overlay), 6 size, 6 state và tone danger cho hành động phá huỷ.
+
+<Figure src="/images/projects/healing-ui/button.webp" alt="Góc trên của bảng biến thể Button: nút xanh, đỏ và đen ở 6 size, mỗi hàng một state từ default tới loading" caption="Một góc của component Button: hàng ngang là size, hàng dọc là state, bên phải là tone danger." size="wide" />
+
+**Khối dựng sẵn để đi nhanh.** Ngoài component lẻ, file có 16 nhóm khối marketing (header, hero, bảng giá, FAQ, footer...) và các trang ứng dụng mẫu như dashboard, cài đặt, đăng nhập, trang lỗi.
+
+<Figure src="/images/projects/healing-ui/dashboard.webp" alt="Trang Analytics dựng bằng Healing UI ở bản desktop và mobile: thẻ số liệu, biểu đồ cột chồng, phễu chuyển đổi và danh sách trang" caption="Trang Dashboard mẫu (Analytics) ở desktop 1440 và mobile 393, ghép hoàn toàn từ component của hệ thống." size="wide" frame="none" />
+
+**Quy tắc viết cho AI.** Trang AI Guide trong file gồm 9 spec: cách dùng, quy ước, bản đồ ID, lịch sử, bộ luật a11y theo WCAG 2.2 AA, playbook Plugin API, cách làm việc, quy trình dùng lại và bài học thiết kế. Claude đọc trang này đầu mỗi phiên rồi mới sửa file, nên quy ước giữ nguyên giữa các lần làm. Kiểm tra tương phản chạy bằng một đoạn script lưu sẵn trong file, sau mỗi đợt sửa màu.
+
+<Callout tone="insight">
+**Một lỗi chỉ lộ ra khi đổi thương hiệu.** Khi thử kiểu nút bóng mới cho Checkbox, Radio và Switch, mọi thứ ổn ở màu Blue mặc định. Đổi sang Amber, Yellow, Lime ở chế độ sáng thì nền thương hiệu quá sáng, dấu tích trắng chỉ đạt 1,5 đến 1,7:1. Mình giữ nền control riêng và chỉ chép lớp hiệu ứng. Từ đó mỗi style mới đều được kiểm ở đủ 10 màu thương hiệu, sáng và tối.
+</Callout>
+
+## Kết quả
+
+<Metrics items={[
+  { value: "71 → 102", label: "điểm audit trên 120 (31/10 tới đầu 11/2026)" },
+  { value: "10 × 2", label: "màu thương hiệu × sáng, tối từ một bộ component" },
+  { value: "875", label: "dòng changelog ghi lại từng đợt thay đổi" }
+]} />
+
+Điểm audit là mình tự chấm theo cùng một bộ 12 trục để so được giữa các lần, không phải đánh giá bên ngoài. Hệ thống đang được đưa sang code: token đã xuất ra JSON (13 collection, 1.344 biến), 316 component đã lên kế hoạch, và trang Code sync trong Figma theo dõi hai chiều giữa file và code.
+
+## Bài học
+
+- Design system phải viết cho cả người và máy. Quy tắc mà AI đọc được thì người mới vào team cũng đọc được.
+- Đặt tên giống code ngay từ Figma tiết kiệm một vòng dịch lại khi lên code.
+- Một thay đổi nhỏ ở component gốc có thể chạm hàng nghìn instance: luôn quét trước khi sửa, kiểm lại sau khi sửa.

@@ -21,7 +21,7 @@ Portfolio cá nhân của Linh (Hoàng Huy Linh), UX/UI Designer 10 năm kinh ng
 - Form Cộng tác: server action + Resend (mail về cho Linh và mail tự trả lời), chống spam bằng honeypot + Cloudflare Turnstile. Chưa có `RESEND_API_KEY` thì form chỉ kiểm tra và báo thành công. Mail tự trả lời và Turnstile làm sau khi mua tên miền (dự kiến khoảng 1 tháng nữa); mọi việc gắn với tên miền chờ tới lúc đó.
 - Giao diện bám và nâng cấp từ bản Framer dang dở: sidebar tối cố định, ánh xanh ở đáy, nội dung trong tấm nền bo 12px như Framer. Chi tiết ở `docs/ui-rules.md`.
 - Màu: token shadcn (không lấy từ [HL] Design System), nền trung tính + **xanh lá Healing** lấy từ Framer (Linh chọn 11/12/2026, thay terracotta): `--primary` xanh đậm, `--brand`, `--brand-2`, `--brand-3`, `--brand-soft`, `--brand-foreground`. Font Inter + Geist Mono.
-- Nội dung hiện là **mẫu** (`sample: true`), trừ ảnh chân dung, logo công ty, Healing Icons và case study thật `fanplus-live`. Khách trong case study mẫu là hư cấu; không đặt số liệu giả lên công ty thật. Web chặn index tới khi đặt `ALLOW_INDEX=1`.
+- Nội dung hiện là **mẫu** (`sample: true`), trừ ảnh chân dung, logo công ty, và các case study thật `fanplus-live`, `healing-icons`, `healing-ui`. Khách trong case study mẫu là hư cấu; không đặt số liệu giả lên công ty thật. Web chặn index tới khi đặt `ALLOW_INDEX=1`.
 - Song ngữ VI (gốc `/`) và EN (`/en`), không làm JA. Hai root layout `src/app/(vi)` và `src/app/(en)/en`; route mỏng gọi component trong `src/components/pages/`. Đường dẫn chỉ lấy từ `src/lib/routes.ts`. Chữ giao diện ở `src/i18n/{vi,en}.ts`.
 - Không có dự án NDA: Linh chỉ chọn dự án được công khai (chốt 11/12/2026), nên không có ẩn danh hay làm mờ ảnh. Không có phần nhận xét (testimonials).
 
