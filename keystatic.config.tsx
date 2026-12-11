@@ -147,11 +147,17 @@ const body = (lang: string) => fields.mdx({ label: `Thân bài (${lang})`, compo
 export default config({
   storage: process.env.NODE_ENV === "development" ? { kind: "local" } : { kind: "github", repo: REPO },
   ui: {
-    brand: { name: "Healing" },
+    brand: {
+      name: "Healing",
+      // Logo của web ở góc trang quản trị, để nhận ra đúng tab khi mở nhiều tab.
+      // eslint-disable-next-line @next/next/no-img-element -- giao diện Keystatic không chạy next/image
+      mark: () => <img src="/images/brand/logo.png" alt="" width={24} height={24} />,
+    },
+    // Xếp theo tần suất sửa: mục hay thêm mới lên đầu, hồ sơ ít đổi xuống cuối.
     navigation: {
-      "Tác phẩm": ["projects", "shots", "interactions"],
-      "Chia sẻ": ["posts", "lab"],
-      "Hồ sơ": ["profile", "experience", "education", "cv", "aboutVi", "aboutEn"],
+      "Hay cập nhật": ["posts", "shots"],
+      "Tác phẩm": ["projects", "interactions", "lab"],
+      "Hồ sơ (ít sửa)": ["aboutVi", "aboutEn", "profile", "experience", "education", "cv"],
     },
   },
   collections: {
