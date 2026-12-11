@@ -48,7 +48,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 ## Việc Linh cần làm
 
-- Duyệt app v06 (https://claude.ai/artifact/VG1Sh3s4j8XkPNih3PfUJT), app v05 (https://claude.ai/artifact/GJva7Hkz5h4QiXAj4tvsjk), app v04 (https://claude.ai/artifact/EpgRzJ3uG2rj2U5Njhs5os), app v03 (https://claude.ai/artifact/H7FoR2Vq2Uj6NFuLoaXXVS) và các mục còn lại của rà soát UX/UI v01 (https://claude.ai/artifact/5G5D2qu4YY8HkLQZ42xknB; đã làm hết), bấm Copy kết quả, dán vào chat.
+- Duyệt app v06 (https://claude.ai/artifact/VG1Sh3s4j8XkPNih3PfUJT), app v05 (https://claude.ai/artifact/GJva7Hkz5h4QiXAj4tvsjk), app v04 (https://claude.ai/artifact/EpgRzJ3uG2rj2U5Njhs5os), app v03 (https://claude.ai/artifact/H7FoR2Vq2Uj6NFuLoaXXVS) (rà soát UX/UI v01 đã làm hết 16 mục: https://claude.ai/artifact/5G5D2qu4YY8HkLQZ42xknB), bấm Copy kết quả, dán vào chat.
 - Quyết định repo public hay private: https://github.com/hoanghuilinh/healing-portfolio/settings (Danger Zone). GitHub Free không áp dụng luật bảo vệ nhánh cho repo private.
 - Repo: bật "Automatically delete head branches" ở https://github.com/hoanghuilinh/healing-portfolio/settings
 - Bảo vệ `main` (nếu giữ public): https://github.com/hoanghuilinh/healing-portfolio/settings/branches, nhánh `main`, tick "Require status checks to pass", chọn `check`.
