@@ -1,0 +1,56 @@
+# CLAUDE.md, Healing Portfolio
+
+Portfolio cá nhân của Linh (Hoàng Huy Linh), UX/UI Designer 10 năm kinh nghiệm, đang học code và vibe code nhiều dự án. Thay thế bản Framer https://healingportfolio.framer.website/. Linh bỏ hẳn Framer, chỉ dùng code và Figma khi cần.
+
+## Mở đầu mỗi phiên
+
+1. `git pull`
+2. Đọc file này, rồi `docs/HANDOFF.md`, rồi `docs/ui-rules.md` nếu việc có đụng giao diện.
+3. Mọi quyết định ghi vào repo. Không dựa vào trí nhớ phiên cũ.
+
+## Nguồn tham khảo
+
+- `docs/handoff-tham-khao.md`: tổng kết dự án Healing Icons (stack, quy ước đặt tên, shadcn/Tailwind, lỗi đã gặp, quy trình Linh và Claude). Áp dụng toàn bộ, trừ mục 6 "KHÔNG mang sang" và các điểm khác biệt bên dưới.
+- Next 16 khác dữ liệu huấn luyện: đọc `node_modules/next/dist/docs/` trước khi viết code Next.
+
+## Khác biệt so với dự án Healing Icons
+
+- Không dùng `output: "export"`. Chạy Next mặc định trên Vercel (trang nội dung vẫn SSG) vì cần route handler cho CMS và form.
+- Nội dung quản lý bằng Keystatic: local mode khi dev, GitHub mode khi chạy thật, admin tại `/keystatic`. Nội dung là MDX/JSON trong `content/`. Claude thêm hoặc sửa nội dung bằng cách sửa file đúng schema.
+- Ảnh dùng `next/image` có tối ưu. Giai đoạn đầu ảnh nằm trong repo; có phương án chuyển sang Cloudinary hoặc Cloudflare R2 khi nhiều.
+- Form Cộng tác: server action + Resend (mail về cho Linh và mail tự trả lời), chống spam bằng honeypot + Cloudflare Turnstile.
+- Màu: token shadcn mặc định (không lấy từ [HL] Design System), nền trung tính + 1 accent ấm `--brand` terracotta chỉ để trang trí nhỏ. Không dùng emerald của Healing Icons. Font Inter + Geist Mono.
+- Song ngữ VI (gốc `/`) và EN (`/en`) từ P1, không làm JA. Đoạn URL mục dịch theo ngôn ngữ, slug nội dung dùng chung. Chi tiết ở `docs/plan.md`.
+- Dự án NDA: ẩn danh tên khách + làm mờ ảnh, vẫn công khai. Không có phần nhận xét (testimonials).
+
+## Quy tắc bắt buộc
+
+- Icon: chỉ dùng `@healing-icons/react`. Không Lucide, Heroicons, Font Awesome, Material, emoji, không tự vẽ icon. `shadcn add` tự thêm `lucide-react`: đổi ngay.
+- Không bao giờ dùng dấu gạch ngang dài (U+2014) trong code, nội dung, tài liệu, commit.
+- Màu chỉ qua token shadcn (`bg-background`, `text-muted-foreground`...). Cấm hex, `oklch()` viết tay, class màu Tailwind có sẵn trong component.
+- Slug ASCII không dấu (`du-an`, `khoanh-khac`).
+- Bài viết: tiêu đề, đoạn dẫn 2 đến 3 câu (tự đủ nghĩa, dùng lại làm excerpt trên thẻ và meta description), rồi thân bài.
+- Trang duyệt HTML làm cho Linh (wireframe, mockup, bảng duyệt) luôn có nút chuyển ngôn ngữ VI/EN cho toàn bộ chữ và ghi chú, cùng nút Ổn / Cần sửa và Copy kết quả.
+- File duyệt, mockup, tài liệu không ghi đè khi sửa: lưu bản mới có hậu tố phiên bản (`home_v01.html`, `home_v02_dark-mode.html`), ghi một dòng changelog.
+
+## Mục tiêu sản phẩm
+
+- Khách hàng (có khách Nhật đọc tiếng Anh) hiểu trong 10 giây: Linh là ai, làm được gì, dự án nào tiêu biểu, liên hệ thế nào.
+- Định vị chính là UX/UI Designer; vibe code (Lab, Hiệu ứng) là điểm khác biệt, không lấn át Dự án thực tế.
+- Kho lưu trữ sự nghiệp lâu dài: thêm dự án, bài viết, shot, tài nguyên, sản phẩm Lab mà không cần sửa code.
+- Chất lượng: Lighthouse từ 95 trở lên ở mọi mục, axe 0 lỗi, kiểm tra 375px và 1280px, sáng và tối, tôn trọng `prefers-reduced-motion`.
+
+## Cách làm việc
+
+- Việc lớn: đề xuất kế hoạch, chờ Linh duyệt. Việc nhỏ: cứ làm.
+- "Duyệt tất cả theo đề xuất của bạn" nghĩa là làm hết mục "Đề xuất thêm" gần nhất.
+- Mỗi việc một nhánh `claude/<chủ-đề>`, PR nháp; CI (lint, typecheck, build, Vercel) xanh hết mới chuyển ready và squash merge.
+- Tác giả commit: tên và email của Linh, cuối commit có dòng `Co-Authored-By` của Claude. Lời commit và PR tiếng Việt, ngắn, nói thay đổi gì và vì sao.
+- Báo cáo tiếng Việt, thuật ngữ kỹ thuật giữ tiếng Anh: rõ cái đã xong và đã kiểm tra, cái chưa thử thật, cái bị chặn và vì sao. Việc Linh phải tự làm trên dịch vụ ngoài: gửi link thẳng tới trang cài đặt.
+- Luôn kết thúc báo cáo bằng **Đề xuất thêm**: 2 đến 4 cải tiến, mỗi mục có lý do ngắn.
+- Trước commit, các lệnh kiểm tra ở mục 4 của `docs/handoff-tham-khao.md` phải không ra kết quả.
+- Cuối mỗi phiên cập nhật `docs/HANDOFF.md` (Trạng thái, Quyết định đã chốt, Việc Linh cần làm, Việc tiếp theo).
+
+## Lệnh
+
+(Điền sau khi dựng xong P0: dev, build, lint, typecheck, kiểm tra trước commit.)
