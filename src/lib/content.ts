@@ -29,13 +29,27 @@ async function readOptional(file: string) {
   }
 }
 
+/**
+ * Keystatic ghi field để trống thành "" (và object song ngữ trống thành { vi: "", en: "" }).
+ * Bỏ chúng trước khi kiểm bằng zod để "trống" nghĩa là "không có".
+ */
+function clean(v: unknown): unknown {
+  if (v === "" || v === null) return undefined
+  if (Array.isArray(v)) return v.map(clean).filter((x) => x !== undefined)
+  if (typeof v === "object") {
+    const out = Object.fromEntries(Object.entries(v as object).map(([k, x]) => [k, clean(x)]).filter(([, x]) => x !== undefined))
+    return Object.keys(out).length ? out : undefined
+  }
+  return v
+}
+
 async function loadCollection<S extends z.ZodType>(name: string, schema: S): Promise<Entry<z.infer<S>>[]> {
   const dir = path.join(ROOT, name)
   const slugs = (await readdir(dir, { withFileTypes: true })).filter((d) => d.isDirectory() && !d.name.startsWith("_"))
   const out: Entry<z.infer<S>>[] = []
   for (const d of slugs) {
     const base = path.join(dir, d.name)
-    const raw = parse(await readFile(path.join(base, "index.yaml"), "utf8"))
+    const raw = clean(parse(await readFile(path.join(base, "index.yaml"), "utf8")))
     const result = schema.safeParse(raw)
     if (!result.success) {
       throw new Error(`content/${name}/${d.name}/index.yaml: ${result.error.message}`)
@@ -55,7 +69,7 @@ async function loadCollection<S extends z.ZodType>(name: string, schema: S): Pro
 }
 
 async function loadSingleton<S extends z.ZodType>(name: string, schema: S): Promise<z.infer<S>> {
-  const raw = parse(await readFile(path.join(ROOT, "singletons", `${name}.yaml`), "utf8"))
+  const raw = clean(parse(await readFile(path.join(ROOT, "singletons", `${name}.yaml`), "utf8")))
   const result = schema.safeParse(raw)
   if (!result.success) throw new Error(`content/singletons/${name}.yaml: ${result.error.message}`)
   return result.data

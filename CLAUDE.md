@@ -16,14 +16,14 @@ Portfolio cá nhân của Linh (Hoàng Huy Linh), UX/UI Designer 10 năm kinh ng
 ## Khác biệt so với dự án Healing Icons
 
 - Không dùng `output: "export"`. Chạy Next mặc định trên Vercel (trang nội dung vẫn SSG) vì cần route handler cho CMS và form.
-- Nội dung là YAML + MDX trong `content/<collection>/<slug>/` (`index.yaml`, `body-vi.mdx`, `body-en.mdx`), kiểm bằng zod ở `src/lib/schema.ts`. Keystatic (local mode khi dev, GitHub mode khi chạy thật, admin `/keystatic`) gắn vào sau khi có repo. Claude thêm hoặc sửa nội dung bằng cách sửa file đúng schema. Giá trị YAML có dấu phẩy hoặc dấu hai chấm phải đặt trong ngoặc kép.
+- Nội dung là YAML + MDX trong `content/<collection>/<slug>/` (`index.yaml`, `body-vi.mdx`, `body-en.mdx`), kiểm bằng zod ở `src/lib/schema.ts`. Keystatic đã gắn (`keystatic.config.tsx`, admin `/keystatic`): local mode khi `npm run dev`, GitHub mode khi chạy thật (chỉ mở khi đã đặt biến môi trường GitHub App, chưa đặt thì 404). Đổi field thì sửa cả `keystatic.config.tsx` và `src/lib/schema.ts`. Field trống Keystatic ghi thành `""`, loader bỏ trước khi kiểm. Claude thêm hoặc sửa nội dung bằng cách sửa file đúng schema. Giá trị YAML có dấu phẩy hoặc dấu hai chấm phải đặt trong ngoặc kép.
 - Ảnh dùng `next/image` có tối ưu. Giai đoạn đầu ảnh nằm trong repo; có phương án chuyển sang Cloudinary hoặc Cloudflare R2 khi nhiều.
 - Form Cộng tác: server action + Resend (mail về cho Linh và mail tự trả lời), chống spam bằng honeypot + Cloudflare Turnstile. Chưa có `RESEND_API_KEY` thì form chỉ kiểm tra và báo thành công. Mail tự trả lời và Turnstile làm sau khi mua tên miền (dự kiến khoảng 1 tháng nữa); mọi việc gắn với tên miền chờ tới lúc đó.
 - Giao diện bám và nâng cấp từ bản Framer dang dở: sidebar tối cố định, ánh xanh ở đáy, nội dung trong tấm nền bo 12px như Framer. Chi tiết ở `docs/ui-rules.md`.
 - Màu: token shadcn (không lấy từ [HL] Design System), nền trung tính + **xanh lá Healing** lấy từ Framer (Linh chọn 11/12/2026, thay terracotta): `--primary` xanh đậm, `--brand`, `--brand-2`, `--brand-3`, `--brand-soft`, `--brand-foreground`. Font Inter + Geist Mono.
 - Nội dung hiện là **mẫu** (`sample: true`), trừ ảnh chân dung, logo công ty và Healing Icons. Khách trong case study mẫu là hư cấu; không đặt số liệu giả lên công ty thật. Web chặn index tới khi đặt `ALLOW_INDEX=1`.
 - Song ngữ VI (gốc `/`) và EN (`/en`), không làm JA. Hai root layout `src/app/(vi)` và `src/app/(en)/en`; route mỏng gọi component trong `src/components/pages/`. Đường dẫn chỉ lấy từ `src/lib/routes.ts`. Chữ giao diện ở `src/i18n/{vi,en}.ts`.
-- Dự án NDA: ẩn danh tên khách + làm mờ ảnh, vẫn công khai. Không có phần nhận xét (testimonials).
+- Dự án NDA: ẩn danh tên khách + làm mờ ảnh, vẫn công khai. Ảnh làm mờ bằng `npm run nda:blur` (ghi dấu EXIF); `npm run check:nda` chạy trong CI, chặn ảnh NDA chưa làm mờ. Ảnh gốc không bao giờ vào repo. Không có phần nhận xét (testimonials).
 
 ## Quy tắc bắt buộc
 
@@ -61,4 +61,6 @@ Portfolio cá nhân của Linh (Hoàng Huy Linh), UX/UI Designer 10 năm kinh ng
 - `npm run check:rules`: 4 lệnh kiểm tra trước commit (hex, class màu Tailwind, lucide-react, dấu gạch ngang dài)
 - `npm run check:sample`: liệt kê nội dung còn là mẫu
 - `npm run sample:images`: sinh lại ảnh mẫu
+- `npm run nda:blur -- <file|thư mục> [--region x,y,rộng,cao] [--sigma 24]`: làm mờ ảnh NDA (toàn ảnh hoặc từng vùng, px hoặc %)
+- `npm run check:nda`: kiểm ảnh của mọi dự án NDA đã làm mờ
 - `npm run cv:pdf`: tạo 2 file PDF CV từ `/cv` và `/en/cv` (cần server đang chạy; đổi địa chỉ bằng `BASE_URL`)

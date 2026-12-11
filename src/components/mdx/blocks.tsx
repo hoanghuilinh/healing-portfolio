@@ -99,14 +99,15 @@ export async function Gallery({
   caption,
 }: {
   items: { src: string; alt: string }[]
-  columns?: 2 | 3
+  /** Keystatic ghi dạng chuỗi ("3"), MDX viết tay dạng số. */
+  columns?: 2 | 3 | "2" | "3"
   caption?: string
 }) {
   const sizes = await Promise.all(items.map((i) => imageSize(i.src)))
   const single = items.length === 1
   return (
     <figure className="not-prose lg:-mx-16">
-      <div className={cn("grid gap-3", !single && (columns === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"))}>
+      <div className={cn("grid gap-3", !single && (Number(columns) === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"))}>
         {items.map((it, i) => (
           <Image
             key={it.src}
