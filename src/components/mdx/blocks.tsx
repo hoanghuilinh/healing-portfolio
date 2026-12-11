@@ -67,10 +67,11 @@ export async function Video({
   poster,
   label,
   caption,
-  chapters,
+  captions,
 }: {
   src: string
-  chapters?: { at: number; label: string }[]
+  /** Phụ đề WebVTT của đúng ngôn ngữ bài, ví dụ /videos/.../ten.vi.vtt. */
+  captions?: string
   webm?: string
   poster: string
   /** Mô tả nội dung video cho trình đọc màn hình. */
@@ -88,7 +89,7 @@ export async function Video({
           webm={webm}
           poster={poster}
           label={label}
-          chapters={chapters}
+          captions={captions}
           zoomable={!portrait}
           width={width}
           height={height}
