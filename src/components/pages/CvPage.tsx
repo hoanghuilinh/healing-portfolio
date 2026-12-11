@@ -33,7 +33,7 @@ export async function CvPage({ locale }: { locale: Locale }) {
 
       <article className="cv-sheet rounded-block border border-border bg-card p-6 text-card-foreground sm:p-10 print:rounded-none print:border-0 print:p-0">
         <header className="flex items-start gap-5 border-b border-border pb-6">
-          <Image src={profile.avatar} alt="" width={80} height={80} className="size-20 rounded-2xl object-cover" />
+          <Image src={profile.avatar} alt="" width={80} height={80} className="size-20 rounded-block object-cover" />
           <div className="flex flex-1 flex-col gap-1">
             <p className="text-2xl font-semibold tracking-tight">{profile.name}</p>
             <p className="font-medium text-brand-foreground">{pick(profile.headline, locale)}</p>

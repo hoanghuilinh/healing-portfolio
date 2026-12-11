@@ -9,7 +9,8 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { SidebarNav } from "@/components/shell/SidebarNav"
 import { ThemeToggle } from "@/components/shell/ThemeToggle"
 import { LanguageSwitch } from "@/components/shell/LanguageSwitch"
-import { ChevronRightIcon, MenuIcon } from "@healing-icons/react"
+import { MenuIcon } from "@healing-icons/react"
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { href, parsePath, type Locale } from "@/lib/routes"
 import type { Dict } from "@/i18n/vi"
 
@@ -46,23 +47,27 @@ export function TopBar({ locale, labels }: { locale: Locale; labels: Labels }) {
           <span className="font-semibold tracking-tight">Healing</span>
         </Link>
 
-        <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1.5 text-sm lg:flex">
-          {slug ? (
-            <>
-              <Link href={href(locale, section)} className="rounded-md text-muted-foreground hover:text-foreground">
-                {sectionLabel}
-              </Link>
-              <ChevronRightIcon size={14} className="text-muted-foreground" />
-              <span aria-current="page" className="max-w-[40ch] truncate font-medium">
-                {labels.detail}
-              </span>
-            </>
-          ) : (
-            <span aria-current="page" className="font-medium">
-              {sectionLabel}
-            </span>
-          )}
-        </nav>
+        <Breadcrumb className="hidden min-w-0 lg:block">
+          <BreadcrumbList className="flex-nowrap text-sm">
+            {slug ? (
+              <>
+                <BreadcrumbItem>
+                  <BreadcrumbLink asChild>
+                    <Link href={href(locale, section)}>{sectionLabel}</Link>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem className="min-w-0">
+                  <BreadcrumbPage className="max-w-[40ch] truncate font-medium">{labels.detail}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </>
+            ) : (
+              <BreadcrumbItem>
+                <BreadcrumbPage className="font-medium">{sectionLabel}</BreadcrumbPage>
+              </BreadcrumbItem>
+            )}
+          </BreadcrumbList>
+        </Breadcrumb>
 
         <div className="ml-auto flex items-center gap-1 sm:gap-1.5">
           <LanguageSwitch locale={locale} label={labels.switchTo} />

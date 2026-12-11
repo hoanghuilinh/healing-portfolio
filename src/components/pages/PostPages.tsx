@@ -68,7 +68,7 @@ export async function PostDetail({ locale, slug }: { locale: Locale; slug: strin
         </div>
       )}
       {toc.length > 2 && (
-        <nav aria-label={t.ui.onThisPage} className="mt-8 rounded-2xl bg-muted p-4">
+        <nav aria-label={t.ui.onThisPage} className="mt-8 rounded-block bg-muted p-4">
           <p className="text-xs font-medium text-muted-foreground">{t.ui.onThisPage}</p>
           <ol className="mt-2 flex flex-col gap-1.5 text-sm">
             {toc.map((h) => (
