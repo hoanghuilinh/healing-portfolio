@@ -16,6 +16,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Đã làm theo rà soát: C1 trang chủ 6 khối, C2 menu mới (Chia sẻ: Bài viết, Dự án cá nhân), B1 Lab đổi tên Dự án cá nhân / Side projects (`/lab` chuyển hướng 308), tấm nền bo 12px (token `rounded-panel`, `rounded-block`). Trang duyệt app v02: https://claude.ai/artifact/DEYK1gpshCC8NvKF5W7pey
 - Đã làm thêm: D1 (component shadcn), D3 (bo góc 12px qua token), C4 (mục lục dính, thanh tiến độ, bỏ số liệu lặp ở đầu case study). Trang duyệt app v03: https://claude.ai/artifact/H7FoR2Vq2Uj6NFuLoaXXVS
 - Đã làm thêm: C3 (header hiện tên trang khi cuộn qua tiêu đề), E2 (hover thẻ thống nhất), E4 (đường kẻ dưới header khi cuộn), C5 (xem ảnh Khoảnh khắc tại chỗ, phím ←/→). Trang duyệt app v04: https://claude.ai/artifact/EpgRzJ3uG2rj2U5Njhs5os
+- Đã làm thêm: F1 tìm kiếm ⌘K, F3 ảnh OG cho mọi trang, tên trang trên header điện thoại, E1 chuyển trang mờ dần, E3 khối hiện dần khi cuộn tới. Trang duyệt app v05: https://claude.ai/artifact/GJva7Hkz5h4QiXAj4tvsjk
 - Rà soát UX/UI v01 (16 đề xuất): `reviews/ux-review_v01.html`, bản web https://claude.ai/artifact/5G5D2qu4YY8HkLQZ42xknB
 - Repo GitHub: https://github.com/hoanghuilinh/healing-portfolio (đang public, Linh tạo nhầm; chờ Linh quyết định chuyển private). Đã merge #1 (Analytics, Speed Insights) và #2 (Healing Icons 1.0.4).
 - GitHub từ phiên cloud: dùng `env -u GH_TOKEN gh api ...` (REST, không GraphQL); biến `GH_TOKEN` của môi trường bị hỏng. Proxy chặn ghi cài đặt repo, luật bảo vệ nhánh và xoá nhánh: những việc này Linh làm tay.
@@ -24,6 +25,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 11/12/2026 | Ảnh OG vẽ lúc build bằng `next/og`, không dùng ảnh bìa thô; font Inter TTF để trong repo | Link chia sẻ có thương hiệu và tiêu đề rõ; không phụ thuộc mạng khi build |
 | 11/12/2026 | Khoảnh khắc mở ảnh tại chỗ bằng Dialog nhưng vẫn giữ trang riêng cho từng shot | Xem nhanh không rời lưới; trang riêng để chia sẻ link và cho SEO |
 | 11/12/2026 | Lab đổi tên Dự án cá nhân / Side projects; trang chủ 6 khối; tấm nền bo 12px | Theo đề xuất trong rà soát v01, Linh duyệt "theo đề xuất của bạn" (các mục khác của rà soát vẫn chờ duyệt) |
 | 11/12/2026 | Bỏ mục Tài nguyên; tài nguyên là các web trong Lab | Linh yêu cầu: trùng với Lab |
@@ -44,7 +46,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 ## Việc Linh cần làm
 
-- Duyệt app v04 (https://claude.ai/artifact/EpgRzJ3uG2rj2U5Njhs5os), app v03 (https://claude.ai/artifact/H7FoR2Vq2Uj6NFuLoaXXVS) và các mục còn lại của rà soát UX/UI v01 (https://claude.ai/artifact/5G5D2qu4YY8HkLQZ42xknB; B1, C1 đến C5, D1, D3, E2, E4 đã làm; còn E1, E3, F1 ⌘K, F2, F3, D2), bấm Copy kết quả, dán vào chat.
+- Duyệt app v05 (https://claude.ai/artifact/GJva7Hkz5h4QiXAj4tvsjk), app v04 (https://claude.ai/artifact/EpgRzJ3uG2rj2U5Njhs5os), app v03 (https://claude.ai/artifact/H7FoR2Vq2Uj6NFuLoaXXVS) và các mục còn lại của rà soát UX/UI v01 (https://claude.ai/artifact/5G5D2qu4YY8HkLQZ42xknB; B1, C1 đến C5, D1, D3, E1 đến E4, F1, F3 đã làm; còn F2, D2), bấm Copy kết quả, dán vào chat.
 - Quyết định repo public hay private: https://github.com/hoanghuilinh/healing-portfolio/settings (Danger Zone). GitHub Free không áp dụng luật bảo vệ nhánh cho repo private.
 - Repo: bật "Automatically delete head branches" ở https://github.com/hoanghuilinh/healing-portfolio/settings
 - Bảo vệ `main` (nếu giữ public): https://github.com/hoanghuilinh/healing-portfolio/settings/branches, nhánh `main`, tick "Require status checks to pass", chọn `check`.
@@ -56,8 +58,8 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 ## Việc tiếp theo
 
-1. Nhận kết quả duyệt app v04 và rà soát UX/UI v01, làm các mục được duyệt.
+1. Nhận kết quả duyệt app v05 và rà soát UX/UI v01, làm các mục được duyệt.
 2. Đọc kết quả Lighthouse và Speed Insights trên bản thật; quyết định có cần tự host hoặc thu nhỏ font Inter không.
 3. Gắn Keystatic (spike với Next 16), làm mờ ảnh cho dự án NDA (chưa làm: ảnh mẫu đang là hình trừu tượng).
-4. OG image, RSS, tìm kiếm ⌘K (P3).
+4. RSS (P3). Thử ảnh OG thật bằng công cụ xem trước link khi có tên miền.
 5. Sau khi có tên miền: Resend, mail tự trả lời, Turnstile, `SITE_URL`, Search Console.

@@ -22,6 +22,15 @@ export const vi = {
     primary: "Điều hướng chính",
     skip: "Bỏ qua, tới nội dung",
   },
+  search: {
+    open: "Tìm kiếm",
+    title: "Tìm trên trang",
+    description: "Gõ để tìm dự án, khoảnh khắc, hiệu ứng, bài viết và trang.",
+    placeholder: "Tìm dự án, bài viết, khoảnh khắc...",
+    empty: "Không thấy kết quả phù hợp.",
+    loading: "Đang tải...",
+    pages: "Trang",
+  },
   ui: {
     language: "Ngôn ngữ",
     switchTo: "Xem bằng tiếng Anh",

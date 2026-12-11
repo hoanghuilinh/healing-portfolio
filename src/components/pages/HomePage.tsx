@@ -87,7 +87,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* Dự án tiêu biểu */}
-      <section aria-labelledby="featured">
+      <section aria-labelledby="featured" className="reveal">
         <SectionTitle id="featured" action={<MoreLink to={href(locale, "projects")}>{t.ui.viewAll}</MoreLink>}>
           {t.home.featured}
         </SectionTitle>
@@ -101,7 +101,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* Dự án cá nhân (Lab) */}
-      <section aria-labelledby="lab">
+      <section aria-labelledby="lab" className="reveal">
         <SectionTitle id="lab" action={<MoreLink to={href(locale, "lab")}>{t.ui.viewAll}</MoreLink>}>
           {t.home.lab}
         </SectionTitle>
@@ -114,7 +114,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       </section>
 
       {/* Khoảnh khắc */}
-      <section aria-labelledby="shots">
+      <section aria-labelledby="shots" className="reveal">
         <SectionTitle id="shots" action={<MoreLink to={href(locale, "shots")}>{t.ui.viewAll}</MoreLink>}>
           {t.home.shots}
         </SectionTitle>
@@ -129,7 +129,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
 
       {/* Bài viết */}
       {posts.length > 0 && (
-        <section aria-labelledby="posts">
+        <section aria-labelledby="posts" className="reveal">
           <SectionTitle id="posts" action={<MoreLink to={href(locale, "posts")}>{t.ui.viewAll}</MoreLink>}>
             {t.home.posts}
           </SectionTitle>
@@ -149,7 +149,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
 export function ContactCta({ locale }: { locale: Locale }) {
   const t = getDict(locale)
   return (
-    <section className="relative overflow-hidden rounded-block bg-sidebar p-6 text-sidebar-foreground sm:p-10">
+    <section className="reveal relative overflow-hidden rounded-block bg-sidebar p-6 text-sidebar-foreground sm:p-10">
       <div aria-hidden className="shell-glow absolute inset-0 opacity-90" />
       <div className="relative flex flex-col gap-3">
         <h2 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{t.home.ctaTitle}</h2>

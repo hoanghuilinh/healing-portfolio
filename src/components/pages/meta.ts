@@ -4,10 +4,12 @@ import { getDict, pick } from "@/i18n"
 import { pageMetadata } from "@/lib/seo"
 import type { Locale, SectionKey } from "@/lib/routes"
 
-type Detail = "projects" | "shots" | "interactions" | "posts"
+export type Detail = "projects" | "shots" | "interactions" | "posts"
 
-export function listMeta(locale: Locale, section: SectionKey): Metadata {
+/** Tên và đoạn dẫn của một trang danh sách (dùng cho metadata và ảnh OG). */
+export function listInfo(locale: Locale, section: SectionKey): { title: string; lead?: string } {
   const t = getDict(locale)
+  if (section === "home") return { title: t.meta.title, lead: t.meta.description }
   const map: Partial<Record<SectionKey, { title: string; lead?: string }>> = {
     projects: t.projects,
     shots: t.shots,
@@ -18,12 +20,17 @@ export function listMeta(locale: Locale, section: SectionKey): Metadata {
     cv: { title: t.cv.title, lead: t.cv.lead },
     contact: { title: t.contact.title, lead: t.contact.lead },
   }
-  const m = map[section]
-  if (section === "home") return { ...pageMetadata(locale, "home", { description: t.meta.description }), title: { absolute: t.meta.title } }
-  return pageMetadata(locale, section, { title: m?.title, description: m?.lead })
+  return map[section] ?? { title: t.meta.title }
 }
 
-async function items(locale: Locale, section: Detail) {
+export function listMeta(locale: Locale, section: SectionKey): Metadata {
+  const t = getDict(locale)
+  const m = listInfo(locale, section)
+  if (section === "home") return { ...pageMetadata(locale, "home", { description: t.meta.description }), title: { absolute: t.meta.title } }
+  return pageMetadata(locale, section, { title: m.title, description: m.lead })
+}
+
+export async function detailItems(locale: Locale, section: Detail) {
   switch (section) {
     case "projects":
       return (await getProjects(locale)).map((p) => ({ slug: p.slug, title: pick(p.title, locale)!, lead: pick(p.lead, locale), image: p.cover }))
@@ -37,14 +44,14 @@ async function items(locale: Locale, section: Detail) {
 }
 
 export async function staticSlugs(locale: Locale, section: Detail) {
-  const list = await items(locale, section)
+  const list = await detailItems(locale, section)
   return list.map((i) => ({ slug: i.slug }))
 }
 
 export async function detailMeta(locale: Locale, section: Detail, slug: string): Promise<Metadata> {
-  const item = (await items(locale, section)).find((i) => i.slug === slug)
+  const item = (await detailItems(locale, section)).find((i) => i.slug === slug)
   if (!item) return {}
   const other: Locale = locale === "vi" ? "en" : "vi"
-  const hasOther = (await items(other, section)).some((i) => i.slug === slug)
-  return pageMetadata(locale, section, { title: item.title, description: item.lead, slug, image: item.image, hasOther })
+  const hasOther = (await detailItems(other, section)).some((i) => i.slug === slug)
+  return pageMetadata(locale, section, { title: item.title, description: item.lead, slug, hasOther })
 }
