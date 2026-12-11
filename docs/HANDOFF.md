@@ -39,6 +39,9 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Trang 404 gợi ý "Có phải bạn tìm …?" (`NotFoundSuggest`, `src/lib/suggest.ts`): so đường dẫn đang mở với trang đã xuất bản (gõ thiếu, gõ nhầm vài chữ, đúng slug nhưng sai mục); không đủ gần thì không gợi ý.
 - `npm run check:404` (CI chạy sau build): mọi URL trong sitemap trả 200, slug lạ ở 8 trang chi tiết trả 404. Đã thử tắt luật rewrite: lệnh báo đủ 8 lỗi.
 - Sitemap: bỏ nội dung mẫu (`sample: true`), thêm `lastModified` (ngày cập nhật hoặc ngày đăng). Hiện 24 URL (18 trang danh sách và 3 case study thật × 2 ngôn ngữ).
+- Trang chi tiết là nội dung mẫu (`sample: true`) có `robots: noindex, follow`, kể cả khi đã bật `ALLOW_INDEX=1` (đã thử bằng bản build có biến này).
+- `npm run check:launch`: danh sách việc trước khi bật index (nội dung mẫu còn lại, link mạng xã hội `example`, email và số liệu trang chủ, hồ sơ còn tick mẫu, việc trên dịch vụ ngoài kèm link). Ngày 11/12/2026: 5 việc trong repo, 19 mục mẫu.
+- Tìm kiếm ⌘K chịu gõ nhầm: từ từ 4 chữ lệch 1 chữ, từ 7 chữ lệch 2 chữ vẫn khớp; khớp nguyên văn xếp trên. Dùng chung `editDistance` với gợi ý trang 404.
 - Keystatic: logo Healing ở góc, menu xếp theo tần suất sửa (Hay cập nhật, Tác phẩm, Hồ sơ ít sửa).
 - Email báo lỗi CI: Linh đã bật (GitHub Notifications, Actions: Email, Failed workflows only, 11/12/2026).
 - `npm run check:content:test` (chạy trong CI): chạy `check:content` trên nội dung lỗi mẫu `scripts/fixtures/content-bad/`, phải bắt đủ đúng các lỗi trong `content-bad.expected.txt`. Thêm luật mới thì thêm ca sai và chạy `-- --update`.
@@ -109,7 +112,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 1. Nhận kết quả duyệt app v06 và rà soát UX/UI v01, làm các mục được duyệt.
 2. Đọc kết quả Lighthouse và Speed Insights trên bản thật; quyết định có cần tự host hoặc thu nhỏ font Inter không.
-3. Bật `ALLOW_INDEX=1` sau khi Linh gửi link mạng xã hội, email và số liệu trang chủ.
+3. Bật `ALLOW_INDEX=1` khi `npm run check:launch` không còn việc trong repo (Linh gửi link mạng xã hội, email, số liệu trang chủ; thay nội dung mẫu).
 4. Khi repo `healing-ui` có component Stable đầu tiên: thêm phần "Từ Figma tới code" vào case study Healing UI (Linh đã duyệt 11/12/2026). Lúc đó quay lại video Healing UI trên trang docs của component (nút, badge đổi theo brand) thay cho bảng token; không dựng trang Showcase bằng component tạm vì `healing-ui` chốt dựng từng component theo F5, không phát hành bản tạm.
 5. Thử ảnh OG thật bằng công cụ xem trước link khi có tên miền.
 6. Sau khi có tên miền: Resend, mail tự trả lời, Turnstile, `SITE_URL`, Search Console.

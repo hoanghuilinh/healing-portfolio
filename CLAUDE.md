@@ -64,6 +64,7 @@ Portfolio cá nhân của Linh (Hoàng Huy Linh), UX/UI Designer 10 năm kinh ng
 - `npm run check:404`: sau `npm run build`, kiểm tra URL trong sitemap trả 200 và slug lạ trả 404 (CI chạy sau build)
 - `npm run images:optimize`: nén ảnh trên 350 KB trong `public/images` sang WebP và sửa đường dẫn trong `content/` (CI tự chạy khi push vào `main`)
 - `npm run check:sample`: liệt kê nội dung còn là mẫu
+- `npm run check:launch`: danh sách việc còn lại trước khi bật cho Google index (`ALLOW_INDEX=1`)
 - `npm run sample:images`: sinh lại ảnh mẫu
 - `npm run video:record -- fanplus <prototype.html>` hoặc `-- healing-ui [URL]`: quay lại video case study (cần ffmpeg; xem đầu file `scripts/record-video.mjs`)
 - `npm run cv:pdf`: tạo 2 file PDF CV từ `/cv` và `/en/cv` (cần server đang chạy; đổi địa chỉ bằng `BASE_URL`)

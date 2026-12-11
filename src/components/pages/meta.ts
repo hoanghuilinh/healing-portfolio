@@ -34,13 +34,13 @@ export function listMeta(locale: Locale, section: SectionKey): Metadata {
 export async function detailItems(locale: Locale, section: Detail) {
   switch (section) {
     case "projects":
-      return (await getProjects(locale)).map((p) => ({ slug: p.slug, title: pick(p.title, locale)!, lead: pick(p.lead, locale), image: p.ogImage ?? p.cover, video: firstVideo(pick(p.body, locale)) }))
+      return (await getProjects(locale)).map((p) => ({ slug: p.slug, sample: p.sample, title: pick(p.title, locale)!, lead: pick(p.lead, locale), image: p.ogImage ?? p.cover, video: firstVideo(pick(p.body, locale)) }))
     case "shots":
-      return (await getShots(locale)).map((s) => ({ slug: s.slug, title: pick(s.title, locale)!, lead: s.note ? pick(s.note, locale) : undefined, image: s.media[0].image }))
+      return (await getShots(locale)).map((s) => ({ slug: s.slug, sample: s.sample, title: pick(s.title, locale)!, lead: s.note ? pick(s.note, locale) : undefined, image: s.media[0].image }))
     case "interactions":
-      return (await getInteractions(locale)).map((s) => ({ slug: s.slug, title: pick(s.title, locale)!, lead: pick(s.lead, locale), image: s.thumbnail }))
+      return (await getInteractions(locale)).map((s) => ({ slug: s.slug, sample: s.sample, title: pick(s.title, locale)!, lead: pick(s.lead, locale), image: s.thumbnail }))
     case "posts":
-      return (await getPosts(locale)).map((s) => ({ slug: s.slug, title: pick(s.title, locale)!, lead: pick(s.lead, locale), image: s.cover }))
+      return (await getPosts(locale)).map((s) => ({ slug: s.slug, sample: s.sample, title: pick(s.title, locale)!, lead: pick(s.lead, locale), image: s.cover }))
   }
 }
 
@@ -64,5 +64,7 @@ export async function detailMeta(locale: Locale, section: Detail, slug: string):
   const hasOther = (await detailItems(other, section)).some((i) => i.slug === slug)
   const v = (item as { video?: { src: string; poster: string } }).video
   const video = v ? { url: v.src, ...(await imageSize(v.poster)) } : undefined
-  return pageMetadata(locale, section, { title: item.title, description: item.lead, slug, hasOther, video })
+  const meta = pageMetadata(locale, section, { title: item.title, description: item.lead, slug, hasOther, video })
+  // Nội dung mẫu (khách hư cấu): không cho Google index, kể cả khi đã bật ALLOW_INDEX=1.
+  return item.sample ? { ...meta, robots: { index: false, follow: true } } : meta
 }

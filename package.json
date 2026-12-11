@@ -16,7 +16,8 @@
     "video:record": "node scripts/record-video.mjs",
     "check:content:test": "node scripts/test-check-content.mjs",
     "images:optimize": "node scripts/optimize-images.mjs",
-    "check:404": "node scripts/check-404.mjs"
+    "check:404": "node scripts/check-404.mjs",
+    "check:launch": "node scripts/check-launch.mjs"
   },
   "dependencies": {
     "@healing-icons/react": "^1.0.4",
