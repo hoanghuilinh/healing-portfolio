@@ -11,12 +11,15 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Healing Icons: nhánh `claude/react-use-client` (gói React 1.0.4 có `"use client"`), đã thử build Next với Server Component import thẳng: bản 1.0.3 lỗi, bản mới chạy. Chờ PR, merge và Release; khi có 1.0.4 trên npm thì bỏ file bọc `src/components/icons.ts`.
 - Chưa thử thật: gửi mail (chưa có Resend), Keystatic (chưa có repo), Vercel.
 - Trang duyệt: `reviews/app_v01.html`, bản web https://claude.ai/artifact/TEgXV6hR2aJfHNrmbmmaGe
-- Repo chỉ có ở máy cloud của phiên, chưa có remote GitHub. Commit local trên `main`.
+- Repo GitHub: https://github.com/hoanghuilinh/healing-portfolio (public), `main` đã đẩy. Nhánh `claude/speed-insights`: Vercel Analytics + Speed Insights, chờ PR.
+- `gh` trong môi trường cloud báo token không hợp lệ: Claude đẩy nhánh được nhưng chưa tự mở PR, merge hay chạy workflow.
 
 ## Quyết định đã chốt
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 11/12/2026 | Tác giả commit dùng hoanghuilinh123@gmail.com (đổi lại 4 commit trước khi đẩy lần đầu) | Vercel Hobby chặn deploy nếu người commit không phải chủ project, như repo Healing Icons |
+| 11/12/2026 | Giữ font Inter `display: swap`, đo lại trên Vercel trước khi đổi | Kiểu chữ quan trọng với portfolio thiết kế |
 | 11/12/2026 | UI bám và nâng cấp từ bản Framer dang dở | Linh yêu cầu |
 | 11/12/2026 | Brand xanh lá Healing (thay terracotta) | Linh chọn, đúng bản Framer |
 | 11/12/2026 | Tên miền mua sau khoảng 1 tháng; việc liên quan tên miền chờ tới lúc đó | Linh chọn |
@@ -31,15 +34,16 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 ## Việc Linh cần làm
 
 - Duyệt app v01 tại https://claude.ai/artifact/TEgXV6hR2aJfHNrmbmmaGe, bấm Copy kết quả, dán vào chat.
-- Tạo repo GitHub `healing-portfolio`: https://github.com/new (bật "Automatically delete head branches" trong Settings sau khi tạo), báo email GitHub dùng để commit.
-- Tạo project Vercel từ repo: https://vercel.com/new
+- Repo: bật "Automatically delete head branches" ở https://github.com/hoanghuilinh/healing-portfolio/settings
+- Tạo project Vercel từ repo: https://vercel.com/new/import?s=https://github.com/hoanghuilinh/healing-portfolio , rồi bật Analytics và Speed Insights trong project.
+- Sửa quyền GitHub cho Claude: kết nối lại tại https://claude.ai/connect-github
 - Khoảng 1 tháng nữa: mua tên miền, rồi tạo Resend (https://resend.com/signup) và Cloudflare Turnstile (https://dash.cloudflare.com/?to=/:account/turnstile).
 - Dần thay nội dung mẫu: `npm run check:sample` liệt kê file cần thay. Case study gửi theo `docs/case-study-brief.md`.
 
 ## Việc tiếp theo
 
 1. Nhận kết quả duyệt app v01, sửa thành bản v02.
-2. Có repo: đẩy commit, nối Vercel, CI (`.github/workflows/ci.yml`) chạy trên PR.
+2. Merge nhánh `claude/speed-insights` khi CI xanh; nối Vercel; đo Lighthouse và Speed Insights trên bản thật.
 3. Gắn Keystatic (spike với Next 16), làm mờ ảnh cho dự án NDA (chưa làm: ảnh mẫu đang là hình trừu tượng).
 4. Lighthouse trên bản Vercel; OG image, RSS, tìm kiếm ⌘K (P3).
 5. Sau khi có tên miền: Resend, mail tự trả lời, Turnstile, `SITE_URL`, Search Console.
