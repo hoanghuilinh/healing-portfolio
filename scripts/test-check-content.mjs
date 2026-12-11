@@ -5,8 +5,11 @@ import { readFileSync, writeFileSync } from "node:fs"
 
 const FIXTURES = "scripts/fixtures/content-bad"
 const EXPECTED = `${FIXTURES}.expected.txt`
-const run = spawnSync(process.execPath, ["scripts/check-content.mjs", FIXTURES], { encoding: "utf8" })
-const actual = run.stderr
+const run = spawnSync(process.execPath, ["scripts/check-content.mjs", FIXTURES], {
+  encoding: "utf8",
+  env: { ...process.env, GITHUB_ACTIONS: "" },
+})
+const actual = (run.stdout + run.stderr)
   .split("\n")
   .filter((l) => l.startsWith("  "))
   .map((l) => l.trim())
@@ -28,4 +31,4 @@ if (run.status !== 1 || actual !== expected) {
   for (const l of a) if (!e.has(l)) console.error(`  thừa:  ${l}`)
   process.exit(1)
 }
-console.log(`OK: check:content bắt đủ ${expected.split("\n").length} lỗi mẫu.`)
+console.log(`OK: check:content bắt đủ ${expected.split("\n").length} lỗi và cảnh báo mẫu.`)

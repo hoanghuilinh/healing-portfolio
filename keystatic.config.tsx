@@ -46,7 +46,7 @@ const sample = fields.checkbox({ label: "Nội dung mẫu", description: "Bỏ t
 const featured = fields.checkbox({ label: "Nổi bật (hiện ở trang chủ)", defaultValue: false })
 const order = fields.integer({ label: "Thứ tự", defaultValue: 100 })
 const handle = fields.slug({
-  name: { label: "Tên định danh", description: "Chỉ để nhận ra mục trong trang quản trị" },
+  name: { label: "Tên trong trang quản trị", description: "Không hiện trên web, chỉ để tìm mục trong danh sách. Tên hiện trên web là field Tên (hoặc Tên dự án, Tiêu đề) bên dưới." },
   slug: { label: "Slug (đường dẫn)", description: "ASCII không dấu, không đổi sau khi xuất bản" },
 })
 const tags = fields.array(fields.text({ label: "Tag" }), { label: "Tag", itemLabel: (p) => p.value })

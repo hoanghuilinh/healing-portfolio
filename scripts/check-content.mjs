@@ -9,6 +9,11 @@
 //      Ảnh riêng theo ngôn ngữ: đặt tên đuôi -vi / -en (screen-vi.webp, screen-en.webp) thì coi là một ảnh.
 //   7. Bản EN (file *-en.mdx và field `en` trong YAML) không còn chữ tiếng Việt có dấu (quên dịch).
 //      Tên riêng tiếng Việt được phép nằm trong VI_NAMES.
+//   8. Tên thư mục (slug) chỉ chữ thường ASCII, số và gạch nối; ngày (date, updatedAt) dạng YYYY-MM-DD có thật;
+//      `project` của Khoảnh khắc trỏ tới dự án có thật.
+//   Cảnh báo (không làm CI đỏ): lead hoặc note dưới 50 ký tự, hoặc câu đầu dài hơn 160 ký tự
+//   (meta description lấy trọn câu tới 160 ký tự, câu đầu dài hơn thì bị cắt giữa câu).
+//   Trong GitHub Actions, lỗi và cảnh báo in kèm dạng annotation để hiện đúng dòng trên trang commit.
 // Dùng: npm run check:content [thư mục, mặc định content]
 //       npm run check:content:test (chạy với file lỗi mẫu trong scripts/fixtures/content-bad)
 import { compile } from "@mdx-js/mdx"
@@ -18,6 +23,10 @@ import { parse } from "yaml"
 
 const ROOT = process.argv[2] ?? "content"
 const errors = []
+const warnings = []
+const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/
+const META_MAX = 160
+const LEAD_MIN = 50
 const files = []
 const walk = (dir) => {
   for (const name of readdirSync(dir)) {
@@ -27,6 +36,15 @@ const walk = (dir) => {
   }
 }
 walk(ROOT)
+
+// 8. slug: thư mục mục nội dung content/<collection>/<slug>/
+for (const col of readdirSync(ROOT)) {
+  const dir = path.join(ROOT, col)
+  if (!statSync(dir).isDirectory() || col === "singletons") continue
+  for (const slug of readdirSync(dir))
+    if (statSync(path.join(dir, slug)).isDirectory() && !SLUG.test(slug))
+      errors.push(`${path.join(dir, slug)}: slug "${slug}" phải là chữ thường không dấu, số và gạch nối (ví dụ lich-hen-kham)`)
+}
 
 const lineOf = (text, index) => text.slice(0, index).split("\n").length
 const MAX_METRICS = 3
@@ -120,6 +138,47 @@ for (const file of files) {
       }
     }
     walkEn(data, "")
+    // 8. ngày tháng
+    const walkDate = (o, at) => {
+      if (!o || typeof o !== "object") return
+      for (const [k, v] of Object.entries(o)) {
+        if (["date", "updated", "updatedAt"].includes(k) && v != null && v !== "") {
+          // Chứng chỉ chỉ ghi tháng (YYYY-MM), như schema.ts
+          const month = at.startsWith("certifications.")
+          const d = v instanceof Date ? v.toISOString().slice(0, month ? 7 : 10) : String(v)
+          const full = month ? `${d}-01` : d
+          const ok =
+            (month ? /^\d{4}-\d{2}$/ : /^\d{4}-\d{2}-\d{2}$/).test(d) &&
+            !isNaN(Date.parse(full)) &&
+            new Date(`${full}T00:00:00Z`).toISOString().startsWith(full)
+          if (!ok)
+            errors.push(
+              `${file}:${lineOf(text, text.indexOf(`${k}:`))}: ${at}${k} "${d}" không phải ${month ? "tháng dạng YYYY-MM" : "ngày dạng YYYY-MM-DD"}`,
+            )
+        }
+        walkDate(v, `${at}${k}.`)
+      }
+    }
+    try {
+      walkDate(data, "")
+    } catch {
+      errors.push(`${file}: ngày không hợp lệ`)
+    }
+    // project của Khoảnh khắc
+    if (typeof data?.project === "string" && data.project && !existsSync(path.join(ROOT, "projects", data.project)))
+      errors.push(`${file}:${lineOf(text, text.indexOf("project:"))}: project "${data.project}" không có trong ${ROOT}/projects`)
+    // Cảnh báo độ dài lead, note
+    for (const key of ["lead", "note"]) {
+      for (const [lang, v] of Object.entries(data?.[key] ?? {})) {
+        if (typeof v !== "string" || !v.trim()) continue
+        const where = `${file}:${lineOf(text, text.indexOf(`${key}:`))}: ${key}.${lang}`
+        const first = v.trim().split(/(?<=[.!?])\s+/)[0]
+        if (v.trim().length < LEAD_MIN)
+          warnings.push(`${where} chỉ ${v.trim().length} ký tự, nên từ ${LEAD_MIN} trở lên cho meta description`)
+        else if (first.length > META_MAX)
+          warnings.push(`${where} câu đầu dài ${first.length} ký tự, Google sẽ cắt giữa câu (nên dưới ${META_MAX})`)
+      }
+    }
     const metrics = data?.metrics
     if (Array.isArray(metrics) && metrics.length > MAX_METRICS)
       errors.push(`${file}:${lineOf(text, text.indexOf("metrics:"))}: ${metrics.length} số liệu, tối đa ${MAX_METRICS}`)
@@ -138,7 +197,7 @@ for (const file of files) {
   try {
     await compile(text, { remarkPlugins: [checkBlocks(file)] })
   } catch (e) {
-    errors.push(`${file}:${e.line ?? "?"}: MDX lỗi: ${e.reason ?? e.message}`)
+    errors.push(`${file}:${e.line ?? e.place?.line ?? e.place?.start?.line ?? 1}: MDX lỗi: ${e.reason ?? e.message}`)
     continue
   }
 }
@@ -151,12 +210,23 @@ for (const vi of Object.keys(media).filter((f) => f.endsWith("-vi.mdx"))) {
   const i = a.findIndex((x, k) => x !== b[k])
   if (i !== -1 || a.length !== b.length) {
     const k = i === -1 ? Math.min(a.length, b.length) : i
-    errors.push(
-      `${vi.replace(/-vi\.mdx$/, "-{vi,en}.mdx")}: ảnh, video thứ ${k + 1} khác nhau giữa VI (${a[k] ?? "không có"}) và EN (${b[k] ?? "không có"})`,
-    )
+    const has = (lang, x) => (x ? `${lang} có ${x}` : `${lang} không có`)
+    errors.push(`${vi}: ảnh, video thứ ${k + 1} khác bản EN: ${has("VI", a[k])}, ${has("EN", b[k])}`)
   }
 }
 
+// Annotation cho GitHub Actions: "file:dòng: lời" thành ::error file=...,line=...::lời
+const annotate = (kind, msg) => {
+  const m = msg.match(/^([^:\s]+?)(?::(\d+))?: (.*)$/)
+  if (!m) return console.log(`::${kind}::${msg}`)
+  console.log(`::${kind} file=${m[1]}${m[2] ? `,line=${m[2]}` : ""},title=check:content::${m[3]}`)
+}
+if (process.env.GITHUB_ACTIONS) {
+  warnings.forEach((w) => annotate("warning", w))
+  errors.forEach((e) => annotate("error", e))
+}
+
+if (warnings.length) console.log(`Cảnh báo (${warnings.length}):\n` + warnings.map((w) => `  cảnh báo: ${w}`).join("\n"))
 if (errors.length) {
   console.error(`Nội dung có ${errors.length} lỗi:\n` + errors.map((e) => `  ${e}`).join("\n"))
   process.exit(1)
