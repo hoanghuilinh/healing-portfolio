@@ -1,0 +1,10 @@
+sample: true
+title:
+  vi: "Designer vibe code: bắt đầu từ đâu?"
+  en: "Vibe coding for designers: where to start?"
+lead:
+  vi: Một năm qua mình làm 6 web nhỏ cho cộng đồng mà gần như không tự gõ dòng code nào từ đầu. Bài này kể lại cách mình bắt đầu, công cụ mình dùng và những cái bẫy mình đã rơi vào.
+  en: Over the past year I built 6 small community sites while writing almost no code from scratch. This post covers how I started, the tools I use and the traps I fell into.
+category: code
+tags: [vibe-code, claude]
+date: "2026-11-18"

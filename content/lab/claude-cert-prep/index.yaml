@@ -1,0 +1,14 @@
+sample: true
+name: Claude Cert Prep
+tagline:
+  vi: "Luyện đề chứng chỉ Claude, có giải thích từng câu."
+  en: "Practice questions for Claude certifications, with explanations."
+url: "https://example.com/claude-cert-prep"
+thumbnail: /images/lab/claude-cert-prep/thumb.webp
+thumbnailAlt: { vi: "Ảnh chụp trang Claude Cert Prep", en: "Screenshot of Claude Cert Prep" }
+category: learning
+state: beta
+launchedAt: "2026-11"
+tech: [Next.js]
+featured: false
+order: 4

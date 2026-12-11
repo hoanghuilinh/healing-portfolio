@@ -1,0 +1,69 @@
+<Callout tone="nda">
+This project is under NDA. The client name, data and real screens are hidden or redrawn; numbers are rounded.
+</Callout>
+
+## Context
+
+The bank's wallet app has more than 1.2 million users, and nearly 30% of them are over 50. This group checks balances in the app regularly, but when they need to send money, most of them call support or visit a branch. Support receives about 40,000 calls a month just asking how to transfer money.
+
+The bank gave our team eight months to redesign the transfer flow, with one condition: do not slow down the younger users who already know the app well.
+
+## Problem
+
+I started with 14 in-home interviews and three months of behavioral data. Three bottlenecks came up again and again:
+
+- **No obvious starting point.** The transfer button sat in a three-dot menu next to 11 other features.
+- **Fear of typing the wrong amount.** The default number pad had no thousands separator; people counted zeros with their finger.
+- **No certainty the money had left.** The result screen only showed a transaction ID, not who received how much and when.
+
+<Figure src="/images/projects/vi-dien-tu-ngan-hang-nhat/research.webp" alt="Affinity map grouping findings from 14 interviews into 4 clusters" caption="Affinity map after 14 interviews: 4 problem clusters, the largest being the fear of mistakes." size="wide" />
+
+<Quote who="Interview participant" role="67, Osaka">
+I'm not afraid of technology. I'm afraid of tapping one extra zero and never getting it back.
+</Quote>
+
+## Goals
+
+The team agreed on three measurable goals before drawing anything:
+
+<Steps items={[
+  { title: "Raise completion", text: "From 61% to above 75% for users over 50." },
+  { title: "Cut amount errors", text: "At least 30% fewer transfers cancelled at confirmation." },
+  { title: "Do not slow down experienced users", text: "No increase in completion time for users under 35." }
+]} />
+
+## Process
+
+I split the project into four three-week rounds: sketch, prototype in Figma, test with 6 to 8 people, refine. Each round ended with a review with the bank based on test recordings, not opinions.
+
+The most important lesson from round two: older users do not need a "bigger" interface, they need **fewer decisions per screen**. The enlarged-text version from round one actually performed worse because it required more scrolling.
+
+## Solution
+
+<Figure src="/images/projects/vi-dien-tu-ngan-hang-nhat/flow.webp" alt="Three screens of the new flow: home with a transfer shortcut, amount entry and success confirmation" caption="The new flow: 3 steps instead of 6, one task per screen." size="wide" />
+
+**1. Bring transfers to the home screen.** The four most used actions became large tiles right under the balance. Younger users were not slowed down because the old entry point stayed.
+
+**2. A self-formatting number pad.** The amount shows separators while typing, is spelled out underneath ("twelve thousand yen"), and a gentle warning appears when it is more than five times the usual amount.
+
+**3. A confirmation screen that tells the story.** The transaction ID gave way to a sentence: who received it, how much, when it arrives, plus a button to share the receipt with family.
+
+<Compare before="/images/projects/vi-dien-tu-ngan-hang-nhat/before.webp" after="/images/projects/vi-dien-tu-ngan-hang-nhat/after.webp" alt="Transfer screen before and after the redesign" beforeLabel="Before" afterLabel="After" />
+
+## Results
+
+The new version rolled out to 10% of users first, then to everyone after four weeks. Six months later:
+
+<Metrics items={[
+  { value: "+27%", label: "completed transfers (users over 50)" },
+  { value: "64 → 82", label: "SUS score in the quarterly survey" },
+  { value: "-35%", label: "transfers cancelled for wrong amounts" }
+]} />
+
+Completion time for users under 35 dropped slightly, by 4 seconds, so the "do not slow down" goal held. Calls asking how to transfer money fell by about a third.
+
+## Learnings
+
+- Designing for older adults means removing decisions, not enlarging everything.
+- Test recordings convince clients faster than any slide.
+- Setting goals for the "non-target" users protects an experience that already works.

@@ -1,45 +1,43 @@
 # HANDOFF, Healing Portfolio
 
-Cập nhật: 11/12/2026 (phiên 1, lên kế hoạch).
+Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/HANDOFF_phien1.md`.
 
 ## Trạng thái
 
-- Chưa dựng app. Repo chỉ có ở máy cloud của phiên, chưa có remote GitHub.
-- `docs/plan.md` v02: đã duyệt (bản cũ ở `docs/archive/plan_v01.md`).
-- Chờ Linh duyệt: `reviews/wireframe_v01.html` (https://claude.ai/artifact/C9BfH28yXUd3qHZt4AZJZ8), `reviews/moodboard_v01.html` (https://claude.ai/artifact/CdU7DQjJeFJNSw5ymNtG6y).
-- `docs/framer-inventory.md`: Framer gần như chưa có nội dung; ảnh chân dung và logo cần Linh xác nhận.
-- `docs/case-study-brief.md`: mẫu để Linh gửi case study đầu tiên.
-- Môi trường cloud Default đã mở thêm host `healingportfolio.framer.website` và `framerusercontent.com` (để kiểm kê và lấy ảnh Framer).
+- App Next.js 16 chạy được, đủ giao diện mọi trang ở VI và EN với **nội dung mẫu**: Trang chủ, Dự án (danh sách + 3 case study), Khoảnh khắc (6), Hiệu ứng (3 demo chạy thật), Bài viết (3), Tài nguyên (3, có file tải), Lab (6), Giới thiệu, CV (web + 2 PDF), Cộng tác (form), 404, sitemap, robots.
+- Giao diện bám bản Framer: sidebar tối, ánh xanh ở đáy, tấm nền bo 20px, tên "Linh" chuyển màu. Brand xanh Healing.
+- Đã kiểm tra: `lint`, `typecheck`, `build` (69 trang tĩnh), `check:rules` sạch; axe 0 lỗi trên 14 trang × 375/1280 × sáng/tối; không lỗi console.
+- Chưa thử thật: gửi mail (chưa có Resend), Keystatic (chưa có repo), Lighthouse, Vercel.
+- Trang duyệt: `reviews/app_v01.html`, bản web https://claude.ai/artifact/TEgXV6hR2aJfHNrmbmmaGe
+- Repo chỉ có ở máy cloud của phiên, chưa có remote GitHub. Commit local trên `main`.
 
 ## Quyết định đã chốt
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
-| 11/12/2026 | Web chạy ở `.vercel.app` đến P4; mua tên miền trước P1 | Resend cần tên miền để gửi mail tự trả lời |
-| 11/12/2026 | VI + EN từ P1, không làm JA | Khách Nhật đọc tiếng Anh |
-| 11/12/2026 | Trung tính + accent terracotta, Inter + Geist Mono; sắc độ cụ thể chờ moodboard | Tác phẩm là nhân vật chính |
-| 11/12/2026 | Token shadcn mặc định, không đồng bộ [HL] Design System | Nhanh, độc lập |
-| 11/12/2026 | Dự án NDA: ẩn danh + làm mờ ảnh, vẫn công khai | Giữ trang SSG, không cần mật khẩu |
-| 11/12/2026 | Không làm phần nhận xét | Linh chọn |
-| 11/12/2026 | Menu: Dự án, Sáng tạo ▾, Chia sẻ ▾, Giới thiệu, CV, Cộng tác | Dự án 1 cú bấm; Lab không lấn át Dự án |
-| 11/12/2026 | Form Cộng tác thêm trường Dịch vụ (chọn nhiều) | Giữ từ form Framer |
+| 11/12/2026 | UI bám và nâng cấp từ bản Framer dang dở | Linh yêu cầu |
+| 11/12/2026 | Brand xanh lá Healing (thay terracotta) | Linh chọn, đúng bản Framer |
+| 11/12/2026 | Tên miền mua sau khoảng 1 tháng; việc liên quan tên miền chờ tới lúc đó | Linh chọn |
+| 11/12/2026 | Dựng thẳng UI cả dự án bằng nội dung mẫu, thay thông tin thật sau | Linh chọn |
+| 11/12/2026 | Case study mẫu: khách hư cấu sát lĩnh vực thật; không đặt số liệu giả lên công ty thật | Tránh gây hiểu nhầm |
+| 11/12/2026 | Giữ tạm 4 logo công ty và ảnh chân dung thật từ Framer | Linh xác nhận |
+| 11/12/2026 | i18n bằng 2 root layout `(vi)` và `(en)/en`, không `[locale]`, không proxy | Trang tĩnh hết, VI ở gốc `/` |
+| 11/12/2026 | Nội dung YAML + MDX trong `content/`, Keystatic gắn sau | Chưa có repo GitHub |
+| 11/12/2026 | Web chặn index tới khi đặt `ALLOW_INDEX=1` | Nội dung đang là mẫu |
+| (phiên 1) | VI + EN, không JA; token shadcn; NDA ẩn danh + làm mờ; không testimonials; form có Dịch vụ | Xem `docs/plan.md` |
 
 ## Việc Linh cần làm
 
-**Nên làm sớm**
-- Duyệt wireframe và moodboard, dán kết quả Copy vào chat.
-- Tạo repo GitHub `healing-portfolio`, bật "Automatically delete head branches", báo email GitHub dùng để commit.
-- Tạo project Vercel từ repo.
-- Mua tên miền (trước P1).
-- Gửi case study đầu tiên theo `docs/case-study-brief.md`.
-- Trả lời câu hỏi trong `docs/framer-inventory.md` (ảnh chân dung, logo, mạng xã hội, chức danh và năm ở từng công ty).
-
-**Khi bắt đầu P1**
-- Resend (API key, xác minh tên miền), Cloudflare Turnstile, GitHub App của Keystatic.
-- 2 file PDF CV (VI, EN).
+- Duyệt app v01 tại https://claude.ai/artifact/TEgXV6hR2aJfHNrmbmmaGe, bấm Copy kết quả, dán vào chat.
+- Tạo repo GitHub `healing-portfolio`: https://github.com/new (bật "Automatically delete head branches" trong Settings sau khi tạo), báo email GitHub dùng để commit.
+- Tạo project Vercel từ repo: https://vercel.com/new
+- Khoảng 1 tháng nữa: mua tên miền, rồi tạo Resend (https://resend.com/signup) và Cloudflare Turnstile (https://dash.cloudflare.com/?to=/:account/turnstile).
+- Dần thay nội dung mẫu: `npm run check:sample` liệt kê file cần thay. Case study gửi theo `docs/case-study-brief.md`.
 
 ## Việc tiếp theo
 
-1. Có kết quả moodboard và wireframe: chốt token, sửa thành bản v02 nếu cần.
-2. Có repo: đẩy các commit local lên, bắt đầu P0 trên nhánh `claude/p0-nen-mong`.
-3. Có case study: viết MDX theo schema, ghi chỗ lệch để sửa plan.
+1. Nhận kết quả duyệt app v01, sửa thành bản v02.
+2. Có repo: đẩy commit, nối Vercel, CI (`.github/workflows/ci.yml`) chạy trên PR.
+3. Gắn Keystatic (spike với Next 16), làm mờ ảnh cho dự án NDA (chưa làm: ảnh mẫu đang là hình trừu tượng).
+4. Lighthouse trên bản Vercel; OG image, RSS, tìm kiếm ⌘K (P3).
+5. Sau khi có tên miền: Resend, mail tự trả lời, Turnstile, `SITE_URL`, Search Console.

@@ -1,0 +1,44 @@
+# Quy tắc giao diện
+
+Phiên bản: v01 (11/12/2026). Nguồn gốc: bản Framer dang dở của Linh (https://healingportfolio.framer.website/), nâng cấp trong app Next.js.
+
+## Khung trang
+
+- Desktop (từ 1024px): sidebar tối `w-64` cố định bên trái, nền `bg-sidebar` + lớp `.shell-glow` (ánh `--brand`, `--brand-2`, `--brand-3` ở đáy). Nội dung trong tấm nền `bg-background`, cách mép 8px, bo `rounded-[20px]`.
+- Mobile và tablet: không có sidebar; thanh trên có nút menu mở Sheet bên trái chứa đúng nội dung sidebar.
+- Thanh trên (sticky, mờ nền): breadcrumb (desktop), logo (mobile), đổi VI/EN, sáng tối, nút CV viền, nút "Cộng tác" xanh. Nút trong thanh trên luôn `rounded-full`.
+- Sidebar: logo + "Healing", nhóm menu có nhãn nhỏ, mục đang mở có nền `bg-sidebar-accent` và icon fill màu `text-sidebar-primary`, mục thường icon outline. Chân sidebar: tối đa 2 nút trắng dẫn sang sản phẩm Lab nổi bật (`featured: true`).
+- Có link "Bỏ qua, tới nội dung" ở đầu trang.
+
+## Khổ nội dung
+
+- `CONTAINER` (max 768px): trang chủ, bài viết, case study phần chữ, Giới thiệu, Cộng tác. Giữ tinh thần cột hẹp của Framer.
+- `CONTAINER_WIDE` (max 1152px): lưới (Dự án, Khoảnh khắc, Hiệu ứng, Tài nguyên, Lab), ảnh bìa, khung demo.
+- Ảnh trong MDX `size="wide"` tràn ra 64px mỗi bên từ 1024px.
+
+## Màu
+
+- Chỉ dùng token. Nút chính: `bg-primary` (xanh đậm, chữ trắng đạt 4.5:1). Chữ nhấn màu xanh: `text-brand-foreground`. Nền nhấn nhẹ: `bg-brand-soft`. Chấm trạng thái, viền nhấn: `bg-brand`, `border-brand`.
+- Không dùng `text-brand` cho chữ thường (tương phản thấp ở nền trắng).
+- Chế độ tối: cùng ý tưởng, sidebar tối hơn nền nội dung một bậc.
+
+## Chữ
+
+- Inter (latin + vietnamese), Geist Mono cho số thứ tự, nhãn kỹ thuật.
+- H1 trang: `text-3xl sm:text-4xl` (trang chủ, case study, bài viết: `sm:text-[2.5rem]`), `font-semibold tracking-tight text-balance`.
+- Tiêu đề khối trên trang chủ: nhỏ, `text-sm text-muted-foreground`, link "Xem tất cả" bên phải, giống Framer.
+- Tên ở lời chào dùng `.text-shimmer` (quét một lần khi tải, đứng yên khi giảm chuyển động). Chỉ dùng một chỗ trên trang.
+
+## Thành phần
+
+- Thẻ: `rounded-2xl border bg-card`, hover nhấc 2px + bóng, tắt khi giảm chuyển động.
+- Bộ lọc: `FilterGrid`, nút tròn, mục chọn nền `bg-primary`. Thẻ dựng ở server, client chỉ ẩn hiện.
+- Chip: `rounded-full border text-xs`.
+- Nội dung mẫu: nhãn `SampleBadge` ("Mẫu" / "Sample") ở trang chi tiết.
+- Icon: `@healing-icons/react` qua `@/components/icons`; cỡ 16 trong nút, 18 ở menu, 20 đến 24 cho icon trang trí.
+
+## Truy cập
+
+- axe 0 lỗi ở 375 và 1280, sáng và tối.
+- Mọi điều khiển dùng được bằng bàn phím, có vòng focus `ring-ring`.
+- Demo hiệu ứng tôn trọng `prefers-reduced-motion`.

@@ -1,0 +1,55 @@
+## Context
+
+Lumi Commerce is an affiliate platform: brands pay creators a commission when orders come through their links. In 2023, Lumi wanted to move from a "link marketplace" to a full campaign service, where brands pick creators, approve content and see results in one place.
+
+Before the project, an average campaign needed 3 spreadsheets, 2 group chats and about 40 minutes just to set up.
+
+## Problem
+
+I sat next to 5 campaign operators for two days and mapped the whole journey. There were two users with opposite needs:
+
+- **Brand marketing teams** need control: who posts what, when, and how much budget is left.
+- **Creators** need simplicity: clear briefs, deadlines and when they get paid, on their phone.
+
+<Callout tone="insight">
+The biggest finding: 60% of setup time went into finding and comparing creators, not entering campaign details.
+</Callout>
+
+## Process
+
+Instead of drawing the dashboard right away, I made an object map of Campaigns, Creators, Posts and Payouts, then used it to agree on naming with the developers. It took a week, but the whole team spoke the same language until the end of the project.
+
+<Steps items={[
+  { title: "Object map and core flows", text: "4 objects, 3 roles, 11 states for a post." },
+  { title: "Prototype and testing", text: "2 rounds with 8 brands and 12 creators." },
+  { title: "Design system", text: "64 components built on Figma variables, dark mode included." }
+]} />
+
+## Solution
+
+<Figure src="/images/projects/creator-hub/dashboard.webp" alt="Campaign dashboard with 4 metrics, a revenue chart and a creator list" caption="The campaign dashboard: the 4 key numbers on top, everything else one click away." size="wide" frame="none" />
+
+**Find creators like shopping.** Filters by category, audience and 90-day performance; creator cards show conversion rate up front instead of follower count.
+
+**Approve content as a queue.** Posts waiting for review form a queue you can approve or comment on with keyboard shortcuts; creators get notified in the app right away.
+
+**A mobile app for creators.** Just 3 tabs: To do, Campaigns, Earnings.
+
+<Gallery columns={3} items={[
+  { src: "/images/projects/creator-hub/flow.webp", alt: "Three creator app screens: task list, posting calendar and confirmation" }
+]} caption="The creator app: tasks, posting calendar, submission confirmation." />
+
+<Compare before="/images/projects/creator-hub/before.webp" after="/images/projects/creator-hub/after.webp" alt="Old and new Creator Hub dashboards" beforeLabel="Before" afterLabel="After" />
+
+## Results
+
+<Metrics items={[
+  { value: "40 → 12", label: "minutes to set up a campaign" },
+  { value: "2.1x", label: "monthly active creators" },
+  { value: "+18", label: "brand NPS points after one quarter" }
+]} />
+
+## Learnings
+
+- An object map was the cheapest document I have ever made and the most useful one for developers.
+- Two user groups with opposite needs deserve two interfaces, not one crowded compromise.

@@ -1,0 +1,14 @@
+sample: true
+name: Prompt Studio
+tagline:
+  vi: "Thư viện prompt tạo ảnh theo phong cách, sao chép một chạm."
+  en: "An image prompt library by style, one-tap copy."
+url: "https://example.com/prompt-studio"
+thumbnail: /images/lab/prompt-studio/thumb.webp
+thumbnailAlt: { vi: "Ảnh chụp trang Prompt Studio", en: "Screenshot of Prompt Studio" }
+category: prompts
+state: live
+launchedAt: "2026-07"
+tech: [Next.js]
+featured: false
+order: 5

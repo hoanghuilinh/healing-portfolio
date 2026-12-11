@@ -1,0 +1,69 @@
+<Callout tone="nda">
+Dự án có thoả thuận bảo mật. Tên khách hàng, dữ liệu và giao diện thật đã được ẩn hoặc vẽ lại; các con số được làm tròn.
+</Callout>
+
+## Bối cảnh
+
+Ứng dụng ví của ngân hàng có hơn 1,2 triệu người dùng, trong đó gần 30% trên 50 tuổi. Nhóm này dùng app để xem số dư rất đều đặn, nhưng khi cần chuyển tiền thì phần lớn gọi tổng đài hoặc ra quầy. Mỗi tháng tổng đài nhận khoảng 40.000 cuộc gọi chỉ để hỏi cách chuyển tiền.
+
+Ngân hàng giao cho nhóm mình 8 tháng để thiết kế lại luồng chuyển tiền, với một điều kiện: không được làm chậm người dùng trẻ đang quen app.
+
+## Vấn đề
+
+Mình bắt đầu bằng 14 buổi phỏng vấn tại nhà và xem lại 3 tháng dữ liệu hành vi. Ba điểm nghẽn lặp lại nhiều nhất:
+
+- **Không tìm thấy điểm bắt đầu.** Nút chuyển tiền nằm trong menu ba chấm, cùng hàng với 11 chức năng khác.
+- **Sợ nhập sai số tiền.** Bàn phím số mặc định không có dấu phân cách hàng nghìn; người dùng đếm số 0 bằng ngón tay.
+- **Không chắc tiền đã đi chưa.** Màn hình kết quả chỉ hiện mã giao dịch, không nói rõ ai nhận, bao nhiêu, khi nào đến.
+
+<Figure src="/images/projects/vi-dien-tu-ngan-hang-nhat/research.webp" alt="Bảng affinity map gom các phát hiện từ 14 buổi phỏng vấn thành 4 nhóm" caption="Affinity map sau 14 buổi phỏng vấn: 4 nhóm vấn đề, nhóm lớn nhất là nỗi sợ nhập sai." size="wide" />
+
+<Quote who="Người tham gia phỏng vấn" role="67 tuổi, Osaka">
+Tôi không sợ công nghệ. Tôi sợ bấm nhầm một số 0 rồi không lấy lại được.
+</Quote>
+
+## Mục tiêu
+
+Nhóm thống nhất ba mục tiêu đo được trước khi vẽ bất cứ thứ gì:
+
+<Steps items={[
+  { title: "Tăng tỉ lệ hoàn tất", text: "Từ 61% lên trên 75% với người dùng trên 50 tuổi." },
+  { title: "Giảm lỗi nhập số tiền", text: "Giảm ít nhất 30% số giao dịch bị huỷ ở bước xác nhận." },
+  { title: "Không làm chậm người dùng quen app", text: "Thời gian hoàn tất của nhóm dưới 35 tuổi không tăng." }
+]} />
+
+## Quy trình
+
+Mình chia dự án thành 4 vòng, mỗi vòng 3 tuần: phác thảo, prototype trên Figma, thử với 6 đến 8 người, rồi chỉnh. Mỗi vòng kết thúc bằng một buổi xem lại cùng ngân hàng, dựa trên video thử nghiệm chứ không dựa trên ý kiến.
+
+Điều quan trọng nhất mình học được từ vòng 2: người lớn tuổi không cần giao diện "to hơn", họ cần **ít quyết định hơn trên mỗi màn hình**. Bản phóng to chữ ở vòng 1 thậm chí làm kết quả tệ hơn vì phải cuộn nhiều.
+
+## Giải pháp
+
+<Figure src="/images/projects/vi-dien-tu-ngan-hang-nhat/flow.webp" alt="Ba màn hình luồng mới: trang chủ có nút chuyển tiền, nhập số tiền và xác nhận thành công" caption="Luồng mới: 3 bước thay vì 6, mỗi màn một việc." size="wide" />
+
+**1. Đưa chuyển tiền ra trang chủ.** Bốn thao tác dùng nhiều nhất thành 4 ô lớn ngay dưới số dư. Người dùng trẻ không chậm đi vì vị trí cũ vẫn còn.
+
+**2. Bàn phím số tự định dạng.** Số tiền hiện dấu phân cách khi gõ, đọc thành chữ ngay bên dưới ("mười hai nghìn yên"), và cảnh báo nhẹ khi số tiền lớn hơn 5 lần mức thường chuyển.
+
+**3. Màn hình xác nhận kể lại giao dịch bằng lời.** Thay mã giao dịch bằng câu: ai nhận, bao nhiêu, đến lúc nào; có nút chia sẻ biên nhận cho người nhà.
+
+<Compare before="/images/projects/vi-dien-tu-ngan-hang-nhat/before.webp" after="/images/projects/vi-dien-tu-ngan-hang-nhat/after.webp" alt="So sánh màn hình chuyển tiền trước và sau khi thiết kế lại" beforeLabel="Trước" afterLabel="Sau" />
+
+## Kết quả
+
+Bản mới ra mắt cho 10% người dùng trước, rồi mở rộng sau 4 tuần. Sau 6 tháng:
+
+<Metrics items={[
+  { value: "+27%", label: "giao dịch hoàn tất (nhóm trên 50 tuổi)" },
+  { value: "64 → 82", label: "điểm SUS trong khảo sát định kỳ" },
+  { value: "-35%", label: "giao dịch huỷ do nhập sai số tiền" }
+]} />
+
+Thời gian hoàn tất của nhóm dưới 35 tuổi giảm nhẹ 4 giây, nên mục tiêu "không làm chậm" cũng đạt. Số cuộc gọi hỏi cách chuyển tiền giảm khoảng một phần ba.
+
+## Bài học
+
+- Thiết kế cho người lớn tuổi là thiết kế bớt quyết định, không phải phóng to mọi thứ.
+- Video thử nghiệm thuyết phục khách hàng nhanh hơn mọi slide.
+- Đặt mục tiêu cho cả nhóm người dùng "không phải mục tiêu" giúp tránh làm hỏng trải nghiệm đang tốt.

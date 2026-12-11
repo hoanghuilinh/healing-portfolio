@@ -1,0 +1,14 @@
+sample: true
+name: Healing UI
+tagline:
+  vi: "Design system Figma và code dùng chung cho các sản phẩm Healing."
+  en: "A shared Figma and code design system for Healing products."
+url: "https://example.com/healing-ui"
+thumbnail: /images/lab/healing-ui/thumb.webp
+thumbnailAlt: { vi: "Ảnh chụp trang Healing UI", en: "Screenshot of Healing UI" }
+category: design-system
+state: beta
+launchedAt: "2026-10"
+tech: [Figma, React]
+featured: true
+order: 2

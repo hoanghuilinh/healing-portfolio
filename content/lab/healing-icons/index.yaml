@@ -1,0 +1,14 @@
+sample: false
+name: Healing Icons
+tagline:
+  vi: "Thư viện 3.500 icon miễn phí, 4 kiểu, có React."
+  en: "3,500 free icons in 4 styles, with React components."
+url: "https://healing-icons.vercel.app"
+thumbnail: /images/lab/healing-icons/thumb.webp
+thumbnailAlt: { vi: "Ảnh chụp trang Healing Icons", en: "Screenshot of Healing Icons" }
+category: icons
+state: live
+launchedAt: "2026-12"
+tech: [Next.js, SVG]
+featured: true
+order: 1

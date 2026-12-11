@@ -1,0 +1,10 @@
+sample: true
+title: { vi: "Nút có lực hút", en: "Magnetic button" }
+lead:
+  vi: "Nút bị hút nhẹ về phía con trỏ khi đến gần, tạo cảm giác có vật lý mà vẫn bấm chính xác."
+  en: "The button is gently pulled toward the pointer as it approaches, adding a sense of physics while staying easy to click."
+demo: magnetic-button
+thumbnail: /images/interactions/magnetic-button/thumb.webp
+tech: [react, css]
+date: "2026-10-25"
+featured: true

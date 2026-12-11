@@ -1,0 +1,14 @@
+sample: true
+name: Gradient Maker
+tagline:
+  vi: "Tạo background gradient, xuất CSS và PNG."
+  en: "Make gradient backgrounds, export CSS and PNG."
+url: "https://example.com/gradient-maker"
+thumbnail: /images/lab/gradient-maker/thumb.webp
+thumbnailAlt: { vi: "Ảnh chụp trang Gradient Maker", en: "Screenshot of Gradient Maker" }
+category: tools
+state: building
+launchedAt: "2026-12"
+tech: [Canvas, React]
+featured: false
+order: 6

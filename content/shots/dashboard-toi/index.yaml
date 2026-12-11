@@ -1,0 +1,13 @@
+sample: true
+title: { vi: "Dashboard chế độ tối", en: "Dark mode dashboard" }
+kind: screen
+note:
+  vi: "Bản tối cho dashboard phân tích, giữ biểu đồ đọc được mà không chói."
+  en: "A dark version of an analytics dashboard that keeps charts readable without glare."
+media:
+  - image: /images/shots/dashboard-toi/1.webp
+    alt: { vi: "Dashboard nền tối với biểu đồ đường màu xanh", en: "Dark dashboard with a green line chart" }
+date: "2026-11-12"
+tags: [dashboard, dark-mode]
+
+featured: true

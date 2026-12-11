@@ -1,0 +1,13 @@
+sample: true
+title: { vi: "Thẻ ví xếp lớp", en: "Stacked wallet cards" }
+kind: shot
+note:
+  vi: "Thử cách xếp thẻ ngân hàng theo chiều sâu để người dùng thấy ngay có bao nhiêu thẻ."
+  en: "Exploring depth for stacked bank cards so people see at a glance how many they have."
+media:
+  - image: /images/shots/the-vi-gradient/1.webp
+    alt: { vi: "Ba thẻ ví gradient xanh xếp chồng nghiêng", en: "Three blue gradient wallet cards stacked at an angle" }
+date: "2026-11-28"
+tags: [fintech, card]
+project: vi-dien-tu-ngan-hang-nhat
+featured: true

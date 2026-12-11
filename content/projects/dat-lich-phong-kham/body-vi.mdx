@@ -1,0 +1,42 @@
+## Bối cảnh
+
+An Tâm là chuỗi 12 phòng khám đa khoa ở Hà Nội và TP.HCM. Lễ tân vừa trực điện thoại vừa đón khách, nên giờ cao điểm cả hai việc đều chậm. Ban điều hành muốn có đặt lịch online nhưng lo người bệnh lớn tuổi không dùng được và lễ tân bị "loạn" vì hai nguồn lịch.
+
+## Vấn đề
+
+Qua 9 buổi quan sát tại quầy và 120 phản hồi khảo sát, mình tóm lại:
+
+- Người bệnh không biết **chọn chuyên khoa nào**, nên gọi điện để hỏi trước khi đặt.
+- Lịch trống thay đổi liên tục; đặt online mà không giữ chỗ sẽ trùng lịch.
+- Lễ tân cần nhìn **mọi nguồn lịch trên một màn hình**, theo bác sĩ và theo phòng.
+
+## Giải pháp
+
+<Figure src="/images/projects/dat-lich-phong-kham/flow.webp" alt="Ba màn hình đặt lịch: chọn triệu chứng, chọn giờ trống và xác nhận" caption="Đặt lịch theo triệu chứng: người bệnh mô tả vấn đề, hệ thống gợi ý chuyên khoa." size="wide" />
+
+**Bắt đầu từ triệu chứng, không từ chuyên khoa.** Người bệnh chọn vấn đề bằng lời thường ("đau họng, sốt"), hệ thống gợi ý chuyên khoa và bác sĩ phù hợp.
+
+**Giữ chỗ 5 phút.** Khi chọn giờ, chỗ được giữ trong lúc điền thông tin, có đồng hồ đếm ngược rõ ràng.
+
+**Nhắc hẹn hai lần.** Tin nhắn trước 1 ngày và trước 2 giờ, đổi lịch bằng một chạm.
+
+<Figure src="/images/projects/dat-lich-phong-kham/dashboard.webp" alt="Màn hình điều phối cho lễ tân với lịch theo bác sĩ và danh sách chờ" caption="Màn hình điều phối: lịch online và lịch gọi điện chung một bảng, khác màu theo nguồn." size="wide" frame="none" />
+
+<Compare before="/images/projects/dat-lich-phong-kham/before.webp" after="/images/projects/dat-lich-phong-kham/after.webp" alt="Màn hình đặt lịch cũ dạng danh sách và màn hình mới dạng lịch" beforeLabel="Trước" afterLabel="Sau" />
+
+## Kết quả
+
+<Metrics items={[
+  { value: "68%", label: "lịch hẹn đặt online sau 4 tháng" },
+  { value: "-42%", label: "cuộc gọi đặt lịch" },
+  { value: "-23%", label: "tỉ lệ bỏ hẹn nhờ nhắc hẹn" }
+]} />
+
+<Quote who="Trưởng nhóm lễ tân" role="Phòng khám An Tâm, Cầu Giấy">
+Giờ sáng thứ Hai chúng tôi có thời gian cười với khách, không phải vừa nghe máy vừa ghi sổ nữa.
+</Quote>
+
+## Bài học
+
+- Hỏi bằng ngôn ngữ của người dùng (triệu chứng) thay vì ngôn ngữ của hệ thống (chuyên khoa).
+- Thiết kế cho người vận hành quan trọng ngang thiết kế cho khách hàng.

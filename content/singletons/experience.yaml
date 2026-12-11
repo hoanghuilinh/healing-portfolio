@@ -1,0 +1,45 @@
+sample: true
+items:
+  - company: NTQ Solutions
+    logo: /images/companies/ntq.png
+    role: { vi: Senior UX/UI Designer, en: Senior UX/UI Designer }
+    start: "2021-06"
+    location: { vi: Hà Nội, en: Hanoi }
+    summary:
+      vi: Dẫn dắt thiết kế cho các dự án outsourcing khách hàng Nhật Bản, từ nghiên cứu đến design system và bàn giao.
+      en: Leading design for outsourced products for Japanese clients, from research to design systems and handoff.
+    highlights:
+      - { vi: Dẫn nhóm designer trên nhiều dự án web và mobile., en: Led a design team across web and mobile products. }
+      - { vi: Xây design system dùng chung cho các sản phẩm fintech., en: Built a shared design system for fintech products. }
+  - company: OPS Group
+    logo: /images/companies/ops.png
+    role: { vi: UX/UI Designer, en: UX/UI Designer }
+    start: "2019-03"
+    end: "2021-05"
+    location: { vi: Hà Nội, en: Hanoi }
+    summary:
+      vi: Thiết kế sản phẩm SaaS cho doanh nghiệp vừa và nhỏ, phụ trách nghiên cứu người dùng và prototype.
+      en: Designed SaaS products for small and medium businesses, owning user research and prototyping.
+    highlights:
+      - { vi: Thiết kế lại luồng onboarding dựa trên phỏng vấn khách hàng., en: Redesigned onboarding based on customer interviews. }
+  - company: Ecomobi
+    logo: /images/companies/ecomobi.png
+    role: { vi: UI Designer, en: UI Designer }
+    start: "2017-04"
+    end: "2019-02"
+    location: { vi: Hà Nội, en: Hanoi }
+    summary:
+      vi: Thiết kế dashboard cho nền tảng affiliate và KOL marketing, làm việc sát với đội dữ liệu.
+      en: Designed dashboards for an affiliate and KOL marketing platform, working closely with the data team.
+    highlights:
+      - { vi: Thiết kế bộ báo cáo chiến dịch cho nhà sáng tạo nội dung., en: Designed campaign reports for content creators. }
+  - company: Capi
+    logo: /images/companies/capi.png
+    role: { vi: Graphic và UI Designer, en: Graphic and UI Designer }
+    start: "2015-07"
+    end: "2017-03"
+    location: { vi: Hà Nội, en: Hanoi }
+    summary:
+      vi: Thiết kế nhận diện, ấn phẩm và giao diện web cho khách hàng của agency.
+      en: Designed identities, print and websites for agency clients.
+    highlights: []

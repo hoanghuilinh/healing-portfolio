@@ -1,0 +1,14 @@
+sample: true
+name: Component Lab
+tagline:
+  vi: "Component React đẹp, sao chép là dùng."
+  en: "Polished React components, copy and paste."
+url: "https://example.com/component-lab"
+thumbnail: /images/lab/component-lab/thumb.webp
+thumbnailAlt: { vi: "Ảnh chụp trang Component Lab", en: "Screenshot of Component Lab" }
+category: components
+state: live
+launchedAt: "2026-08"
+tech: [React, Tailwind]
+featured: false
+order: 3

@@ -1,0 +1,13 @@
+sample: true
+title: { vi: "Bảng giá ba gói", en: "Three-tier pricing" }
+kind: shot
+note:
+  vi: "Gói giữa nổi lên bằng màu nền và độ cao, không cần nhãn 'phổ biến nhất'."
+  en: "The middle plan stands out by color and height, no 'most popular' badge needed."
+media:
+  - image: /images/shots/the-gia/1.webp
+    alt: { vi: "Ba thẻ bảng giá, thẻ giữa nổi bật màu trắng", en: "Three pricing cards with the middle one highlighted in white" }
+date: "2026-09-05"
+tags: [pricing, saas]
+project: creator-hub
+featured: false

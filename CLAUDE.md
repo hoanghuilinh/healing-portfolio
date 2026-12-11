@@ -16,16 +16,18 @@ Portfolio cá nhân của Linh (Hoàng Huy Linh), UX/UI Designer 10 năm kinh ng
 ## Khác biệt so với dự án Healing Icons
 
 - Không dùng `output: "export"`. Chạy Next mặc định trên Vercel (trang nội dung vẫn SSG) vì cần route handler cho CMS và form.
-- Nội dung quản lý bằng Keystatic: local mode khi dev, GitHub mode khi chạy thật, admin tại `/keystatic`. Nội dung là MDX/JSON trong `content/`. Claude thêm hoặc sửa nội dung bằng cách sửa file đúng schema.
+- Nội dung là YAML + MDX trong `content/<collection>/<slug>/` (`index.yaml`, `body-vi.mdx`, `body-en.mdx`), kiểm bằng zod ở `src/lib/schema.ts`. Keystatic (local mode khi dev, GitHub mode khi chạy thật, admin `/keystatic`) gắn vào sau khi có repo. Claude thêm hoặc sửa nội dung bằng cách sửa file đúng schema. Giá trị YAML có dấu phẩy hoặc dấu hai chấm phải đặt trong ngoặc kép.
 - Ảnh dùng `next/image` có tối ưu. Giai đoạn đầu ảnh nằm trong repo; có phương án chuyển sang Cloudinary hoặc Cloudflare R2 khi nhiều.
-- Form Cộng tác: server action + Resend (mail về cho Linh và mail tự trả lời), chống spam bằng honeypot + Cloudflare Turnstile.
-- Màu: token shadcn mặc định (không lấy từ [HL] Design System), nền trung tính + 1 accent ấm `--brand` terracotta chỉ để trang trí nhỏ. Không dùng emerald của Healing Icons. Font Inter + Geist Mono.
-- Song ngữ VI (gốc `/`) và EN (`/en`) từ P1, không làm JA. Đoạn URL mục dịch theo ngôn ngữ, slug nội dung dùng chung. Chi tiết ở `docs/plan.md`.
+- Form Cộng tác: server action + Resend (mail về cho Linh và mail tự trả lời), chống spam bằng honeypot + Cloudflare Turnstile. Chưa có `RESEND_API_KEY` thì form chỉ kiểm tra và báo thành công. Mail tự trả lời và Turnstile làm sau khi mua tên miền (dự kiến khoảng 1 tháng nữa); mọi việc gắn với tên miền chờ tới lúc đó.
+- Giao diện bám và nâng cấp từ bản Framer dang dở: sidebar tối cố định, ánh xanh ở đáy, nội dung trong tấm nền bo 20px. Chi tiết ở `docs/ui-rules.md`.
+- Màu: token shadcn (không lấy từ [HL] Design System), nền trung tính + **xanh lá Healing** lấy từ Framer (Linh chọn 11/12/2026, thay terracotta): `--primary` xanh đậm, `--brand`, `--brand-2`, `--brand-3`, `--brand-soft`, `--brand-foreground`. Font Inter + Geist Mono.
+- Nội dung hiện là **mẫu** (`sample: true`), trừ ảnh chân dung, logo công ty và Healing Icons. Khách trong case study mẫu là hư cấu; không đặt số liệu giả lên công ty thật. Web chặn index tới khi đặt `ALLOW_INDEX=1`.
+- Song ngữ VI (gốc `/`) và EN (`/en`), không làm JA. Hai root layout `src/app/(vi)` và `src/app/(en)/en`; route mỏng gọi component trong `src/components/pages/`. Đường dẫn chỉ lấy từ `src/lib/routes.ts`. Chữ giao diện ở `src/i18n/{vi,en}.ts`.
 - Dự án NDA: ẩn danh tên khách + làm mờ ảnh, vẫn công khai. Không có phần nhận xét (testimonials).
 
 ## Quy tắc bắt buộc
 
-- Icon: chỉ dùng `@healing-icons/react`. Không Lucide, Heroicons, Font Awesome, Material, emoji, không tự vẽ icon. `shadcn add` tự thêm `lucide-react`: đổi ngay.
+- Icon: chỉ dùng `@healing-icons/react`. Không Lucide, Heroicons, Font Awesome, Material, emoji, không tự vẽ icon. `shadcn add` tự thêm `lucide-react`: đổi ngay. Gói chưa có `"use client"`, nên trong Server Component import icon từ `@/components/icons` (thêm export ở đó khi cần icon mới).
 - Không bao giờ dùng dấu gạch ngang dài (U+2014) trong code, nội dung, tài liệu, commit.
 - Màu chỉ qua token shadcn (`bg-background`, `text-muted-foreground`...). Cấm hex, `oklch()` viết tay, class màu Tailwind có sẵn trong component.
 - Slug ASCII không dấu (`du-an`, `khoanh-khac`).
@@ -53,4 +55,10 @@ Portfolio cá nhân của Linh (Hoàng Huy Linh), UX/UI Designer 10 năm kinh ng
 
 ## Lệnh
 
-(Điền sau khi dựng xong P0: dev, build, lint, typecheck, kiểm tra trước commit.)
+- `npm run dev`: chạy dev ở http://localhost:3000
+- `npm run build` rồi `npm start`: chạy bản production
+- `npm run lint`, `npm run typecheck`
+- `npm run check:rules`: 4 lệnh kiểm tra trước commit (hex, class màu Tailwind, lucide-react, dấu gạch ngang dài)
+- `npm run check:sample`: liệt kê nội dung còn là mẫu
+- `npm run sample:images`: sinh lại ảnh mẫu
+- `npm run cv:pdf`: tạo 2 file PDF CV từ `/cv` và `/en/cv` (cần server đang chạy; đổi địa chỉ bằng `BASE_URL`)

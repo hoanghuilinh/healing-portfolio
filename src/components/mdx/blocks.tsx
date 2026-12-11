@@ -1,0 +1,136 @@
+import Image from "next/image"
+import { cn } from "@/lib/utils"
+import { imageSize } from "@/lib/image-size"
+import { slugify } from "@/lib/text"
+import { CircleInfoIcon, LightbulbIcon, LockIcon, QuoteIcon } from "@/components/icons"
+import { Compare } from "@/components/mdx/Compare"
+
+const TONES = {
+  insight: { icon: LightbulbIcon, cls: "border-brand/30 bg-brand-soft" },
+  note: { icon: CircleInfoIcon, cls: "border-border bg-muted" },
+  nda: { icon: LockIcon, cls: "border-border bg-muted" },
+} as const
+
+export function Callout({ tone = "note", children }: { tone?: keyof typeof TONES; children: React.ReactNode }) {
+  const t = TONES[tone] ?? TONES.note
+  const Icon = t.icon
+  return (
+    <aside className={cn("not-prose flex gap-3 rounded-2xl border p-4 text-[0.95rem] leading-relaxed sm:p-5", t.cls)}>
+      <Icon size={20} className="mt-0.5 shrink-0 text-brand-foreground" />
+      <div className="min-w-0 [&>p+p]:mt-2">{children}</div>
+    </aside>
+  )
+}
+
+export async function Figure({
+  src,
+  alt,
+  caption,
+  size = "normal",
+  frame = "soft",
+}: {
+  src: string
+  alt: string
+  caption?: string
+  size?: "normal" | "wide"
+  frame?: "soft" | "none"
+}) {
+  const { width, height } = await imageSize(src)
+  return (
+    <figure className={cn("not-prose", size === "wide" && "lg:-mx-16")}>
+      <Image
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        sizes="(min-width: 1024px) 896px, 100vw"
+        className={cn("h-auto w-full rounded-2xl", frame === "soft" && "border border-border bg-muted")}
+      />
+      {caption && <figcaption className="mt-3 text-center text-sm text-muted-foreground">{caption}</figcaption>}
+    </figure>
+  )
+}
+
+export function Quote({ who, role, children }: { who: string; role?: string; children: React.ReactNode }) {
+  return (
+    <figure className="not-prose rounded-2xl border border-border p-5 sm:p-6">
+      <QuoteIcon size={22} className="text-brand-foreground" />
+      <blockquote className="mt-3 text-lg leading-relaxed font-medium tracking-tight text-balance">{children}</blockquote>
+      <figcaption className="mt-4 text-sm text-muted-foreground">
+        <span className="font-medium text-foreground">{who}</span>
+        {role && <span>, {role}</span>}
+      </figcaption>
+    </figure>
+  )
+}
+
+export function Steps({ items }: { items: { title: string; text: string }[] }) {
+  return (
+    <ol className="not-prose grid gap-3 sm:grid-cols-2">
+      {items.map((s, i) => (
+        <li key={i} className="rounded-2xl border border-border p-4">
+          <span className="font-mono text-xs text-brand-foreground">{String(i + 1).padStart(2, "0")}</span>
+          <p className="mt-1 font-semibold">{s.title}</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+export function Metrics({ items }: { items: { value: string; label: string }[] }) {
+  return (
+    <dl className="not-prose grid gap-3 sm:grid-cols-3">
+      {items.map((m, i) => (
+        <div key={i} className="rounded-2xl bg-brand-soft p-4">
+          <dt className="sr-only">{m.label}</dt>
+          <dd className="text-2xl font-semibold tracking-tight text-brand-foreground">{m.value}</dd>
+          <dd className="mt-1 text-sm text-muted-foreground">{m.label}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+export async function Gallery({
+  items,
+  columns = 2,
+  caption,
+}: {
+  items: { src: string; alt: string }[]
+  columns?: 2 | 3
+  caption?: string
+}) {
+  const sizes = await Promise.all(items.map((i) => imageSize(i.src)))
+  const single = items.length === 1
+  return (
+    <figure className="not-prose lg:-mx-16">
+      <div className={cn("grid gap-3", !single && (columns === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"))}>
+        {items.map((it, i) => (
+          <Image
+            key={it.src}
+            src={it.src}
+            alt={it.alt}
+            width={sizes[i].width}
+            height={sizes[i].height}
+            sizes={single ? "(min-width: 1024px) 896px, 100vw" : "(min-width: 640px) 33vw, 100vw"}
+            className="h-auto w-full rounded-2xl border border-border bg-muted"
+          />
+        ))}
+      </div>
+      {caption && <figcaption className="mt-3 text-center text-sm text-muted-foreground">{caption}</figcaption>}
+    </figure>
+  )
+}
+
+function H2({ children }: { children?: React.ReactNode }) {
+  const text = typeof children === "string" ? children : String(children ?? "")
+  return <h2 id={slugify(text)}>{children}</h2>
+}
+
+function A(props: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
+  const external = props.href?.startsWith("http")
+  return <a {...props} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} />
+}
+
+export const mdxComponents = { Callout, Figure, Quote, Steps, Metrics, Gallery, Compare, h2: H2, a: A }

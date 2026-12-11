@@ -1,0 +1,10 @@
+sample: true
+title: { vi: "Thẻ có đèn rọi", en: "Spotlight card" }
+lead:
+  vi: "Ánh sáng nhẹ đi theo con trỏ trên bề mặt thẻ, làm nổi khu vực người dùng đang nhìn mà không cần đổi bố cục."
+  en: "A soft light follows the pointer across the card, highlighting where people look without changing the layout."
+demo: spotlight-card
+thumbnail: /images/interactions/spotlight-card/thumb.webp
+tech: [css, react]
+date: "2026-11-20"
+featured: true

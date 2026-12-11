@@ -1,0 +1,10 @@
+sample: true
+schools:
+  - school: { vi: Đại học Mỹ thuật Công nghiệp Hà Nội, en: Hanoi University of Industrial Fine Arts }
+    degree: { vi: Cử nhân Thiết kế đồ hoạ, en: BA in Graphic Design }
+    start: "2011-09"
+    end: "2015-06"
+certifications:
+  - { name: Google UX Design Professional Certificate, issuer: Google, date: "2020-08" }
+  - { name: Nielsen Norman Group UX Certification, issuer: NN/g, date: "2023-04" }
+  - { name: Claude Code in Action, issuer: Anthropic Academy, date: "2026-05" }

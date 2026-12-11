@@ -1,0 +1,45 @@
+sample: true
+name: Hoàng Huy Linh
+firstName: { vi: Linh, en: Linh }
+headline:
+  vi: UX/UI Designer, 10 năm làm sản phẩm số
+  en: UX/UI Designer, 10 years of building digital products
+intro:
+  vi: Luôn thử nghiệm mọi ý tưởng liên quan đến thiết kế và đang “mày mò” lĩnh vực lập trình. Mình nỗ lực tạo ra giao diện trực quan, tinh tế đến mức người dùng không cần suy nghĩ khi sử dụng, và mong được chia sẻ những điều tốt đẹp đó cùng thế giới.
+  en: Always experimenting with every design idea and currently tinkering with code. I work to create interfaces so intuitive and refined that people never have to think while using them, and I love sharing what I learn along the way.
+values:
+  - vi: Biết ơn và biết tha thứ cho tất cả những điều đã làm mình tổn thương.
+    en: Be grateful, and forgive everything that once hurt you.
+  - vi: Sống hiền lành, khép kín.
+    en: Live gently and quietly.
+avatar: /images/profile/linh.webp
+avatarAlt: { vi: Ảnh chân dung Hoàng Huy Linh, en: Portrait of Hoang Huy Linh }
+location: { vi: "Hà Nội, Việt Nam", en: "Hanoi, Vietnam" }
+availability: open
+email: hello@healing.design
+socials:
+  - { platform: linkedin, url: "https://www.linkedin.com/in/example" }
+  - { platform: behance, url: "https://www.behance.net/example" }
+  - { platform: dribbble, url: "https://dribbble.com/example" }
+  - { platform: github, url: "https://github.com/example" }
+stats:
+  - { value: "10+", label: { vi: năm kinh nghiệm, en: years of experience } }
+  - { value: "60+", label: { vi: dự án đã giao, en: projects shipped } }
+  - { value: "12", label: { vi: khách hàng Nhật Bản, en: Japanese clients } }
+  - { value: "6", label: { vi: web cho cộng đồng, en: community sites } }
+process:
+  - title: { vi: Hiểu đúng vấn đề, en: Understand the problem }
+    text: { vi: "Phỏng vấn người dùng, đọc dữ liệu và chốt mục tiêu đo được trước khi vẽ.", en: "Interview users, read the data and agree on measurable goals before drawing." }
+  - title: { vi: Phác thảo và thử sớm, en: Sketch and test early }
+    text: { vi: "Wireframe, prototype và thử với người dùng thật trong tuần đầu tiên.", en: "Wireframes, prototypes and tests with real users in the first week." }
+  - title: { vi: Thiết kế có hệ thống, en: Design with a system }
+    text: { vi: "Giao diện nhất quán dựa trên design system, dễ mở rộng khi sản phẩm lớn lên.", en: "Consistent UI on a design system that scales as the product grows." }
+  - title: { vi: Bàn giao và đo lường, en: Hand off and measure }
+    text: { vi: "Làm cùng dev đến lúc ra mắt, rồi đo lại kết quả để cải tiến tiếp.", en: "Work with developers through launch, then measure and keep improving." }
+skills:
+  - group: { vi: Thiết kế, en: Design }
+    items: [UX research, Information architecture, Interaction design, UI design, Design system, Prototyping]
+  - group: { vi: Công cụ, en: Tools }
+    items: [Figma, FigJam, Maze, Principle, Notion, Jira]
+  - group: { vi: Code, en: Code }
+    items: [HTML, CSS, Tailwind CSS, React, Next.js, Claude Code]

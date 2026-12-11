@@ -1,9 +1,18 @@
 # Kế hoạch Healing Portfolio
 
-Phiên bản: v02 (11/12/2026). Trạng thái: **đã duyệt** (Linh: "Duyệt tất cả theo đề xuất của bạn", 11/12/2026). P0 bắt đầu khi có repo GitHub; token màu và chữ chờ kết quả `reviews/moodboard_v01.html`, bố cục chờ `reviews/wireframe_v01.html`. Bản cũ: `docs/archive/plan_v01.md`.
+Phiên bản: v03 (11/12/2026). Trạng thái: **đã duyệt** (Linh: "Duyệt tất cả", 11/12/2026). Bản cũ: `docs/archive/plan_v01.md`, `docs/archive/plan_v02.md`.
+
+**Thay đổi lớn ở v03 (ghi đè các mục bên dưới khi mâu thuẫn):**
+- Giao diện bám và nâng cấp từ bản Framer dang dở của Linh: sidebar tối cố định bên trái (logo hoa xanh "Healing", nhóm menu, nút trắng dẫn sang Lab ở chân), ánh xanh ở đáy, nội dung trong tấm nền trắng bo 20px, thanh trên có breadcrumb, VI/EN, sáng tối, CV, nút xanh "Cộng tác". Mobile: thanh trên + menu Sheet cùng nội dung sidebar. Menu mục 2 cũ thay bằng sidebar: Trang chủ; Tác phẩm (Dự án thực tế, Khoảnh khắc thiết kế, Hiệu ứng tương tác); Chia sẻ (Bài viết, Tài nguyên); Lab, Giới thiệu, CV.
+- Màu brand: **xanh lá Healing** lấy từ Framer (thay terracotta). `--primary` là xanh đậm để chữ trắng đạt 4.5:1; `--brand`, `--brand-2`, `--brand-3` cho ánh sáng và chữ chuyển màu. Moodboard v01 không còn hiệu lực.
+- Tên miền: **chưa mua**, dự kiến khoảng 1 tháng nữa. Mọi việc gắn với tên miền (Resend gửi từ tên miền riêng, mail tự trả lời, Turnstile hostname, Search Console, chuyển hướng) dời tới sau khi mua.
+- Cách làm: dựng thẳng toàn bộ giao diện P0 đến P3 với **nội dung mẫu** (khách hư cấu sát lĩnh vực thật, không đặt số liệu giả lên công ty thật), thông tin thật thay sau. Mục nào là mẫu có `sample: true`; `npm run check:sample` liệt kê. Web chặn index (`ALLOW_INDEX` khác `1`) tới khi thay xong.
+- Nội dung tạm lưu bằng YAML + MDX trong `content/` (đúng hình dạng schema Keystatic dự kiến). Keystatic gắn vào sau, khi có repo GitHub.
+- Kiến trúc i18n thực tế: hai root layout `src/app/(vi)` và `src/app/(en)/en`, không dùng `[locale]` hay `proxy.ts`; `src/lib/routes.ts` là nguồn duy nhất cho đường dẫn.
 
 Changelog
 - v01 (11/12/2026): bản đầu, theo brief và 7 quyết định Linh chọn trong phiên.
+- v03 (11/12/2026): UI theo Framer (sidebar), brand xanh Healing, tên miền dời khoảng 1 tháng, dựng UI cả dự án bằng nội dung mẫu, i18n bằng route group.
 - v02 (11/12/2026): mua tên miền trước P1 (để Resend gửi mail tự trả lời); form thêm trường Dịch vụ lấy từ Framer; P4 rút gọn vì Framer gần như chưa có nội dung (`docs/framer-inventory.md`); P0 lấy token từ moodboard; P1 thử content model bằng case study thật theo `docs/case-study-brief.md`.
 
 ## 1. Quyết định đã chốt trong phiên này

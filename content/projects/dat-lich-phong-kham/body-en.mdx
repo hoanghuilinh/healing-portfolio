@@ -1,0 +1,42 @@
+## Context
+
+An Tam runs 12 general clinics in Hanoi and Ho Chi Minh City. Receptionists answer phones and greet patients at the same time, so at peak hours both get slow. Management wanted online booking but worried that older patients could not use it and that two sources of appointments would overwhelm the front desk.
+
+## Problem
+
+From 9 front-desk observations and 120 survey responses, I summed it up:
+
+- Patients do not know **which specialty to choose**, so they call to ask before booking.
+- Open slots change constantly; booking online without holding a slot leads to double bookings.
+- Receptionists need **every appointment source on one screen**, by doctor and by room.
+
+## Solution
+
+<Figure src="/images/projects/dat-lich-phong-kham/flow.webp" alt="Three booking screens: pick symptoms, choose an open slot, confirm" caption="Booking by symptom: patients describe the problem, the system suggests a specialty." size="wide" />
+
+**Start from symptoms, not specialties.** Patients pick their problem in plain words ("sore throat, fever") and the system suggests the right specialty and doctor.
+
+**Hold the slot for 5 minutes.** Once a time is chosen, it is held while the patient fills in details, with a clear countdown.
+
+**Two reminders.** A message one day and two hours before, with one-tap rescheduling.
+
+<Figure src="/images/projects/dat-lich-phong-kham/dashboard.webp" alt="Receptionist scheduling screen with a per-doctor calendar and a waiting list" caption="The scheduling screen: online and phone bookings on one board, colored by source." size="wide" frame="none" />
+
+<Compare before="/images/projects/dat-lich-phong-kham/before.webp" after="/images/projects/dat-lich-phong-kham/after.webp" alt="Old list-based booking screen and new calendar-based screen" beforeLabel="Before" afterLabel="After" />
+
+## Results
+
+<Metrics items={[
+  { value: "68%", label: "appointments booked online after 4 months" },
+  { value: "-42%", label: "booking phone calls" },
+  { value: "-23%", label: "no-show rate thanks to reminders" }
+]} />
+
+<Quote who="Head receptionist" role="An Tam Clinic, Cau Giay">
+On Monday mornings we now have time to smile at patients instead of writing in a book with a phone on our shoulder.
+</Quote>
+
+## Learnings
+
+- Ask in the user's language (symptoms), not the system's (specialties).
+- Designing for operators matters as much as designing for customers.

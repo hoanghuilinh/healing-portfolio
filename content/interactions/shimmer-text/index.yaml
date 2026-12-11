@@ -1,0 +1,10 @@
+sample: true
+title: { vi: "Chữ chuyển màu", en: "Shimmer text" }
+lead:
+  vi: "Dải màu quét qua chữ một lần khi xuất hiện, như ở tên trên trang chủ. Chỉ dùng CSS."
+  en: "A band of color sweeps across text once when it appears, like the name on the home page. CSS only."
+demo: shimmer-text
+thumbnail: /images/interactions/shimmer-text/thumb.webp
+tech: [css]
+date: "2026-09-30"
+featured: true
