@@ -5,6 +5,7 @@ import { parse } from "yaml"
 import type { z } from "zod"
 import type { Locale } from "@/lib/routes"
 import { slugify } from "@/lib/text"
+import { isPreview } from "@/lib/preview"
 import {
   CvSchema,
   EducationSchema,
@@ -47,6 +48,8 @@ async function loadCollection<S extends z.ZodType>(name: string, schema: S): Pro
   const dir = path.join(ROOT, name)
   const slugs = (await readdir(dir, { withFileTypes: true })).filter((d) => d.isDirectory() && !d.name.startsWith("_"))
   const out: Entry<z.infer<S>>[] = []
+  // Mục Nháp chỉ hiện khi đang xem trước từ Keystatic (Draft Mode bỏ qua cache, đọc lại mỗi lần).
+  const drafts = await isPreview()
   for (const d of slugs) {
     const base = path.join(dir, d.name)
     const raw = clean(parse(await readFile(path.join(base, "index.yaml"), "utf8")))
@@ -55,7 +58,7 @@ async function loadCollection<S extends z.ZodType>(name: string, schema: S): Pro
       throw new Error(`content/${name}/${d.name}/index.yaml: ${result.error.message}`)
     }
     const data = result.data as z.infer<S> & { status?: string }
-    if (data.status === "draft") continue
+    if (data.status === "draft" && !drafts) continue
     out.push({
       ...data,
       slug: d.name,

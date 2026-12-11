@@ -8,6 +8,9 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    # Ghi được vào repo để commit ảnh đã nén (bước dưới, chỉ khi push vào main).
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -15,6 +18,21 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Ảnh tải lên qua Keystatic quá 350 KB: nén sang WebP, sửa đường dẫn, commit lại vào main.
+      # Tác giả là tài khoản của Linh (Vercel Hobby chỉ deploy commit của chủ project).
+      # Commit bằng GITHUB_TOKEN không kích hoạt lại CI, nên không lặp.
+      - name: Nén ảnh lớn
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          npm run images:optimize
+          if [ -n "$(git status --porcelain public/images content)" ]; then
+            git config user.name "Hoàng Huy Linh"
+            git config user.email "87406594+hoanghuilinh@users.noreply.github.com"
+            git add public/images content
+            git commit -m "Nén ảnh lớn tự động (CI)"
+            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+            echo "::error title=Nén ảnh::Không push được ảnh đã nén vào main" && exit 1
+          fi
       - run: npm run check:rules
       - run: npm run check:content
       - run: npm run check:content:test
