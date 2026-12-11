@@ -43,7 +43,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
       )}
 
       {profile.values.length > 0 && (
-        <section aria-labelledby="values">
+        <section aria-labelledby="values" className="reveal">
           <SectionTitle id="values">{t.about.values}</SectionTitle>
           <ul className="grid gap-3 sm:grid-cols-2">
             {profile.values.map((v, i) => (
@@ -55,7 +55,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
         </section>
       )}
 
-      <section aria-labelledby="exp">
+      <section aria-labelledby="exp" className="reveal">
         <SectionTitle id="exp">{t.about.experience}</SectionTitle>
         <ol className="flex flex-col gap-8">
           {experience.items.map((e) => (
@@ -85,7 +85,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
       </section>
 
       {profile.process.length > 0 && (
-        <section aria-labelledby="process">
+        <section aria-labelledby="process" className="reveal">
           <SectionTitle id="process">{t.about.process}</SectionTitle>
           <ol className="grid gap-3 sm:grid-cols-2">
             {profile.process.map((s, i) => (
@@ -99,7 +99,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
         </section>
       )}
 
-      <section aria-labelledby="skills">
+      <section aria-labelledby="skills" className="reveal">
         <SectionTitle id="skills">{t.about.skills}</SectionTitle>
         <div className="flex flex-col gap-4">
           {profile.skills.map((g) => (
@@ -115,7 +115,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section aria-labelledby="edu" className="grid gap-8 sm:grid-cols-2">
+      <section aria-labelledby="edu" className="reveal grid gap-8 sm:grid-cols-2">
         <div>
           <SectionTitle id="edu">{t.about.education}</SectionTitle>
           <ul className="flex flex-col gap-3">

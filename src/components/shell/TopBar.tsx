@@ -9,6 +9,7 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { SidebarNav } from "@/components/shell/SidebarNav"
 import { ThemeToggle } from "@/components/shell/ThemeToggle"
 import { LanguageSwitch } from "@/components/shell/LanguageSwitch"
+import { SearchCommand } from "@/components/shell/SearchCommand"
 import { MenuIcon } from "@healing-icons/react"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { cn } from "@/lib/utils"
@@ -20,6 +21,7 @@ type Labels = {
   theme: string
   switchTo: string
   detail: string
+  search: Dict["search"]
 }
 
 export function TopBar({ locale, labels }: { locale: Locale; labels: Labels }) {
@@ -72,10 +74,16 @@ export function TopBar({ locale, labels }: { locale: Locale; labels: Labels }) {
           </SheetContent>
         </Sheet>
 
-        <Link href={href(locale, "home")} className="flex items-center gap-2 rounded-lg lg:hidden">
+        <Link href={href(locale, "home")} className={cn("flex items-center gap-2 rounded-lg lg:hidden", current?.shown && "hidden")}>
           <Image src="/images/brand/logo.png" alt="" width={24} height={24} className="size-6" />
           <span className="font-semibold tracking-tight">Healing</span>
         </Link>
+        {/* Điện thoại: tên trang thay logo khi tiêu đề lớn đã cuộn khỏi khung */}
+        {current?.shown && (
+          <p aria-hidden className="line-clamp-2 min-w-0 animate-in text-sm leading-tight font-medium duration-200 fade-in-0 motion-reduce:animate-none lg:hidden">
+            {current.text}
+          </p>
+        )}
 
         <Breadcrumb className="hidden min-w-0 lg:block">
           <BreadcrumbList className="flex-nowrap text-sm">
@@ -107,6 +115,7 @@ export function TopBar({ locale, labels }: { locale: Locale; labels: Labels }) {
         </Breadcrumb>
 
         <div className="ml-auto flex items-center gap-1 sm:gap-1.5">
+          <SearchCommand locale={locale} labels={labels.search} />
           <LanguageSwitch locale={locale} label={labels.switchTo} />
           <ThemeToggle label={labels.theme} />
           <Button asChild variant="outline" className="hidden rounded-full px-3.5 sm:inline-flex">

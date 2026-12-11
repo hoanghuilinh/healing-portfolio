@@ -24,6 +24,15 @@ export const en: Dict = {
     primary: "Main navigation",
     skip: "Skip to content",
   },
+  search: {
+    open: "Search",
+    title: "Search the site",
+    description: "Type to find projects, moments, interactions, writing and pages.",
+    placeholder: "Search projects, writing, moments...",
+    empty: "No matching results.",
+    loading: "Loading...",
+    pages: "Pages",
+  },
   ui: {
     language: "Language",
     switchTo: "View in Vietnamese",

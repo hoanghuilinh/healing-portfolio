@@ -16,11 +16,15 @@ export function siteMetadata(locale: Locale): Metadata {
   }
 }
 
+export function ogPath(locale: Locale, section: SectionKey, slug?: string) {
+  return `/og/${locale}/${section}/${slug ?? "index"}`
+}
+
 /** Metadata cho một trang: tiêu đề, mô tả, canonical và bản ngôn ngữ kia. */
 export function pageMetadata(
   locale: Locale,
   section: SectionKey,
-  opts: { title?: string; description?: string; slug?: string; image?: string; hasOther?: boolean } = {},
+  opts: { title?: string; description?: string; slug?: string; hasOther?: boolean } = {},
 ): Metadata {
   const path = href(locale, section, opts.slug)
   const other: Locale = locale === "vi" ? "en" : "vi"
@@ -34,7 +38,9 @@ export function pageMetadata(
       title: opts.title,
       description: opts.description,
       url: path,
-      images: opts.image ? [{ url: opts.image }] : undefined,
+      // Ảnh OG vẽ sẵn lúc build cho mọi trang (src/app/og/...).
+      images: [{ url: ogPath(locale, section, opts.slug), width: 1200, height: 630, alt: opts.title ?? "" }],
     },
+    twitter: { card: "summary_large_image" },
   }
 }

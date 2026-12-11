@@ -195,3 +195,46 @@
     --brand: oklch(0.596 0.145 163.2); --brand-foreground: oklch(0.432 0.095 166.9);
   }
 }
+
+/* E3: khối hiện dần một lần khi cuộn tới (mờ sang rõ, trượt 8px). RevealOnScroll chỉ
+   bật lớp .reveal-ready khi máy không giảm chuyển động; không có JS thì mọi thứ hiện sẵn. */
+@media screen {
+  .reveal-ready .reveal {
+    transition:
+      opacity 400ms ease-out,
+      translate 400ms ease-out;
+  }
+  .reveal-ready .reveal:not([data-revealed]) {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/* E1: đổi trang mờ dần trong khung; sidebar và header đứng yên. */
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+::view-transition-old(.page-fade) {
+  animation: 100ms ease-in both page-out;
+}
+::view-transition-new(.page-fade) {
+  animation: 150ms ease-out 50ms both page-in;
+}
+::view-transition-group(root) {
+  animation-duration: 150ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

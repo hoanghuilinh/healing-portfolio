@@ -1,9 +1,11 @@
+import { ViewTransition } from "react"
 import { getDict } from "@/i18n"
 import type { Locale } from "@/lib/routes"
 import { SidebarNav } from "@/components/shell/SidebarNav"
 import { TopBar } from "@/components/shell/TopBar"
 import { SiteFooter } from "@/components/shell/SiteFooter"
 import { PanelScroll } from "@/components/shell/PanelScroll"
+import { RevealOnScroll } from "@/components/shell/RevealOnScroll"
 
 /**
  * Khung lấy từ Framer: sidebar tối cố định bên trái, ánh xanh ở đáy.
@@ -14,7 +16,7 @@ import { PanelScroll } from "@/components/shell/PanelScroll"
  */
 export function SiteShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   const t = getDict(locale)
-  const labels = { nav: t.nav, theme: t.ui.theme, switchTo: t.ui.switchTo, detail: t.ui.detail }
+  const labels = { nav: t.nav, theme: t.ui.theme, switchTo: t.ui.switchTo, detail: t.ui.detail, search: t.search }
 
   return (
     <div className="min-h-dvh">
@@ -31,10 +33,13 @@ export function SiteShell({ locale, children }: { locale: Locale; children: Reac
       <div className="flex min-h-dvh flex-col bg-background lg:fixed lg:inset-y-2 lg:right-2 lg:left-64 lg:min-h-0 lg:overflow-hidden lg:rounded-panel lg:shadow-sm print:static print:block">
         <TopBar locale={locale} labels={labels} />
         <PanelScroll>
-          <main id="main" tabIndex={-1} className="flex-1 outline-none">
-            {children}
-          </main>
+          <ViewTransition update="page-fade" default="none">
+            <main id="main" tabIndex={-1} className="flex-1 outline-none">
+              {children}
+            </main>
+          </ViewTransition>
           <SiteFooter locale={locale} />
+          <RevealOnScroll />
         </PanelScroll>
       </div>
     </div>
