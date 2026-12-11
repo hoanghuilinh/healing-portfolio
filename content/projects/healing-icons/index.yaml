@@ -1,0 +1,28 @@
+handle: "Healing Icons: 3.505 icon, 4 kiểu, có chuyển động"
+title:
+  vi: "Healing Icons: 3.505 icon, 4 kiểu, có chuyển động"
+  en: "Healing Icons: 3,505 icons, 4 styles, with motion"
+lead:
+  vi: "Mình muốn một bộ icon vừa đủ lớn để dựng mọi giao diện, vừa đồng nhất như do một người vẽ. Healing Icons có 3.505 icon ở 4 kiểu, mỗi icon có chuyển động riêng, phát hành thành gói React và Vue miễn phí."
+  en: "I wanted an icon set large enough for any interface yet as consistent as if one person drew it. Healing Icons has 3,505 icons in 4 styles, each with its own motion, published as free React and Vue packages."
+client: Healing
+role: { vi: "Thiết kế icon, sản phẩm và front-end", en: "Icon design, product and front-end" }
+start: "2026-10"
+end: "2026-12"
+platforms: [web, design-system]
+industry: other
+services: [ui, design-system, motion, frontend]
+tools: [Figma, Next.js, React, Vue, Claude Code]
+cover: /images/projects/healing-icons/cover.webp
+coverAlt:
+  vi: "Lưới icon Healing Icons trộn 4 kiểu trên nền xanh đậm, giữa là tên bộ icon"
+  en: "A grid of Healing Icons in all 4 styles on a dark green background, with the set's name in the middle"
+metrics:
+  - { value: "3.505", label: { vi: "icon, mỗi icon 4 kiểu", en: "icons, each in 4 styles" } }
+  - { value: "1.518", label: { vi: icon có chuyển động làm tay, en: icons with hand-made motion } }
+  - { value: "2", label: { vi: "gói npm: React và Vue", en: "npm packages: React and Vue" } }
+links:
+  - { label: { vi: Xem bộ icon, en: Browse the icons }, url: "https://healing-icons.vercel.app" }
+  - { label: { vi: Gói React trên npm, en: React package on npm }, url: "https://www.npmjs.com/package/@healing-icons/react" }
+featured: true
+order: 2

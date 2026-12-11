@@ -1,0 +1,54 @@
+## Context
+
+When a ready-made icon set lacks an icon, designers usually borrow from another set. Each set has its own stroke weight and corner style, and interfaces stitched from several sets always show the seams.
+
+Healing Icons started as a private set for my own products and became a public product: a browsing website, npm packages and Figma files. It is also the project I coded myself from start to release, together with Claude Code.
+
+## Problem
+
+An icon set that works for real products has to solve three problems at once:
+
+- **Large yet consistent.** A few hundred icons is not enough; a few thousand easily drift in stroke and proportion.
+- **Several styles for several contexts.** Thin strokes for toolbars, solid shapes for selected states, two colour layers for illustration.
+- **Motion without weight.** Most animated web icons need an extra animation library or separate Lottie files.
+
+## Process
+
+<Steps items={[
+  { title: "One drawing rule", text: "An 18-unit grid, 1.5 stroke, round caps and joins, applied to every icon." },
+  { title: "4 styles from one source", text: "outline, outline-duo, fill, fill-duo. The second layer of duo styles has its own colour variable." },
+  { title: "Motion per icon", text: "Popular icons get hand-made keyframes; the rest use presets by group." },
+  { title: "Release and test", text: "React and Vue packages, a browsing website, a smoke test that installs the package into an empty project and runs it in Chromium." }
+]} />
+
+## Solution
+
+<Figure src="/images/projects/healing-icons/styles.webp" alt="Six icons, heart, house, bell, camera, message and rocket, each in the 4 styles outline, outline-duo, fill and fill-duo" caption="One icon, four styles. Every icon exists in all 4 styles, so switching style never leaves a gap." size="wide" frame="none" />
+
+**One rule for 3,505 icons.** Every icon is drawn on an 18 × 18 grid with a 1.5 stroke and round caps. The default colour follows the text (`currentColor`), so icons are right in light and dark mode. Duo styles add a `--hi-c2` variable for the second layer.
+
+<Figure src="/images/projects/healing-icons/grid.webp" alt="A heart icon enlarged on an 18-unit grid, next to four specs: 18 × 18 grid, 1.5 stroke, currentColor, --hi-c2 variable" caption="The shared rule: an 18 × 18 grid, a 1.5 stroke, colour from the text." size="wide" frame="none" />
+
+**Motion built into every icon.** 1,518 popular icons have hand-made keyframes; the other ~2,000 use one of 6 presets by group (draw, bounce, slide, pulse, wiggle, rotate). Springs are computed at build time and played with the Web Animations API, so users install no animation library. With reduced motion turned on, icons stay still.
+
+<Figure src="/images/projects/healing-icons/motion.webp" alt="A card for 1,518 icons with hand-made keyframes and 6 preset cards: draw 583 icons, bounce 484, slide 358, pulse 341, wiggle 173, rotate 46" caption="1,518 icons have their own motion; the rest fall into 6 presets by shape." size="wide" frame="none" />
+
+**Ready to use in code.** Each icon is its own module, so bundlers only ship the icons you import. With a `title` the icon gets a screen reader label; without one it hides itself from screen readers. One `animate` prop (`hover`, `click`, `mount`, `loop`) makes it move. Since 1.0.4 the package works directly in React Server Components. This portfolio uses Healing Icons for every icon.
+
+**Formats for every tool.** Besides the npm packages, every icon comes as static SVG, animated SVG (CSS only) and Lottie JSON, all downloadable from the website.
+
+## Results
+
+<Metrics items={[
+  { value: "3,505", label: "icons, each in all 4 styles" },
+  { value: "1,518", label: "icons with hand-made motion" },
+  { value: "0 KB", label: "animation library to install" }
+]} />
+
+Version 0.5 reached npm on 13 October 2026; version 1.0, with motion built in, shipped on 10 December 2026. The website offers search, style and colour switching, SVG copy and PNG download.
+
+## Lessons
+
+- In a large icon set the rule matters more than any single beautiful icon: a clear rule keeps icon 3,000 in line with icon one.
+- Compute motion at build time, not at runtime: it is lighter and easier to control.
+- Publishing my own npm package taught me a lot about developer experience: export names, upgrade guides and changelogs are design too.

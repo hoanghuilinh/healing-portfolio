@@ -21,7 +21,7 @@ socials:
   - { platform: linkedin, url: "https://www.linkedin.com/in/example" }
   - { platform: behance, url: "https://www.behance.net/example" }
   - { platform: dribbble, url: "https://dribbble.com/example" }
-  - { platform: github, url: "https://github.com/example" }
+  - { platform: github, url: "https://github.com/hoanghuilinh" }
 stats:
   - { value: "10+", label: { vi: năm kinh nghiệm, en: years of experience } }
   - { value: "60+", label: { vi: dự án đã giao, en: projects shipped } }

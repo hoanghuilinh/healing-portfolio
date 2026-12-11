@@ -1,0 +1,54 @@
+## Bối cảnh
+
+Khi một bộ icon có sẵn thiếu icon cần dùng, designer thường ghép thêm từ bộ khác. Mỗi bộ một độ dày nét, một cách bo góc, và giao diện ghép từ nhiều bộ luôn lộ ra chỗ không khớp.
+
+Healing Icons bắt đầu như bộ icon riêng cho các sản phẩm của mình, rồi thành một sản phẩm công khai: web tra cứu, gói npm và file cho Figma. Đây cũng là dự án mình tự code từ đầu đến khi phát hành, cùng Claude Code.
+
+## Vấn đề
+
+Một bộ icon dùng được cho sản phẩm thật cần giải ba bài toán cùng lúc:
+
+- **Đủ nhiều mà vẫn đồng nhất.** Vài trăm icon thì thiếu; vài nghìn icon thì dễ lệch nét, lệch tỉ lệ.
+- **Nhiều kiểu cho nhiều ngữ cảnh.** Nét mảnh cho thanh công cụ, đặc cho trạng thái đang chọn, hai lớp màu cho minh hoạ.
+- **Có chuyển động mà không nặng.** Phần lớn icon động trên web cần thêm thư viện chuyển động hoặc file Lottie riêng.
+
+## Quy trình
+
+<Steps items={[
+  { title: "Luật vẽ chung", text: "Lưới 18 đơn vị, nét 1.5, đầu và góc nét bo tròn, áp cho mọi icon." },
+  { title: "4 kiểu từ một nguồn", text: "outline, outline-duo, fill, fill-duo. Lớp thứ hai của kiểu duo có biến màu riêng." },
+  { title: "Chuyển động theo từng icon", text: "Icon phổ biến có keyframe làm tay; phần còn lại dùng preset theo nhóm." },
+  { title: "Phát hành và kiểm thử", text: "Gói React và Vue, web tra cứu, smoke test cài gói vào dự án trống rồi chạy trong Chromium." }
+]} />
+
+## Giải pháp
+
+<Figure src="/images/projects/healing-icons/styles.webp" alt="Sáu icon heart, house, bell, camera, message, rocket, mỗi icon ở 4 kiểu outline, outline-duo, fill, fill-duo" caption="Một icon, bốn kiểu. Mọi icon trong bộ đều có đủ 4 kiểu, nên đổi kiểu không bao giờ thiếu icon." size="wide" frame="none" />
+
+**Một bộ luật cho 3.505 icon.** Mọi icon vẽ trên lưới 18 × 18, nét 1.5, đầu nét bo tròn. Màu mặc định theo màu chữ (`currentColor`), nên icon tự đúng màu ở chế độ sáng và tối. Kiểu duo có thêm biến `--hi-c2` cho lớp thứ hai.
+
+<Figure src="/images/projects/healing-icons/grid.webp" alt="Icon trái tim phóng to trên lưới 18 đơn vị, bên cạnh là bốn thông số: lưới 18 × 18, nét 1.5, currentColor, biến --hi-c2" caption="Luật vẽ chung: lưới 18 × 18, nét 1.5, màu theo chữ." size="wide" frame="none" />
+
+**Chuyển động có sẵn trong từng icon.** 1.518 icon phổ biến có keyframe làm tay; gần 2.000 icon còn lại dùng một trong 6 preset theo nhóm (vẽ nét, nảy, trượt, nhịp, lắc, xoay). Lò xo được tính sẵn lúc build và phát bằng Web Animations API, nên người dùng không phải cài thư viện chuyển động nào. Máy bật giảm chuyển động thì icon đứng yên.
+
+<Figure src="/images/projects/healing-icons/motion.webp" alt="Thẻ 1.518 icon có keyframe làm tay và 6 thẻ preset: draw 583 icon, bounce 484, slide 358, pulse 341, wiggle 173, rotate 46" caption="1.518 icon có chuyển động riêng; số còn lại chia vào 6 preset theo hình dạng icon." size="wide" frame="none" />
+
+**Dùng được ngay trong code.** Mỗi icon là một module riêng nên bundler chỉ lấy icon được import. Có `title` thì icon có nhãn cho trình đọc màn hình, không có thì tự ẩn khỏi trình đọc. Một prop `animate` (`hover`, `click`, `mount`, `loop`) là đủ để icon chuyển động. Từ bản 1.0.4, gói dùng thẳng được trong React Server Components. Chính portfolio này dùng Healing Icons cho mọi icon.
+
+**Nhiều định dạng cho nhiều công cụ.** Ngoài gói npm, mỗi icon có SVG tĩnh, SVG động (chỉ CSS) và Lottie JSON, tải được ngay trên web.
+
+## Kết quả
+
+<Metrics items={[
+  { value: "3.505", label: "icon, mỗi icon đủ 4 kiểu" },
+  { value: "1.518", label: "icon có chuyển động làm tay" },
+  { value: "0 KB", label: "thư viện chuyển động phải cài thêm" }
+]} />
+
+Bản 0.5 lên npm ngày 13/10/2026; bản 1.0 với chuyển động tích hợp ra ngày 10/12/2026. Web tra cứu có tìm kiếm, đổi kiểu, đổi màu, chép SVG và tải PNG.
+
+## Bài học
+
+- Với bộ icon lớn, luật vẽ quan trọng hơn từng icon đẹp: một quy tắc rõ ràng giữ cho icon thứ 3.000 vẫn khớp icon đầu tiên.
+- Chuyển động nên tính trước lúc build, không tính lúc chạy: nhẹ hơn và dễ kiểm soát hơn.
+- Tự phát hành một gói npm dạy mình nhiều về trải nghiệm của developer: tên export, tài liệu nâng cấp và changelog cũng là thiết kế.

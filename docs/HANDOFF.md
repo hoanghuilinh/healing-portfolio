@@ -12,6 +12,8 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Vercel: Linh đã tạo project và deploy production (11/12/2026). `SITE_URL` tự lấy `VERCEL_PROJECT_PRODUCTION_URL`; chỉ đặt `NEXT_PUBLIC_SITE_URL` khi có tên miền riêng.
 - Keystatic đã gắn (`/keystatic`): chạy `npm run dev` là sửa nội dung trên giao diện, lưu thẳng vào file. Đã thử: mở được cả 27 mục, lưu thật một case study rồi site đọc lại đúng (Keystatic viết lại định dạng MDX, giữ nguyên nội dung). Bản chạy thật (GitHub mode) chờ Linh tạo GitHub App; chưa có thì `/keystatic` trả 404.
 - Case study thật đầu tiên: `content/projects/fanplus-live` (FanPlus Live nhiều người phát), viết từ tài liệu và file Figma thật của dự án (fileKey `rJftj3mnYYh99tKvBdRb0N`); 6 ảnh xuất từ Figma 2x. Không có số liệu sau ra mắt (tính năng chưa phát hành), kết quả là phạm vi bàn giao. Chờ Linh xác nhận vai trò, thời gian, tên khách.
+- Case study thật thứ hai: `content/projects/healing-icons`, số liệu đếm thẳng từ gói `@healing-icons/react` 1.0.4 (3.505 icon × 4 kiểu, 1.518 icon có keyframe làm tay, 6 preset), ngày phát hành lấy từ npm. 4 ảnh sinh bằng chính SVG của gói (script ở scratchpad, không commit). Thứ tự dự án: FanPlus Live, Healing Icons, rồi 2 dự án mẫu.
+- Hồ sơ: link GitHub đã đổi sang `github.com/hoanghuilinh`; các link mạng xã hội khác vẫn là `example`.
 - Đã bỏ hẳn NDA (Linh chốt: mọi dự án đều công khai): bỏ field `confidentiality`, `clientAlias`, huy hiệu NDA, Callout `nda`, script `nda:blur`, `check:nda` và dự án mẫu ví Nhật.
 - Lighthouse bản build trên máy cloud (11/12/2026, sau khi thêm ⌘K, chuyển động, OG): desktop 99 đến 100, mobile 89 đến 97, Accessibility 100; Best Practices 96 chỉ vì script Vercel Analytics 404 khi chạy ngoài Vercel; SEO 69 do cố ý chặn index.
 - Chưa thử thật: gửi mail (chưa có Resend), Keystatic GitHub mode. Lighthouse trên bản Vercel chưa đo (mạng phiên cloud chặn `*.vercel.app`).
@@ -77,6 +79,8 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
   2. Thêm 4 biến ở https://vercel.com/hoanghuilinhs-projects/healing-portfolio/settings/environment-variables (Production): `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` (chuỗi ngẫu nhiên dài, ví dụ tạo ở https://generate-secret.vercel.app/64), `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` (tên app trong URL của app). Rồi Redeploy.
   3. Mở `https://healing-portfolio.vercel.app/keystatic`, đăng nhập GitHub. Mỗi lần Save là một commit vào `main` và Vercel tự deploy. Khi có tên miền: sửa 2 URL ở bước 1.
 - Đọc case study FanPlus Live (`/du-an/fanplus-live`) và xác nhận: vai trò (đang ghi UX/UI Designer), thời gian (đang ghi 11/2026 đến nay), tên khách (đang ghi FanPlus), quy mô đội (đang bỏ trống), có link công khai nào không.
+- Gửi link LinkedIn, Behance, Dribbble (nếu có), email liên hệ muốn hiện trên web, và xác nhận các con số ở trang chủ (năm kinh nghiệm, số dự án, số khách Nhật) để thay `profile.yaml`.
+- Quay một đoạn khoảng 10 giây prototype FanPlus Live (ô video đổi chỗ, bảng mời) để gắn vào case study.
 - Dần thay nội dung mẫu: `npm run check:sample` liệt kê file cần thay. Case study gửi theo `docs/case-study-brief.md`.
 
 ## Việc tiếp theo
