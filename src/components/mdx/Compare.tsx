@@ -21,7 +21,7 @@ export function Compare({
   const id = useId()
   return (
     <figure className="not-prose lg:-mx-16">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-muted select-none has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring has-[input:focus-visible]:ring-offset-2 has-[input:focus-visible]:ring-offset-background">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-block border border-border bg-muted select-none has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-ring has-[input:focus-visible]:ring-offset-2 has-[input:focus-visible]:ring-offset-background">
         <Image src={after} alt={`${alt} (${afterLabel})`} fill sizes="(min-width: 1024px) 896px, 100vw" className="object-cover" />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
           <Image src={before} alt={`${alt} (${beforeLabel})`} fill sizes="(min-width: 1024px) 896px, 100vw" className="object-cover" />

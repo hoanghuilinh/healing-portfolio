@@ -4,7 +4,8 @@ import { useRef, useState, useTransition } from "react"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { Field as FormField, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Textarea } from "@/components/ui/textarea"
 import { BUDGETS, SERVICES, type ContactResult } from "@/lib/contact-schema"
 import { sendContact } from "@/lib/actions/contact"
@@ -67,9 +68,9 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dict["contact"] 
   const err = (f: Field) => (errors[f] ? { "aria-invalid": true as const, "aria-describedby": `${f}-error` } : {})
   const msg = (f: Field) =>
     errors[f] && (
-      <p id={`${f}-error`} className="text-sm text-destructive">
+      <FieldError id={`${f}-error`} role={undefined} className="text-sm">
         {t.errors[f]}
-      </p>
+      </FieldError>
     )
   const optional = <span className="font-normal text-muted-foreground">({t.optional})</span>
 
@@ -84,82 +85,83 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dict["contact"] 
       </div>
 
       {Object.keys(errors).length > 0 && (
-        <p role="alert" className="rounded-xl border border-destructive/40 px-4 py-3 text-sm text-destructive">
+        <p role="alert" className="rounded-lg border border-destructive/40 px-4 py-3 text-sm text-destructive">
           {t.error}
         </p>
       )}
       {result && !result.ok && result.server && (
-        <p role="alert" className="rounded-xl border border-destructive/40 px-4 py-3 text-sm text-destructive">
+        <p role="alert" className="rounded-lg border border-destructive/40 px-4 py-3 text-sm text-destructive">
           {t.serverError}
         </p>
       )}
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="name">{t.name} *</Label>
+      <FieldGroup className="grid gap-5 sm:grid-cols-2">
+        <FormField data-invalid={errors.name ? true : undefined}>
+          <FieldLabel htmlFor="name">{t.name} *</FieldLabel>
           <Input id="name" name="name" autoComplete="name" required {...err("name")} />
           {msg("name")}
-        </div>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="email">{t.email} *</Label>
+        </FormField>
+        <FormField data-invalid={errors.email ? true : undefined}>
+          <FieldLabel htmlFor="email">{t.email} *</FieldLabel>
           <Input id="email" name="email" type="email" autoComplete="email" required {...err("email")} />
           {msg("email")}
-        </div>
-      </div>
+        </FormField>
+      </FieldGroup>
 
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="company">
+      <FormField>
+        <FieldLabel htmlFor="company">
           {t.company} {optional}
-        </Label>
+        </FieldLabel>
         <Input id="company" name="company" autoComplete="organization" />
-      </div>
+      </FormField>
 
-      <fieldset className="flex flex-col gap-2.5">
-        <legend className="mb-2.5 text-sm font-medium">
+      <FieldSet className="gap-2.5">
+        <FieldLegend variant="label" className="mb-2.5">
           {t.services} <span className="font-normal text-muted-foreground">({t.servicesHint})</span>
-        </legend>
+        </FieldLegend>
         <div className="grid gap-2 sm:grid-cols-2">
           {SERVICES.map((s) => (
             <label
               key={s}
-              className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-border px-3 py-2.5 text-sm has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-brand-soft"
+              className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-border px-3 py-2.5 text-sm has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-brand-soft"
             >
               <Checkbox name="services" value={s} />
               {t.serviceOptions[s]}
             </label>
           ))}
         </div>
-      </fieldset>
+      </FieldSet>
 
-      <fieldset className="flex flex-col gap-2.5">
-        <legend className="mb-2.5 text-sm font-medium">
+      <FieldSet className="gap-2.5">
+        <FieldLegend variant="label" className="mb-2.5">
           {t.budget} {optional}
-        </legend>
-        <div className="flex flex-wrap gap-2">
+        </FieldLegend>
+        <RadioGroup name="budget" aria-label={t.budget} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {BUDGETS.map((b) => (
-            <label key={b} className="cursor-pointer">
-              <input type="radio" name="budget" value={b} className="peer sr-only" />
-              <span className="inline-flex rounded-full border border-border px-3.5 py-1.5 text-sm peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background">
-                {t.budgetOptions[b]}
-              </span>
+            <label
+              key={b}
+              className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-border px-3 py-2.5 text-sm has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-brand-soft"
+            >
+              <RadioGroupItem value={b} />
+              {t.budgetOptions[b]}
             </label>
           ))}
-        </div>
-      </fieldset>
+        </RadioGroup>
+      </FieldSet>
 
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="message">{t.message} *</Label>
+      <FormField data-invalid={errors.message ? true : undefined}>
+        <FieldLabel htmlFor="message">{t.message} *</FieldLabel>
         <Textarea id="message" name="message" rows={6} required placeholder={t.messageHint} {...err("message")} />
         {msg("message")}
-      </div>
+      </FormField>
 
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="link">
+      <FormField data-invalid={errors.link ? true : undefined}>
+        <FieldLabel htmlFor="link">
           {t.link} {optional}
-        </Label>
+        </FieldLabel>
         <Input id="link" name="link" type="url" inputMode="url" placeholder="https://" {...err("link")} />
         {msg("link")}
-      </div>
+      </FormField>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-muted-foreground">{t.privacy}</p>

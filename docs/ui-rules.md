@@ -4,7 +4,7 @@ Phiên bản: v01 (11/12/2026). Nguồn gốc: bản Framer dang dở của Linh
 
 ## Khung trang
 
-- Desktop (từ 1024px): sidebar tối `w-64` cố định bên trái, nền `bg-sidebar` + lớp `.shell-glow` (ánh `--brand`, `--brand-2`, `--brand-3` ở đáy). Nội dung trong tấm nền `bg-background` cố định, cách mép trên, phải, dưới 8px, bo `rounded-panel` (12px như Framer). Khối lớn trong trang (ảnh bìa, khung demo, CTA, tờ CV) dùng `rounded-block` (20px). Hai token ở `@theme` trong `globals.css`; không viết tay `rounded-[...]`. Header đứng yên ở đầu tấm nền; chỉ phần nội dung bên trong cuộn (`PanelScroll`, tự nhớ vị trí khi Back / Forward). Trang không cuộn.
+- Desktop (từ 1024px): sidebar tối `w-64` cố định bên trái, nền `bg-sidebar` + lớp `.shell-glow` (ánh `--brand`, `--brand-2`, `--brand-3` ở đáy). Nội dung trong tấm nền `bg-background` cố định, cách mép trên, phải, dưới 8px, bo `rounded-panel` (12px như Framer). Khối lớn và thẻ trong trang dùng `rounded-block` (12px, không tròn hơn tấm nền); chi tiết nhỏ (logo, ô chọn) `rounded-lg`. Hai token ở `@theme` trong `globals.css`; không viết tay `rounded-[...]`. Header đứng yên ở đầu tấm nền; chỉ phần nội dung bên trong cuộn (`PanelScroll`, tự nhớ vị trí khi Back / Forward). Trang không cuộn.
 - Mobile và tablet: không có sidebar, không có khung; cả trang cuộn như thường, header dính trên cùng (cuộn trong khung trên điện thoại làm hỏng thanh địa chỉ thu gọn và kéo để tải lại). Nút menu mở Sheet bên trái chứa đúng nội dung sidebar.
 - Thanh trên (sticky, mờ nền): breadcrumb (desktop), logo (mobile), đổi VI/EN, sáng tối, nút CV viền, nút "Cộng tác" xanh. Nút trong thanh trên luôn `rounded-full`.
 - Sidebar: logo + "Healing", nhóm menu có nhãn nhỏ: Trang chủ; Tác phẩm (Dự án thực tế, Khoảnh khắc thiết kế, Hiệu ứng tương tác); Chia sẻ (Bài viết, Dự án cá nhân); Giới thiệu, CV. Mục Lab trong code (`key: "lab"`) hiển thị là "Dự án cá nhân" / "Side projects" (`/du-an-ca-nhan`, `/en/side-projects`; `/lab` chuyển hướng). mục đang mở có nền `bg-sidebar-accent` và icon fill màu `text-sidebar-primary`, mục thường icon outline.
@@ -43,3 +43,11 @@ Phiên bản: v01 (11/12/2026). Nguồn gốc: bản Framer dang dở của Linh
 - axe 0 lỗi ở 375 và 1280, sáng và tối.
 - Mọi điều khiển dùng được bằng bàn phím, có vòng focus `ring-ring`.
 - Demo hiệu ứng tôn trọng `prefers-reduced-motion`.
+
+## Component shadcn đang dùng (11/12/2026)
+
+- Thẻ (dự án, khoảnh khắc, hiệu ứng, dự án cá nhân): `Card`, cả thẻ bấm được nhờ link phủ đặt trên tiêu đề (tên link là tiêu đề, không đọc cả thẻ).
+- Header: `Breadcrumb`. Callout trong MDX: `Alert` (`role="note"`). 404: `Empty`.
+- Form Cộng tác: `Field`, `FieldLabel`, `FieldError`, `FieldSet`; Dịch vụ `Checkbox`, Ngân sách `RadioGroup` dạng ô chọn.
+- Không dùng `Avatar` vì cần `next/image` để tối ưu ảnh chân dung (LCP).
+- Case study từ 1280px: mục lục dính cột phải (`TocNav`, sáng mục đang đọc), thanh tiến độ đọc dưới header (`ReadingProgress`); ảnh khổ rộng không tràn sang cột mục lục.

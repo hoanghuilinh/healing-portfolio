@@ -7,8 +7,11 @@ import { href, type Locale } from "@/lib/routes"
 import { cn } from "@/lib/utils"
 import { ArrowRightIcon, ArrowUpRightIcon, LockIcon } from "@healing-icons/react"
 import { Chip } from "@/components/PageHeader"
+import { Card } from "@/components/ui/card"
 
-const CARD = "group flex flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground transition-[translate,box-shadow] outline-none hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+/** Thẻ dùng Card của shadcn, bo `rounded-block`; cả thẻ bấm được nhờ link phủ (STRETCH) đặt trên tiêu đề. */
+const CARD = "group relative gap-0 rounded-block py-0 text-base transition-[translate,box-shadow] hover:-translate-y-0.5 hover:shadow-md has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+const STRETCH = "outline-none after:absolute after:inset-0 after:content-['']"
 
 export function clientName(p: Project, locale: Locale) {
   return p.confidentiality === "anonymized" && p.clientAlias ? pick(p.clientAlias, locale)! : p.client
@@ -17,7 +20,7 @@ export function clientName(p: Project, locale: Locale) {
 export function ProjectCard({ p, locale, priority, large }: { p: Entry<Project>; locale: Locale; priority?: boolean; large?: boolean }) {
   const t = getDict(locale)
   return (
-    <Link href={href(locale, "projects", p.slug)} className={CARD}>
+    <Card className={CARD}>
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
         <Image
           src={p.cover}
@@ -39,7 +42,11 @@ export function ProjectCard({ p, locale, priority, large }: { p: Entry<Project>;
           <span aria-hidden>·</span>
           <span>{t.enums.industry[p.industry]}</span>
         </div>
-        <h3 className="text-lg font-semibold tracking-tight text-balance">{pick(p.title, locale)}</h3>
+        <h3 className="text-lg font-semibold tracking-tight text-balance">
+          <Link href={href(locale, "projects", p.slug)} className={STRETCH}>
+            {pick(p.title, locale)}
+          </Link>
+        </h3>
         <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">{pick(p.lead, locale)}</p>
         {p.metrics.length > 0 && (
           <dl className="mt-auto flex flex-wrap gap-x-5 gap-y-1 pt-3">
@@ -53,7 +60,7 @@ export function ProjectCard({ p, locale, priority, large }: { p: Entry<Project>;
           </dl>
         )}
       </div>
-    </Link>
+    </Card>
   )
 }
 
@@ -61,26 +68,32 @@ export function ShotCard({ s, locale }: { s: Entry<Shot>; locale: Locale }) {
   const t = getDict(locale)
   const m = s.media[0]
   return (
-    <Link href={href(locale, "shots", s.slug)} className={cn(CARD, "bg-muted")}>
+    <Card className={cn(CARD, "bg-muted")}>
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image src={m.image} alt={pick(m.alt, locale)!} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />
       </div>
       <div className="flex items-center justify-between gap-2 bg-card px-4 py-3">
-        <span className="truncate text-sm font-medium">{pick(s.title, locale)}</span>
+        <Link href={href(locale, "shots", s.slug)} className={cn(STRETCH, "truncate text-sm font-medium")}>
+          {pick(s.title, locale)}
+        </Link>
         <span className="shrink-0 text-xs text-muted-foreground">{t.enums.shotKind[s.kind]}</span>
       </div>
-    </Link>
+    </Card>
   )
 }
 
 export function InteractionCard({ it, locale }: { it: Entry<Interaction>; locale: Locale }) {
   return (
-    <Link href={href(locale, "interactions", it.slug)} className={CARD}>
+    <Card className={CARD}>
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
         <Image src={it.thumbnail} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="font-semibold tracking-tight">{pick(it.title, locale)}</h3>
+        <h3 className="font-semibold tracking-tight">
+          <Link href={href(locale, "interactions", it.slug)} className={STRETCH}>
+            {pick(it.title, locale)}
+          </Link>
+        </h3>
         <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">{pick(it.lead, locale)}</p>
         <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
           {it.tech.map((x) => (
@@ -90,7 +103,7 @@ export function InteractionCard({ it, locale }: { it: Entry<Interaction>; locale
           ))}
         </div>
       </div>
-    </Link>
+    </Card>
   )
 }
 
@@ -99,7 +112,7 @@ export function PostRow({ p, locale, minutes }: { p: Entry<Post>; locale: Locale
   return (
     <Link
       href={href(locale, "posts", p.slug)}
-      className="group -mx-3 flex flex-col gap-1.5 rounded-2xl px-3 py-4 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring sm:flex-row sm:items-baseline sm:gap-6"
+      className="group -mx-3 flex flex-col gap-1.5 rounded-block px-3 py-4 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring sm:flex-row sm:items-baseline sm:gap-6"
     >
       <time dateTime={p.date} className="shrink-0 text-xs text-muted-foreground tabular-nums sm:w-24">
         {formatDate(p.date, locale)}
@@ -118,13 +131,18 @@ export function PostRow({ p, locale, minutes }: { p: Entry<Post>; locale: Locale
 export function LabCard({ l, locale }: { l: Entry<LabItem>; locale: Locale }) {
   const t = getDict(locale)
   return (
-    <a href={l.url} target="_blank" rel="noopener noreferrer" className={CARD}>
+    <Card className={CARD}>
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
         <Image src={l.thumbnail} alt={pick(l.thumbnailAlt, locale)!} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="font-semibold tracking-tight">{l.name}</h3>
+          <h3 className="font-semibold tracking-tight">
+            <a href={l.url} target="_blank" rel="noopener noreferrer" className={STRETCH}>
+              {l.name}
+              <span className="sr-only"> ({t.ui.newTab})</span>
+            </a>
+          </h3>
           <ArrowUpRightIcon size={18} className="text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground motion-reduce:transition-none" />
         </div>
         <p className="text-sm leading-relaxed text-muted-foreground">{pick(l.tagline, locale)}</p>
@@ -134,8 +152,7 @@ export function LabCard({ l, locale }: { l: Entry<LabItem>; locale: Locale }) {
           <span className="ml-auto text-muted-foreground">{formatMonth(l.launchedAt, locale)}</span>
         </div>
       </div>
-      <span className="sr-only">({t.ui.newTab})</span>
-    </a>
+    </Card>
   )
 }
 
