@@ -14,5 +14,7 @@ check "lucide-react" grep -rn "lucide-react" src
 check "dấu gạch ngang dài" grep -rn $'\xe2\x80\x94' src docs content README.md CLAUDE.md
 # Ảnh lớn làm repo phình và web chậm (ảnh Keystatic tải lên không qua nén): nén lại hoặc giảm kích thước.
 check "ảnh trên 350 KB trong public/images" find public/images -type f -size +350k
+# Video tự phát trên trang: giữ ngắn và nhẹ (quay lại bằng npm run video:record, hoặc giảm độ dài, cỡ khung).
+check "video trên 1 MB trong public/videos" find public/videos -type f -size +1024k
 [ $fail -eq 0 ] && echo "OK: không vi phạm quy tắc."
 exit $fail
