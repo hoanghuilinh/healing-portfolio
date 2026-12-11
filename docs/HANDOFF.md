@@ -42,6 +42,8 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Trang chi tiết là nội dung mẫu (`sample: true`) có `robots: noindex, follow`, kể cả khi đã bật `ALLOW_INDEX=1` (đã thử bằng bản build có biến này).
 - `npm run check:launch`: danh sách việc trước khi bật index (nội dung mẫu còn lại, link mạng xã hội `example`, email và số liệu trang chủ, hồ sơ còn tick mẫu, việc trên dịch vụ ngoài kèm link). Ngày 11/12/2026: 5 việc trong repo, 19 mục mẫu.
 - Tìm kiếm ⌘K chịu gõ nhầm: từ từ 4 chữ lệch 1 chữ, từ 7 chữ lệch 2 chữ vẫn khớp; khớp nguyên văn xếp trên. Dùng chung `editDistance` với gợi ý trang 404.
+- Keystatic: danh sách 5 mục có cột Trạng thái và Nội dung mẫu (Keystatic hiện giá trị thô: `published`/`draft`, `true`/`false`; bấm tiêu đề cột để sắp xếp).
+- Ghi từ khoá tìm kiếm không ra kết quả (Vercel Analytics custom events): chưa làm. Chưa xác nhận được gói Hobby có custom events không (mạng phiên cloud chặn vercel.com); nếu chỉ có ở gói Pro thì code sẽ không ghi được gì.
 - Keystatic: logo Healing ở góc, menu xếp theo tần suất sửa (Hay cập nhật, Tác phẩm, Hồ sơ ít sửa).
 - Email báo lỗi CI: Linh đã bật (GitHub Notifications, Actions: Email, Failed workflows only, 11/12/2026).
 - `npm run check:content:test` (chạy trong CI): chạy `check:content` trên nội dung lỗi mẫu `scripts/fixtures/content-bad/`, phải bắt đủ đúng các lỗi trong `content-bad.expected.txt`. Thêm luật mới thì thêm ca sai và chạy `-- --update`.

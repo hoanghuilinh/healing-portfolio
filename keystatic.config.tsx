@@ -163,11 +163,12 @@ export default config({
   collections: {
     projects: collection({
       previewUrl: "/api/xem-truoc?section=projects&slug={slug}",
+      // Cột trong danh sách: bấm tiêu đề cột "Nội dung mẫu" để gom các mục còn phải thay (true) lên đầu.
+      columns: ["handle", "status", "sample"],
       label: "Dự án thực tế",
       path: "content/projects/*/",
       slugField: "handle",
       format: { data: "yaml" },
-      columns: ["handle"],
       schema: {
         handle,
         title: bi("Tên dự án"),
@@ -218,6 +219,8 @@ export default config({
     }),
     shots: collection({
       previewUrl: "/api/xem-truoc?section=shots&slug={slug}",
+      // Cột trong danh sách: bấm tiêu đề cột "Nội dung mẫu" để gom các mục còn phải thay (true) lên đầu.
+      columns: ["handle", "status", "sample"],
       label: "Khoảnh khắc thiết kế",
       path: "content/shots/*/",
       slugField: "handle",
@@ -252,6 +255,8 @@ export default config({
     }),
     interactions: collection({
       previewUrl: "/api/xem-truoc?section=interactions&slug={slug}",
+      // Cột trong danh sách: bấm tiêu đề cột "Nội dung mẫu" để gom các mục còn phải thay (true) lên đầu.
+      columns: ["handle", "status", "sample"],
       label: "Hiệu ứng tương tác",
       path: "content/interactions/*/",
       slugField: "handle",
@@ -277,6 +282,8 @@ export default config({
     }),
     posts: collection({
       previewUrl: "/api/xem-truoc?section=posts&slug={slug}",
+      // Cột trong danh sách: bấm tiêu đề cột "Nội dung mẫu" để gom các mục còn phải thay (true) lên đầu.
+      columns: ["handle", "status", "sample"],
       label: "Bài viết",
       path: "content/posts/*/",
       slugField: "handle",
@@ -309,6 +316,8 @@ export default config({
     }),
     lab: collection({
       previewUrl: "/api/xem-truoc?section=lab&slug={slug}",
+      // Cột trong danh sách: bấm tiêu đề cột "Nội dung mẫu" để gom các mục còn phải thay (true) lên đầu.
+      columns: ["name", "status", "sample"],
       label: "Dự án cá nhân",
       path: "content/lab/*/",
       slugField: "name",
