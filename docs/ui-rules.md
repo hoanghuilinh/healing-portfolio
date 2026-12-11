@@ -4,16 +4,17 @@ Phiên bản: v01 (11/12/2026). Nguồn gốc: bản Framer dang dở của Linh
 
 ## Khung trang
 
-- Desktop (từ 1024px): sidebar tối `w-64` cố định bên trái, nền `bg-sidebar` + lớp `.shell-glow` (ánh `--brand`, `--brand-2`, `--brand-3` ở đáy). Nội dung trong tấm nền `bg-background` cố định, cách mép trên, phải, dưới 8px, bo `rounded-[20px]` (Framer dùng 12px). Header đứng yên ở đầu tấm nền; chỉ phần nội dung bên trong cuộn (`PanelScroll`, tự nhớ vị trí khi Back / Forward). Trang không cuộn.
+- Desktop (từ 1024px): sidebar tối `w-64` cố định bên trái, nền `bg-sidebar` + lớp `.shell-glow` (ánh `--brand`, `--brand-2`, `--brand-3` ở đáy). Nội dung trong tấm nền `bg-background` cố định, cách mép trên, phải, dưới 8px, bo `rounded-panel` (12px như Framer). Khối lớn trong trang (ảnh bìa, khung demo, CTA, tờ CV) dùng `rounded-block` (20px). Hai token ở `@theme` trong `globals.css`; không viết tay `rounded-[...]`. Header đứng yên ở đầu tấm nền; chỉ phần nội dung bên trong cuộn (`PanelScroll`, tự nhớ vị trí khi Back / Forward). Trang không cuộn.
 - Mobile và tablet: không có sidebar, không có khung; cả trang cuộn như thường, header dính trên cùng (cuộn trong khung trên điện thoại làm hỏng thanh địa chỉ thu gọn và kéo để tải lại). Nút menu mở Sheet bên trái chứa đúng nội dung sidebar.
 - Thanh trên (sticky, mờ nền): breadcrumb (desktop), logo (mobile), đổi VI/EN, sáng tối, nút CV viền, nút "Cộng tác" xanh. Nút trong thanh trên luôn `rounded-full`.
-- Sidebar: logo + "Healing", nhóm menu có nhãn nhỏ, mục đang mở có nền `bg-sidebar-accent` và icon fill màu `text-sidebar-primary`, mục thường icon outline.
+- Sidebar: logo + "Healing", nhóm menu có nhãn nhỏ: Trang chủ; Tác phẩm (Dự án thực tế, Khoảnh khắc thiết kế, Hiệu ứng tương tác); Chia sẻ (Bài viết, Dự án cá nhân); Giới thiệu, CV. Mục Lab trong code (`key: "lab"`) hiển thị là "Dự án cá nhân" / "Side projects" (`/du-an-ca-nhan`, `/en/side-projects`; `/lab` chuyển hướng). mục đang mở có nền `bg-sidebar-accent` và icon fill màu `text-sidebar-primary`, mục thường icon outline.
 - Có link "Bỏ qua, tới nội dung" ở đầu trang.
 
 ## Khổ nội dung
 
 - `CONTAINER` (max 768px): trang chủ, bài viết, case study phần chữ, Giới thiệu, Cộng tác. Giữ tinh thần cột hẹp của Framer.
-- `CONTAINER_WIDE` (max 1152px): lưới (Dự án, Khoảnh khắc, Hiệu ứng, Lab), ảnh bìa, khung demo.
+- Trang chủ 6 khối: giới thiệu + hàng logo "Đã làm việc tại", Dự án tiêu biểu (3), Dự án cá nhân (2), Khoảnh khắc (6), Bài viết (3), CTA Cộng tác. Số liệu, Cách mình làm việc, chi tiết công ty, học vấn ở trang Giới thiệu.
+- `CONTAINER_WIDE` (max 1152px): lưới (Dự án, Khoảnh khắc, Hiệu ứng, Dự án cá nhân), ảnh bìa, khung demo.
 - Ảnh trong MDX `size="wide"` tràn ra 64px mỗi bên từ 1024px.
 
 ## Màu

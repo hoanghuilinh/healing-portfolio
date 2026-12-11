@@ -29,7 +29,7 @@ export async function LabPage({ locale }: { locale: Locale }) {
           <LabCard key={l.slug} l={l} locale={locale} />
         ))}
       </FilterGrid>
-      <aside className="mt-10 flex flex-col items-start gap-3 rounded-[20px] border border-dashed border-border p-6 sm:flex-row sm:items-center">
+      <aside className="mt-10 flex flex-col items-start gap-3 rounded-block border border-dashed border-border p-6 sm:flex-row sm:items-center">
         <LightbulbIcon size={24} className="text-brand-foreground" />
         <div className="flex-1">
           <p className="font-semibold">{t.lab.ideaTitle}</p>

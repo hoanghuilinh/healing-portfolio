@@ -31,7 +31,7 @@ export async function CvPage({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <article className="cv-sheet rounded-[20px] border border-border bg-card p-6 text-card-foreground sm:p-10 print:rounded-none print:border-0 print:p-0">
+      <article className="cv-sheet rounded-block border border-border bg-card p-6 text-card-foreground sm:p-10 print:rounded-none print:border-0 print:p-0">
         <header className="flex items-start gap-5 border-b border-border pb-6">
           <Image src={profile.avatar} alt="" width={80} height={80} className="size-20 rounded-2xl object-cover" />
           <div className="flex flex-1 flex-col gap-1">

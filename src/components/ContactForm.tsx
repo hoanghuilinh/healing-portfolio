@@ -53,7 +53,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Dict["contact"] 
 
   if (result?.ok) {
     return (
-      <div role="status" className="flex flex-col items-start gap-3 rounded-[20px] bg-brand-soft p-6 sm:p-8">
+      <div role="status" className="flex flex-col items-start gap-3 rounded-block bg-brand-soft p-6 sm:p-8">
         <CircleCheckIcon size={28} className="text-brand-foreground" />
         <p className="text-xl font-semibold">{t.successTitle}</p>
         <p className="text-muted-foreground">{t.successText}</p>

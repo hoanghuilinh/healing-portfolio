@@ -28,7 +28,7 @@ export function SiteShell({ locale, children }: { locale: Locale; children: Reac
       <aside aria-label={t.meta.siteName} className="fixed inset-y-0 left-0 hidden w-64 text-sidebar-foreground lg:block print:hidden">
         <SidebarNav locale={locale} nav={t.nav} />
       </aside>
-      <div className="flex min-h-dvh flex-col bg-background lg:fixed lg:inset-y-2 lg:right-2 lg:left-64 lg:min-h-0 lg:overflow-hidden lg:rounded-[20px] lg:shadow-sm print:static print:block">
+      <div className="flex min-h-dvh flex-col bg-background lg:fixed lg:inset-y-2 lg:right-2 lg:left-64 lg:min-h-0 lg:overflow-hidden lg:rounded-panel lg:shadow-sm print:static print:block">
         <TopBar locale={locale} labels={labels} />
         <PanelScroll>
           <main id="main" tabIndex={-1} className="flex-1 outline-none">
