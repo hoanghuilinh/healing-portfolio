@@ -11,7 +11,7 @@ import { sendContact } from "@/lib/actions/contact"
 import type { Dict } from "@/i18n/vi"
 import type { Locale } from "@/lib/routes"
 import { cn } from "@/lib/utils"
-import { CircleCheckIcon, LoaderIcon, PaperPlaneIcon } from "@/components/icons"
+import { CircleCheckIcon, LoaderIcon, PaperPlaneIcon } from "@healing-icons/react"
 
 type Field = "name" | "email" | "message" | "link"
 

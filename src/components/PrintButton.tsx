@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { PrintIcon } from "@/components/icons"
+import { PrintIcon } from "@healing-icons/react"
 
 export function PrintButton({ label }: { label: string }) {
   return (

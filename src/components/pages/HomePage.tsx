@@ -7,7 +7,7 @@ import { CONTAINER } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 import { LabCard, MoreLink, PostRow, ProjectCard, ShotCard } from "@/components/cards"
 import { SectionTitle } from "@/components/PageHeader"
-import { ArrowRightIcon, DownloadIcon, GraduationCapIcon, StarIcon } from "@/components/icons"
+import { ArrowRightIcon, DownloadIcon, GraduationCapIcon, StarIcon } from "@healing-icons/react"
 
 export async function HomePage({ locale }: { locale: Locale }) {
   const t = getDict(locale)

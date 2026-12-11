@@ -27,7 +27,7 @@ Portfolio cá nhân của Linh (Hoàng Huy Linh), UX/UI Designer 10 năm kinh ng
 
 ## Quy tắc bắt buộc
 
-- Icon: chỉ dùng `@healing-icons/react`. Không Lucide, Heroicons, Font Awesome, Material, emoji, không tự vẽ icon. `shadcn add` tự thêm `lucide-react`: đổi ngay. Gói chưa có `"use client"`, nên trong Server Component import icon từ `@/components/icons` (thêm export ở đó khi cần icon mới).
+- Icon: chỉ dùng `@healing-icons/react`. Không Lucide, Heroicons, Font Awesome, Material, emoji, không tự vẽ icon. `shadcn add` tự thêm `lucide-react`: đổi ngay. Từ bản 1.0.4 gói có sẵn `"use client"`: import thẳng `@healing-icons/react` ở mọi nơi, kể cả Server Component.
 - Không bao giờ dùng dấu gạch ngang dài (U+2014) trong code, nội dung, tài liệu, commit.
 - Màu chỉ qua token shadcn (`bg-background`, `text-muted-foreground`...). Cấm hex, `oklch()` viết tay, class màu Tailwind có sẵn trong component.
 - Slug ASCII không dấu (`du-an`, `khoanh-khac`).

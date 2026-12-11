@@ -9,7 +9,7 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { SidebarNav, type LabLink } from "@/components/shell/SidebarNav"
 import { ThemeToggle } from "@/components/shell/ThemeToggle"
 import { LanguageSwitch } from "@/components/shell/LanguageSwitch"
-import { ChevronRightIcon, MenuIcon } from "@/components/icons"
+import { ChevronRightIcon, MenuIcon } from "@healing-icons/react"
 import { href, parsePath, type Locale } from "@/lib/routes"
 import type { Dict } from "@/i18n/vi"
 

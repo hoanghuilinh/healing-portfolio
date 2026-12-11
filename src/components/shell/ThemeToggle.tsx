@@ -2,7 +2,7 @@
 
 import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
-import { MoonIcon, SunIcon } from "@/components/icons"
+import { MoonIcon, SunIcon } from "@healing-icons/react"
 
 /** Đổi sáng tối. Icon hiện theo class .dark nên không lệch khi hydrate. */
 export function ThemeToggle({ label }: { label: string }) {

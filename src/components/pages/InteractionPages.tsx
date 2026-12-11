@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { MDX } from "@/components/mdx/MDX"
 import { Chip, PageHeader, SampleBadge } from "@/components/PageHeader"
 import { InteractionCard } from "@/components/cards"
-import { ArrowLeftIcon, CodeIcon } from "@/components/icons"
+import { ArrowLeftIcon, CodeIcon } from "@healing-icons/react"
 import { Demo } from "@/interactions"
 
 export async function InteractionsPage({ locale }: { locale: Locale }) {

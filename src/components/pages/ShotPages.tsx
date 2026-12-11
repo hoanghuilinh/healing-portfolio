@@ -9,7 +9,7 @@ import { CONTAINER, CONTAINER_WIDE } from "@/lib/site"
 import { FilterGrid } from "@/components/FilterGrid"
 import { Chip, PageHeader, SampleBadge } from "@/components/PageHeader"
 import { ShotCard } from "@/components/cards"
-import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons"
+import { ArrowLeftIcon, ArrowRightIcon } from "@healing-icons/react"
 
 export async function ShotsPage({ locale }: { locale: Locale }) {
   const t = getDict(locale)

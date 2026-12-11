@@ -8,7 +8,7 @@ import { NAV } from "@/lib/site"
 import { href, parsePath, type Locale } from "@/lib/routes"
 import type { Dict } from "@/i18n/vi"
 import { NavIcon } from "@/components/shell/NavIcon"
-import { ArrowUpRightIcon } from "@/components/icons"
+import { ArrowUpRightIcon } from "@healing-icons/react"
 
 export type LabLink = { name: string; url: string }
 

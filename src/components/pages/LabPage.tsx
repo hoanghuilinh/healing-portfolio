@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { FilterGrid } from "@/components/FilterGrid"
 import { PageHeader } from "@/components/PageHeader"
 import { LabCard } from "@/components/cards"
-import { LightbulbIcon } from "@/components/icons"
+import { LightbulbIcon } from "@healing-icons/react"
 
 export async function LabPage({ locale }: { locale: Locale }) {
   const t = getDict(locale)

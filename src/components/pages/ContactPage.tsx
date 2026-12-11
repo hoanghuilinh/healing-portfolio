@@ -3,7 +3,7 @@ import { getDict } from "@/i18n"
 import type { Locale } from "@/lib/routes"
 import { CONTAINER } from "@/lib/site"
 import { ContactForm } from "@/components/ContactForm"
-import { ClockIcon, EnvelopeIcon } from "@/components/icons"
+import { ClockIcon, EnvelopeIcon } from "@healing-icons/react"
 
 export async function ContactPage({ locale }: { locale: Locale }) {
   const t = getDict(locale)

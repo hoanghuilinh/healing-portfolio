@@ -2,7 +2,7 @@
 
 import { useRef } from "react"
 import { useReducedMotion } from "@/interactions/useReducedMotion"
-import { MagnetIcon } from "@/components/icons"
+import { MagnetIcon } from "@healing-icons/react"
 
 /** Nút hút theo con trỏ trong bán kính gần, nhả ra mượt khi rời. */
 export default function MagneticButton() {

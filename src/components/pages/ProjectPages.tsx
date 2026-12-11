@@ -9,7 +9,7 @@ import { MDX } from "@/components/mdx/MDX"
 import { FilterGrid } from "@/components/FilterGrid"
 import { PageHeader, SampleBadge } from "@/components/PageHeader"
 import { ProjectCard, clientName } from "@/components/cards"
-import { ArrowLeftIcon, ArrowRightIcon, LockIcon } from "@/components/icons"
+import { ArrowLeftIcon, ArrowRightIcon, LockIcon } from "@healing-icons/react"
 import { ContactCta } from "@/components/pages/HomePage"
 
 export async function ProjectsPage({ locale }: { locale: Locale }) {
