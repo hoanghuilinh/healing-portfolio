@@ -18,6 +18,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Sửa a11y nút Tìm kiếm ở header (từ 1280px chữ hiện "Tìm kiếm ⌘K" lệch tên đọc màn hình, axe `label-content-name-mismatch`): bỏ `aria-label`, chữ chuyển `sr-only` dưới xl, phím tắt `aria-hidden`.
 - Ảnh trong bài (Figure) bấm để phóng to (`src/components/mdx/FigureZoom.tsx`, Dialog, Esc đóng, trả focus về ảnh); góc ảnh có nút tròn icon phóng to, hiện khi rê chuột hoặc focus, máy cảm ứng luôn hiện. Lý do: từ xl có cột mục lục nên ảnh `size="wide"` cố ý không tràn lề (`xl:[&_figure]:mx-0`), ảnh nhiều chi tiết bị nhỏ.
 - Dự án có field tuỳ chọn `ogImage` (khung 4:3, trống thì dùng ảnh bìa) cho ảnh chia sẻ link; Cả 3 case study có `og.webp` riêng: Healing UI (6 thẻ màu thương hiệu), FanPlus Live (2 màn D2, D4 trên nền xanh đậm), Healing Icons (cắt giữa ảnh bìa). Ảnh `brands.webp` giờ gồm bản sáng và tối (section Figma có thêm khung `10 brand · Dark`, node 19440:235438).
+- Video trong MDX: `<Video src="...mp4" poster="...webp" label="..." caption="..." />` (file ở `public/videos/`, poster ở `public/images/`, kích thước lấy theo poster; video dọc bo góc như màn điện thoại). Không tiếng, lặp lại, tự phát khi lọt vào màn hình, có nút tạm dừng; máy bật giảm chuyển động thì không tự phát. Case study FanPlus Live có video 13 giây quay từ prototype thật (artifact `Givr8GQxXsQpDt3fxignWd`, case C1 rồi D4): Playwright chụp screencast qua CDP với `html{zoom:2}` cho nét, ffmpeg cắt sát màn hình máy, H.264 khoảng 280 KB. Chỉ dùng mp4 vì bản webm nặng hơn.
 - Link mở sẵn màu thương hiệu: `/du-an/healing-ui?brand=violet` (hoặc blue, orange, amber, yellow, lime, green, emerald, cyan, rose; cả `/en/...`) mở ảnh lớn và khoanh thẻ đó. Figure nhận `zoomParam`, `zoomAreas` (vùng theo % ảnh). Ảnh 10 thương hiệu đổi tên thành `brands-light-dark.webp` vì ghi đè cùng tên làm bộ đệm ảnh của Next giữ bản cũ: thay ảnh thì đổi tên file.
 - `check:rules` báo ảnh trên 350 KB trong `public/images`; CI chạy cả khi Keystatic commit thẳng vào `main`.
 - Trang chủ: khối Dự án tiêu biểu hiện đúng 3 case study thật theo `order` (FanPlus Live, Healing Icons, Healing UI) vì 2 dự án mẫu đã là nháp; không cần sửa code.
@@ -79,7 +80,6 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Đọc case study Healing UI (`/du-an/healing-ui`) và xác nhận: thời gian bắt đầu (đang ghi 10/2026), vai trò, có muốn công khai link file Figma hoặc repo `healing-ui` không.
 - Đọc case study FanPlus Live (`/du-an/fanplus-live`) và xác nhận: vai trò (đang ghi UX/UI Designer), thời gian (đang ghi 11/2026 đến nay), tên khách (đang ghi FanPlus), quy mô đội (đang bỏ trống), có link công khai nào không.
 - Gửi link LinkedIn, Behance, Dribbble (nếu có), email liên hệ muốn hiện trên web, và xác nhận các con số ở trang chủ (năm kinh nghiệm, số dự án, số khách Nhật) để thay `profile.yaml`.
-- Quay một đoạn khoảng 10 giây prototype FanPlus Live (ô video đổi chỗ, bảng mời) để gắn vào case study.
 - Dần thay nội dung mẫu: `npm run check:sample` liệt kê file cần thay. Case study gửi theo `docs/case-study-brief.md`.
 
 ## Việc tiếp theo

@@ -1,4 +1,5 @@
 import { FigureZoom } from "@/components/mdx/FigureZoom"
+import { VideoPlayer } from "@/components/mdx/VideoPlayer"
 import Image from "next/image"
 import { cn } from "@/lib/utils"
 import { imageSize } from "@/lib/image-size"
@@ -54,6 +55,42 @@ export async function Figure({
         height={height}
         className={cn("h-auto w-full rounded-block", frame === "soft" && "border border-border bg-muted")}
       />
+      {caption && <figcaption className="mt-3 text-center text-sm text-muted-foreground">{caption}</figcaption>}
+    </figure>
+  )
+}
+
+/** Video ngắn không tiếng (mp4, thêm webm nếu có); kích thước lấy theo ảnh poster. */
+export async function Video({
+  src,
+  webm,
+  poster,
+  label,
+  caption,
+}: {
+  src: string
+  webm?: string
+  poster: string
+  /** Mô tả nội dung video cho trình đọc màn hình. */
+  label: string
+  caption?: string
+}) {
+  const { width, height } = await imageSize(poster)
+  const portrait = height > width
+  return (
+    <figure className="not-prose">
+      <div className={cn("mx-auto", portrait ? "max-w-72" : "w-full")}>
+        {/* Video dọc là màn điện thoại: bo góc theo màn hình máy thay vì 12px. */}
+        <VideoPlayer
+          src={src}
+          webm={webm}
+          poster={poster}
+          label={label}
+          width={width}
+          height={height}
+          className={cn("block h-auto w-full border border-border bg-muted", portrait ? "rounded-[2rem]" : "rounded-block")}
+        />
+      </div>
       {caption && <figcaption className="mt-3 text-center text-sm text-muted-foreground">{caption}</figcaption>}
     </figure>
   )
@@ -142,4 +179,4 @@ function A(props: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
   return <a {...props} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} />
 }
 
-export const mdxComponents = { Callout, Figure, Quote, Steps, Metrics, Gallery, Compare, h2: H2, a: A }
+export const mdxComponents = { Callout, Figure, Video, Quote, Steps, Metrics, Gallery, Compare, h2: H2, a: A }
