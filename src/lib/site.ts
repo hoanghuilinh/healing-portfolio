@@ -41,3 +41,9 @@ export const NAV: NavGroup[] = [
     ],
   },
 ]
+
+/**
+ * `sizes` cho ảnh rộng trong CONTAINER_WIDE (ảnh bìa dự án, shot). Từ lg có sidebar và lề
+ * (khoảng 340px), tối đa 1088px; màn hẹp trừ lề hai bên. Đo bằng trình duyệt 11/12/2026.
+ */
+export const WIDE_IMAGE_SIZES = "(min-width: 1428px) 1088px, (min-width: 1024px) calc(100vw - 340px), calc(100vw - 2.5rem)"

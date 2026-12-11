@@ -25,7 +25,8 @@ export function ProjectCard({ p, locale, priority, large }: { p: Entry<Project>;
           src={p.cover}
           alt={pick(p.coverAlt, locale)!}
           fill
-          priority={priority}
+          loading={priority ? "eager" : undefined}
+          fetchPriority={priority ? "high" : undefined}
           sizes={large ? "(min-width: 1024px) 720px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
           className={CARD_IMG}
         />

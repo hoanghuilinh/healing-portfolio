@@ -5,7 +5,7 @@ import { getProjects, getShots } from "@/lib/content";
 import { imageSize } from "@/lib/image-size";
 import { formatDate, getDict, pick } from "@/i18n";
 import { href, type Locale } from "@/lib/routes";
-import { CONTAINER, CONTAINER_WIDE } from "@/lib/site";
+import { CONTAINER, CONTAINER_WIDE, WIDE_IMAGE_SIZES } from "@/lib/site";
 import { FilterGrid } from "@/components/FilterGrid";
 import { Chip, PageHeader, SampleBadge } from "@/components/PageHeader";
 import { ShotCard } from "@/components/cards";
@@ -87,8 +87,9 @@ export async function ShotDetail({
             alt={pick(m.alt, locale)!}
             width={sizes[k].width}
             height={sizes[k].height}
-            priority={k === 0}
-            sizes="(min-width: 1280px) 1088px, 100vw"
+            preload={k === 0}
+            fetchPriority={k === 0 ? "high" : undefined}
+            sizes={WIDE_IMAGE_SIZES}
             className="h-auto w-full rounded-block border border-border bg-muted"
           />
         ))}

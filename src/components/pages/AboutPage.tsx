@@ -17,7 +17,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
       <div>
         <PageHeader title={t.about.title} lead={pick(profile.headline, locale)} />
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-          <Image src={profile.avatar} alt={pick(profile.avatarAlt, locale)!} width={160} height={160} priority className="size-32 rounded-block object-cover sm:size-40" />
+          <Image src={profile.avatar} alt={pick(profile.avatarAlt, locale)!} width={160} height={160} loading="eager" className="size-32 rounded-block object-cover sm:size-40" />
           <div className="flex flex-col gap-3">
             <p className="text-xl font-semibold">{profile.name}</p>
             <p className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">

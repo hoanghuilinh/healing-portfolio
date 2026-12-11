@@ -28,7 +28,7 @@ export function SidebarNav({
         onClick={onNavigate}
         className="flex items-center gap-2.5 rounded-xl px-2 py-1 text-sidebar-foreground outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
       >
-        <Image src="/images/brand/logo.png" alt="" width={30} height={30} className="size-[30px]" priority />
+        <Image src="/images/brand/logo.png" alt="" width={30} height={30} className="size-[30px]" loading="eager" />
         <span className="text-lg font-semibold tracking-tight">Healing</span>
       </Link>
 
