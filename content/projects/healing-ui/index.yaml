@@ -1,0 +1,26 @@
+handle: "Healing UI: design system cho mọi dự án"
+title:
+  vi: "Healing UI: một design system cho mọi dự án của mình"
+  en: "Healing UI: one design system for all my projects"
+lead:
+  vi: "Mình muốn mỗi dự án mới bắt đầu từ một nền đã chín, không vẽ lại nút bấm lần thứ mười. Healing UI là design system trong Figma với 1.565 biến, 10 màu thương hiệu, sáng và tối, và bộ quy tắc đủ rõ để cả designer lẫn AI dựng màn hình đúng chuẩn."
+  en: "I wanted every new project to start from a mature base, not redraw buttons for the tenth time. Healing UI is a Figma design system with 1,565 variables, 10 brand colors, light and dark modes, and rules clear enough for both designers and AI to build screens correctly."
+client: Healing
+role: { vi: "Thiết kế hệ thống, component và tài liệu", en: "System design, components and documentation" }
+start: "2026-10"
+platforms: [design-system, web]
+industry: other
+services: [design-system, ui, ux]
+tools: [Figma, Figma Variables, Plugin API, Claude]
+cover: /images/projects/healing-ui/cover.webp
+coverAlt:
+  vi: "Ảnh bìa file Healing Design System: đồng cỏ hoa, núi tuyết và dòng chữ Healing Design System"
+  en: "Cover of the Healing Design System file: a flower meadow, snowy mountains and the words Healing Design System"
+metrics:
+  - { value: "1.565", label: { vi: "biến trong 16 collection", en: "variables in 16 collections" } }
+  - { value: "10 × 2", label: { vi: "màu thương hiệu × sáng, tối", en: "brand colors × light, dark" } }
+  - { value: "71 → 102", label: { vi: "điểm audit nội bộ trên 120", en: "internal audit score out of 120" } }
+links:
+  - { label: { vi: Xem trang tài liệu code, en: View the code docs }, url: "https://healing-ui.vercel.app" }
+featured: true
+order: 3

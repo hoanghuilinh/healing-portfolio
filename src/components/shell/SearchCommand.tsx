@@ -78,12 +78,11 @@ export function SearchCommand({
         variant="ghost"
         className="gap-2 rounded-full px-2.5 text-muted-foreground hover:text-foreground"
         onClick={() => setOpen(true)}
-        aria-label={labels.open}
         aria-keyshortcuts="Meta+K Control+K"
       >
         <MagnifierIcon size={18} />
-        <span className="hidden xl:inline">{labels.open}</span>
-        <Kbd className="hidden xl:inline-flex">⌘K</Kbd>
+        <span className="sr-only xl:not-sr-only">{labels.open}</span>
+        <Kbd aria-hidden="true" className="hidden xl:inline-flex">⌘K</Kbd>
       </Button>
       <CommandDialog
         open={open}

@@ -1,0 +1,60 @@
+## Context
+
+On every new project I rebuilt the same things: buttons, inputs, color palettes, type sizes. The first Healing UI (v1.x, before 10/2026) followed the Untitled UI structure without a consistent naming convention, so the more I used it, the harder it was to find and change things.
+
+From version 2.0.0 (27/10/2026) I rebuilt it as a long-term design system for any industry and any device: a single Figma file, published as a library for project files. The FanPlus Live case study is also built with it.
+
+## Problem
+
+- **One component set has to wear many brands.** Every client has its own color; some projects need dark mode, some need Japanese.
+- **Designers drag it in and it is right.** No detaching, no picking hex codes, no guessing sizes.
+- **AI has to use it correctly too.** I build screens with Claude, so the rules must be written down clearly enough for a machine to follow, not kept in my head.
+
+## Process
+
+<Steps items={[
+  { title: "Audit before changing", text: "Score the file on 12 axes of 10 points each: page architecture, tokens, color, type, spacing, icons, components, naming, docs, AI readiness, multi-platform, file hygiene." },
+  { title: "Three token tiers", text: "A base palette from Tailwind CSS v4 (OKLCH converted to sRGB), a brand tier, then a semantic tier, the only one designers see." },
+  { title: "Components named like code", text: "camelCase properties, kebab-case values, show + Name booleans, so every component maps 1:1 to React." },
+  { title: "Docs for people and for AI", text: "A Readme for designers, an AI Guide page as the source of truth for AI, and a Changelog for every change." }
+]} />
+
+## Solution
+
+**Switch brands by switching a mode.** All color goes through semantic variables such as `text-primary`, `bg-brand-solid`, `border-secondary`. One frame can switch between 10 brand colors, 5 gray tones, light or dark, 3 device sizes, 10 fonts and sample content in Latin, Vietnamese or Japanese, just by changing modes in the Variables panel. The base tiers are hidden from the picker, so designers cannot pick the wrong one.
+
+<Metrics items={[
+  { value: "1,565", label: "variables in 16 collections" },
+  { value: "80", label: "text styles, sizes follow the device" },
+  { value: "82", label: "effect styles: shadows, focus rings, backdrop blur" }
+]} />
+
+**Shared sizes and states.** The same size means the same height on every control, from 16 px (5xs) to 48 px (xl). States share one vocabulary: default, hover, focused, active, disabled, loading. Button alone has 576 variants: 12 hierarchies (primary through glass and overlay), 6 sizes, 6 states and a danger tone for destructive actions.
+
+<Figure src="/images/projects/healing-ui/button.webp" alt="Top corner of the Button variant sheet: blue, red and black buttons in 6 sizes, one row per state from default to loading" caption="A corner of the Button component: columns are sizes, rows are states, the danger tone sits on the right." size="wide" />
+
+**Ready-made blocks to move fast.** Besides single components, the file has 16 groups of marketing blocks (header, hero, pricing, FAQ, footer...) and sample app pages such as dashboard, settings, sign-in and error pages.
+
+<Figure src="/images/projects/healing-ui/dashboard.webp" alt="An Analytics page built with Healing UI on desktop and mobile: stat cards, a stacked bar chart, a conversion funnel and a top pages list" caption="The sample Dashboard page (Analytics) at desktop 1440 and mobile 393, assembled entirely from the system's components." size="wide" frame="none" />
+
+**Rules written for AI.** The AI Guide page in the file holds 9 specs: usage, conventions, an ID map, history, an a11y rulebook based on WCAG 2.2 AA, a Plugin API playbook, ways of working, reusable workflows and design lessons. Claude reads it at the start of every session before touching the file, so conventions hold from one session to the next. A contrast check runs from a script stored in the file after every color change.
+
+<Callout tone="insight">
+**A bug that only shows when you switch brands.** When I tried a new glossy style for Checkbox, Radio and Switch, everything looked fine in the default Blue. Switching to Amber, Yellow or Lime in light mode made the brand fill so bright that the white checkmark reached only 1.5 to 1.7:1. I kept a separate control fill and copied only the effect layers. Since then, every new style is checked across all 10 brands, light and dark.
+</Callout>
+
+## Results
+
+<Metrics items={[
+  { value: "71 → 102", label: "audit score out of 120 (31/10 to early 11/2026)" },
+  { value: "10 × 2", label: "brand colors × light, dark from one component set" },
+  { value: "875", label: "changelog lines recording each round of changes" }
+]} />
+
+The audit score is my own, using the same 12 axes each time so runs are comparable; it is not an external review. The system is now moving into code: tokens are exported to JSON (13 collections, 1,344 variables), 316 components are planned, and a Code sync page in Figma tracks changes in both directions.
+
+## Lessons
+
+- A design system has to be written for people and machines. Rules an AI can follow are rules a new teammate can follow.
+- Naming like code from day one in Figma saves a translation round when it reaches code.
+- A small change to a main component can touch thousands of instances: always scan before editing and verify after.

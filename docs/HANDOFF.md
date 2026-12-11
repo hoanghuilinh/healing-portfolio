@@ -14,6 +14,8 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Keystatic đã gắn (`/keystatic`): chạy `npm run dev` là sửa nội dung trên giao diện, lưu thẳng vào file. GitHub mode đã chạy trên production (11/12/2026): Linh đăng nhập được https://healing-portfolio-rho.vercel.app/keystatic, thấy đủ các mục. GitHub App `healing-portfolio-cms` (Client ID `Iv23liZQ5mtFwhHorw70`), cài riêng cho repo này. Mỗi lần Save là một commit vào `main`.
 - Case study thật đầu tiên: `content/projects/fanplus-live` (FanPlus Live nhiều người phát), viết từ tài liệu và file Figma thật của dự án (fileKey `rJftj3mnYYh99tKvBdRb0N`); 6 ảnh xuất từ Figma 2x. Không có số liệu sau ra mắt (tính năng chưa phát hành), kết quả là phạm vi bàn giao. Chờ Linh xác nhận vai trò, thời gian, tên khách.
 - Case study thật thứ hai: `content/projects/healing-icons`, số liệu đếm thẳng từ gói `@healing-icons/react` 1.0.4 (3.505 icon × 4 kiểu, 1.518 icon có keyframe làm tay, 6 preset), ngày phát hành lấy từ npm. 4 ảnh sinh bằng chính SVG của gói (script ở scratchpad, không commit). Hai dự án mẫu `creator-hub` và `dat-lich-phong-kham` đã chuyển `status: draft` (ẩn khỏi web, file vẫn giữ); trang Dự án chỉ còn 2 case study thật.
+- Case study thật thứ ba: `content/projects/healing-ui` (Healing UI, [HL] Design System), số liệu đếm thẳng trong file Figma `RCHSdihNFoRAU45jXRv6Jd` ngày 11/12/2026: 1.565 biến trong 16 collection, 80 text style, 82 effect style, Button 576 biến thể, 10 brand × 5 neutral × sáng/tối, audit tự chấm 71 → 102/120, changelog 875 dòng, trang Code sync (316 component lên kế hoạch, token xuất 13 collection 1.344 biến). 3 ảnh: bìa là Thumbnail thật của file, dashboard Analytics desktop + mobile, góc bảng Button (script ghép ở scratchpad, không commit). Ngày bắt đầu đang ghi 10/2026 (bản 2.0.0), chưa có ngày kết thúc.
+- Sửa a11y nút Tìm kiếm ở header (từ 1280px chữ hiện "Tìm kiếm ⌘K" lệch tên đọc màn hình, axe `label-content-name-mismatch`): bỏ `aria-label`, chữ chuyển `sr-only` dưới xl, phím tắt `aria-hidden`.
 - Hồ sơ: link GitHub đã đổi sang `github.com/hoanghuilinh`; các link mạng xã hội khác vẫn là `example`.
 - Đã bỏ hẳn NDA (Linh chốt: mọi dự án đều công khai): bỏ field `confidentiality`, `clientAlias`, huy hiệu NDA, Callout `nda`, script `nda:blur`, `check:nda` và dự án mẫu ví Nhật.
 - Lighthouse bản build trên máy cloud (11/12/2026, sau khi thêm ⌘K, chuyển động, OG): desktop 99 đến 100, mobile 89 đến 97, Accessibility 100; Best Practices 96 chỉ vì script Vercel Analytics 404 khi chạy ngoài Vercel; SEO 69 do cố ý chặn index.
@@ -68,6 +70,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Đo Lighthouse bản thật ở https://pagespeed.web.dev (mobile và desktop), gửi kết quả.
 - Khoảng 1 tháng nữa: mua tên miền, rồi tạo Resend (https://resend.com/signup) và Cloudflare Turnstile (https://dash.cloudflare.com/?to=/:account/turnstile).
 - Keystatic trên web: nếu chưa đổi client secret từng lộ trong ảnh chụp, tạo secret mới ở https://github.com/settings/apps/healing-portfolio-cms (Generate a new client secret), dán vào `KEYSTATIC_GITHUB_CLIENT_SECRET` ở https://vercel.com/hoanghuilinhs-projects/healing-portfolio/settings/environment-variables, Redeploy, rồi xoá secret cũ. Khi có tên miền: sửa Homepage URL và Callback URL của app.
+- Đọc case study Healing UI (`/du-an/healing-ui`) và xác nhận: thời gian bắt đầu (đang ghi 10/2026), vai trò, có muốn công khai link file Figma hoặc repo `healing-ui` không.
 - Đọc case study FanPlus Live (`/du-an/fanplus-live`) và xác nhận: vai trò (đang ghi UX/UI Designer), thời gian (đang ghi 11/2026 đến nay), tên khách (đang ghi FanPlus), quy mô đội (đang bỏ trống), có link công khai nào không.
 - Gửi link LinkedIn, Behance, Dribbble (nếu có), email liên hệ muốn hiện trên web, và xác nhận các con số ở trang chủ (năm kinh nghiệm, số dự án, số khách Nhật) để thay `profile.yaml`.
 - Quay một đoạn khoảng 10 giây prototype FanPlus Live (ô video đổi chỗ, bảng mời) để gắn vào case study.
@@ -77,6 +80,6 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 1. Nhận kết quả duyệt app v06 và rà soát UX/UI v01, làm các mục được duyệt.
 2. Đọc kết quả Lighthouse và Speed Insights trên bản thật; quyết định có cần tự host hoặc thu nhỏ font Inter không.
-3. Viết case study Healing UI ([HL] Design System) từ dữ liệu Figma thật.
+3. Bật `ALLOW_INDEX=1` sau khi Linh gửi link mạng xã hội, email và số liệu trang chủ.
 4. Thử ảnh OG thật bằng công cụ xem trước link khi có tên miền.
 5. Sau khi có tên miền: Resend, mail tự trả lời, Turnstile, `SITE_URL`, Search Console.
