@@ -29,17 +29,25 @@ export async function Figure({
   caption,
   size = "normal",
   frame = "soft",
+  zoomParam,
+  zoomAreas,
 }: {
   src: string
   alt: string
   caption?: string
   size?: "normal" | "wide"
   frame?: "soft" | "none"
+  /** Tên tham số địa chỉ mở sẵn ảnh lớn, ví dụ "brand" cho `?brand=violet`. */
+  zoomParam?: string
+  /** Vùng khoanh theo khoá: [x, y, rộng, cao] tính bằng % ảnh. */
+  zoomAreas?: Record<string, [number, number, number, number]>
 }) {
   const { width, height } = await imageSize(src)
   return (
     <figure className={cn("not-prose", size === "wide" && "lg:-mx-16")}>
       <FigureZoom
+        param={zoomParam}
+        areas={zoomAreas}
         src={src}
         alt={alt}
         width={width}
