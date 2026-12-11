@@ -1,3 +1,4 @@
+import { FigureZoom } from "@/components/mdx/FigureZoom"
 import Image from "next/image"
 import { cn } from "@/lib/utils"
 import { imageSize } from "@/lib/image-size"
@@ -38,12 +39,11 @@ export async function Figure({
   const { width, height } = await imageSize(src)
   return (
     <figure className={cn("not-prose", size === "wide" && "lg:-mx-16")}>
-      <Image
+      <FigureZoom
         src={src}
         alt={alt}
         width={width}
         height={height}
-        sizes="(min-width: 1024px) 896px, 100vw"
         className={cn("h-auto w-full rounded-block", frame === "soft" && "border border-border bg-muted")}
       />
       {caption && <figcaption className="mt-3 text-center text-sm text-muted-foreground">{caption}</figcaption>}

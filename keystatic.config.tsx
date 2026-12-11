@@ -165,6 +165,12 @@ export default config({
         tools: fields.array(fields.text({ label: "Công cụ" }), { label: "Công cụ", itemLabel: (p) => p.value }),
         cover: image("projects", "Ảnh bìa (16:10)"),
         coverAlt: bi("Mô tả ảnh bìa"),
+        ogImage: fields.image({
+          label: "Ảnh khi chia sẻ link (4:3, không bắt buộc)",
+          description: "Trống thì dùng ảnh bìa.",
+          directory: "public/images/projects",
+          publicPath: "/images/projects/",
+        }),
         metrics: fields.array(fields.object({ value: fields.text({ label: "Số" }), label: bi("Nhãn") }), {
           label: "Số liệu (tối đa 3)",
           itemLabel: (p) => p.fields.value.value,
