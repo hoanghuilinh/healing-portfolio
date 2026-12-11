@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/site"
 export default function robots(): MetadataRoute.Robots {
   const allow = process.env.ALLOW_INDEX === "1"
   return {
-    rules: allow ? { userAgent: "*", allow: "/" } : { userAgent: "*", disallow: "/" },
+    rules: allow ? { userAgent: "*", allow: "/", disallow: ["/keystatic", "/api/"] } : { userAgent: "*", disallow: "/" },
     sitemap: `${SITE_URL}/sitemap.xml`,
   }
 }

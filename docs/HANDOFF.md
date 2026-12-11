@@ -10,7 +10,10 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Lighthouse (đo trên máy cloud, bản `npm start`, 11/12/2026): desktop 99 đến 100 hiệu năng; mobile 87 đến 97 (dao động giữa các lần đo); Accessibility 100, Best Practices 100; SEO 69 chỉ vì cố ý chặn index (`is-crawlable`), bật `ALLOW_INDEX=1` thì hết. LCP mobile chậm do chờ 4 file font Inter (khoảng 160 KB); đã bật `inlineCss`, bỏ Toaster và TooltipProvider chưa dùng, không tải trước Geist Mono, favicon 44 KB còn 12 KB. Đo lại trên Vercel trước khi kết luận.
 - Healing Icons 1.0.4 đã lên npm (gói React có `"use client"`). Đã bỏ file bọc `src/components/icons.ts`, import thẳng `@healing-icons/react`.
 - Vercel: Linh đã tạo project và deploy production (11/12/2026). `SITE_URL` tự lấy `VERCEL_PROJECT_PRODUCTION_URL`; chỉ đặt `NEXT_PUBLIC_SITE_URL` khi có tên miền riêng.
-- Chưa thử thật: gửi mail (chưa có Resend), Keystatic. Lighthouse trên bản Vercel chưa đo (mạng phiên cloud chặn `*.vercel.app`).
+- Keystatic đã gắn (`/keystatic`): chạy `npm run dev` là sửa nội dung trên giao diện, lưu thẳng vào file. Đã thử: mở được cả 27 mục, lưu thật một case study rồi site đọc lại đúng (Keystatic viết lại định dạng MDX, giữ nguyên nội dung). Bản chạy thật (GitHub mode) chờ Linh tạo GitHub App; chưa có thì `/keystatic` trả 404.
+- Ảnh NDA: `npm run nda:blur` làm mờ toàn ảnh hoặc từng vùng và ghi dấu; CI chạy `npm run check:nda`. Ảnh mẫu của dự án ví Nhật đã làm mờ dải đầu ảnh để minh hoạ.
+- Lighthouse bản build trên máy cloud (11/12/2026, sau khi thêm ⌘K, chuyển động, OG): desktop 99 đến 100, mobile 89 đến 97, Accessibility 100; Best Practices 96 chỉ vì script Vercel Analytics 404 khi chạy ngoài Vercel; SEO 69 do cố ý chặn index.
+- Chưa thử thật: gửi mail (chưa có Resend), Keystatic GitHub mode. Lighthouse trên bản Vercel chưa đo (mạng phiên cloud chặn `*.vercel.app`).
 - Trang duyệt: `reviews/app_v01.html`, bản web https://claude.ai/artifact/TEgXV6hR2aJfHNrmbmmaGe
 - Khung cố định như Framer (từ lg: tấm nền cách mép 8px, header đứng yên, nội dung cuộn bên trong, `PanelScroll` nhớ vị trí khi Back / Forward theo Navigation API). Đã bỏ mục Tài nguyên (59 trang) và khối "Từ Lab" ở sidebar.
 - Đã làm theo rà soát: C1 trang chủ 6 khối, C2 menu mới (Chia sẻ: Bài viết, Dự án cá nhân), B1 Lab đổi tên Dự án cá nhân / Side projects (`/lab` chuyển hướng 308), tấm nền bo 12px (token `rounded-panel`, `rounded-block`). Trang duyệt app v02: https://claude.ai/artifact/DEYK1gpshCC8NvKF5W7pey
@@ -26,6 +29,8 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 11/12/2026 | Keystatic giữ nguyên định dạng `content/` (thêm field `handle` làm tên định danh); trang quản trị chỉ mở khi dev hoặc đã có GitHub App | Không phải chuyển dữ liệu; không lộ trang quản trị trống trên web |
+| 11/12/2026 | Ảnh NDA làm mờ ở file (không bằng CSS) và đánh dấu EXIF, CI kiểm | Repo public: làm mờ bằng CSS vẫn tải được ảnh gốc |
 | 11/12/2026 | D2: giữ xanh Healing làm màu chủ đạo, không đổi sang teal của preset shadcn `b27Ljdmy`; teal chỉ là màu phụ (`--brand-2`) | Khớp logo và bản Framer; mọi phần khác của preset đã trùng |
 | 11/12/2026 | Ảnh OG vẽ lúc build bằng `next/og`, không dùng ảnh bìa thô; font Inter TTF để trong repo | Link chia sẻ có thương hiệu và tiêu đề rõ; không phụ thuộc mạng khi build |
 | 11/12/2026 | Khoảnh khắc mở ảnh tại chỗ bằng Dialog nhưng vẫn giữ trang riêng cho từng shot | Xem nhanh không rời lưới; trang riêng để chia sẻ link và cho SEO |
@@ -56,12 +61,16 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Bật Analytics và Speed Insights: https://vercel.com/hoanghuilinhs-projects/healing-portfolio/analytics và https://vercel.com/hoanghuilinhs-projects/healing-portfolio/speed-insights
 - Đo Lighthouse bản thật ở https://pagespeed.web.dev (mobile và desktop), gửi kết quả.
 - Khoảng 1 tháng nữa: mua tên miền, rồi tạo Resend (https://resend.com/signup) và Cloudflare Turnstile (https://dash.cloudflare.com/?to=/:account/turnstile).
+- Bật Keystatic trên web (GitHub mode), làm một lần:
+  1. Tạo GitHub App: https://github.com/settings/apps/new . Homepage URL: `https://healing-portfolio.vercel.app`. Callback URL: `https://healing-portfolio.vercel.app/api/keystatic/github/oauth/callback`. Bỏ tick Webhook. Repository permissions: Contents "Read and write", Metadata "Read-only". Tạo xong: ghi Client ID, bấm "Generate a new client secret", rồi "Install App" vào repo `healing-portfolio`.
+  2. Thêm 4 biến ở https://vercel.com/hoanghuilinhs-projects/healing-portfolio/settings/environment-variables (Production): `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` (chuỗi ngẫu nhiên dài, ví dụ tạo ở https://generate-secret.vercel.app/64), `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` (tên app trong URL của app). Rồi Redeploy.
+  3. Mở `https://healing-portfolio.vercel.app/keystatic`, đăng nhập GitHub. Mỗi lần Save là một commit vào `main` và Vercel tự deploy. Khi có tên miền: sửa 2 URL ở bước 1.
 - Dần thay nội dung mẫu: `npm run check:sample` liệt kê file cần thay. Case study gửi theo `docs/case-study-brief.md`.
 
 ## Việc tiếp theo
 
 1. Nhận kết quả duyệt app v06 và rà soát UX/UI v01, làm các mục được duyệt.
 2. Đọc kết quả Lighthouse và Speed Insights trên bản thật; quyết định có cần tự host hoặc thu nhỏ font Inter không.
-3. Gắn Keystatic (spike với Next 16), làm mờ ảnh cho dự án NDA (chưa làm: ảnh mẫu đang là hình trừu tượng).
+3. Sau khi Linh tạo GitHub App: thử Keystatic GitHub mode (đăng nhập, lưu thành commit, Vercel deploy).
 4. Thử ảnh OG thật bằng công cụ xem trước link khi có tên miền.
 5. Sau khi có tên miền: Resend, mail tự trả lời, Turnstile, `SITE_URL`, Search Console.

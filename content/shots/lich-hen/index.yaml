@@ -1,4 +1,5 @@
 sample: true
+handle: Lịch hẹn khám
 title: { vi: "Lịch hẹn khám", en: "Appointment calendar" }
 kind: screen
 note:

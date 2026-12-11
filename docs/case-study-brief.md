@@ -48,7 +48,7 @@ Tuỳ chọn: 1 đến 2 câu trích lời người dùng từ research (ghi vai
 | Trước / sau | 2 ảnh cùng cỡ, cùng khung | `Compare` |
 | Ảnh quy trình (wireframe, sticky note) | tuỳ | `Figure` |
 
-Với dự án NDA: làm mờ hoặc vẽ lại tên, logo, dữ liệu thật **trước khi gửi**; Claude kiểm tra lại một lượt nhưng không thay được việc này.
+Với dự án NDA: làm mờ hoặc vẽ lại tên, logo, dữ liệu thật **trước khi gửi**; Claude kiểm tra lại một lượt nhưng không thay được việc này. Sau khi ảnh vào repo, Claude chạy `npm run nda:blur` cho các vùng còn lộ (logo, tên, số liệu); CI chặn nếu ảnh NDA chưa qua bước này.
 
 ## 4. Claude trả lại
 

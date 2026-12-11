@@ -1,4 +1,5 @@
 sample: true
+handle: Dashboard chế độ tối
 title: { vi: "Dashboard chế độ tối", en: "Dark mode dashboard" }
 kind: screen
 note:

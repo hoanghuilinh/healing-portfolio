@@ -1,4 +1,5 @@
 sample: true
+handle: Nút có lực hút
 title: { vi: "Nút có lực hút", en: "Magnetic button" }
 lead:
   vi: "Nút bị hút nhẹ về phía con trỏ khi đến gần, tạo cảm giác có vật lý mà vẫn bấm chính xác."

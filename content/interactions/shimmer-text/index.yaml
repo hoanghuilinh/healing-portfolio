@@ -1,4 +1,5 @@
 sample: true
+handle: Chữ chuyển màu
 title: { vi: "Chữ chuyển màu", en: "Shimmer text" }
 lead:
   vi: "Dải màu quét qua chữ một lần khi xuất hiện, như ở tên trên trang chủ. Chỉ dùng CSS."
