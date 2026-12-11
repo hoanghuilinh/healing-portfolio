@@ -10,7 +10,7 @@ export function LanguageSwitch({ locale, label }: { locale: Locale; label: strin
   const pathname = usePathname()
   const to: Locale = locale === "vi" ? "en" : "vi"
   return (
-    <Button asChild variant="ghost" size="sm" className="font-mono text-xs tracking-wide">
+    <Button asChild variant="ghost" size="sm" className="text-xs font-semibold tracking-wide">
       <Link href={switchLocale(pathname, to)} hrefLang={to} lang={to} title={label} prefetch={false}>
         {to.toUpperCase()}
         <span className="sr-only"> ({label})</span>

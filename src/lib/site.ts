@@ -47,3 +47,6 @@ export const NAV: NavGroup[] = [
  * (khoảng 340px), tối đa 1088px; màn hẹp trừ lề hai bên. Đo bằng trình duyệt 11/12/2026.
  */
 export const WIDE_IMAGE_SIZES = "(min-width: 1428px) 1088px, (min-width: 1024px) calc(100vw - 340px), calc(100vw - 2.5rem)"
+
+/** Chất lượng ảnh bìa (ảnh LCP): 60 nhẹ hơn khoảng 25% so với 75, so mắt không khác ở cỡ hiển thị (11/12/2026). Phải có trong images.qualities của next.config.ts. */
+export const COVER_QUALITY = 60

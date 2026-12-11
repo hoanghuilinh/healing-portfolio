@@ -30,8 +30,10 @@ const month = (label: string, required = true) =>
     description: "YYYY-MM",
     validation: { isRequired: required, pattern: { regex: /^(\d{4}-\d{2})?$/, message: "Định dạng YYYY-MM" } },
   })
+/** Ghi chú chung cho field ảnh: Keystatic đặt lại tên file khi lưu. */
+const IMG_NOTE = "Khi lưu, Keystatic đặt tên file theo tên field (ví dụ cover.webp, ogImage.webp) trong thư mục của mục này. Nên dùng .webp dưới 350 KB."
 const image = (collectionName: string, label: string) =>
-  fields.image({ label, directory: `public/images/${collectionName}`, publicPath: `/images/${collectionName}/`, validation: { isRequired: true } })
+  fields.image({ label, description: IMG_NOTE, directory: `public/images/${collectionName}`, publicPath: `/images/${collectionName}/`, validation: { isRequired: true } })
 const status = fields.select({
   label: "Trạng thái",
   options: [
@@ -184,7 +186,7 @@ export default config({
         coverAlt: bi("Mô tả ảnh bìa"),
         ogImage: fields.image({
           label: "Ảnh khi chia sẻ link (4:3, không bắt buộc)",
-          description: "Trống thì dùng ảnh bìa.",
+          description: `Trống thì dùng ảnh bìa. ${IMG_NOTE}`,
           directory: "public/images/projects",
           publicPath: "/images/projects/",
         }),
@@ -282,7 +284,7 @@ export default config({
           defaultValue: "thiet-ke",
         }),
         tags,
-        cover: fields.image({ label: "Ảnh bìa", directory: "public/images/posts", publicPath: "/images/posts/" }),
+        cover: fields.image({ label: "Ảnh bìa", description: IMG_NOTE, directory: "public/images/posts", publicPath: "/images/posts/" }),
         coverAlt: biOptional("Mô tả ảnh bìa"),
         date: fields.date({ label: "Ngày đăng", validation: { isRequired: true } }),
         updated: fields.date({ label: "Ngày cập nhật" }),
@@ -305,7 +307,7 @@ export default config({
         repoUrl: fields.url({ label: "Link mã nguồn" }),
         thumbnail: image("lab", "Ảnh đại diện"),
         thumbnailAlt: bi("Mô tả ảnh"),
-        logo: fields.image({ label: "Logo", directory: "public/images/lab", publicPath: "/images/lab/" }),
+        logo: fields.image({ label: "Logo", description: IMG_NOTE, directory: "public/images/lab", publicPath: "/images/lab/" }),
         category: fields.select({
           label: "Nhóm",
           options: ["icons", "design-system", "components", "learning", "prompts", "tools"].map((v) => ({ label: v, value: v })),
@@ -340,7 +342,7 @@ export default config({
         headline: bi("Dòng giới thiệu"),
         intro: bi("Giới thiệu", { multiline: true }),
         values: fields.array(bi("Câu"), { label: "Câu châm ngôn", itemLabel: (p) => p.fields.vi.value }),
-        avatar: fields.image({ label: "Ảnh chân dung", directory: "public/images/brand", publicPath: "/images/brand/", validation: { isRequired: true } }),
+        avatar: fields.image({ label: "Ảnh chân dung", description: IMG_NOTE, directory: "public/images/brand", publicPath: "/images/brand/", validation: { isRequired: true } }),
         avatarAlt: bi("Mô tả ảnh chân dung"),
         location: bi("Nơi ở"),
         availability: fields.select({
@@ -384,7 +386,7 @@ export default config({
         items: fields.array(
           fields.object({
             company: fields.text({ label: "Công ty" }),
-            logo: fields.image({ label: "Logo", directory: "public/images/companies", publicPath: "/images/companies/" }),
+            logo: fields.image({ label: "Logo", description: IMG_NOTE, directory: "public/images/companies", publicPath: "/images/companies/" }),
             companyUrl: fields.url({ label: "Website" }),
             role: bi("Vị trí"),
             start: month("Bắt đầu"),

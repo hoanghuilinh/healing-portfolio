@@ -90,7 +90,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
           <ol className="grid gap-3 sm:grid-cols-2">
             {profile.process.map((s, i) => (
               <li key={i} className="rounded-block border border-border p-4">
-                <span className="font-mono text-xs text-brand-foreground">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-xs font-semibold text-brand-foreground tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <p className="mt-1 font-semibold">{pick(s.title, locale)}</p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{pick(s.text, locale)}</p>
               </li>
