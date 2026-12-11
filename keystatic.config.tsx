@@ -11,18 +11,20 @@ import { block, wrapper } from "@keystatic/core/content-components"
 const REPO = "hoanghuilinh/healing-portfolio" as const
 
 /** Chữ song ngữ. `en: false` thì EN không bắt buộc (trống thì nội dung không hiện ở EN). */
-const bi = (label: string, opts: { multiline?: boolean; en?: boolean } = {}) =>
+/** Ghi chú cho đoạn dẫn: dùng lại làm mô tả trên Google (meta description). */
+const LEAD_NOTE = "Câu đầu nên dưới 160 ký tự: Google hiện trọn các câu đầu tới 160 ký tự, phần sau chỉ hiện trên trang."
+const bi = (label: string, opts: { multiline?: boolean; en?: boolean; description?: string } = {}) =>
   fields.object(
     {
       vi: fields.text({ label: `${label} (VI)`, multiline: opts.multiline, validation: { length: { min: 1 } } }),
       en: fields.text({ label: `${label} (EN)`, multiline: opts.multiline, validation: opts.en === false ? undefined : { length: { min: 1 } } }),
     },
-    { label },
+    { label, description: opts.description },
   )
-const biOptional = (label: string, multiline = false) =>
+const biOptional = (label: string, multiline = false, description = "Để trống cả hai nếu không dùng") =>
   fields.object(
     { vi: fields.text({ label: `${label} (VI)`, multiline }), en: fields.text({ label: `${label} (EN)`, multiline }) },
-    { label, description: "Để trống cả hai nếu không dùng" },
+    { label, description },
   )
 const month = (label: string, required = true) =>
   fields.text({
@@ -154,6 +156,7 @@ export default config({
   },
   collections: {
     projects: collection({
+      previewUrl: "/api/xem-truoc?section=projects&slug={slug}",
       label: "Dự án thực tế",
       path: "content/projects/*/",
       slugField: "handle",
@@ -162,7 +165,7 @@ export default config({
       schema: {
         handle,
         title: bi("Tên dự án"),
-        lead: bi("Đoạn dẫn (2 đến 3 câu)", { multiline: true }),
+        lead: bi("Đoạn dẫn (2 đến 3 câu)", { multiline: true, description: LEAD_NOTE }),
         client: fields.text({ label: "Khách hàng", validation: { length: { min: 1 } } }),
         role: bi("Vai trò"),
         team: biOptional("Đội ngũ"),
@@ -208,6 +211,7 @@ export default config({
       },
     }),
     shots: collection({
+      previewUrl: "/api/xem-truoc?section=shots&slug={slug}",
       label: "Khoảnh khắc thiết kế",
       path: "content/shots/*/",
       slugField: "handle",
@@ -225,7 +229,7 @@ export default config({
           ],
           defaultValue: "shot",
         }),
-        note: biOptional("Ghi chú", true),
+        note: biOptional("Ghi chú", true, `Để trống cả hai nếu không dùng. ${LEAD_NOTE}`),
         media: fields.array(fields.object({ image: image("shots", "Ảnh"), alt: bi("Mô tả ảnh", { en: false }) }), {
           label: "Ảnh",
           itemLabel: (p) => p.fields.alt.fields.vi.value,
@@ -241,6 +245,7 @@ export default config({
       },
     }),
     interactions: collection({
+      previewUrl: "/api/xem-truoc?section=interactions&slug={slug}",
       label: "Hiệu ứng tương tác",
       path: "content/interactions/*/",
       slugField: "handle",
@@ -248,7 +253,7 @@ export default config({
       schema: {
         handle,
         title: bi("Tên"),
-        lead: bi("Đoạn dẫn", { multiline: true }),
+        lead: bi("Đoạn dẫn", { multiline: true, description: LEAD_NOTE }),
         demo: fields.text({ label: "Tên component demo", description: "Khai báo trong src/components/demos" }),
         thumbnail: image("interactions", "Ảnh đại diện"),
         tech: fields.multiselect({
@@ -265,6 +270,7 @@ export default config({
       },
     }),
     posts: collection({
+      previewUrl: "/api/xem-truoc?section=posts&slug={slug}",
       label: "Bài viết",
       path: "content/posts/*/",
       slugField: "handle",
@@ -272,7 +278,7 @@ export default config({
       schema: {
         handle,
         title: bi("Tiêu đề", { en: false }),
-        lead: bi("Đoạn dẫn (2 đến 3 câu)", { multiline: true, en: false }),
+        lead: bi("Đoạn dẫn (2 đến 3 câu)", { multiline: true, en: false, description: LEAD_NOTE }),
         category: fields.select({
           label: "Chủ đề",
           options: [
@@ -296,6 +302,7 @@ export default config({
       },
     }),
     lab: collection({
+      previewUrl: "/api/xem-truoc?section=lab&slug={slug}",
       label: "Dự án cá nhân",
       path: "content/lab/*/",
       slugField: "name",

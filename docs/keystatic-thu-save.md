@@ -42,8 +42,16 @@ Sửa trong Keystatic, bấm Save là đủ. Phần sau tự chạy: commit vào
 
 | Tình huống | Điều xảy ra | Nên làm |
 |---|---|---|
-| Bấm Save | Lên web thật ngay, không có bước duyệt | Muốn soạn dở: đặt **Trạng thái** là **Nháp (không hiện trên web)**, xong mới đổi sang **Đã xuất bản** |
+| Bấm Save | Lên web thật ngay, không có bước duyệt | Muốn soạn dở: đặt **Trạng thái** là **Nháp (không hiện trên web)**, Save, rồi bấm nút **Preview** (góc trên, cạnh Save) để xem bài như trên web; xong mới đổi sang **Đã xuất bản** |
 | Nội dung sai làm hỏng build (ví dụ ngày sai, MDX hỏng) | Vercel giữ bản cũ, web không hỏng; GitHub gửi email CI đỏ | Đọc dòng lỗi trong email, sửa lại trong Keystatic |
-| Ảnh tải lên quá 350 KB | Web vẫn cập nhật, nhưng CI đỏ (bước `check:rules`) và trang chậm hơn | Nén ảnh sang WebP dưới 350 KB trước khi tải (ví dụ https://squoosh.app) |
+| Ảnh tải lên quá 350 KB | CI tự nén sang WebP dưới 350 KB, sửa đường dẫn và commit "Nén ảnh lớn tự động (CI)" sau khoảng 2 phút | Không cần làm gì. Muốn ảnh nét hơn thì tự nén trước khi tải (ví dụ https://squoosh.app) |
 | Lỗi nhỏ về nội dung (lead quá ngắn, câu đầu quá dài) | CI vẫn xanh, chỉ hiện cảnh báo vàng trên trang commit | Sửa khi tiện |
 | Video mới, chữ giao diện (menu, nút), bố cục | Keystatic không sửa được | Nhờ Claude |
+
+## Xem trước bản Nháp
+
+1. Trong Keystatic, mở mục, đặt **Trạng thái** là **Nháp**, bấm **Save**, chờ 1 đến 2 phút cho Vercel đăng bản mới.
+2. Bấm **Preview** (cạnh nút Save). Trang mở ra như trên web, có thanh "Đang xem trước" ở đáy. Mục Nháp hiện cả trong danh sách, chỉ với bạn; khách vẫn thấy trang cũ.
+3. Xem xong bấm **Thoát xem trước** trên thanh đó.
+
+Preview chỉ chạy khi đang đăng nhập Keystatic bằng tài khoản sửa được repo. Báo lỗi "Cần đăng nhập Keystatic" thì mở lại https://healing-portfolio-rho.vercel.app/keystatic rồi bấm Preview lần nữa.

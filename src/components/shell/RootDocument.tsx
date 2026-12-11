@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { ThemeProvider } from "@/components/shell/ThemeProvider"
 import { SiteShell } from "@/components/shell/SiteShell"
+import { PreviewBar } from "@/components/shell/PreviewBar"
 import { geistMono, inter } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
 import type { Locale } from "@/lib/routes"
@@ -13,6 +14,7 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
       <body className="min-h-dvh bg-background font-sans text-foreground">
         <ThemeProvider>
           <SiteShell locale={locale}>{children}</SiteShell>
+          <PreviewBar locale={locale} />
         </ThemeProvider>
         {/* Chỉ gửi số liệu khi chạy trên Vercel; bật ở tab Analytics và Speed Insights của project. */}
         <Analytics />
