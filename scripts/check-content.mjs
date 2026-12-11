@@ -6,13 +6,17 @@
 //   4. Ảnh có chữ thay thế: alt của Figure, Compare, từng ảnh Gallery và label của Video không trống.
 //   5. Metrics (trong MDX và `metrics` ở index.yaml) tối đa 3 số liệu.
 //   6. Bản VI và EN của một bài có cùng ảnh, video theo cùng thứ tự (bắt bản dịch sót ảnh).
-// Dùng: npm run check:content
+//      Ảnh riêng theo ngôn ngữ: đặt tên đuôi -vi / -en (screen-vi.webp, screen-en.webp) thì coi là một ảnh.
+//   7. Bản EN (file *-en.mdx và field `en` trong YAML) không còn chữ tiếng Việt có dấu (quên dịch).
+//      Tên riêng tiếng Việt được phép nằm trong VI_NAMES.
+// Dùng: npm run check:content [thư mục, mặc định content]
+//       npm run check:content:test (chạy với file lỗi mẫu trong scripts/fixtures/content-bad)
 import { compile } from "@mdx-js/mdx"
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
 import { parse } from "yaml"
 
-const ROOT = "content"
+const ROOT = process.argv[2] ?? "content"
 const errors = []
 const files = []
 const walk = (dir) => {
@@ -26,6 +30,13 @@ walk(ROOT)
 
 const lineOf = (text, index) => text.slice(0, index).split("\n").length
 const MAX_METRICS = 3
+// Chữ chỉ tiếng Việt mới có (không tính é, à... vì tiếng Pháp, tên riêng cũng dùng).
+const VI_CHARS = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i
+const VI_NAMES = ["Hoàng Huy Linh", "Hà Nội", "Hồ Chí Minh", "Đà Nẵng", "Việt Nam"]
+const hasVietnamese = (text) => VI_CHARS.test(VI_NAMES.reduce((t, n) => t.replaceAll(n, ""), text))
+const isEnMdx = (file) => /-en\.mdx$/.test(file)
+// Ảnh riêng theo ngôn ngữ: x-vi.webp và x-en.webp coi là một ảnh khi so VI với EN.
+const sameMedia = (src) => String(src).replace(/-(vi|en)(\.\w+)$/, "-{lang}$2")
 const evalJs = (src) => Function(`"use strict"; return (${src})`)()
 
 // Thuộc tính bắt buộc có chữ, theo từng block MDX.
@@ -57,8 +68,8 @@ function checkBlock(file, node) {
     }
   }
   const src = { Figure: "src", Video: "src", Compare: "before" }[node.name]
-  if (src) media[file].push(`${node.name} ${attr(src)}`)
-  if (node.name === "Gallery") media[file].push(`Gallery ${(attr("items") ?? []).map?.((it) => it.src).join(", ")}`)
+  if (src) media[file].push(`${node.name} ${sameMedia(attr(src))}`)
+  if (node.name === "Gallery") media[file].push(`Gallery ${(attr("items") ?? []).map?.((it) => sameMedia(it.src)).join(", ")}`)
 
   for (const name of REQUIRED_TEXT[node.name] ?? []) {
     const v = attr(name)
@@ -98,11 +109,30 @@ for (const file of files) {
 
   if (!file.endsWith(".mdx")) {
     // 5. metrics trong index.yaml
-    const metrics = parse(text)?.metrics
+    const data = parse(text)
+    // 7. field en trong YAML
+    const walkEn = (o, at) => {
+      if (!o || typeof o !== "object") return
+      for (const [k, v] of Object.entries(o)) {
+        if (k === "en" && typeof v === "string" && hasVietnamese(v))
+          errors.push(`${file}: ${at}${k} còn chữ tiếng Việt: "${v.slice(0, 60)}"`)
+        walkEn(v, `${at}${k}.`)
+      }
+    }
+    walkEn(data, "")
+    const metrics = data?.metrics
     if (Array.isArray(metrics) && metrics.length > MAX_METRICS)
       errors.push(`${file}:${lineOf(text, text.indexOf("metrics:"))}: ${metrics.length} số liệu, tối đa ${MAX_METRICS}`)
     continue
   }
+
+  // 7. Bản EN còn chữ tiếng Việt
+  if (isEnMdx(file))
+    text
+      .split("\n")
+      .forEach(
+        (line, i) => hasVietnamese(line) && errors.push(`${file}:${i + 1}: bản EN còn chữ tiếng Việt: "${line.trim().slice(0, 60)}"`),
+      )
 
   // 2. Biên dịch MDX
   try {
@@ -114,14 +144,16 @@ for (const file of files) {
 }
 
 // 6. So ảnh, video giữa body-vi.mdx và body-en.mdx cùng thư mục.
-for (const vi of Object.keys(media).filter((f) => f.endsWith("body-vi.mdx"))) {
-  const en = vi.replace(/body-vi\.mdx$/, "body-en.mdx")
+for (const vi of Object.keys(media).filter((f) => f.endsWith("-vi.mdx"))) {
+  const en = vi.replace(/-vi\.mdx$/, "-en.mdx")
   if (!media[en]) continue
   const [a, b] = [media[vi], media[en]]
   const i = a.findIndex((x, k) => x !== b[k])
   if (i !== -1 || a.length !== b.length) {
     const k = i === -1 ? Math.min(a.length, b.length) : i
-    errors.push(`${path.dirname(vi)}: ảnh, video thứ ${k + 1} khác nhau giữa VI (${a[k] ?? "không có"}) và EN (${b[k] ?? "không có"})`)
+    errors.push(
+      `${vi.replace(/-vi\.mdx$/, "-{vi,en}.mdx")}: ảnh, video thứ ${k + 1} khác nhau giữa VI (${a[k] ?? "không có"}) và EN (${b[k] ?? "không có"})`,
+    )
   }
 }
 

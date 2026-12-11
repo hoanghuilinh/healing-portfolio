@@ -1,0 +1,14 @@
+scripts/fixtures/content-bad/posts/mdx-hong/body-vi.mdx:?: MDX lỗi: Expected a closing tag for `<Callout>` (1:1-1:10)
+scripts/fixtures/content-bad/projects/sai-mau/body-en.mdx:5: bản EN còn chữ tiếng Việt: "Quên dịch câu này."
+scripts/fixtures/content-bad/projects/sai-mau/body-vi.mdx:11: <Metrics>: 4 số liệu, tối đa 3
+scripts/fixtures/content-bad/projects/sai-mau/body-vi.mdx:13: <Video> cues[1]: chồng lên câu trước
+scripts/fixtures/content-bad/projects/sai-mau/body-vi.mdx:13: <Video> cues[2]: start phải nhỏ hơn end
+scripts/fixtures/content-bad/projects/sai-mau/body-vi.mdx:13: <Video> cues[2]: thiếu câu
+scripts/fixtures/content-bad/projects/sai-mau/body-vi.mdx:13: <Video>: thiếu label (chữ mô tả cho người dùng trình đọc màn hình)
+scripts/fixtures/content-bad/projects/sai-mau/body-vi.mdx:3: <Figure>: thiếu alt (chữ mô tả cho người dùng trình đọc màn hình)
+scripts/fixtures/content-bad/projects/sai-mau/body-vi.mdx:5: thiếu file public/images/khong-co.webp
+scripts/fixtures/content-bad/projects/sai-mau/body-vi.mdx:7: <Gallery>: items[0] thiếu alt
+scripts/fixtures/content-bad/projects/sai-mau/body-vi.mdx:9: <Compare>: thiếu alt (chữ mô tả cho người dùng trình đọc màn hình)
+scripts/fixtures/content-bad/projects/sai-mau/body-{vi,en}.mdx: ảnh, video thứ 2 khác nhau giữa VI (Figure /images/khong-co.webp) và EN (không có)
+scripts/fixtures/content-bad/projects/sai-mau/index.yaml: title.en còn chữ tiếng Việt: "Dự án mẫu"
+scripts/fixtures/content-bad/projects/sai-mau/index.yaml:4: 4 số liệu, tối đa 3

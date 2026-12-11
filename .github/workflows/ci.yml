@@ -17,6 +17,7 @@ jobs:
       - run: npm ci
       - run: npm run check:rules
       - run: npm run check:content
+      - run: npm run check:content:test
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build

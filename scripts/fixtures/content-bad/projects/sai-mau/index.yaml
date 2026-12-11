@@ -1,0 +1,8 @@
+title:
+  vi: Dự án mẫu
+  en: Dự án mẫu
+metrics:
+  - { value: "1", label: { vi: a, en: a } }
+  - { value: "2", label: { vi: b, en: b } }
+  - { value: "3", label: { vi: c, en: c } }
+  - { value: "4", label: { vi: d, en: d } }

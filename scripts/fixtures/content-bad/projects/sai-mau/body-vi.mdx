@@ -1,0 +1,21 @@
+Ảnh thiếu alt và ảnh không có file.
+
+<Figure src="/images/projects/healing-icons/grid.webp" alt="" />
+
+<Figure src="/images/khong-co.webp" alt="Ảnh không có file" />
+
+<Gallery items={[{ src: "/images/projects/healing-icons/grid.webp", alt: " " }]} />
+
+<Compare before="/images/projects/creator-hub/before.webp" after="/images/projects/creator-hub/after.webp" alt="" />
+
+<Metrics items={[{ value: "1", label: "a" }, { value: "2", label: "b" }, { value: "3", label: "c" }, { value: "4", label: "d" }]} />
+
+<Video
+  src="/videos/projects/healing-ui/brand-switch.mp4"
+  poster="/images/projects/healing-ui/brand-switch-poster.webp"
+  cues={[
+    { start: 0, end: 2, text: "Một" },
+    { start: 1, end: 3, text: "Hai" },
+    { start: 4, end: 3, text: "" },
+  ]}
+/>
