@@ -5,6 +5,7 @@
 //   3. Phụ đề video (cues): số, bắt đầu nhỏ hơn kết thúc, theo thứ tự, không chồng nhau.
 //   4. Ảnh có chữ thay thế: alt của Figure, Compare, từng ảnh Gallery và label của Video không trống.
 //   5. Metrics (trong MDX và `metrics` ở index.yaml) tối đa 3 số liệu.
+//   6. Bản VI và EN của một bài có cùng ảnh, video theo cùng thứ tự (bắt bản dịch sót ảnh).
 // Dùng: npm run check:content
 import { compile } from "@mdx-js/mdx"
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
@@ -31,7 +32,10 @@ const evalJs = (src) => Function(`"use strict"; return (${src})`)()
 const REQUIRED_TEXT = { Figure: ["alt"], Compare: ["alt"], Video: ["label"] }
 
 // Plugin remark: duyệt cây MDX, kiểm block theo thuộc tính.
+// media[file] = danh sách "Block src" theo thứ tự xuất hiện, để so VI với EN.
+const media = {}
 const checkBlocks = (file) => () => (tree) => {
+  media[file] = []
   const walk = (node) => {
     if (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement") checkBlock(file, node)
     node.children?.forEach(walk)
@@ -52,6 +56,10 @@ function checkBlock(file, node) {
       return null
     }
   }
+  const src = { Figure: "src", Video: "src", Compare: "before" }[node.name]
+  if (src) media[file].push(`${node.name} ${attr(src)}`)
+  if (node.name === "Gallery") media[file].push(`Gallery ${(attr("items") ?? []).map?.((it) => it.src).join(", ")}`)
+
   for (const name of REQUIRED_TEXT[node.name] ?? []) {
     const v = attr(name)
     if (v !== null && (typeof v !== "string" || !v.trim()))
@@ -60,6 +68,18 @@ function checkBlock(file, node) {
   if (node.name === "Gallery") {
     const items = attr("items")
     if (Array.isArray(items)) items.forEach((it, i) => !it?.alt?.trim() && errors.push(`${where}: items[${i}] thiếu alt`))
+  }
+  if (node.name === "Video" && node.attributes.some((x) => x.name === "cues")) {
+    const cues = attr("cues")
+    if (cues !== null && !Array.isArray(cues)) errors.push(`${where}: cues phải là mảng`)
+    else
+      cues?.forEach((c, i) => {
+        const at = `${where} cues[${i}]`
+        if (typeof c.start !== "number" || typeof c.end !== "number") errors.push(`${at}: start, end phải là số`)
+        else if (c.start >= c.end) errors.push(`${at}: start phải nhỏ hơn end`)
+        else if (i > 0 && c.start < cues[i - 1].end) errors.push(`${at}: chồng lên câu trước`)
+        if (!c.text?.trim()) errors.push(`${at}: thiếu câu`)
+      })
   }
   if (node.name === "Metrics") {
     const items = attr("items")
@@ -91,23 +111,17 @@ for (const file of files) {
     errors.push(`${file}:${e.line ?? "?"}: MDX lỗi: ${e.reason ?? e.message}`)
     continue
   }
+}
 
-  // 3. Phụ đề video: lấy mảng cues={[...]} (Keystatic ghi JSON, viết tay là object JS).
-  for (const m of text.matchAll(/cues=\{(\[[\s\S]*?\])\}/g)) {
-    let cues
-    try {
-      cues = evalJs(m[1])
-    } catch {
-      errors.push(`${file}:${lineOf(text, m.index)}: không đọc được cues`)
-      continue
-    }
-    cues.forEach((c, i) => {
-      const where = `${file}:${lineOf(text, m.index)}: cues[${i}]`
-      if (typeof c.start !== "number" || typeof c.end !== "number") errors.push(`${where}: start, end phải là số`)
-      else if (c.start >= c.end) errors.push(`${where}: start phải nhỏ hơn end`)
-      else if (i > 0 && c.start < cues[i - 1].end) errors.push(`${where}: chồng lên câu trước`)
-      if (!c.text?.trim()) errors.push(`${where}: thiếu câu`)
-    })
+// 6. So ảnh, video giữa body-vi.mdx và body-en.mdx cùng thư mục.
+for (const vi of Object.keys(media).filter((f) => f.endsWith("body-vi.mdx"))) {
+  const en = vi.replace(/body-vi\.mdx$/, "body-en.mdx")
+  if (!media[en]) continue
+  const [a, b] = [media[vi], media[en]]
+  const i = a.findIndex((x, k) => x !== b[k])
+  if (i !== -1 || a.length !== b.length) {
+    const k = i === -1 ? Math.min(a.length, b.length) : i
+    errors.push(`${path.dirname(vi)}: ảnh, video thứ ${k + 1} khác nhau giữa VI (${a[k] ?? "không có"}) và EN (${b[k] ?? "không có"})`)
   }
 }
 
