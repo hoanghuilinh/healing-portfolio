@@ -181,6 +181,7 @@ export const vi = {
     title: "Không tìm thấy trang",
     text: "Trang này không tồn tại hoặc đã chuyển chỗ.",
     home: "Về trang chủ",
+    suggest: "Có phải bạn tìm",
   },
   footer: {
     rss: "Theo dõi qua RSS",

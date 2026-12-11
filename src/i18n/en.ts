@@ -183,6 +183,7 @@ export const en: Dict = {
     title: "Page not found",
     text: "This page does not exist or has moved.",
     home: "Back to home",
+    suggest: "Did you mean",
   },
   footer: {
     rss: "Follow via RSS",
