@@ -33,7 +33,7 @@ export function listMeta(locale: Locale, section: SectionKey): Metadata {
 export async function detailItems(locale: Locale, section: Detail) {
   switch (section) {
     case "projects":
-      return (await getProjects(locale)).map((p) => ({ slug: p.slug, title: pick(p.title, locale)!, lead: pick(p.lead, locale), image: p.cover }))
+      return (await getProjects(locale)).map((p) => ({ slug: p.slug, title: pick(p.title, locale)!, lead: pick(p.lead, locale), image: p.ogImage ?? p.cover }))
     case "shots":
       return (await getShots(locale)).map((s) => ({ slug: s.slug, title: pick(s.title, locale)!, lead: s.note ? pick(s.note, locale) : undefined, image: s.media[0].image }))
     case "interactions":

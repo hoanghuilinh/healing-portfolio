@@ -23,6 +23,8 @@ export const ProjectSchema = z.object({
     tools: z.array(z.string()).default([]),
     cover: Img,
     coverAlt: Text2,
+    /** Ảnh riêng cho ảnh chia sẻ link (OG), khung 4:3; trống thì dùng ảnh bìa. */
+    ogImage: Img.optional(),
     metrics: z.array(z.object({ value: z.string(), label: Text2 })).max(3).default([]),
     links: z.array(z.object({ label: Text2, url: z.url() })).default([]),
     featured: z.boolean().default(false),

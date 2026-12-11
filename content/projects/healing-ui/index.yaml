@@ -16,6 +16,7 @@ cover: /images/projects/healing-ui/cover.webp
 coverAlt:
   vi: "Ảnh bìa file Healing Design System: đồng cỏ hoa, núi tuyết và dòng chữ Healing Design System"
   en: "Cover of the Healing Design System file: a flower meadow, snowy mountains and the words Healing Design System"
+ogImage: /images/projects/healing-ui/og.webp
 metrics:
   - { value: "1.565", label: { vi: "biến trong 16 collection", en: "variables in 16 collections" } }
   - { value: "10 × 2", label: { vi: "màu thương hiệu × sáng, tối", en: "brand colors × light, dark" } }
