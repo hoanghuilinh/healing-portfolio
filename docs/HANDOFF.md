@@ -19,6 +19,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 11/12/2026 | Từ commit 747b4bc, tác giả commit dùng email noreply `87406594+hoanghuilinh@users.noreply.github.com` | Repo public; Vercel Hobby vẫn deploy (đã thử). Commit cũ vẫn mang email Gmail, không viết lại lịch sử |
 | 11/12/2026 | Tác giả commit dùng hoanghuilinh123@gmail.com (đổi lại 4 commit trước khi đẩy lần đầu) | Vercel Hobby chặn deploy nếu người commit không phải chủ project, như repo Healing Icons |
 | 11/12/2026 | Giữ font Inter `display: swap`, đo lại trên Vercel trước khi đổi | Kiểu chữ quan trọng với portfolio thiết kế |
 | 11/12/2026 | UI bám và nâng cấp từ bản Framer dang dở | Linh yêu cầu |
