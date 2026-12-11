@@ -16,6 +16,7 @@ cover: /images/projects/fanplus-live/cover.webp
 coverAlt:
   vi: "Ba màn hình FanPlus Live: fan xem hình ghép, nghệ sĩ phát cùng 6 người, fan nhận lời mời lên sân khấu"
   en: "Three FanPlus Live screens: a fan watching the composite video, an artist live with 6 others, a fan receiving a stage invitation"
+ogImage: /images/projects/fanplus-live/og.webp
 metrics:
   - { value: "12", label: { vi: người trên một sân khấu, en: people on one stage } }
   - { value: "54", label: { vi: màn trên bản đồ luồng, en: screens on the flow map } }
