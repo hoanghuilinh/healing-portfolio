@@ -24,4 +24,4 @@ metrics:
 links:
   - { label: { vi: Xem trên Behance, en: View on Behance }, url: "https://www.behance.net/example" }
 featured: true
-order: 2
+order: 3
