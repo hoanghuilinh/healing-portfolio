@@ -78,32 +78,6 @@ export const PostSchema = z.object({
   sample: z.boolean().default(false),
 })
 
-export const ResourceSchema = z.object({
-  title: Text2,
-  lead: Text2,
-  type: z.enum(["icons", "ui-kit", "background", "template", "other"]),
-  cover: Img,
-  coverAlt: Text2,
-  downloads: z
-    .array(
-      z.object({
-        label: Text2,
-        file: z.string().startsWith("/downloads/").optional(),
-        url: z.url().optional(),
-        format: z.string(),
-        size: z.string(),
-      }),
-    )
-    .min(1),
-  license: z.enum(["free-commercial", "free-personal", "cc-by-4"]),
-  externalUrl: z.url().optional(),
-  date: Day,
-  tags: z.array(z.string()).default([]),
-  featured: z.boolean().default(false),
-  status: Status,
-  sample: z.boolean().default(false),
-})
-
 export const LabSchema = z.object({
   name: z.string().min(1),
   tagline: Text2,
@@ -174,7 +148,6 @@ export type Project = z.infer<typeof ProjectSchema>
 export type Shot = z.infer<typeof ShotSchema>
 export type Interaction = z.infer<typeof InteractionSchema>
 export type Post = z.infer<typeof PostSchema>
-export type Resource = z.infer<typeof ResourceSchema>
 export type LabItem = z.infer<typeof LabSchema>
 export type Profile = z.infer<typeof ProfileSchema>
 export type Experience = z.infer<typeof ExperienceSchema>

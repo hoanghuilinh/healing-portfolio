@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import type { Entry } from "@/lib/content"
-import type { Interaction, LabItem, Post, Project, Resource, Shot } from "@/lib/schema"
+import type { Interaction, LabItem, Post, Project, Shot } from "@/lib/schema"
 import { formatDate, formatMonth, getDict, pick } from "@/i18n"
 import { href, type Locale } from "@/lib/routes"
 import { cn } from "@/lib/utils"
@@ -110,22 +110,6 @@ export function PostRow({ p, locale, minutes }: { p: Entry<Post>; locale: Locale
         <p className="text-xs text-muted-foreground">
           {t.enums.postCategory[p.category]} · {minutes} {t.ui.minRead}
         </p>
-      </div>
-    </Link>
-  )
-}
-
-export function ResourceCard({ r, locale }: { r: Entry<Resource>; locale: Locale }) {
-  const t = getDict(locale)
-  return (
-    <Link href={href(locale, "resources", r.slug)} className={CARD}>
-      <div className="relative aspect-[16/10] overflow-hidden bg-muted">
-        <Image src={r.cover} alt={pick(r.coverAlt, locale)!} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-      </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <span className="text-xs text-muted-foreground">{t.enums.resourceType[r.type]}</span>
-        <h3 className="font-semibold tracking-tight">{pick(r.title, locale)}</h3>
-        <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">{pick(r.lead, locale)}</p>
       </div>
     </Link>
   )

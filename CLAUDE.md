@@ -39,7 +39,7 @@ Portfolio cá nhân của Linh (Hoàng Huy Linh), UX/UI Designer 10 năm kinh ng
 
 - Khách hàng (có khách Nhật đọc tiếng Anh) hiểu trong 10 giây: Linh là ai, làm được gì, dự án nào tiêu biểu, liên hệ thế nào.
 - Định vị chính là UX/UI Designer; vibe code (Lab, Hiệu ứng) là điểm khác biệt, không lấn át Dự án thực tế.
-- Kho lưu trữ sự nghiệp lâu dài: thêm dự án, bài viết, shot, tài nguyên, sản phẩm Lab mà không cần sửa code.
+- Kho lưu trữ sự nghiệp lâu dài: thêm dự án, bài viết, shot, sản phẩm Lab mà không cần sửa code.
 - Chất lượng: Lighthouse từ 95 trở lên ở mọi mục, axe 0 lỗi, kiểm tra 375px và 1280px, sáng và tối, tôn trọng `prefers-reduced-motion`.
 
 ## Cách làm việc
