@@ -1,27 +1,64 @@
-sample: true
-handle: "Creator Hub: quản lý chiến dịch KOL trong một màn hình"
+handle: 'Creator Hub: quản lý chiến dịch KOL trong một màn hình nè'
 title:
-  vi: "Creator Hub: quản lý chiến dịch KOL trong một màn hình"
-  en: "Creator Hub: running KOL campaigns from one screen"
+  vi: 'Creator Hub: quản lý chiến dịch KOL trong một màn hình'
+  en: 'Creator Hub: running KOL campaigns from one screen'
 lead:
-  vi: Lumi Commerce kết nối nhãn hàng với hơn 8.000 nhà sáng tạo nội dung, nhưng mỗi chiến dịch vẫn chạy bằng bảng tính và tin nhắn. Mình thiết kế Creator Hub, nơi đội marketing tạo, duyệt và đo chiến dịch; thời gian tạo một chiến dịch giảm từ 40 xuống 12 phút.
-  en: Lumi Commerce connects brands with more than 8,000 creators, yet every campaign still ran on spreadsheets and chat messages. I designed Creator Hub, where marketing teams create, approve and measure campaigns; setting up a campaign went from 40 minutes to 12.
+  vi: >-
+    Lumi Commerce kết nối nhãn hàng với hơn 8.000 nhà sáng tạo nội dung, nhưng
+    mỗi chiến dịch vẫn chạy bằng bảng tính và tin nhắn. Mình thiết kế Creator
+    Hub, nơi đội marketing tạo, duyệt và đo chiến dịch; thời gian tạo một chiến
+    dịch giảm từ 40 xuống 12 phút.
+  en: >-
+    Lumi Commerce connects brands with more than 8,000 creators, yet every
+    campaign still ran on spreadsheets and chat messages. I designed Creator
+    Hub, where marketing teams create, approve and measure campaigns; setting up
+    a campaign went from 40 minutes to 12.
 client: Lumi Commerce (hư cấu)
-role: { vi: Product Designer, en: Product Designer }
-team: { vi: "1 designer, 1 PM, 6 dev, 1 data analyst", en: "1 designer, 1 PM, 6 developers, 1 data analyst" }
-start: "2023-02"
-end: "2023-09"
-platforms: [web, ios]
+role:
+  vi: Product Designer
+  en: Product Designer
+team:
+  vi: 1 designer, 1 PM, 6 dev, 1 data analyst
+  en: 1 designer, 1 PM, 6 developers, 1 data analyst
+start: 2023-02
+end: 2023-09
+platforms:
+  - web
+  - ios
 industry: marketing
-services: [research, ux, ui, design-system]
-tools: [Figma, FigJam, Hotjar, Notion]
+services:
+  - research
+  - ux
+  - ui
+  - design-system
+tools:
+  - Figma
+  - FigJam
+  - Hotjar
+  - Notion
 cover: /images/projects/creator-hub/cover.webp
-coverAlt: { vi: Dashboard Creator Hub trên trình duyệt và app di động, en: Creator Hub dashboard in a browser next to the mobile app }
+coverAlt:
+  vi: Dashboard Creator Hub trên trình duyệt và app di động
+  en: Creator Hub dashboard in a browser next to the mobile app
 metrics:
-  - { value: "40 → 12", label: { vi: phút tạo một chiến dịch, en: minutes to set up a campaign } }
-  - { value: "2,1x", label: { vi: nhà sáng tạo hoạt động mỗi tháng, en: monthly active creators } }
-  - { value: "+18", label: { vi: điểm NPS của nhãn hàng, en: brand NPS points } }
+  - value: 40 → 12
+    label:
+      vi: phút tạo một chiến dịch
+      en: minutes to set up a campaign
+  - value: 2,1x
+    label:
+      vi: nhà sáng tạo hoạt động mỗi tháng
+      en: monthly active creators
+  - value: '+18'
+    label:
+      vi: điểm NPS của nhãn hàng
+      en: brand NPS points
 links:
-  - { label: { vi: Xem trên Behance, en: View on Behance }, url: "https://www.behance.net/example" }
+  - label:
+      vi: Xem trên Behance
+      en: View on Behance
+    url: https://www.behance.net/example
 featured: true
 order: 3
+status: published
+sample: true

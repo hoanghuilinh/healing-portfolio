@@ -8,22 +8,18 @@ Trước dự án, một chiến dịch trung bình cần 3 bảng tính, 2 nhó
 
 Mình ngồi cạnh 5 nhân viên vận hành chiến dịch trong 2 ngày và vẽ lại toàn bộ hành trình. Có hai người dùng với nhu cầu ngược nhau:
 
-- **Đội marketing của nhãn hàng** cần kiểm soát: ai đăng gì, khi nào, ngân sách còn bao nhiêu.
-- **Nhà sáng tạo** cần đơn giản: biết rõ yêu cầu, hạn nộp và khi nào được trả tiền, trên điện thoại.
+* **Đội marketing của nhãn hàng** cần kiểm soát: ai đăng gì, khi nào, ngân sách còn bao nhiêu.
+* **Nhà sáng tạo** cần đơn giản: biết rõ yêu cầu, hạn nộp và khi nào được trả tiền, trên điện thoại.
 
 <Callout tone="insight">
-Phát hiện lớn nhất: 60% thời gian thiết lập dành cho việc tìm và so sánh nhà sáng tạo, không phải nhập thông tin chiến dịch.
+  Phát hiện lớn nhất: 60% thời gian thiết lập dành cho việc tìm và so sánh nhà sáng tạo, không phải nhập thông tin chiến dịch.
 </Callout>
 
 ## Quy trình
 
 Thay vì vẽ ngay dashboard, mình làm bản đồ đối tượng (object map) gồm Chiến dịch, Nhà sáng tạo, Bài đăng và Thanh toán, rồi dùng nó để thống nhất tên gọi với đội dev. Việc này mất một tuần nhưng giúp cả nhóm nói cùng một ngôn ngữ đến cuối dự án.
 
-<Steps items={[
-  { title: "Object map và luồng chính", text: "4 đối tượng, 3 vai trò, 11 trạng thái của một bài đăng." },
-  { title: "Prototype và thử nghiệm", text: "2 vòng với 8 nhãn hàng và 12 nhà sáng tạo." },
-  { title: "Design system", text: "64 component dựng trên Figma variables, có sẵn chế độ tối." }
-]} />
+<Steps items={[{"title":"Object map và luồng chính","text":"4 đối tượng, 3 vai trò, 11 trạng thái của một bài đăng."},{"title":"Prototype và thử nghiệm","text":"2 vòng với 8 nhãn hàng và 12 nhà sáng tạo."},{"title":"Design system","text":"64 component dựng trên Figma variables, có sẵn chế độ tối."}]} />
 
 ## Giải pháp
 
@@ -35,21 +31,15 @@ Thay vì vẽ ngay dashboard, mình làm bản đồ đối tượng (object map
 
 **App di động cho nhà sáng tạo.** Chỉ 3 tab: Việc cần làm, Chiến dịch, Thu nhập.
 
-<Gallery columns="3" items={[
-  { src: "/images/projects/creator-hub/flow.webp", alt: "Ba màn hình app nhà sáng tạo: danh sách việc, lịch đăng và xác nhận" }
-]} caption="App cho nhà sáng tạo: việc cần làm, lịch đăng, xác nhận nộp bài." />
+<Gallery columns="3" caption="App cho nhà sáng tạo: việc cần làm, lịch đăng, xác nhận nộp bài." items={[{"src":"/images/projects/creator-hub/flow.webp","alt":"Ba màn hình app nhà sáng tạo: danh sách việc, lịch đăng và xác nhận"}]} />
 
 <Compare before="/images/projects/creator-hub/before.webp" after="/images/projects/creator-hub/after.webp" alt="Dashboard cũ và dashboard mới của Creator Hub" beforeLabel="Trước" afterLabel="Sau" />
 
 ## Kết quả
 
-<Metrics items={[
-  { value: "40 → 12", label: "phút để tạo một chiến dịch" },
-  { value: "2,1x", label: "nhà sáng tạo hoạt động mỗi tháng" },
-  { value: "+18", label: "điểm NPS của nhãn hàng sau 1 quý" }
-]} />
+<Metrics items={[{"value":"40 → 12","label":"phút để tạo một chiến dịch"},{"value":"2,1x","label":"nhà sáng tạo hoạt động mỗi tháng"},{"value":"+18","label":"điểm NPS của nhãn hàng sau 1 quý"}]} />
 
 ## Bài học
 
-- Bản đồ đối tượng là tài liệu rẻ nhất mà mình từng làm và hữu ích nhất cho đội dev.
-- Hai nhóm người dùng có nhu cầu ngược nhau thì nên có hai giao diện, không cố nhồi vào một.
+* Bản đồ đối tượng là tài liệu rẻ nhất mà mình từng làm và hữu ích nhất cho đội dev.
+* Hai nhóm người dùng có nhu cầu ngược nhau thì nên có hai giao diện, không cố nhồi vào một.
