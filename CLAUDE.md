@@ -58,7 +58,7 @@ Portfolio cá nhân của Linh (Hoàng Huy Linh), UX/UI Designer 10 năm kinh ng
 - `npm run dev`: chạy dev ở http://localhost:3000
 - `npm run build` rồi `npm start`: chạy bản production
 - `npm run lint`, `npm run typecheck`
-- `npm run check:rules`: 4 lệnh kiểm tra trước commit (hex, class màu Tailwind, lucide-react, dấu gạch ngang dài)
+- `npm run check:rules`: 5 lệnh kiểm tra trước commit (hex, class màu Tailwind, lucide-react, dấu gạch ngang dài, ảnh trên 350 KB)
 - `npm run check:sample`: liệt kê nội dung còn là mẫu
 - `npm run sample:images`: sinh lại ảnh mẫu
 - `npm run cv:pdf`: tạo 2 file PDF CV từ `/cv` và `/en/cv` (cần server đang chạy; đổi địa chỉ bằng `BASE_URL`)

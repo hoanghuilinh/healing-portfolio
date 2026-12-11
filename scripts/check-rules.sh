@@ -12,5 +12,7 @@ check "mã màu hex trong component" grep -rnE "#[0-9a-fA-F]{3,8}\b" src/compone
 check "class màu Tailwind có sẵn" grep -rnE "(text|bg|border)-(red|green|blue|emerald|slate|gray|zinc|amber|orange|pink|violet)-[0-9]" src/components src/app
 check "lucide-react" grep -rn "lucide-react" src
 check "dấu gạch ngang dài" grep -rn $'\xe2\x80\x94' src docs content README.md CLAUDE.md
+# Ảnh lớn làm repo phình và web chậm (ảnh Keystatic tải lên không qua nén): nén lại hoặc giảm kích thước.
+check "ảnh trên 350 KB trong public/images" find public/images -type f -size +350k
 [ $fail -eq 0 ] && echo "OK: không vi phạm quy tắc."
 exit $fail
