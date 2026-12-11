@@ -4,7 +4,7 @@
 // Cần ffmpeg. Prototype FanPlus là artifact Givr8GQxXsQpDt3fxignWd: tải index.html về máy rồi truyền đường dẫn.
 // Healing UI: chạy `pnpm dev --port 3300` trong repo healing-ui trước.
 // Cách làm: phóng trang bằng CSS zoom để chữ nét, chụp screencast qua CDP (giữ đúng nhịp thời gian),
-// ffmpeg ghép khung theo thời lượng thật, cắt vùng cần, nén H.264. Nhãn chương đặt trong MDX (chapters).
+// ffmpeg ghép khung theo thời lượng thật, cắt vùng cần, nén H.264. Phụ đề nằm trong file .vtt cạnh video.
 import { execFileSync, execSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { createRequire } from "node:module"
@@ -24,6 +24,8 @@ async function loadPlaywright() {
 const SCENES = {
   fanplus: {
     out: "fanplus-live/invite-to-stage",
+    // Khung làm poster (giây): lưới đã có khách GUEST.
+    posterAt: 6.5,
     viewport: { width: 3200, height: 2000 },
     zoom: 2,
     url: (arg) => pathToFileURL(path.resolve(arg)).href,
@@ -51,6 +53,8 @@ const SCENES = {
   },
   "healing-ui": {
     out: "healing-ui/brand-switch",
+    // Khung làm poster (giây): brand Violet, sáng.
+    posterAt: 7.4,
     viewport: { width: 1920, height: 1080 },
     zoom: 1.5,
     url: (arg) => arg ?? "http://localhost:3300/docs/colors",
@@ -140,9 +144,9 @@ mkdirSync(path.dirname(video), { recursive: true })
 const vf = `crop=${even(crop.w)}:${even(crop.h)}:${Math.round(crop.x)}:${Math.round(crop.y)},scale=${scene.width}:-2,fps=30,format=yuv420p`
 execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", path.join(tmp, "list.txt"), "-vf", vf, "-c:v", "libx264", "-crf", "26", "-preset", "slow", "-movflags", "+faststart", "-an", video])
 const png = path.join(tmp, "poster.png")
-execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", "0.3", "-i", video, "-frames:v", "1", png])
+execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(scene.posterAt), "-i", video, "-frames:v", "1", png])
 const sharp = (await import("sharp")).default
 await sharp(png).webp({ quality: 80 }).toFile(poster)
 rmSync(tmp, { recursive: true })
 console.log(`${video} (${Math.round(statSync(video).size / 1024)} KB, ${frames.length} khung)\n${poster}`)
-console.log("Thời điểm chương trong MDX (chapters) có thể lệch vài phần mười giây: kiểm tra lại sau khi quay.")
+console.log("Mốc phụ đề trong file .vtt có thể lệch vài phần mười giây: kiểm tra lại sau khi quay.")

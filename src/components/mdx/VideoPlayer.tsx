@@ -13,6 +13,8 @@ const LABELS = {
  * Video ngắn không tiếng, lặp lại. Tự phát khi lọt vào màn hình, trừ khi máy bật
  * giảm chuyển động; luôn có nút tạm dừng (WCAG 2.2.2).
  */
+const captionLang = (file: string) => (file.includes(".en.") ? "en" : "vi")
+
 export function VideoPlayer({
   src,
   webm,
@@ -20,7 +22,7 @@ export function VideoPlayer({
   label,
   width,
   height,
-  chapters,
+  captions,
   zoomable,
   className,
 }: {
@@ -30,8 +32,8 @@ export function VideoPlayer({
   label: string
   width: number
   height: number
-  /** Nhãn hiện ở góc trên theo thời điểm (giây), ví dụ đổi từ phía nghệ sĩ sang phía fan. */
-  chapters?: { at: number; label: string }[]
+  /** File phụ đề WebVTT (một file mỗi ngôn ngữ, tên có .vi. hoặc .en.). Câu hiện phía trên video theo thời điểm. */
+  captions?: string
   /** Có nút xem cỡ lớn trong Dialog (video ngang, nhiều chi tiết nhỏ trên màn hẹp). */
   zoomable?: boolean
   className?: string
@@ -41,14 +43,39 @@ export function VideoPlayer({
   const [lang, setLang] = useState<"vi" | "en">("vi")
   // Người xem tự bấm tạm dừng thì không tự phát lại khi cuộn.
   const userPaused = useRef(false)
-  const [chapter, setChapter] = useState(0)
+  const [caption, setCaption] = useState("")
+  const trackRef = useRef<HTMLTrackElement>(null)
   const [reduced, setReduced] = useState(false)
+  // Poster và dữ liệu video chỉ tải khi sắp cuộn tới, để không tranh băng thông với ảnh bìa (LCP).
+  const [near, setNear] = useState(false)
 
   useEffect(() => {
     const video = ref.current
     if (!video) return
     setLang(document.documentElement.lang === "en" ? "en" : "vi")
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    // Phụ đề: giữ track ẩn (không vẽ đè lên video), tự đọc câu đang chạy để hiện phía trên.
+    const el = trackRef.current
+    if (el) {
+      el.track.mode = "hidden"
+      const show = () => {
+        const cue = el.track.activeCues?.[0] ?? el.track.cues?.[0]
+        setCaption(cue instanceof VTTCue ? cue.text : "")
+      }
+      el.addEventListener("load", show)
+      el.track.addEventListener("cuechange", show)
+      // Track có thể đã tải xong trước khi gắn listener (bộ đệm).
+      requestAnimationFrame(show)
+    }
+    const nearIo = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        setNear(true)
+        nearIo.disconnect()
+      },
+      { rootMargin: "600px 0px" },
+    )
+    nearIo.observe(video)
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => nearIo.disconnect()
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !userPaused.current) video.play().catch(() => {})
@@ -57,7 +84,10 @@ export function VideoPlayer({
       { threshold: 0.4 },
     )
     io.observe(video)
-    return () => io.disconnect()
+    return () => {
+      io.disconnect()
+      nearIo.disconnect()
+    }
   }, [])
 
   function toggle() {
@@ -80,12 +110,14 @@ export function VideoPlayer({
 
   return (
     <div>
-      {chapters && chapters.length > 0 && (
-        // Đặt trên video để không che nội dung; chỉ để nhìn, nội dung từng đoạn đã nằm trong aria-label của video.
-        <p aria-hidden="true" className="mb-2 flex justify-center">
-          <span className="rounded-full border border-border bg-background px-3 py-1 text-xs font-medium whitespace-nowrap text-foreground">
-            {chapters[chapter]?.label}
-          </span>
+      {captions && (
+        // Phụ đề đặt trên video để không che nội dung; trình đọc màn hình đã có aria-label của video nên ẩn khỏi cây truy cập.
+        <p aria-hidden="true" className="mb-2 flex min-h-12 items-end justify-center">
+          {caption && (
+            <span className="rounded-full border border-border bg-background px-3 py-1 text-center text-xs font-medium text-pretty text-foreground">
+              {caption}
+            </span>
+          )}
         </p>
       )}
       <div className="relative">
@@ -94,26 +126,26 @@ export function VideoPlayer({
           className={className}
           width={width}
           height={height}
-          poster={poster}
+          poster={near ? poster : undefined}
           aria-label={label}
           muted
           loop
           playsInline
-          preload="metadata"
+          preload={near ? "metadata" : "none"}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
-          onTimeUpdate={
-            chapters
-              ? (e) => {
-                  const now = e.currentTarget.currentTime
-                  const i = chapters.findLastIndex((c) => now >= c.at)
-                  setChapter(Math.max(0, i))
-                }
-              : undefined
-          }
         >
           {webm && <source src={webm} type="video/webm" />}
           <source src={src} type="video/mp4" />
+          {captions && (
+            <track
+              ref={trackRef}
+              kind="captions"
+              src={captions}
+              srcLang={captionLang(captions)}
+              label={captionLang(captions).toUpperCase()}
+            />
+          )}
         </video>
         <div className="absolute right-3 bottom-3 flex gap-2">
           {zoomable && (
@@ -151,6 +183,16 @@ export function VideoPlayer({
                     controls
                   >
                     <source src={src} type="video/mp4" />
+                    {/* Có thanh điều khiển nên dùng phụ đề của trình duyệt, bật sẵn. */}
+                    {captions && (
+                      <track
+                        kind="captions"
+                        src={captions}
+                        srcLang={captionLang(captions)}
+                        label={captionLang(captions).toUpperCase()}
+                        default
+                      />
+                    )}
                   </video>
                 </div>
               </DialogContent>
