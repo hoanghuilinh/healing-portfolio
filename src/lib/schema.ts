@@ -72,6 +72,8 @@ export const PostSchema = z.object({
   featured: z.boolean().default(false),
   status: Status,
   sample: z.boolean().default(false),
+  /** Dự án liên quan (slug): bài hiện ở mục "Bài viết liên quan" của case study khi đã đăng. */
+  projects: z.array(z.string()).default([]),
   /** Ý chính Linh ghi để Claude viết thành bài; không hiện trên web. */
   ideas: z.string().optional(),
 })

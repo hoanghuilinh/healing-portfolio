@@ -84,6 +84,7 @@ export const vi = {
     services: "Dịch vụ",
     results: "Kết quả",
     nextProject: "Dự án tiếp theo",
+    relatedPosts: "Bài viết liên quan",
     filterIndustry: "Lọc theo lĩnh vực",
   },
   shots: {

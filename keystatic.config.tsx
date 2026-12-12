@@ -310,6 +310,11 @@ export default config({
         featured,
         status,
         sample,
+        projects: fields.array(fields.relationship({ label: "Dự án", collection: "projects" }), {
+          label: "Dự án liên quan",
+          description: "Bài sẽ hiện ở mục \"Bài viết liên quan\" cuối case study, chỉ khi bài đã đăng (Published).",
+          itemLabel: (p) => p.value ?? "Chọn dự án",
+        }),
         ideas: fields.text({
           label: "Ý chính (Claude viết thành bài)",
           multiline: true,

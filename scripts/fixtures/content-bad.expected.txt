@@ -1,7 +1,15 @@
+cảnh báo: scripts/fixtures/content-bad/posts/link-hong/body-vi.mdx:5: link /en/projects/sai-mau: trỏ sang trang EN từ bản VI
+cảnh báo: scripts/fixtures/content-bad/posts/link-hong/body-vi.mdx:5: link /en/writing/bai-nhap: trỏ sang trang EN từ bản VI
 cảnh báo: scripts/fixtures/content-bad/posts/ngay-sai/index.yaml:3: lead.en chỉ 10 ký tự, nên từ 50 trở lên cho meta description
 cảnh báo: scripts/fixtures/content-bad/posts/ngay-sai/index.yaml:3: lead.vi chỉ 9 ký tự, nên từ 50 trở lên cho meta description
 cảnh báo: scripts/fixtures/content-bad/shots/sai-du-an/index.yaml:3: note.vi câu đầu dài 172 ký tự, Google sẽ cắt giữa câu (nên dưới 160)
 scripts/fixtures/content-bad/posts/Sai_Slug: slug "Sai_Slug" phải là chữ thường không dấu, số và gạch nối (ví dụ lich-hen-kham)
+scripts/fixtures/content-bad/posts/link-hong/body-vi.mdx:3: link /bai-viet/bai-nhap: trỏ tới mục Nháp, khách sẽ gặp 404
+scripts/fixtures/content-bad/posts/link-hong/body-vi.mdx:3: link /du-an-ca-nhan/abc: không có trang này
+scripts/fixtures/content-bad/posts/link-hong/body-vi.mdx:3: link /du-an/khong-co: không có scripts/fixtures/content-bad/projects/khong-co
+scripts/fixtures/content-bad/posts/link-hong/body-vi.mdx:3: link /trang-la: không có trang này
+scripts/fixtures/content-bad/posts/link-hong/body-vi.mdx:5: link /en/writing/bai-nhap: trỏ tới mục Nháp, khách sẽ gặp 404
+scripts/fixtures/content-bad/posts/link-hong/index.yaml:4: dự án liên quan "khong-co-du-an" không có trong scripts/fixtures/content-bad/projects
 scripts/fixtures/content-bad/posts/mdx-hong/body-vi.mdx:1: MDX lỗi: Expected a closing tag for `<Callout>` (1:1-1:10)
 scripts/fixtures/content-bad/posts/ngay-sai/index.yaml:1: date "2026-02-30" không phải ngày dạng YYYY-MM-DD
 scripts/fixtures/content-bad/posts/ngay-sai/index.yaml:2: updated "11/12/2026" không phải ngày dạng YYYY-MM-DD
