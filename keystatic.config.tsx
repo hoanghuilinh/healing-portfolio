@@ -310,6 +310,12 @@ export default config({
         featured,
         status,
         sample,
+        ideas: fields.text({
+          label: "Ý chính (Claude viết thành bài)",
+          multiline: true,
+          description:
+            "Ghi vài ý, trải nghiệm thật, số liệu bạn có; để Trạng thái là Nháp. Claude đọc trường này và viết thành bài. Không hiện trên web, nhưng repo công khai nên đừng ghi điều riêng tư.",
+        }),
         "body-vi": body("VI"),
         "body-en": body("EN"),
       },

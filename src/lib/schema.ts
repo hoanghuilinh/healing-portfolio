@@ -72,6 +72,8 @@ export const PostSchema = z.object({
   featured: z.boolean().default(false),
   status: Status,
   sample: z.boolean().default(false),
+  /** Ý chính Linh ghi để Claude viết thành bài; không hiện trên web. */
+  ideas: z.string().optional(),
 })
 
 export const LabSchema = z.object({
