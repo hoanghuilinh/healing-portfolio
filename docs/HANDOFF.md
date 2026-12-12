@@ -57,7 +57,9 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Bài thẩm mỹ và khả dụng có bản EN; cả 3 bài Nháp giờ đều có VI và EN.
 - Trang Bài viết có link "Theo dõi bài mới qua RSS" dưới đoạn dẫn (VI, EN). Bộ Healing Icons chưa có icon RSS nên dùng `BellPlusIcon`. Đã thử: axe 0 lỗi, không cuộn ngang ở 375 và 1280, sáng và tối.
 - `check:404` tự quét `src/app`: thư mục cố định nằm cùng cấp với `[slug]` (hiện có `rss.xml` ở VI và EN) phải trả 200; thiếu trong `ROUTES` của `known-slugs.ts` thì báo cách sửa. Đã thử bỏ `rss.xml` khỏi `ROUTES`: lệnh báo đủ 4 lỗi.
-- Lỗi có sẵn chưa sửa: ở 375px bản EN, chữ "Healing" trên thanh đầu trang sát icon tìm kiếm (nút "Work with me" dài hơn "Cộng tác").
+- Sửa thanh đầu trang màn hẹp: trước đó ở 320px (VI, EN) và 360px (EN) nút liên hệ tràn khỏi màn hình và trang cuộn ngang; ở 360 đến 375px chữ "Healing" đè lên nút tìm kiếm (link bị flex co lại, chữ tràn ra). Giờ dưới 400px chỉ còn logo (chữ "Healing" `sr-only`), link logo `shrink-0`, nút liên hệ dùng nhãn ngắn `nav.contactShort` (EN "Hire me", VI giữ "Cộng tác").
+- `npm run check:header` (`scripts/check-header.mjs`): 9 bề rộng từ 320 đến 768px × trang chủ và một case study, VI và EN; khung mỗi link, nút tính cả phần tử con; báo chồng, tràn, sát nhau dưới 2px, cuộn ngang. Trước khi sửa báo 24 lỗi, sau khi sửa 0. CI cài `playwright@1.63.0` (không lưu vào package.json) và Chromium rồi chạy sau `check:404`. Đã thử: axe 0 lỗi ở 320, 375, 1280, sáng và tối, VI và EN; tên link logo vẫn là "Healing".
+- Icon RSS cho bộ Healing Icons: Claude không tự vẽ icon (quy tắc của Linh), chờ Linh vẽ và phát hành gói mới rồi thay `BellPlusIcon` ở trang Bài viết và chân trang.
 - Keystatic Bài viết có trường "Ý chính (Claude viết thành bài)" (`ideas`, tuỳ chọn, không hiện trên web nhưng nằm trong repo công khai). Linh ghi ý, để Nháp; Claude viết thành bài.
 - Email báo lỗi CI: Linh đã bật (GitHub Notifications, Actions: Email, Failed workflows only, 11/12/2026).
 - `npm run check:content:test` (chạy trong CI): chạy `check:content` trên nội dung lỗi mẫu `scripts/fixtures/content-bad/`, phải bắt đủ đúng các lỗi trong `content-bad.expected.txt`. Thêm luật mới thì thêm ca sai và chạy `-- --update`.
@@ -123,6 +125,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Đọc case study FanPlus Live (`/du-an/fanplus-live`) và xác nhận: vai trò (đang ghi UX/UI Designer), thời gian (đang ghi 11/2026 đến nay), tên khách (đang ghi FanPlus), quy mô đội (đang bỏ trống), có link công khai nào không.
 - Gửi link LinkedIn, Behance, Dribbble (nếu có), email liên hệ muốn hiện trên web, và xác nhận các con số ở trang chủ (năm kinh nghiệm, số dự án, số khách Nhật) để thay `profile.yaml`.
 - Đọc 3 bài Nháp "Hiệu ứng mỏ neo", "Luật Hick" và "Hiệu ứng thẩm mỹ và khả dụng" (cả ba có VI và EN) bằng nút Preview trong Keystatic (Bài viết, mục đó), góp ý hoặc đổi Trạng thái sang Published để đăng. Bài Hick nói về FanPlus Live: kiểm tra cách diễn giải có đúng ý bạn không.
+- (Tuỳ chọn) Vẽ icon RSS trong file [HL] Icons và phát hành `@healing-icons/react` bản mới; báo Claude để thay `BellPlusIcon`.
 - Gửi ảnh thật cho 6 Khoảnh khắc thiết kế (shot) mẫu, kèm một câu ghi chú mỗi ảnh; hoặc tạo trực tiếp trong Keystatic.
 - Dần thay nội dung mẫu: `npm run check:sample` liệt kê file cần thay. Case study gửi theo `docs/case-study-brief.md`.
 

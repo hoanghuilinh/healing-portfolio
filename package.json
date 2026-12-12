@@ -17,7 +17,8 @@
     "check:content:test": "node scripts/test-check-content.mjs",
     "images:optimize": "node scripts/optimize-images.mjs",
     "check:404": "node scripts/check-404.mjs",
-    "check:launch": "node scripts/check-launch.mjs"
+    "check:launch": "node scripts/check-launch.mjs",
+    "check:header": "node scripts/check-header.mjs"
   },
   "dependencies": {
     "@healing-icons/react": "^1.0.4",

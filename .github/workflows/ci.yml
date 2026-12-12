@@ -43,3 +43,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm run check:404
+      # Playwright chỉ cài trong CI (không vào package.json, máy Claude đã có bản toàn cục và trình duyệt riêng).
+      - name: Cài Chromium cho check:header
+        run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: npm run check:header
