@@ -1,11 +1,10 @@
-sample: true
 handle: Nút có lực hút
 title: { vi: "Nút có lực hút", en: "Magnetic button" }
 lead:
-  vi: "Nút bị hút nhẹ về phía con trỏ khi đến gần, tạo cảm giác có vật lý mà vẫn bấm chính xác."
-  en: "The button is gently pulled toward the pointer as it approaches, adding a sense of physics while staying easy to click."
+  vi: "Nút dịch nhẹ theo con trỏ khi con trỏ ở trong vùng demo, rồi trượt về chỗ cũ trong 200 ms khi con trỏ rời đi. Máy bật giảm chuyển động thì nút đứng yên."
+  en: "The button drifts toward the pointer while it is inside the demo area, then slides back within 200 ms when it leaves. With reduced motion on, the button stays put."
 demo: magnetic-button
 thumbnail: /images/interactions/magnetic-button/thumb.webp
 tech: [react, css]
-date: "2026-10-25"
+date: "2026-12-11"
 featured: true

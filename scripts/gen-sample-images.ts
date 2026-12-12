@@ -196,16 +196,7 @@ async function main() {
 
   // Khoảnh khắc: đã thay bằng ảnh thật (12/12/2026), không sinh ảnh mẫu nữa.
 
-  // Hiệu ứng tương tác, 1200x750
-  const I = { w: 1200, h: 750 }
-  const dark = { ...THEMES.healing, bg1: "#0a0a0a", bg2: "#1f2937" }
-  await save("interactions/spotlight-card/thumb.webp", canvas(I.w, I.h, dark, (() => {
-    let s = `<radialGradient id="sp" cx="0.38" cy="0.35" r="0.35"><stop offset="0" stop-color="#34d399" stop-opacity="0.45"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient>`
-    for (let i = 0; i < 3; i++) s += rect(110 + i * 340, 190, 300, 370, 26, "#171717", 'stroke="#2a2a2a"') + (i === 0 ? rect(110, 190, 300, 370, 26, "url(#sp)") : "") + rect(140 + i * 340, 230, 48, 48, 14, "#262626") + bars(140 + i * 340, 310, [180, 220, 150], { ...dark, line: "#3f3f46" }, 10, 26)
-    return s
-  })()))
-  await save("interactions/magnetic-button/thumb.webp", canvas(I.w, I.h, dark, rect(420, 320, 360, 110, 55, "#34d399") + rect(500, 362, 200, 26, 13, "#052e16") + `<circle cx="790" cy="430" r="160" fill="none" stroke="#34d39955" stroke-dasharray="6 10" stroke-width="3"/>` + `<path d="M880 500 l40 110 l18 -46 l46 -18 z" fill="#ffffff"/>`))
-  await save("interactions/shimmer-text/thumb.webp", canvas(I.w, I.h, dark, `<linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fafafa"/><stop offset="0.45" stop-color="#fafafa"/><stop offset="0.6" stop-color="#34d399"/><stop offset="0.75" stop-color="#22d3ee"/><stop offset="0.9" stop-color="#6366f1"/></linearGradient>` + rect(170, 300, 860, 70, 35, "url(#sh)") + rect(300, 420, 600, 24, 12, "#ffffff", 'opacity="0.3"')))
+  // Hiệu ứng tương tác: ảnh chụp từ demo thật (12/12/2026), không sinh ảnh mẫu nữa.
 
   // Lab, 1200x750
   const L = { w: 1200, h: 750 }

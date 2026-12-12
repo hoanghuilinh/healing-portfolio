@@ -1,11 +1,10 @@
-sample: true
 handle: Thẻ có đèn rọi
 title: { vi: "Thẻ có đèn rọi", en: "Spotlight card" }
 lead:
-  vi: "Ánh sáng nhẹ đi theo con trỏ trên bề mặt thẻ, làm nổi khu vực người dùng đang nhìn mà không cần đổi bố cục."
-  en: "A soft light follows the pointer across the card, highlighting where people look without changing the layout."
+  vi: "Một vệt sáng tròn màu brand đi theo con trỏ trên thẻ, đặt cạnh một thẻ tĩnh để so sánh. Chỉ hai biến CSS đổi theo vị trí con trỏ nên React không render lại."
+  en: "A round brand-colored glow follows the pointer across the card, next to a static card for comparison. Only two CSS variables change with the pointer, so React never re-renders."
 demo: spotlight-card
 thumbnail: /images/interactions/spotlight-card/thumb.webp
 tech: [css, react]
-date: "2026-11-20"
+date: "2026-12-11"
 featured: true
