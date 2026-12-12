@@ -45,6 +45,8 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Keystatic: danh sách 5 mục có cột Trạng thái và Nội dung mẫu (Keystatic hiện giá trị thô: `published`/`draft`, `true`/`false`; bấm tiêu đề cột để sắp xếp).
 - Ghi từ khoá tìm kiếm không ra kết quả (Vercel Analytics custom events): chưa làm. Chưa xác nhận được gói Hobby có custom events không (mạng phiên cloud chặn vercel.com); nếu chỉ có ở gói Pro thì code sẽ không ghi được gì.
 - Keystatic: logo Healing ở góc, menu xếp theo tần suất sửa (Hay cập nhật, Tác phẩm, Hồ sơ ít sửa).
+- Bài viết thật đầu tiên (đang Nháp): `content/posts/hieu-ung-mo-neo`, "Hiệu ứng mỏ neo: con số đầu tiên quyết định nhiều hơn bạn nghĩ", chỉ bản VI, viết theo skill vietcetera-blog khuôn A. Nguồn đã kiểm: Tversky và Kahneman (Science, 1974), Northcraft và Neale (1987), Ariely, Loewenstein và Prelec (QJE, 2003), Strack và Mussweiler (1997), Epley và Gilovich (2001, 2006), Simmons, LeBoeuf và Nelson (2010), Huber, Payne và Puto (1982), Many Labs 1 (2014), Maniadis, Tufano và List (AER, 2014), Frederick, Lee và Baskin (2014), NN/g "The Anchoring Principle". Không có trải nghiệm cá nhân hay số liệu tự đặt; không link tới shot mẫu "Bảng giá ba gói" vì shot đó sẽ bị thay. Đã thử: khách không thấy nội dung (trang "không tìm thấy", noindex), xem trước hiện đủ; axe 0 lỗi ở 375 và 1280, sáng và tối.
+- Keystatic Bài viết có trường "Ý chính (Claude viết thành bài)" (`ideas`, tuỳ chọn, không hiện trên web nhưng nằm trong repo công khai). Linh ghi ý, để Nháp; Claude viết thành bài.
 - Email báo lỗi CI: Linh đã bật (GitHub Notifications, Actions: Email, Failed workflows only, 11/12/2026).
 - `npm run check:content:test` (chạy trong CI): chạy `check:content` trên nội dung lỗi mẫu `scripts/fixtures/content-bad/`, phải bắt đủ đúng các lỗi trong `content-bad.expected.txt`. Thêm luật mới thì thêm ca sai và chạy `-- --update`.
 - Trang duyệt đã chốt (wireframe, moodboard, app v01 đến v05) chuyển vào `reviews/archive/` (mục lục kèm link bản web ở `reviews/archive/README.md`); trang đang chờ duyệt (app v06, UX review v01) để ở `reviews/`.
@@ -108,6 +110,8 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Đọc case study Healing UI (`/du-an/healing-ui`) và xác nhận: thời gian bắt đầu (đang ghi 10/2026), vai trò, có muốn công khai link file Figma hoặc repo `healing-ui` không.
 - Đọc case study FanPlus Live (`/du-an/fanplus-live`) và xác nhận: vai trò (đang ghi UX/UI Designer), thời gian (đang ghi 11/2026 đến nay), tên khách (đang ghi FanPlus), quy mô đội (đang bỏ trống), có link công khai nào không.
 - Gửi link LinkedIn, Behance, Dribbble (nếu có), email liên hệ muốn hiện trên web, và xác nhận các con số ở trang chủ (năm kinh nghiệm, số dự án, số khách Nhật) để thay `profile.yaml`.
+- Đọc bài Nháp "Hiệu ứng mỏ neo" bằng nút Preview trong Keystatic (Bài viết, mục đó), góp ý hoặc đổi Trạng thái sang Published để đăng. Muốn có bản EN thì báo Claude.
+- Gửi ảnh thật cho 6 Khoảnh khắc thiết kế (shot) mẫu, kèm một câu ghi chú mỗi ảnh; hoặc tạo trực tiếp trong Keystatic.
 - Dần thay nội dung mẫu: `npm run check:sample` liệt kê file cần thay. Case study gửi theo `docs/case-study-brief.md`.
 
 ## Việc tiếp theo
@@ -116,5 +120,6 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 2. Đọc kết quả Lighthouse và Speed Insights trên bản thật; quyết định có cần tự host hoặc thu nhỏ font Inter không.
 3. Bật `ALLOW_INDEX=1` khi `npm run check:launch` không còn việc trong repo (Linh gửi link mạng xã hội, email, số liệu trang chủ; thay nội dung mẫu).
 4. Khi repo `healing-ui` có component Stable đầu tiên: thêm phần "Từ Figma tới code" vào case study Healing UI (Linh đã duyệt 11/12/2026). Lúc đó quay lại video Healing UI trên trang docs của component (nút, badge đổi theo brand) thay cho bảng token; không dựng trang Showcase bằng component tạm vì `healing-ui` chốt dựng từng component theo F5, không phát hành bản tạm.
+4b. Bài viết: sửa bài mỏ neo theo góp ý của Linh (lưu bản mới trong lịch sử git, không ghi đè ý cũ ở PR); đọc trường "Ý chính" của các bài Nháp để viết tiếp.
 5. Thử ảnh OG thật bằng công cụ xem trước link khi có tên miền.
 6. Sau khi có tên miền: Resend, mail tự trả lời, Turnstile, `SITE_URL`, Search Console.
