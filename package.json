@@ -20,7 +20,7 @@
     "check:launch": "node scripts/check-launch.mjs",
     "check:layout": "node scripts/check-layout.mjs",
     "check:lighthouse": "node scripts/check-lighthouse.mjs",
-    "check:search": "node scripts/check-search.mjs"
+    "check:flows": "node scripts/check-flows.mjs"
   },
   "dependencies": {
     "@healing-icons/react": "^1.0.4",
