@@ -1,8 +1,10 @@
 handle: "Hiệu ứng mỏ neo: con số đầu tiên quyết định nhiều hơn bạn nghĩ"
 title:
   vi: "Hiệu ứng mỏ neo: con số đầu tiên quyết định nhiều hơn bạn nghĩ"
+  en: "The anchoring effect: the first number decides more than you think"
 lead:
   vi: "Con số đầu tiên bạn nhìn thấy âm thầm trở thành thước đo cho mọi con số sau nó. Bài này giải thích vì sao hiệu ứng mỏ neo bền đến vậy, nó hiện diện ở đâu trong bảng giá và form nhập liệu, và ranh giới giữa dùng nó tử tế với dùng nó để lừa."
+  en: "The first number you see quietly becomes the ruler for every number after it. This post explains why anchoring is so persistent, where it shows up in pricing pages and forms, and where the line sits between using it honestly and using it to deceive."
 category: thiet-ke
 tags: [tam-ly-hoc, pricing, ux]
 date: "2026-12-12"
