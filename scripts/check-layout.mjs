@@ -23,8 +23,12 @@ const { chromium } = await loadPlaywright()
 
 const PORT = 3998
 const BASE = `http://localhost:${PORT}`
-const WIDTHS = [320, 360, 375, 400, 414, 768]
+// 1024: mốc chuyển sang sidebar và khung cố định; 1280: nút tìm kiếm hiện chữ.
+const WIDTHS = [320, 360, 375, 400, 414, 768, 1024, 1280]
 const PREVIEW_WIDTHS = [320, 375]
+// Lượt nội dung dài: chữ nội dung trong <main> được nhân đôi và thêm một từ dài, giả lập tên dự án, tiêu đề bài dài
+// mà Linh có thể nhập qua Keystatic. Chữ giao diện (dưới 12 ký tự, nút, kể cả link dạng nút) giữ nguyên.
+const STRESS_WIDTHS = [320, 375, 1024]
 
 const server = spawn("node_modules/.bin/next", ["start", "-p", String(PORT)], { detached: true, stdio: "ignore" })
 const stop = () => {
@@ -50,6 +54,25 @@ function pickPages(urls) {
     }
   }
   return pages
+}
+
+// Chạy trong trình duyệt: làm dài chữ nội dung trong <main>.
+function lengthen() {
+  const main = document.querySelector("main")
+  if (!main) return 0
+  const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT)
+  const nodes = []
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+    const text = t.textContent.trim()
+    if (
+      text.length < 12 ||
+      t.parentElement.closest("button, [data-slot=button], pre, code, script, style, [role=tablist], [role=radiogroup], label")
+    )
+      continue
+    nodes.push(t)
+  }
+  for (const t of nodes) t.textContent = `${t.textContent.trim()} ${t.textContent.trim()} Internationalization`
+  return nodes.length
 }
 
 // Chạy trong trình duyệt: trả về danh sách lỗi của trang đang mở.
@@ -144,6 +167,40 @@ function inspect() {
       // Cùng hàng mà khoảng hở dưới 2px: dính sát nhìn như chồng.
       else if (y > 4 && x > -2 && x <= 1) out.push(`"${A.name}" và "${B.name}" sát nhau (${(-x).toFixed(1)}px)`)
     }
+  // Chữ trong <main> bị phần tử cha cắt ngang mà không có dấu "…" (line-clamp, truncate) hay vùng cuộn ngang.
+  const main = document.querySelector("main")
+  const tw = main && document.createTreeWalker(main, NodeFilter.SHOW_TEXT)
+  const clippedText = new Set()
+  for (let t = tw?.nextNode(); t; t = tw.nextNode()) {
+    const el = t.parentElement
+    if (!t.textContent.trim() || !visible(el) || el.closest("[aria-hidden=true], pre")) continue
+    let marked = false
+    let box = null
+    for (let q = el; q && q !== document.body; q = q.parentElement) {
+      const st = getComputedStyle(q)
+      if (st.textOverflow === "ellipsis" || st.webkitLineClamp !== "none" || st.overflowX === "auto" || st.overflowX === "scroll") {
+        marked = true
+        break
+      }
+      if (clips(st)) {
+        box = q.getBoundingClientRect()
+        // sr-only: khung 1px, cố ý ẩn.
+        if (box.width <= 2 || box.height <= 2) marked = true
+        break
+      }
+    }
+    if (marked || !box) continue
+    const range = document.createRange()
+    range.selectNodeContents(t)
+    for (const b of range.getClientRects())
+      if (b.width > 0 && (b.right > box.right + 1 || b.left < box.left - 1)) {
+        const name = t.textContent.trim().replace(/\s+/g, " ").slice(0, 28)
+        if (!clippedText.has(name))
+          out.push(`chữ "${name}" bị cắt ngang (tràn ${Math.round(Math.max(b.right - box.right, box.left - b.left))}px)`)
+        clippedText.add(name)
+        break
+      }
+  }
   if (document.documentElement.scrollWidth > vw + 1) out.push(`trang cuộn ngang (${document.documentElement.scrollWidth}px)`)
   return out
 }
@@ -174,9 +231,10 @@ try {
   const runs = [
     ...WIDTHS.flatMap((width) => pages.map((page) => ({ width, page, preview: false }))),
     ...PREVIEW_WIDTHS.flatMap((width) => previewPages.map((page) => ({ width, page, preview: true }))),
+    ...STRESS_WIDTHS.flatMap((width) => pages.map((page) => ({ width, page, stress: true }))),
   ]
   const browser = await chromium.launch()
-  for (const { width, page, preview } of runs.filter((r) => !only || r.page.includes(only))) {
+  for (const { width, page, preview, stress } of runs.filter((r) => !only || r.page.includes(only))) {
     const ctx = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: "reduce" })
     if (preview)
       await ctx.addCookies(
@@ -190,14 +248,16 @@ try {
     await p.waitForTimeout(300)
     if (preview && !(await p.locator("[role=status]", { hasText: /xem trước|previewing/i }).count()))
       errors.push(`${page} (xem trước): không thấy thanh Xem trước`)
+    if (stress) await p.evaluate(lengthen)
     const found = await p.evaluate(inspect)
-    found.forEach((e) => errors.push(`${page}${preview ? " (xem trước)" : ""} @${width}px: ${e}`))
+    const tag = preview ? " (xem trước)" : stress ? " (nội dung dài)" : ""
+    found.forEach((e) => errors.push(`${page}${tag} @${width}px: ${e}`))
     checked++
     await ctx.close()
   }
   await browser.close()
   console.log(
-    `Đã kiểm ${checked} trường hợp${only ? ` (chỉ trang chứa "${only}")` : ""}: ${pages.length} trang × ${WIDTHS.join(", ")} px, cộng ${previewPages.length} trang xem trước × ${PREVIEW_WIDTHS.join(", ")} px.`,
+    `Đã kiểm ${checked} trường hợp${only ? ` (chỉ trang chứa "${only}")` : ""}: ${pages.length} trang × ${WIDTHS.join(", ")} px, cộng ${previewPages.length} trang xem trước × ${PREVIEW_WIDTHS.join(", ")} px, cộng nội dung dài × ${STRESS_WIDTHS.join(", ")} px.`,
   )
 } catch (e) {
   errors.push(e.message)

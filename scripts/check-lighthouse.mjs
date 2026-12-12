@@ -1,4 +1,4 @@
-// Lighthouse cho trang chủ trên điện thoại (chạy sau npm run build, CI chạy sau check:layout).
+// Lighthouse trên điện thoại cho trang chủ, trang Dự án và case study FanPlus Live (chạy sau npm run build, CI chạy sau check:layout).
 //   Accessibility, Best Practices, SEO: dưới 95 là lỗi.
 //   Performance: lấy trung vị 3 lần đo; dưới 95 chỉ cảnh báo, dưới 80 mới là lỗi, vì máy CI chậm và dao động.
 //   Bỏ audit is-crawlable: web cố ý chặn index (noindex) tới khi đặt ALLOW_INDEX=1.
@@ -28,7 +28,8 @@ if (!existsSync(LH)) {
 
 const PORT = 3996
 const BASE = `http://localhost:${PORT}`
-const PAGES = (process.env.LH_PAGES || "/,/en").split(",")
+// Trang chủ hai ngôn ngữ, trang Dự án và một case study có video (trang khách mở nhiều nhất, nặng ảnh nhất).
+const PAGES = (process.env.LH_PAGES || "/,/en,/du-an,/en/projects/fanplus-live").split(",")
 const RUNS = 3
 const MIN = 95
 const PERF_FLOOR = 80
