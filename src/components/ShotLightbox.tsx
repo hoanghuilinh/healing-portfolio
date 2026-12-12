@@ -1,11 +1,11 @@
 "use client"
 
-import Image from "next/image"
-import Link from "next/link"
+import dynamic from "next/dynamic"
 import { useRef, useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "@healing-icons/react"
+
+// Hộp xem ảnh (và Radix Dialog) chỉ tải khi cần: trang chủ và Khoảnh khắc không phải tải sẵn.
+const loadDialog = () => import("@/components/ShotDialog")
+const ShotDialog = dynamic(loadDialog, { ssr: false })
 
 export type LightboxShot = {
   href: string
@@ -15,17 +15,19 @@ export type LightboxShot = {
   media: { src: string; alt: string; width: number; height: number }[]
 }
 
-type Labels = { previous: string; next: string; close: string; openPage: string; of: string }
+export type LightboxLabels = { previous: string; next: string; close: string; openPage: string; of: string }
 
 /**
  * Bấm thẻ Khoảnh khắc thì mở ảnh lớn ngay tại chỗ (Dialog), ←/→ chuyển ảnh, Esc đóng.
  * Thẻ vẫn là link thật: Ctrl/Cmd + bấm, bấm giữa, hoặc không có JS thì mở trang riêng.
  * Chỉ chuyển giữa các thẻ đang hiện (bộ lọc ẩn thẻ bằng thuộc tính hidden).
  */
-export function ShotLightbox({ shots, labels, children }: { shots: LightboxShot[]; labels: Labels; children: React.ReactNode }) {
+export function ShotLightbox({ shots, labels, children }: { shots: LightboxShot[]; labels: LightboxLabels; children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState<number | null>(null)
   const [open, setOpen] = useState(false)
+  // Đã mở lần nào chưa: chưa thì không gắn ShotDialog.
+  const [used, setUsed] = useState(false)
   // Danh sách thẻ đang hiện, chụp lúc mở (Dialog là modal nên bộ lọc không đổi khi đang xem).
   const [list, setList] = useState<number[]>([])
 
@@ -36,6 +38,7 @@ export function ShotLightbox({ shots, labels, children }: { shots: LightboxShot[
     const links = [...e.currentTarget.querySelectorAll<HTMLElement>("[data-shot]")]
     setList(links.filter((a) => !a.closest("[hidden]")).map((a) => Number(a.dataset.shot)))
     setIndex(Number(el.dataset.shot))
+    setUsed(true)
     setOpen(true)
   }
 
@@ -49,70 +52,10 @@ export function ShotLightbox({ shots, labels, children }: { shots: LightboxShot[
   const shot = index === null ? null : shots[index]
 
   return (
-    <div ref={root} onClickCapture={onClick}>
+    // Rê chuột hoặc focus vào thẻ thì tải trước hộp, để bấm là mở ngay.
+    <div ref={root} onClickCapture={onClick} onPointerOverCapture={loadDialog} onFocusCapture={loadDialog}>
       {children}
-      <Dialog open={open} onOpenChange={setOpen}>
-        {shot && (
-          <DialogContent
-            closeLabel={labels.close}
-            onCloseAutoFocus={(e) => {
-              // Trả focus về thẻ của ảnh đang xem (có thể khác thẻ đã bấm sau khi dùng ←/→).
-              const link = root.current?.querySelector<HTMLElement>(`[data-shot="${index}"]`)
-              if (link) {
-                e.preventDefault()
-                link.focus()
-              }
-            }}
-            className="flex max-h-[calc(100dvh-2rem)] flex-col gap-4 overflow-hidden p-4 sm:max-w-5xl sm:p-6"
-            onKeyDown={(e) => {
-              if (e.key === "ArrowRight") step(1)
-              if (e.key === "ArrowLeft") step(-1)
-            }}
-          >
-            <div className="flex items-start justify-between gap-4 pr-10">
-              <div className="min-w-0">
-                <DialogTitle className="text-lg font-semibold tracking-tight">{shot.title}</DialogTitle>
-                <DialogDescription>
-                  {shot.kind}
-                  {list.length > 1 && ` · ${list.indexOf(index!) + 1} ${labels.of} ${list.length}`}
-                </DialogDescription>
-              </div>
-            </div>
-            <div className="-mx-4 flex min-h-0 flex-col gap-3 overflow-y-auto px-4 sm:-mx-6 sm:px-6" tabIndex={0}>
-              {shot.media.map((m) => (
-                <Image
-                  key={m.src}
-                  src={m.src}
-                  alt={m.alt}
-                  width={m.width}
-                  height={m.height}
-                  sizes="(min-width: 1024px) 960px, 100vw"
-                  className="mx-auto h-auto max-h-[calc(100dvh-15rem)] w-auto max-w-full rounded-block border border-border bg-muted"
-                />
-              ))}
-              {shot.note && <p className="text-sm leading-relaxed text-muted-foreground">{shot.note}</p>}
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              {list.length > 1 && (
-                <>
-                  <Button variant="outline" size="icon" className="rounded-full" onClick={() => step(-1)} aria-label={labels.previous}>
-                    <ArrowLeftIcon size={16} />
-                  </Button>
-                  <Button variant="outline" size="icon" className="rounded-full" onClick={() => step(1)} aria-label={labels.next}>
-                    <ArrowRightIcon size={16} />
-                  </Button>
-                </>
-              )}
-              <Button asChild variant="ghost" className="ml-auto rounded-full">
-                <Link href={shot.href}>
-                  {labels.openPage}
-                  <ArrowUpRightIcon size={16} />
-                </Link>
-              </Button>
-            </div>
-          </DialogContent>
-        )}
-      </Dialog>
+      {used && <ShotDialog shot={shot} index={index} list={list} open={open} setOpen={setOpen} step={step} labels={labels} root={root} />}
     </div>
   )
 }

@@ -97,6 +97,9 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 - `/du-an` LCP (đo 12/12/2026, máy cloud, Lighthouse điện thoại, 5 lần mỗi bản): phần tử LCP là ảnh bìa thẻ FanPlus (21 KB, tải sớm ngay từ đầu). Phần lớn thời gian là Lighthouse giả lập băng thông chia cho JS và ảnh khác, cộng thời gian hiển thị chờ luồng chính. Bỏ ưu tiên ảnh thẻ thứ hai (chỉ thẻ đầu `priority`; trên điện thoại thẻ thứ hai nằm dưới màn hình): điểm 91, 92, 96, 97, 97 thành 92, 96, 97, 98, 98. Thử nén ảnh thẻ ở chất lượng 60: ảnh không nhỏ đi (24 KB so với 21 KB), điểm không khá hơn, nên không giữ. CI đo `/du-an` 91 vì máy CI chậm hơn; cần số PageSpeed trên Vercel trước khi tối ưu tiếp.
 
+- Giảm JS tải sẵn (12/12/2026): menu điện thoại (`MobileMenu`) và hộp xem ảnh Khoảnh khắc (`ShotDialog`) chỉ tải khi bấm lần đầu (tải trước khi rê chuột hoặc focus), nên trang không còn tải sẵn Radix Dialog; bộ lọc dùng radio có sẵn của trình duyệt thay Radix ToggleGroup; trang danh sách Dự án và Bài viết tách file riêng (`ProjectList.tsx`, `PostList.tsx`) vì chung file với trang chi tiết thì bundler gộp JS video, ảnh phóng to của MDX vào trang danh sách. JS (gzip) tải cùng trang: `/` 238 thành 222 KB, `/du-an` 248 thành 222 KB, `/khoanh-khac` 244 thành 223 KB, `/bai-viet` và `/du-an-ca-nhan` còn 222 KB; khoảng 165 KB là React và Next. Lighthouse điện thoại máy cloud, đo xen kẽ bản trước và sau, 5 lần, trung vị: `/du-an` 96 thành 97, `/` 93 thành 97 (dao động 92 đến 98). `check:flows` thêm luồng menu điện thoại và kiểm Radix không tải sẵn (thử ngược: bản cũ báo lỗi).
+- Next tự tải trước JS của trang có link trên màn hình (prefetch, sau khi trang tải xong): ở Khoảnh khắc trên máy tính, Dialog vẫn được tải lúc rảnh vì trang chi tiết shot có ảnh phóng to. Không ảnh hưởng tốc độ tải trang; `check:flows` chỉ xét script tải tới sự kiện load.
+
 ## Quyết định đã chốt
 
 | Ngày | Quyết định | Lý do |

@@ -65,3 +65,4 @@ Phiên bản: v01 (11/12/2026). Nguồn gốc: bản Framer dang dở của Linh
 - Không dùng `Avatar` vì cần `next/image` để tối ưu ảnh chân dung (LCP).
 - Case study từ 1280px: mục lục dính cột phải (`TocNav`, sáng mục đang đọc), thanh tiến độ đọc dưới header (`ReadingProgress`); ảnh khổ rộng không tràn sang cột mục lục.
 - Phần tử đang giữ focus biến mất (gửi form xong, đóng hộp thoại không có `DialogTrigger`) thì chuyển focus có chủ đích: tới lời báo kết quả (`tabIndex={-1}`) hoặc về nút đã mở. Thêm luồng mới thì thêm vào `npm run check:flows`.
+- Hộp thoại, menu trượt chỉ dùng khi người dùng bấm: tải khi cần (`next/dynamic`, gắn sau lần bấm đầu, tải trước khi rê chuột hoặc focus) và tự trả focus về nút mở khi đóng. Trang danh sách để riêng file với trang chi tiết.

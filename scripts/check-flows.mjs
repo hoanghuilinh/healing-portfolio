@@ -6,8 +6,10 @@
 // 2. Form Cộng tác: gửi trống thì báo lỗi (role="alert"), focus vào ô lỗi đầu, ô có aria-invalid và mô tả lỗi;
 //    gửi đúng thì focus vào lời báo thành công; "Gửi thêm" đưa focus về ô Tên; axe 0 lỗi khi đang báo lỗi và khi thành công.
 //    Server chạy không có RESEND_API_KEY nên không gửi mail thật.
-// 3. Xem ảnh Khoảnh khắc: bấm thẻ mở hộp đúng ảnh; ←/→ chuyển ảnh; bộ lọc giới hạn ảnh chuyển qua; Esc trả focus về thẻ
+// 3. Xem ảnh Khoảnh khắc: Radix Dialog chưa tải trước khi bấm; bấm thẻ mở hộp đúng ảnh; ←/→ chuyển ảnh; bộ lọc giới hạn ảnh chuyển qua; Esc trả focus về thẻ
 //    của ảnh đang xem; Ctrl+bấm không mở hộp (mở trang riêng như link thường); axe 0 lỗi khi hộp mở.
+// 4. Menu điện thoại (375px): Radix Sheet chưa tải trước khi bấm; mở thì có tên, focus nằm trong menu, aria-expanded đúng,
+//    axe 0 lỗi; Esc trả focus về nút menu; bấm link trong menu thì đóng menu và mở đúng trang.
 // Dùng: npm run build && npm run check:flows   (cần playwright và axe-core; CI cài riêng)
 import { execSync, spawn } from "node:child_process"
 import { existsSync, readFileSync } from "node:fs"
@@ -52,6 +54,10 @@ const CASES = [
 ]
 const CONTACT = ["/cong-tac", "/en/work-with-me"]
 const MOMENTS = ["/khoanh-khac", "/en/moments"]
+const MENU = [
+  { home: "/", link: "/du-an" },
+  { home: "/en", link: "/en/projects" },
+]
 const WIDTHS = [375, 1280]
 
 // Bỏ khoá Resend khỏi môi trường của server thử: form không bao giờ gửi mail thật.
@@ -251,7 +257,21 @@ try {
       ctx.setDefaultTimeout(5000)
       const p = await ctx.newPage()
       try {
-        await p.goto(BASE + page, { waitUntil: "networkidle" })
+        // "dialog-overlay" chỉ có trong ui/dialog.tsx: hộp xem ảnh phải tải khi bấm thẻ, không tải sẵn.
+        // Chỉ tính script tải cùng trang (tới sự kiện load). Sau đó Next tải trước JS của trang chi tiết có link
+        // trên màn hình (prefetch, lúc rảnh); trang chi tiết có ảnh phóng to dùng Dialog nên không tính.
+        const dialogLoads = []
+        let loaded = false
+        p.on("response", async (r) => {
+          if (loaded || !r.url().endsWith(".js")) return
+          const body = await r.text().catch(() => "")
+          if (body.includes("dialog-overlay")) dialogLoads.push(r.url())
+        })
+        await p.goto(BASE + page, { waitUntil: "load" })
+        await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => r())))
+        loaded = true
+        await p.waitForLoadState("networkidle")
+        if (dialogLoads.length) fail("hộp xem ảnh (Radix Dialog) đã tải trước khi bấm thẻ")
         const cards = p.locator("main [data-shot]")
         const total = await cards.count()
         if (total < 2) {
@@ -285,12 +305,21 @@ try {
         if ((await focusedInfo(p)).shot !== secondShot) fail("đóng hộp sau khi chuyển ảnh mà focus không về thẻ của ảnh đang xem")
 
         // Bộ lọc: chỉ chuyển giữa các ảnh đang hiện.
-        const filters = p.locator("main [role=radiogroup] [role=radio]")
+        // getByRole nhận cả radio có sẵn của trình duyệt (vai trò ngầm định) lẫn role="radio".
+        const filters = p.locator("main").getByRole("radiogroup").first().getByRole("radio")
         if ((await filters.count()) < 2) fail("không thấy bộ lọc (radiogroup) để thử")
         else {
-          await filters.nth(1).click()
+          // Bấm vào nhãn nhìn thấy được (radio có sẵn ẩn bằng sr-only), như người dùng bấm.
+          const chip = filters.nth(1)
+          if ((await chip.evaluate((el) => el.tagName)) === "INPUT") await chip.locator("xpath=ancestor::label[1]").click()
+          else await chip.click()
           await p.waitForTimeout(200)
-          if ((await filters.nth(1).getAttribute("aria-checked")) !== "true") fail("bấm bộ lọc mà aria-checked không đổi")
+          if (!(await filters.nth(1).isChecked())) fail("bấm bộ lọc mà bộ lọc không được chọn")
+          // Phím mũi tên chuyển bộ lọc (hành vi chuẩn của nhóm radio), rồi quay lại bộ lọc thứ hai.
+          await p.keyboard.press("ArrowRight")
+          if ((await filters.count()) > 2 && !(await filters.nth(2).isChecked())) fail("phím → không chuyển sang bộ lọc kế tiếp")
+          await p.keyboard.press("ArrowLeft")
+          if (!(await filters.nth(1).isChecked())) fail("phím ← không quay lại bộ lọc trước")
           const shown = await p.evaluate(
             () => [...document.querySelectorAll("main [data-shot]")].filter((a) => !a.closest("[hidden]")).length,
           )
@@ -322,9 +351,58 @@ try {
     }
   const lightboxCount = checked - searchCount - formCount
 
+  // 4. Menu điện thoại
+  for (const { home, link } of MENU) {
+    const at = `menu ${home} @375px`
+    const fail = (m) => errors.push(`${at}: ${m}`)
+    const ctx = await browser.newContext({ viewport: { width: 375, height: 800 }, reducedMotion: "reduce" })
+    ctx.setDefaultTimeout(5000)
+    const p = await ctx.newPage()
+    try {
+      // "sheet-overlay" chỉ có trong ui/sheet.tsx: thấy nó trong script trước khi bấm là menu chưa tải khi cần.
+      const sheetLoads = []
+      p.on("response", async (r) => {
+        if (!r.url().endsWith(".js")) return
+        const body = await r.text().catch(() => "")
+        if (body.includes("sheet-overlay")) sheetLoads.push(r.url())
+      })
+      await p.goto(BASE + home, { waitUntil: "networkidle" })
+      if (sheetLoads.length) fail("menu (Radix Sheet) đã tải trước khi bấm nút menu")
+
+      const button = p.locator("header button[aria-haspopup=dialog]")
+      const dialog = p.getByRole("dialog")
+      if ((await button.getAttribute("aria-expanded")) !== "false") fail("nút menu chưa mở mà aria-expanded khác false")
+      await button.click()
+      await dialog.waitFor()
+      if (!(await dialog.getAttribute("aria-labelledby"))) fail("menu không có tên (aria-labelledby)")
+      if ((await button.getAttribute("aria-expanded")) !== "true") fail("menu mở mà nút không có aria-expanded=true")
+      if (!(await dialog.evaluate((d) => d.contains(document.activeElement)))) fail("mở menu mà focus không nằm trong menu")
+      const v = await runAxe(p)
+      if (v.length) fail(`axe khi menu mở: ${v.join(", ")}`)
+
+      await p.keyboard.press("Escape")
+      await dialog.waitFor({ state: "detached" })
+      if (!(await button.evaluate((b) => b === document.activeElement))) {
+        const f = await focusedInfo(p)
+        fail(`Esc đóng menu mà focus không về nút menu (đang ở ${f.tag})`)
+      }
+
+      await button.click()
+      await dialog.waitFor()
+      await Promise.all([p.waitForURL(BASE + link), dialog.locator(`a[href="${link}"]`).first().click()])
+      await dialog.waitFor({ state: "detached" }).catch(() => fail("bấm link trong menu mà menu không đóng"))
+    } catch (e) {
+      fail(`dừng giữa chừng: ${e.message.split("\n")[0]}`)
+    } finally {
+      checked++
+      await ctx.close()
+    }
+  }
+  const menuCount = checked - searchCount - formCount - lightboxCount
+
   await browser.close()
   console.log(
-    `Đã kiểm ${searchCount} luồng tìm kiếm, ${formCount} luồng form Cộng tác, ${lightboxCount} luồng xem ảnh (VI, EN × ${WIDTHS.join(", ")} px).`,
+    `Đã kiểm ${searchCount} luồng tìm kiếm, ${formCount} luồng form Cộng tác, ${lightboxCount} luồng xem ảnh (VI, EN × ${WIDTHS.join(", ")} px), ${menuCount} luồng menu điện thoại.`,
   )
 } catch (e) {
   errors.push(e.message)
@@ -336,4 +414,4 @@ if (errors.length) {
   console.error(`Luồng tương tác lỗi (${errors.length}):\n` + errors.map((e) => `  ${e}`).join("\n"))
   process.exit(1)
 }
-console.log("OK: tìm kiếm, form Cộng tác, xem ảnh: focus đúng, bàn phím đủ, axe 0 lỗi.")
+console.log("OK: tìm kiếm, form Cộng tác, xem ảnh, menu điện thoại: focus đúng, bàn phím đủ, axe 0 lỗi.")
