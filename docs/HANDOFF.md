@@ -93,7 +93,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Đã làm thêm: F2 form Cộng tác, RSS Bài viết, ảnh OG sáng hơn, sửa tương phản nút xanh khi rê chuột; D2 chốt giữ xanh Healing. Rà soát UX/UI v01 đã làm hết 16 mục. Trang duyệt app v06: https://claude.ai/artifact/VG1Sh3s4j8XkPNih3PfUJT
 - Rà soát UX/UI v01 (16 đề xuất): `reviews/ux-review_v01.html`, bản web https://claude.ai/artifact/5G5D2qu4YY8HkLQZ42xknB
 - Repo GitHub: https://github.com/hoanghuilinh/healing-portfolio (đang public, Linh tạo nhầm; chờ Linh quyết định chuyển private). Đã merge #1 (Analytics, Speed Insights) và #2 (Healing Icons 1.0.4).
-- GitHub từ phiên cloud: dùng `env -u GH_TOKEN gh api ...` (REST, không GraphQL); biến `GH_TOKEN` của môi trường bị hỏng. Proxy chặn ghi cài đặt repo, luật bảo vệ nhánh và xoá nhánh: những việc này Linh làm tay.
+- GitHub từ phiên cloud: dùng `env -u GH_TOKEN gh api ...` (REST, không GraphQL); biến `GH_TOKEN` của môi trường bị hỏng. Proxy chặn ghi cài đặt repo, luật bảo vệ nhánh và xoá nhánh: những việc này Linh làm tay. Linh đã bật (12/12/2026): tự xoá nhánh sau merge; luật bảo vệ `main` bắt buộc check `check` (nguồn GitHub Actions), không cho admin vượt, không bắt cập nhật nhánh, không cần người duyệt, cấm force push và xoá. Vì vậy merge qua API khi CI đỏ sẽ bị GitHub từ chối.
 - Bộ lọc ở Dự án, Khoảnh khắc, Bài viết, Dự án cá nhân: trình đọc màn hình đọc "6 khoảnh khắc" / "6 moments" thay vì số trơn (prop `unit` của `FilterGrid`, chữ ở `unit` trong `src/i18n`).
 
 - `/du-an` LCP (đo 12/12/2026, máy cloud, Lighthouse điện thoại, 5 lần mỗi bản): phần tử LCP là ảnh bìa thẻ FanPlus (21 KB, tải sớm ngay từ đầu). Phần lớn thời gian là Lighthouse giả lập băng thông chia cho JS và ảnh khác, cộng thời gian hiển thị chờ luồng chính. Bỏ ưu tiên ảnh thẻ thứ hai (chỉ thẻ đầu `priority`; trên điện thoại thẻ thứ hai nằm dưới màn hình): điểm 91, 92, 96, 97, 97 thành 92, 96, 97, 98, 98. Thử nén ảnh thẻ ở chất lượng 60: ảnh không nhỏ đi (24 KB so với 21 KB), điểm không khá hơn, nên không giữ. CI đo `/du-an` 91 vì máy CI chậm hơn; cần số PageSpeed trên Vercel trước khi tối ưu tiếp.
@@ -141,9 +141,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 ## Việc Linh cần làm
 
-- Repo: bật "Automatically delete head branches" ở https://github.com/hoanghuilinh/healing-portfolio/settings (proxy của phiên cloud chặn sửa cài đặt repo, Claude không bật được).
-- Bảo vệ `main` (nếu giữ public): https://github.com/hoanghuilinh/healing-portfolio/settings/branches, nhánh `main`, tick "Require status checks to pass", chọn `check`.
-- Xoá các nhánh `claude/...` đã merge (proxy của phiên cloud chặn xoá nhánh, HTTP 403): https://github.com/hoanghuilinh/healing-portfolio/branches. Claude đã kiểm 12/12/2026: 47 nhánh `claude/...` (trừ nhánh của PR đang mở) đều trỏ đúng commit của PR đã đóng, xoá an toàn. Không xoá `main`, `lighthouse-history`; nhánh `test` không rõ nguồn gốc, Linh tự quyết.
+- Xoá các nhánh `claude/...` đã merge (proxy của phiên cloud chặn xoá nhánh, HTTP 403): https://github.com/hoanghuilinh/healing-portfolio/branches. Claude đã kiểm 12/12/2026: 47 nhánh `claude/...` (trừ nhánh của PR đang mở) đều trỏ đúng commit của PR đã đóng, xoá an toàn. Không xoá `main`, `lighthouse-history`; nhánh `test` không rõ nguồn gốc, Linh tự quyết. Nhánh của PR merge sau 12/12/2026 tự xoá.
 - Xem Speed Insights sau vài ngày có người truy cập: https://vercel.com/hoanghuilinhs-projects/healing-portfolio/speed-insights
 - Đo Lighthouse bản thật ở https://pagespeed.web.dev (mobile và desktop) cho `/`, `/du-an`, `/en/projects/fanplus-live`, gửi kết quả. Claude không đo được: phiên cloud chặn `*.vercel.app`, API PageSpeed không khoá hết lượt trong ngày (thử 12/12/2026).
 - Khoảng 1 tháng nữa: mua tên miền, rồi tạo Resend (https://resend.com/signup) và Cloudflare Turnstile (https://dash.cloudflare.com/?to=/:account/turnstile).
