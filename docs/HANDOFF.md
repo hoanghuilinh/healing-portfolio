@@ -101,6 +101,8 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Giảm JS tải sẵn (12/12/2026): menu điện thoại (`MobileMenu`) và hộp xem ảnh Khoảnh khắc (`ShotDialog`) chỉ tải khi bấm lần đầu (tải trước khi rê chuột hoặc focus), nên trang không còn tải sẵn Radix Dialog; bộ lọc dùng radio có sẵn của trình duyệt thay Radix ToggleGroup; trang danh sách Dự án và Bài viết tách file riêng (`ProjectList.tsx`, `PostList.tsx`) vì chung file với trang chi tiết thì bundler gộp JS video, ảnh phóng to của MDX vào trang danh sách. JS (gzip) tải cùng trang: `/` 238 thành 222 KB, `/du-an` 248 thành 222 KB, `/khoanh-khac` 244 thành 223 KB, `/bai-viet` và `/du-an-ca-nhan` còn 222 KB; khoảng 165 KB là React và Next. Lighthouse điện thoại máy cloud, đo xen kẽ bản trước và sau, 5 lần, trung vị: `/du-an` 96 thành 97, `/` 93 thành 97 (dao động 92 đến 98). `check:flows` thêm luồng menu điện thoại và kiểm Radix không tải sẵn (thử ngược: bản cũ báo lỗi).
 - Next tự tải trước JS của trang có link trên màn hình (prefetch, sau khi trang tải xong): ở Khoảnh khắc trên máy tính, Dialog vẫn được tải lúc rảnh vì trang chi tiết shot có ảnh phóng to. Không ảnh hưởng tốc độ tải trang; `check:flows` chỉ xét script tải tới sự kiện load.
 
+- CI 12/12/2026 (#45, sau khi merge #48): `check:flows` một lần báo "Ctrl+bấm thẻ mà không mở tab mới" ở `/khoanh-khac` 375px; chạy lại job thì qua, máy cloud chạy 3 lần đều qua, chưa rõ nguyên nhân. Bài kiểm tra giờ chờ tab mới 10 giây và khi lỗi thì ghi bấm trúng phần tử nào, có Ctrl không, có bị chặn mặc định không, trang có tự chuyển không. Lỗi lặp lại thì đọc dòng đó trước khi sửa.
+
 ## Quyết định đã chốt
 
 | Ngày | Quyết định | Lý do |
