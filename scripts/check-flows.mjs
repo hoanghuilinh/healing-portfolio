@@ -333,15 +333,37 @@ try {
         }
 
         // Ctrl+bấm: không mở hộp (để trình duyệt mở trang riêng như link thường).
-        const popup = ctx.waitForEvent("page", { timeout: 5000 }).catch(() => null)
-        await p
-          .locator("main [data-shot]:visible")
-          .first()
-          .click({ modifiers: ["Control"] })
+        if (await dialog.count()) await dialog.waitFor({ state: "detached" }).catch(() => fail("Esc mà hộp xem ảnh chưa đóng"))
+        const card = p.locator("main [data-shot]:visible").first()
+        // Ghi lại cú bấm (CI 12/12/2026 một lần báo không mở tab mới, chạy lại thì qua): bấm trúng phần tử nào,
+        // có Ctrl không, có bị chặn mặc định không, trang có tự chuyển không.
+        await p.evaluate(() => {
+          window.__lastClick = null
+          addEventListener(
+            "click",
+            (e) => {
+              const t = e.target
+              setTimeout(() => {
+                window.__lastClick = {
+                  target: `${t.tagName}${t.closest("[data-shot]") ? " trong thẻ" : " ngoài thẻ"}`,
+                  ctrl: e.ctrlKey,
+                  prevented: e.defaultPrevented,
+                }
+              })
+            },
+            { capture: true, once: true },
+          )
+        })
+        const before = p.url()
+        const popup = ctx.waitForEvent("page", { timeout: 10000 }).catch(() => null)
+        await card.click({ modifiers: ["Control"] })
         const newPage = await popup
         await p.waitForTimeout(200)
         if (await dialog.count()) fail("Ctrl+bấm thẻ mà vẫn mở hộp (cần mở trang riêng)")
-        if (!newPage) fail("Ctrl+bấm thẻ mà không mở tab mới")
+        if (!newPage) {
+          const last = await p.evaluate(() => window.__lastClick).catch(() => null)
+          fail(`Ctrl+bấm thẻ mà không mở tab mới (click: ${JSON.stringify(last)}; trang: ${p.url() === before ? "không đổi" : p.url()})`)
+        }
       } catch (e) {
         fail(`dừng giữa chừng: ${e.message.split("\n")[0]}`)
       } finally {
