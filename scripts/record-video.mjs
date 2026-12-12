@@ -1,6 +1,6 @@
 // Quay video ngắn cho case study từ prototype hoặc trang web thật, xuất mp4 + poster vào public/.
 //   npm run video:record -- fanplus <đường-dẫn-prototype.html>
-//   npm run video:record -- healing-ui [URL, mặc định http://localhost:3300/docs/colors]
+//   npm run video:record -- healing-ui [URL, mặc định http://localhost:3300/docs/button]
 // Cần ffmpeg. Prototype FanPlus là artifact Givr8GQxXsQpDt3fxignWd: tải index.html về máy rồi truyền đường dẫn.
 // Healing UI: chạy `pnpm dev --port 3300` trong repo healing-ui trước.
 // Cách làm: phóng trang bằng CSS zoom để chữ nét, chụp screencast qua CDP (giữ đúng nhịp thời gian),
@@ -52,43 +52,40 @@ const SCENES = {
     },
   },
   "healing-ui": {
-    out: "healing-ui/brand-switch",
+    out: "healing-ui/button-brand",
     // Khung làm poster (giây): brand Violet, sáng.
-    posterAt: 7.4,
+    posterAt: 6.8,
     viewport: { width: 1920, height: 1080 },
     zoom: 1.5,
-    url: (arg) => arg ?? "http://localhost:3300/docs/colors",
-    crop: async () => ({ x: 0, y: 0, w: 1920, h: 676 }),
+    url: (arg) => arg ?? "http://localhost:3300/docs/button",
+    // Mục Hierarchy: 8 cấp bậc nút, 4 nút đổi theo brand.
+    crop: async (p) => {
+      const box = await p.locator("section", { has: p.getByRole("heading", { name: "Hierarchy" }) }).first().boundingBox()
+      return { x: box.x - 24, y: box.y - 24, w: box.width + 48, h: box.height + 48 }
+    },
     width: 1280,
     async prepare(p) {
-      // Ghim thanh chọn Brand ở đầu khung để thấy cùng lúc với dải màu brand (chỉ đổi bố cục khi quay).
-      await p.locator("select").first().evaluate((e) => {
-        const bar = e.closest(".flex-wrap")
-        bar.style.cssText = "position:sticky;top:0;z-index:5;padding:12px 0"
-        bar.classList.add("bg-primary")
-      })
-      await p.evaluate(() => {
-        const t = [...document.querySelectorAll("div,span,p,code")].find(
-          (e) => e.children.length === 0 && e.textContent.trim() === "bg-utility-brand-50",
-        )
-        scrollTo(0, t.getBoundingClientRect().top + scrollY - 96 * 1.5)
+      await p.getByRole("heading", { name: "Hierarchy" }).evaluate((h) => {
+        const s = h.closest("section")
+        scrollTo(0, s.getBoundingClientRect().top + scrollY - 48)
       })
     },
     async play(p) {
-      const sel = p.locator("select")
+      // Trang Button không có ô chọn brand: đặt thẳng thuộc tính data-brand, data-theme trên <html>, như cách dev đổi chủ đề.
+      const set = (k, v) => p.evaluate(([k, v]) => document.documentElement.setAttribute(k, v), [k, v])
       await p.waitForTimeout(1000)
       for (const b of ["orange", "amber", "yellow", "lime", "green", "emerald", "cyan", "violet", "rose"]) {
-        await sel.nth(0).selectOption(b)
+        await set("data-brand", b)
         await p.waitForTimeout(800)
       }
-      await sel.nth(2).selectOption("dark")
+      await set("data-theme", "dark")
+      await p.evaluate(() => document.documentElement.classList.add("dark"))
       await p.waitForTimeout(900)
       for (const b of ["blue", "emerald", "violet"]) {
-        await sel.nth(0).selectOption(b)
+        await set("data-brand", b)
         await p.waitForTimeout(800)
       }
-      await sel.nth(1).selectOption("stone")
-      await p.waitForTimeout(1300)
+      await p.waitForTimeout(500)
     },
   },
 }

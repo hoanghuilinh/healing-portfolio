@@ -25,10 +25,10 @@ From version 2.0.0 (27/10/2026) I rebuilt it as a long-term design system for an
 
 <Figure src="/images/projects/healing-ui/brands-light-dark.webp" zoomParam="brand" zoomAreas={{ blue: [1.39, 3.23, 18.52, 20.43], orange: [21.06, 3.23, 18.52, 20.43], amber: [40.74, 3.23, 18.52, 20.43], yellow: [60.42, 3.23, 18.52, 20.43], lime: [80.09, 3.23, 18.52, 20.43], green: [1.39, 26.34, 18.52, 20.43], emerald: [21.06, 26.34, 18.52, 20.43], cyan: [40.74, 26.34, 18.52, 20.43], violet: [60.42, 26.34, 18.52, 20.43], rose: [80.09, 26.34, 18.52, 20.43] }} alt="Two sets of ten identical cards, light on top and dark below, one per brand color Blue, Orange, Amber, Yellow, Lime, Green, Emerald, Cyan, Violet, Rose, each with a badge, two buttons, a switch, a checkbox and a progress bar" caption="The same Badge, Button, Switch, Checkbox and Progress bar instances, with only the Brand mode (10 colors) and Color mode (light on top, dark below) changed. On Amber, Yellow and Lime the button label switches to a dark color to keep contrast. Click the image to enlarge." size="wide" />
 
-<Video src="/videos/projects/healing-ui/brand-switch.mp4" poster="/images/projects/healing-ui/brand-switch-poster.webp" cues={[
-  { start: 0, end: 8.3, text: "Light: switching through 10 brands" },
-  { start: 8.3, end: 11.8, text: "Dark: same tokens, the brand range still follows" }
-]} label="Screen recording of the Colors page in the coded Healing UI: picking 10 brands in turn, Blue, Orange, Amber, Yellow, Lime, Green, Emerald, Cyan, Violet, Rose, and the whole range of 18 brand swatches changes each time; then switching to dark mode and a few more brands" caption="Recorded from the Colors page of the coded Healing UI: switching the brand changes the whole brand range, in light and dark. Hex labels show Blue values for reference (12 seconds, no sound)." />
+<Video src="/videos/projects/healing-ui/button-brand.mp4" poster="/images/projects/healing-ui/button-brand-poster.webp" cues={[
+  { start: 0, end: 8.2, text: "Light: switching through 10 brands" },
+  { start: 8.2, end: 11, text: "Dark: same components, brand buttons still follow" }
+]} label="Screen recording of the Hierarchy section on the Button page of the coded Healing UI: eight New project buttons; switching through 10 brands, Blue, Orange, Amber, Yellow, Lime, Green, Emerald, Cyan, Violet, Rose, the primary, secondary-brand and tertiary-brand buttons change color while the neutral ones stay; then switching to dark mode and Blue, Emerald, Violet" caption="Recorded from the Button page of the coded Healing UI: only the data-brand and data-theme attributes change on the page; buttons tied to the brand color follow, neutral buttons stay the same (11 seconds, no sound)." />
 
 <Metrics items={[
   { value: "1,565", label: "variables in 16 collections" },
@@ -50,6 +50,16 @@ From version 2.0.0 (27/10/2026) I rebuilt it as a long-term design system for an
 **A bug that only shows when you switch brands.** When I tried a new glossy style for Checkbox, Radio and Switch, everything looked fine in the default Blue. Switching to Amber, Yellow or Lime in light mode made the brand fill so bright that the white checkmark reached only 1.5 to 1.7:1. I kept a separate control fill and copied only the effect layers. Since then, every new style is checked across all 10 brands, light and dark.
 </Callout>
 
+## From Figma to code
+
+The [coded Healing UI](https://healing-ui.vercel.app/docs) builds each component through a six step process, with Figma first. Claude reads every variant of the Figma set, drafts a prop mapping table for me to approve, and only then writes code on a shadcn (Base UI) base and wires in the tokens. I review by eye on a page that puts the Figma frame next to the live render, in light, dark, several brands, at 375 and 1280 px. Only after that does a component become **Stable**.
+
+<Figure src="/images/projects/healing-ui/badge-docs.webp" alt="The Badge docs page of the coded Healing UI, marked Stable: a grid of 6 types, outline-pill, outline, soft, strong, solid, modern, by 12 colors, with the Foundations and Components menu on the left" caption="The Badge page on the docs site: a Stable label, a link back to the Figma set, one row per type in all 12 colors." size="wide" />
+
+**Code pushes back on Figma.** Anything that does not translate to code (a variant axis mixing two ideas, no slot for an avatar, a color to token mapping written nowhere) goes into a feedback file, gets fixed in Figma, and only then is coded. After more than 30 such notes, the Figma file is cleaner for designers working by hand too.
+
+**Machines watch what eyes miss.** Every docs page runs axe and must have 0 issues. CI screenshots each component page and compares it with a baseline; small details that carry meaning, such as dot colors, halos and 1 px borders, get extra tests on computed styles, because image comparison ignores very small differences.
+
 ## Results
 
 <Metrics items={[
@@ -58,7 +68,7 @@ From version 2.0.0 (27/10/2026) I rebuilt it as a long-term design system for an
   { value: "875", label: "changelog lines recording each round of changes" }
 ]} />
 
-The audit score is my own, using the same 12 axes each time so runs are comparable; it is not an external review. The system is now moving into code: tokens are exported to JSON (13 collections, 1,344 variables), 316 components are planned, and a Code sync page in Figma tracks changes in both directions.
+The audit score is my own, using the same 12 axes each time so runs are comparable; it is not an external review. The system is now moving into code: tokens are exported to JSON (13 collections, 1,344 variables), 316 components are planned, 8 components are Stable (Button and the whole Badge family, as of 12/12/2026), and a Code sync page in Figma tracks changes in both directions.
 
 ## Lessons
 
