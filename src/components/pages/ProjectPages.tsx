@@ -7,36 +7,10 @@ import { href, type Locale } from "@/lib/routes";
 import { CONTAINER, CONTAINER_WIDE, COVER_QUALITY, WIDE_IMAGE_SIZES } from "@/lib/site";
 import { ReadingProgress, TocNav } from "@/components/TocNav";
 import { MDX } from "@/components/mdx/MDX";
-import { FilterGrid } from "@/components/FilterGrid";
-import { PageHeader, SampleBadge } from "@/components/PageHeader";
-import { PostRow, ProjectCard } from "@/components/cards";
+import { SampleBadge } from "@/components/PageHeader";
+import { PostRow } from "@/components/cards";
 import { ArrowLeftIcon, ArrowRightIcon } from "@healing-icons/react";
 import { ContactCta } from "@/components/pages/HomePage";
-
-export async function ProjectsPage({ locale }: { locale: Locale }) {
-  const t = getDict(locale);
-  const projects = await getProjects(locale);
-  const industries = [...new Set(projects.map((p) => p.industry))];
-  return (
-    <div className={`${CONTAINER_WIDE} pb-8`}>
-      <PageHeader title={t.projects.title} lead={t.projects.lead} />
-      <FilterGrid
-        label={t.projects.filterIndustry}
-        allLabel={t.ui.all}
-        options={industries.map((v) => ({
-          value: v,
-          label: t.enums.industry[v],
-        }))}
-        cats={projects.map((p) => [p.industry])}
-        className="md:grid-cols-2"
-      >
-        {projects.map((p, i) => (
-          <ProjectCard key={p.slug} p={p} locale={locale} priority={i < 2} />
-        ))}
-      </FilterGrid>
-    </div>
-  );
-}
 
 export async function ProjectDetail({
   locale,

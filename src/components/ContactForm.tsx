@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState, useTransition } from "react"
+import { useEffect, useRef, useState, useTransition } from "react"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
@@ -32,6 +32,16 @@ export function ContactForm({ locale, t, email }: { locale: Locale; t: Dict["con
   const [result, setResult] = useState<ContactResult | null>(null)
   const [pending, start] = useTransition()
   const formRef = useRef<HTMLFormElement>(null)
+  const successRef = useRef<HTMLDivElement>(null)
+  // Nút Gửi biến mất khi gửi xong (và hiện lại khi bấm Gửi thêm): chuyển focus theo để không rơi về đầu trang.
+  const returning = useRef(false)
+  useEffect(() => {
+    if (result?.ok) successRef.current?.focus()
+    else if (returning.current) {
+      returning.current = false
+      formRef.current?.querySelector<HTMLElement>('[name="name"]')?.focus()
+    }
+  }, [result])
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -56,17 +66,33 @@ export function ContactForm({ locale, t, email }: { locale: Locale; t: Dict["con
   function onInput(e: React.FormEvent<HTMLFormElement>) {
     if (!Object.keys(errors).length) return
     const now = validate(new FormData(e.currentTarget))
-    const kept = Object.fromEntries(Object.keys(errors).filter((f) => now[f as Field]).map((f) => [f, true])) as Partial<Record<Field, true>>
+    const kept = Object.fromEntries(
+      Object.keys(errors)
+        .filter((f) => now[f as Field])
+        .map((f) => [f, true]),
+    ) as Partial<Record<Field, true>>
     if (Object.keys(kept).length !== Object.keys(errors).length) setErrors(kept)
   }
 
   if (result?.ok) {
     return (
-      <div role="status" className="flex flex-col items-start gap-3 rounded-block bg-brand-soft p-6 sm:p-8">
+      <div
+        ref={successRef}
+        tabIndex={-1}
+        role="status"
+        className="flex flex-col items-start gap-3 rounded-block bg-brand-soft p-6 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:p-8"
+      >
         <CircleCheckIcon size={28} className="text-brand-foreground" />
         <p className="text-xl font-semibold">{t.successTitle}</p>
         <p className="text-muted-foreground">{t.successText}</p>
-        <Button variant="outline" className="mt-2 rounded-full" onClick={() => setResult(null)}>
+        <Button
+          variant="outline"
+          className="mt-2 rounded-full"
+          onClick={() => {
+            returning.current = true
+            setResult(null)
+          }}
+        >
           {t.another}
         </Button>
       </div>

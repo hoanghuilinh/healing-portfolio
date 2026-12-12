@@ -23,6 +23,7 @@ export async function LabPage({ locale }: { locale: Locale }) {
         allLabel={t.ui.all}
         options={cats.map((v) => ({ value: v, label: t.enums.labCategory[v] }))}
         cats={lab.map((l) => [l.category])}
+        unit={t.lab.unit}
         className="sm:grid-cols-2 lg:grid-cols-3"
       >
         {lab.map((l) => (
