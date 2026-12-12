@@ -1,9 +1,9 @@
 sample: false
 name: Healing UI
 tagline:
-  vi: "Design system Figma và code dùng chung cho các sản phẩm Healing."
-  en: "A shared Figma and code design system for Healing products."
-url: "https://healing-ui.vercel.app"
+  vi: "Design system Figma 1.565 biến, 10 màu thương hiệu, sáng và tối; tài liệu code đang dựng từng component."
+  en: "A Figma design system with 1,565 variables, 10 brand colors, light and dark; code docs built one component at a time."
+url: "https://healing-ui.vercel.app/docs"
 thumbnail: /images/lab/healing-ui/thumb.webp
 thumbnailAlt:
   vi: "Trang Colors của Healing UI: khung đổi chủ đề lồng nhau và bảng màu semantic"

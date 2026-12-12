@@ -71,7 +71,7 @@ export const en: Dict = {
     numbers: "Numbers",
     featured: "Featured projects",
     lab: "Side projects",
-    labIntro: "Sites I vibe code myself, free to use: icons, a design system, tools for designers.",
+    labIntro: "Sites I vibe code myself, free to use: an icon set and a design system for designers.",
     shots: "Latest moments",
     posts: "Latest writing",
     ctaTitle: "Have a product to design? Let's work together.",
@@ -116,7 +116,7 @@ export const en: Dict = {
   lab: {
     unit: ["project", "projects"],
     title: "Side projects",
-    lead: "Sites I vibe code myself and share for free with the design community: icons, a design system, tools. Click a card to open it in a new tab.",
+    lead: "Sites I vibe code myself and share for free with the design community: an icon set and a design system. Click a card to open it in a new tab.",
     open: "Open site",
     ideaTitle: "Need a tool for the community?",
     ideaText: "Send an idea and I will consider building it next.",
