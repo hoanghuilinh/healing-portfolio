@@ -3,10 +3,9 @@
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect, useState } from "react"
+import dynamic from "next/dynamic"
+import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { SidebarNav } from "@/components/shell/SidebarNav"
 import { ThemeToggle } from "@/components/shell/ThemeToggle"
 import { LanguageSwitch } from "@/components/shell/LanguageSwitch"
 import { SearchCommand } from "@/components/shell/SearchCommand"
@@ -15,6 +14,10 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbP
 import { cn } from "@/lib/utils"
 import { href, parsePath, type Locale } from "@/lib/routes"
 import type { Dict } from "@/i18n/vi"
+
+// Menu điện thoại chỉ tải khi cần: bớt Radix Dialog (khoảng 11 KB gzip) khỏi mọi trang.
+const loadMenu = () => import("@/components/shell/MobileMenu")
+const MobileMenu = dynamic(loadMenu, { ssr: false })
 
 type Labels = {
   nav: Dict["nav"]
@@ -28,6 +31,9 @@ export function TopBar({ locale, labels }: { locale: Locale; labels: Labels }) {
   const pathname = usePathname()
   const { section, slug } = parsePath(pathname)
   const [open, setOpen] = useState(false)
+  // Đã mở menu lần nào chưa: chưa thì không gắn MobileMenu, nên trang không tải Radix Dialog.
+  const [used, setUsed] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const sectionLabel = labels.nav[section]
   const [scrolled, setScrolled] = useState(false)
   // Tên trang chi tiết: lấy từ h1 của trang, chỉ hiện khi h1 đã cuộn khỏi khung.
@@ -60,28 +66,43 @@ export function TopBar({ locale, labels }: { locale: Locale; labels: Labels }) {
   return (
     <header
       data-scrolled={scrolled || undefined}
-      className="sticky top-0 z-30 shrink-0 border-b border-transparent bg-background/85 transition-colors duration-200 data-[scrolled]:border-border motion-reduce:transition-none backdrop-blur-md supports-[backdrop-filter]:bg-background/70 lg:static lg:bg-background lg:backdrop-blur-none print:hidden">
+      className="sticky top-0 z-30 shrink-0 border-b border-transparent bg-background/85 transition-colors duration-200 data-[scrolled]:border-border motion-reduce:transition-none backdrop-blur-md supports-[backdrop-filter]:bg-background/70 lg:static lg:bg-background lg:backdrop-blur-none print:hidden"
+    >
       <div className="flex h-14 items-center gap-2 px-3 sm:px-5">
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="lg:hidden" aria-label={labels.nav.menu}>
-              <MenuIcon size={20} />
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="left" className="w-72 border-sidebar-border bg-sidebar p-0 text-sidebar-foreground shell-glow [&>[data-slot=sheet-close]]:text-sidebar">
-            <SheetTitle className="sr-only">{labels.nav.primary}</SheetTitle>
-            <SidebarNav locale={locale} nav={labels.nav} onNavigate={() => setOpen(false)} />
-          </SheetContent>
-        </Sheet>
+        <Button
+          ref={menuButton}
+          variant="ghost"
+          size="icon"
+          className="lg:hidden"
+          aria-label={labels.nav.menu}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          onClick={() => {
+            setUsed(true)
+            setOpen(true)
+          }}
+          // Tải trước khi người dùng sắp bấm, để menu mở không trễ.
+          onPointerDown={loadMenu}
+          onFocus={loadMenu}
+        >
+          <MenuIcon size={20} />
+        </Button>
+        {used && <MobileMenu locale={locale} nav={labels.nav} open={open} setOpen={setOpen} returnFocus={menuButton} />}
 
         {/* Dưới 400px chỉ còn logo (chữ Healing vẫn là tên của link cho trình đọc màn hình), để nút bên phải không bị đẩy tràn. */}
-        <Link href={href(locale, "home")} className={cn("flex shrink-0 items-center gap-2 rounded-lg lg:hidden", current?.shown && "hidden")}>
+        <Link
+          href={href(locale, "home")}
+          className={cn("flex shrink-0 items-center gap-2 rounded-lg lg:hidden", current?.shown && "hidden")}
+        >
           <Image src="/images/brand/logo.png" alt="" width={24} height={24} className="size-6" />
           <span className="font-semibold tracking-tight max-[399px]:sr-only">Healing</span>
         </Link>
         {/* Điện thoại: tên trang thay logo khi tiêu đề lớn đã cuộn khỏi khung */}
         {current?.shown && (
-          <p aria-hidden className="line-clamp-2 min-w-0 animate-in text-sm leading-tight font-medium duration-200 fade-in-0 motion-reduce:animate-none lg:hidden">
+          <p
+            aria-hidden
+            className="line-clamp-2 min-w-0 animate-in text-sm leading-tight font-medium duration-200 fade-in-0 motion-reduce:animate-none lg:hidden"
+          >
             {current.text}
           </p>
         )}

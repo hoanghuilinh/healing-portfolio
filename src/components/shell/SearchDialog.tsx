@@ -126,7 +126,7 @@ export default function SearchDialog({
                   <CommandItem
                     key={i.href}
                     value={i.href}
-                    keywords={[fold(`${i.title} ${i.group} ${i.hint ?? ""}`)]}
+                    keywords={[fold(`${i.title} ${i.group} ${i.hint ?? ""} ${i.alt ?? ""}`)]}
                     onSelect={() => go(i)}
                   >
                     <div className="flex min-w-0 flex-col">
