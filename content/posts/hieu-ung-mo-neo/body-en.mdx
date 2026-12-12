@@ -1,0 +1,85 @@
+At a Vietnamese street market, haggling is part of the deal. The seller calls out 400,000 dong for a shirt, you bargain down to 250,000 and walk away feeling you just won a small battle. But ask yourself: if she had opened at 200,000, would 250,000 still feel like a bargain?
+
+Have you ever opened a pricing page, glanced at a plan for 80 dollars a month, and then found the 20-dollar plan next to it "not that expensive"? Or filled in a survey with a suggested number already in the box, and noticed your answer kept circling around it? It sounds backwards, because we like to believe we judge things by what they are actually worth. In practice, we often judge them by the first number we see, even when that number has nothing to do with the question.
+
+Psychologists call this the anchoring effect. The first number works like an anchor dropped to the seabed: the boat of our judgment can still drift, but only as far as the rope allows.
+
+## What is the anchoring effect (and where does it come from)?
+
+The anchoring effect is the tendency to rely too heavily on the first piece of information we receive when estimating or deciding. Psychologists Amos Tversky and Daniel Kahneman described it in their classic paper [*Judgment under Uncertainty: Heuristics and Biases*](https://www.science.org/doi/10.1126/science.185.4157.1124), published in *Science* in 1974.
+
+The best-known experiment in that paper feels like a game show. Participants spun a wheel of fortune that had been rigged to stop only at 10 or 65. They were then asked whether the percentage of African countries in the United Nations was higher or lower than that number, and what they thought it actually was. People who saw 10 gave a median estimate of 25%. People who saw 65 gave 45%. Everyone knew the wheel was random, yet it pulled their answers almost twice as far apart.
+
+The same paper contains a shorter test that [Nielsen Norman Group](https://www.nngroup.com/articles/anchoring-principle/) often uses to explain anchoring to designers: two groups had 5 seconds to estimate a multiplication. The group that saw "8 × 7 × 6 × 5 × 4 × 3 × 2 × 1" gave a median guess of 2,250. The group that saw "1 × 2 × 3 × 4 × 5 × 6 × 7 × 8" guessed only 512. Same calculation (the answer is 40,320), different order, and the first few numbers decided the result.
+
+You might think expertise protects us. In 1987, Gregory Northcraft and Margaret Neale showed real estate agents in Tucson, Arizona the same house with the same information packet, changing only the listing price. As they report in [*Experts, amateurs, and real estate*](https://ideas.repec.org/a/eee/jobhdp/v39y1987i1p84-97.html), both agents and students were pulled toward the listing price, and most agents insisted the number had not influenced them at all.
+
+## Why does the first number hold us so tightly?
+
+### Insufficient adjustment
+
+The first explanation comes from Tversky and Kahneman themselves. When we are uncertain, we take a starting point and adjust until the answer "sounds about right". The problem is that adjusting takes effort, so we stop as soon as we reach the first plausible value, which is the one closest to the anchor. Researchers Nicholas Epley and Thomas Gilovich (2001, 2006) showed this mechanism is especially clear when we generate the anchor ourselves, for example estimating the boiling point of water on a mountain top by starting from 100 degrees and subtracting.
+
+It is exactly how haggling works: you knock the price down bit by bit and stop when it feels "good enough", instead of working out from scratch what the shirt is really worth.
+
+### Selective accessibility
+
+Fritz Strack and Thomas Mussweiler (1997) offered another view: when asked "higher or lower than X?", we start looking for evidence that X might be right. The question about 65 makes us think of the African countries we know; the question about 10 makes us think of how Africa is only a part of nearly 200 nations. The anchor is like a flashlight in a dark room: it does not change the furniture, but it decides what we see first.
+
+The two explanations are not mutually exclusive. A 2010 study by Joseph Simmons, Robyn LeBoeuf and Leif Nelson argues they complement each other: both mechanisms run, and the situation decides which one dominates.
+
+### When we do not know the value, we borrow the nearest number
+
+The third reason runs deeper: for many things, we do not really know what they are worth. Dan Ariely, George Loewenstein and Drazen Prelec called this "coherent arbitrariness" in a 2003 paper in the *Quarterly Journal of Economics*. They asked students to write down the last two digits of their social security number, treat it as a price, and then bid on a few items. [The result](https://www.cmu.edu/dietrich/sds/docs/loewenstein/CoherentArbit.pdf): students in the bottom 20% of those digits bid an average of 8.64 dollars for a bottle of French red wine, while the top 20% bid 27.91 dollars for the very same bottle.
+
+The interesting part is the word "coherent": even though the starting price was random, participants still valued the better wine above the ordinary one in a perfectly sensible way. We are good at relative comparison, but the zero point of our ruler can come from anywhere.
+
+## Anchors in digital products: three places you meet every day
+
+### The order of plans on a pricing page
+
+A three-tier pricing page is the most familiar stage for anchoring. Whichever plan people read first becomes the yardstick for the rest. Putting the highest plan where the eye lands first (on the left on a wide screen, at the top when stacked on a phone) makes the middle plan look moderate. It is also why many pricing pages add an "Enterprise, contact us" tier at the end: few people pick it, but it raises the whole scale.
+
+Next to it sits a related phenomenon, the decoy effect, described by Joel Huber, John Payne and Christopher Puto in the *Journal of Consumer Research* in 1982: adding an option that is clearly worse than the target makes the target more attractive. An anchor changes the ruler, a decoy changes the comparison. They often appear together, but they are not the same thing.
+
+### Monthly or yearly price
+
+The same plan at 120 dollars a year can be shown as "10 dollars/month" or "120 dollars/year", and each creates a different anchor. A small number first makes the plan feel light; the total first makes the yearly saving feel significant. Neither is wrong, but choose on purpose, and always show the other number right next to it.
+
+### Default values in forms
+
+Anchors are not only about price. A donation field prefilled with 20 dollars, a budget slider resting in the middle, a "number of participants" field defaulting to 10: every default is an anchor people will adjust around. That makes choosing a default a real design decision that needs data, or at least a reason, not a placeholder that happens to make the layout look tidy.
+
+<Callout tone="insight">
+A question worth asking of every first number on a screen: if users knew why it was there, would they be fine with it?
+</Callout>
+
+## Do not turn the anchor into a hook
+
+At this point it is tempting to conclude that anchoring is a sure-fire "revenue trick". There are two reasons to slow down.
+
+First, its strength is uneven. The large-scale replication project Many Labs 1 (Klein and colleagues, 2014, more than 6,000 participants across 36 samples) confirmed that anchoring is very strong for estimation questions such as "how tall is this mountain". But when Zacharias Maniadis, Fabio Tufano and John List [re-ran the bidding experiment](https://ideas.repec.org/a/aea/aecrev/v104y2014i1p277-90.html) by Ariely and colleagues (*American Economic Review*, 2014), the effect was considerably smaller. The decoy effect is similar: Shane Frederick, Leonard Lee and Ernest Baskin (2014) found it often fails to appear when options are shown as real products rather than tables of numbers. In other words, in a real purchase people also bring experience, a budget and comparison sites. The anchor has an effect, but it rarely decides on its own.
+
+Second, and more important: the line between arranging information and deceiving people is whether the anchor is real. Showing the premium plan first is a presentation choice; that plan exists and someone needs it. A crossed-out "original price" that nobody ever paid, or an "only 2 left" counter that never runs out, is a fake anchor. Users may not notice the first time, but when they do, what they stop trusting is not the number but the whole product.
+
+The most practical advice may be to use anchoring in reverse: when reviewing a design, look for the numbers that appear first and ask where they are anchoring people, including accidental anchors such as a default value nobody thought through.
+
+## Closing thoughts
+
+The seller at the market has never read Tversky or Kahneman, but she knows very well that her opening line decides the whole negotiation. Interface design is the same kind of conversation, only we speak through layout, order and numbers.
+
+The first number always carries weight. A designer's job is not to avoid it, but to give it an honest value, so the anchor keeps people steady instead of dragging them under.
+
+## References
+
+- Tversky, A. and Kahneman, D. (1974). [Judgment under Uncertainty: Heuristics and Biases](https://www.science.org/doi/10.1126/science.185.4157.1124). *Science*, 185(4157), 1124 to 1131.
+- Northcraft, G. B. and Neale, M. A. (1987). [Experts, amateurs, and real estate](https://ideas.repec.org/a/eee/jobhdp/v39y1987i1p84-97.html). *Organizational Behavior and Human Decision Processes*, 39(1), 84 to 97.
+- Strack, F. and Mussweiler, T. (1997). Explaining the enigmatic anchoring effect: Mechanisms of selective accessibility. *Journal of Personality and Social Psychology*, 73(3).
+- Epley, N. and Gilovich, T. (2006). The anchoring-and-adjustment heuristic: Why the adjustments are insufficient. *Psychological Science*, 17(4).
+- Simmons, J. P., LeBoeuf, R. A. and Nelson, L. D. (2010). The effect of accuracy motivation on anchoring and adjustment. *Journal of Personality and Social Psychology*, 99(6).
+- Ariely, D., Loewenstein, G. and Prelec, D. (2003). ["Coherent Arbitrariness": Stable Demand Curves Without Stable Preferences](https://www.cmu.edu/dietrich/sds/docs/loewenstein/CoherentArbit.pdf). *Quarterly Journal of Economics*, 118(1).
+- Huber, J., Payne, J. W. and Puto, C. (1982). Adding Asymmetrically Dominated Alternatives. *Journal of Consumer Research*, 9(1).
+- Klein, R. A. et al. (2014). [Investigating Variation in Replicability: A "Many Labs" Replication Project](https://www.doi.org/10.1027/1864-9335/A000178). *Social Psychology*, 45(3).
+- Maniadis, Z., Tufano, F. and List, J. A. (2014). [One Swallow Doesn't Make a Summer: New Evidence on Anchoring Effects](https://ideas.repec.org/a/aea/aecrev/v104y2014i1p277-90.html). *American Economic Review*, 104(1).
+- Frederick, S., Lee, L. and Baskin, E. (2014). The Limits of Attraction. *Journal of Marketing Research*, 51(4).
+- Nielsen Norman Group. [The Anchoring Principle](https://www.nngroup.com/articles/anchoring-principle/).

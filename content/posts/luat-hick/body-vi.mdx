@@ -1,0 +1,77 @@
+Bước vào một quán cơm bình dân có ba mươi món bày trong tủ kính, bạn đứng nhìn một lúc lâu, trong khi người phía sau bắt đầu sốt ruột. Bước vào một quán phở chỉ có tái, chín và tái nạm, bạn gọi món trước khi kịp ngồi xuống. Còn cái điều khiển ti vi ở nhà, với bốn mươi nút bấm mà cả nhà chỉ dùng đúng năm nút, thì có lẽ ai cũng từng cầm lên và lúng túng.
+
+Đã bao giờ bạn mở một app, thấy cả dải biểu tượng và menu, rồi khựng lại vài giây chỉ để tìm chỗ bấm? Ta thường nghĩ càng nhiều lựa chọn càng tự do. Nhưng ô tìm kiếm của Google cho phép gõ bất cứ thứ gì, gần như vô hạn lựa chọn, vậy mà chẳng ai đứng hình trước nó. Nghe có vẻ mâu thuẫn, bởi vấn đề chưa bao giờ nằm ở con số lựa chọn thuần túy, mà ở chỗ mỗi lựa chọn bắt não phải xử lý bao nhiêu thông tin.
+
+Giới thiết kế gọi quan hệ này là luật Hick (*Hick's law*), hay đầy đủ hơn là luật Hick và Hyman (*Hick-Hyman law*).
+
+## Luật Hick là gì (và bắt nguồn từ đâu)?
+
+Năm 1952, nhà tâm lý học người Anh William Edmund Hick công bố bài báo *On the rate of gain of information* trên *Quarterly Journal of Experimental Psychology*. Ông đo thời gian người tham gia phản ứng khi một trong nhiều tín hiệu có thể xuất hiện, và thay đổi số tín hiệu đó. Một năm sau, Ray Hyman ở Mỹ lặp lại và mở rộng thí nghiệm trong bài *Stimulus information as a determinant of reaction time* (*Journal of Experimental Psychology*, 1953).
+
+Kết quả của hai người gói gọn trong một công thức: thời gian quyết định T = a + b × log₂(n + 1), với n là số lựa chọn có khả năng như nhau. Chi tiết đáng nhớ nằm ở chữ log₂: thời gian không tăng theo đường thẳng mà theo hàm logarit. Gấp đôi số lựa chọn không làm thời gian gấp đôi, mà chỉ cộng thêm một khoảng gần như cố định. Đi từ 2 lên 4 lựa chọn tốn thêm chừng ấy thời gian, đi từ 16 lên 32 cũng chỉ tốn thêm gần chừng ấy.
+
+Trang [Laws of UX](https://lawsofux.com/hicks-law/) của Jon Yablonski tóm lại cho người làm sản phẩm: thời gian ra quyết định tăng theo số lượng và độ phức tạp của lựa chọn. Hai chữ "độ phức tạp" ở đây quan trọng không kém chữ "số lượng", và phần dưới sẽ giải thích vì sao.
+
+## Vì sao thêm lựa chọn lại làm ta chậm đi?
+
+### Não chia đôi để loại trừ
+
+Hick làm việc trong thời kỳ lý thuyết thông tin của Claude Shannon vừa ra đời, và ông mượn chính cách nhìn đó. Hàm log₂ ngầm nói rằng não không xét lần lượt từng lựa chọn, mà chia nhóm rồi loại bỏ chừng một nửa sau mỗi bước, giống trò chơi "hai mươi câu hỏi": "nó có phải đồ ăn không?", "nó có lớn hơn cái hộp không?". Mỗi câu trả lời có hoặc không là một bit thông tin. Tám lựa chọn cần ba bit, mười sáu lựa chọn cần bốn bit. Thêm lựa chọn nghĩa là thêm câu hỏi, chỉ là mỗi câu hỏi gánh được nhiều lựa chọn hơn ta tưởng.
+
+Ở quán phở ba món, bạn chỉ cần một hai câu hỏi trong đầu. Ở tủ cơm ba mươi món, bạn cần năm câu, và mỗi câu lại khó hơn vì các món không chia nhóm sẵn cho bạn.
+
+### Thứ làm ta chậm là sự không chắc chắn, không phải con số
+
+Đóng góp lớn của Hyman là cho thấy luật này đo thông tin chứ không đếm lựa chọn. Khi ông giữ nguyên số tín hiệu nhưng cho một số tín hiệu xuất hiện thường xuyên hơn, thời gian phản ứng giảm, vì lựa chọn dễ đoán thì chứa ít thông tin hơn. Đó là lý do bạn bấm nút "Gửi" trong app nhắn tin nhanh như phản xạ dù màn hình có hàng chục nút khác: bạn đã biết trước nó ở đâu và mình cần nó.
+
+Với người thiết kế, đây là chìa khóa: giảm sự không chắc chắn hiệu quả không kém giảm số lượng. Một lựa chọn được đánh dấu "đề xuất", một vị trí quen thuộc, một nhóm có nhãn rõ ràng đều làm phép tính trong đầu người dùng nhẹ đi mà không phải xóa bỏ gì.
+
+### Khoảnh khắc áp lực làm mọi lựa chọn đắt hơn
+
+Luật Hick đo thời gian trong phòng thí nghiệm yên tĩnh. Ngoài đời, người dùng hiếm khi chỉ làm một việc. Khi sự chú ý đã bị chia cho việc khác, mỗi bit thông tin thêm vào lại càng đắt. Một nút lạc giữa mười nút có thể chẳng sao khi bạn ngồi thong thả, nhưng thành vấn đề khi bạn đang lái xe, đang bế con, hay đang đứng trước camera.
+
+## Nhìn lại một dự án thật qua luật Hick
+
+### Ít thao tác nhất ở nơi áp lực nhất
+
+Trong [case study FanPlus Live](/du-an/fanplus-live), nghệ sĩ đang phát phải vừa diễn, vừa đọc bình luận, vừa duyệt fan xin lên sân khấu. Đây chính là khoảnh khắc áp lực ở trên, nên phần Vấn đề của case study đặt yêu cầu: mọi thao tác phụ phải xong trong một hai chạm. Tắt mic một khách hay mời khách rời sân khấu chỉ cần một chạm, không đi qua menu nhiều tầng.
+
+Phía fan cũng vậy. Khi được mời lên sân khấu, fan thấy một bảng riêng với xem trước camera, công tắc camera và mic, một câu giải thích rằng hình và tiếng sẽ phát tới mọi người xem, và một nút chính "Đồng ý và tham gia". Không có năm nút ngang hàng để cân nhắc, chỉ có một quyết định rõ ràng.
+
+### Gom nhóm thay vì cắt bỏ
+
+Bảng người tham gia (参加者) của nghệ sĩ có khá nhiều thông tin: ai đang trên sân khấu, ai đang xem, ai đang xin lên. Thay vì bỏ bớt, thiết kế chia nó thành ba tab và đặt một thanh chỗ ngồi ở trên cùng để nghệ sĩ thấy ngay còn bao nhiêu chỗ trước khi mời. Đó là cách làm theo tinh thần của Hyman: số lượng thông tin vẫn vậy, nhưng mỗi lần nhìn, người dùng chỉ phải trả lời một câu hỏi.
+
+### Cho lựa chọn quen thuộc một chỗ cố định
+
+Có hai đường để mời fan: chọn một bình luận rồi mời, hoặc duyệt từ bảng người tham gia. Nghe như thêm lựa chọn, nhưng mỗi đường nằm đúng ở chỗ nghệ sĩ đang nhìn vào lúc đó. Khi lựa chọn nằm đúng chỗ người dùng mong đợi, nó gần như không tốn thêm thời gian quyết định.
+
+<Callout tone="insight">
+Câu hỏi nên đặt trước khi thêm một nút: người dùng sẽ cần nó vào lúc nào, và lúc đó họ còn bao nhiêu sự chú ý?
+</Callout>
+
+## Đừng biến luật Hick thành cái kéo
+
+Luật Hick hay bị rút gọn thành khẩu hiệu "càng ít lựa chọn càng tốt", rồi dùng để biện minh cho việc giấu mọi thứ sau menu ba chấm. Có ba lý do để dè dặt.
+
+Thứ nhất, luật Hick chỉ đúng trong điều kiện khá hẹp: các lựa chọn quen thuộc, có khả năng như nhau, và người dùng biết mình muốn gì. Khi người dùng phải đọc lướt một danh sách lộn xộn để tìm một mục, thời gian tăng gần như theo đường thẳng, và đó là bài toán của việc sắp xếp và tìm kiếm chứ không còn là luật Hick.
+
+Thứ hai, giấu lựa chọn cũng có giá. Nghiên cứu menu trên màn hình cảm ứng của Thomas Landauer và D. W. Nachbar (CHI, 1985) cho thấy menu rộng, ít tầng thường cho kết quả tốt hơn menu hẹp nhưng sâu. Mỗi tầng menu thêm vào là thêm một lần chờ, một lần đọc, một lần có thể bấm nhầm. Cắt mười nút thành ba nút cộng một menu con có khi lại chậm hơn.
+
+Thứ ba, "quá tải lựa chọn" (*choice overload*) không chắc chắn như ta nghe kể. Thí nghiệm quầy mứt nổi tiếng của Sheena Iyengar và Mark Lepper (2000) cho thấy quầy 6 loại mứt bán được nhiều hơn quầy 24 loại. Nhưng phân tích tổng hợp 50 thí nghiệm của Benjamin Scheibehenne, Rainer Greifeneder và Peter Todd (2010) cho ra hiệu ứng trung bình gần bằng không. Phân tích của Alexander Chernev, Ulf Böckenholt và Joseph Goodman (2015) giải thích rằng quá tải chỉ xuất hiện rõ khi lựa chọn phức tạp, nhiệm vụ khó và người dùng chưa biết mình thích gì. Nói cách khác, vấn đề hiếm khi là con số, mà là việc ta có giúp người dùng hiểu các lựa chọn hay không.
+
+## Lời kết
+
+Quán phở ba món và tủ cơm ba mươi món đều có khách quen. Người ta không bỏ tủ cơm vì nhiều món, mà vì chẳng ai giúp họ biết hôm nay nên ăn gì.
+
+Mỗi lựa chọn thêm vào màn hình đều không miễn phí, nhưng cái giá của nó tùy vào cách ta sắp đặt. Việc của người thiết kế không phải là đếm nút để cắt, mà là làm cho mỗi quyết định trở nên nhẹ hơn, đúng vào lúc người dùng cần nó nhất.
+
+## Nguồn tham khảo
+
+- Hick, W. E. (1952). On the rate of gain of information. *Quarterly Journal of Experimental Psychology*, 4(1), 11 đến 26.
+- Hyman, R. (1953). Stimulus information as a determinant of reaction time. *Journal of Experimental Psychology*, 45(3), 188 đến 196.
+- Yablonski, J. [Hick's Law](https://lawsofux.com/hicks-law/). Laws of UX.
+- Landauer, T. K. và Nachbar, D. W. (1985). [Selection from alphabetic and numeric menu trees using a touch screen: breadth, depth, and width](https://researchr.org/publication/LandauerN85). *CHI '85*.
+- Iyengar, S. S. và Lepper, M. R. (2000). When choice is demotivating: Can one desire too much of a good thing? *Journal of Personality and Social Psychology*, 79(6).
+- Scheibehenne, B., Greifeneder, R. và Todd, P. M. (2010). [Can There Ever Be Too Many Options? A Meta-Analytic Review of Choice Overload](https://ideas.repec.org/a/oup/jconrs/v37y2010i3p409-425.html). *Journal of Consumer Research*, 37(3).
+- Chernev, A., Böckenholt, U. và Goodman, J. (2015). [Choice overload: A conceptual review and meta-analysis](https://www.kellogg.northwestern.edu/faculty/research/detail/2015/when-product-assortment-leads-to-choice-overload-a-conceptual). *Journal of Consumer Psychology*, 25(2).
