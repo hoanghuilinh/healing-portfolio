@@ -9,6 +9,12 @@ import { SECTIONS, type Locale } from "./routes"
 const DETAIL = { projects: "projects", shots: "shots", interactions: "interactions", posts: "posts" } as const
 
 /**
+ * Route có thật nằm cùng cấp với slug (thư mục trong src/app), luật rewrite phải chừa ra.
+ * Thiếu ở đây thì route đó thành 404: RSS đã bị như vậy từ khi thêm luật tới khi check:404 kiểm RSS.
+ */
+const ROUTES: Partial<Record<keyof typeof DETAIL, string[]>> = { posts: ["rss\\.xml"] }
+
+/**
  * Slug có trang: giống bộ lọc ở content.ts (bản EN cần có bản dịch), nhưng giữ cả mục Nháp
  * để nút Preview của Keystatic mở được (khách mở mục Nháp thì trang tự gọi notFound()).
  */
@@ -35,7 +41,7 @@ export function notFoundRewrites() {
   return (Object.keys(DETAIL) as (keyof typeof DETAIL)[]).flatMap((key) =>
     (["vi", "en"] as const).map((locale) => {
       const base = SECTIONS[key][locale]
-      const slugs = known(DETAIL[key], locale)
+      const slugs = [...known(DETAIL[key], locale), ...(ROUTES[key] ?? [])]
       return {
         source: `${base}/:slug((?!(?:${slugs.join("|")})$)[^/]+)`,
         destination: locale === "vi" ? "/khong-tim-thay" : "/en/page-not-found",
