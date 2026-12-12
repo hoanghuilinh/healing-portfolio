@@ -5,7 +5,9 @@ tagline:
   en: "3,500 free icons in 4 styles, with React components."
 url: "https://healing-icons.vercel.app"
 thumbnail: /images/lab/healing-icons/thumb.webp
-thumbnailAlt: { vi: "Ảnh chụp trang Healing Icons", en: "Screenshot of Healing Icons" }
+thumbnailAlt:
+  vi: "Trang chủ Healing Icons: lưới icon kiểu Outline Duo và đoạn mã SVG"
+  en: "The Healing Icons home page: an Outline Duo icon grid and an SVG snippet"
 category: icons
 state: live
 launchedAt: "2026-12"

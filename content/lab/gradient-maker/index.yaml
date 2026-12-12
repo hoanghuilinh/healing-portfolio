@@ -1,4 +1,5 @@
 sample: true
+status: draft
 name: Gradient Maker
 tagline:
   vi: "Tạo background gradient, xuất CSS và PNG."

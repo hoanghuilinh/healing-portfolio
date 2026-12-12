@@ -22,6 +22,6 @@ metrics:
   - { value: "10 × 2", label: { vi: "màu thương hiệu × sáng, tối", en: "brand colors × light, dark" } }
   - { value: "71 → 102", label: { vi: "điểm audit nội bộ trên 120", en: "internal audit score out of 120" } }
 links:
-  - { label: { vi: Xem trang tài liệu code, en: View the code docs }, url: "https://healing-ui.vercel.app" }
+  - { label: { vi: Xem trang tài liệu code, en: View the code docs }, url: "https://healing-ui.vercel.app/docs" }
 featured: true
 order: 3

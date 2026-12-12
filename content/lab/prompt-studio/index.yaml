@@ -1,4 +1,5 @@
 sample: true
+status: draft
 name: Prompt Studio
 tagline:
   vi: "Thư viện prompt tạo ảnh theo phong cách, sao chép một chạm."

@@ -1,11 +1,10 @@
-sample: true
 handle: Chữ chuyển màu
 title: { vi: "Chữ chuyển màu", en: "Shimmer text" }
 lead:
-  vi: "Dải màu quét qua chữ một lần khi xuất hiện, như ở tên trên trang chủ. Chỉ dùng CSS."
-  en: "A band of color sweeps across text once when it appears, like the name on the home page. CSS only."
+  vi: "Dải màu xanh Healing quét qua chữ một lần trong 2,8 giây khi chữ xuất hiện, như tên trên trang chủ. Hiệu ứng chỉ dùng CSS; máy bật giảm chuyển động thì chữ hiện sẵn màu cuối."
+  en: "A band of Healing green sweeps across the text once over 2.8 seconds when it appears, like the name on the home page. It is CSS only; with reduced motion on, the text shows its final colors right away."
 demo: shimmer-text
 thumbnail: /images/interactions/shimmer-text/thumb.webp
 tech: [css]
-date: "2026-09-30"
+date: "2026-12-11"
 featured: true

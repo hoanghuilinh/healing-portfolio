@@ -6,9 +6,6 @@
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import sharp from "sharp"
-import { createElement } from "react"
-import { renderToStaticMarkup } from "react-dom/server"
-import * as Icons from "@healing-icons/react"
 
 const OUT = path.join(process.cwd(), "public", "images")
 
@@ -158,22 +155,6 @@ async function save(rel: string, svg: string, blur = 0) {
   console.log("  ", rel)
 }
 
-function iconGrid(names: string[], cols: number, x: number, y: number, cell: number, color: string, tile: string, tileStroke: string) {
-  let s = ""
-  names.forEach((n, i) => {
-    const comp = (Icons as Record<string, unknown>)[n] as React.ComponentType<{ size: number; color: string }> | undefined
-    if (!comp) throw new Error("Thiếu icon " + n)
-    const svg = renderToStaticMarkup(createElement(comp, { size: cell * 0.42, color }))
-    const cx = x + (i % cols) * cell
-    const cy = y + Math.floor(i / cols) * cell
-    s += rect(cx + 6, cy + 6, cell - 12, cell - 12, cell * 0.22, tile, `stroke="${tileStroke}"`)
-    s += `<g transform="translate(${cx + cell * 0.29} ${cy + cell * 0.29})">${svg}</g>`
-  })
-  return s
-}
-
-const ICONS_A = ["HouseIcon", "MagnifierIcon", "BellIcon", "GearIcon", "UserIcon", "StarIcon", "HeartIcon", "CameraIcon", "CalendarIcon", "EnvelopeIcon", "LockIcon", "RocketIcon", "PaletteIcon", "SparkleIcon", "LayersIcon", "GiftIcon", "WalletIcon", "ChartBarIcon", "MessageIcon", "FolderIcon", "ClockIcon", "GlobeIcon", "DownloadIcon", "ShieldCheckIcon"]
-
 async function main() {
   const W = 1600
   const H = 1000
@@ -196,30 +177,13 @@ async function main() {
 
   // Khoảnh khắc: đã thay bằng ảnh thật (12/12/2026), không sinh ảnh mẫu nữa.
 
-  // Hiệu ứng tương tác, 1200x750
-  const I = { w: 1200, h: 750 }
-  const dark = { ...THEMES.healing, bg1: "#0a0a0a", bg2: "#1f2937" }
-  await save("interactions/spotlight-card/thumb.webp", canvas(I.w, I.h, dark, (() => {
-    let s = `<radialGradient id="sp" cx="0.38" cy="0.35" r="0.35"><stop offset="0" stop-color="#34d399" stop-opacity="0.45"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient>`
-    for (let i = 0; i < 3; i++) s += rect(110 + i * 340, 190, 300, 370, 26, "#171717", 'stroke="#2a2a2a"') + (i === 0 ? rect(110, 190, 300, 370, 26, "url(#sp)") : "") + rect(140 + i * 340, 230, 48, 48, 14, "#262626") + bars(140 + i * 340, 310, [180, 220, 150], { ...dark, line: "#3f3f46" }, 10, 26)
-    return s
-  })()))
-  await save("interactions/magnetic-button/thumb.webp", canvas(I.w, I.h, dark, rect(420, 320, 360, 110, 55, "#34d399") + rect(500, 362, 200, 26, 13, "#052e16") + `<circle cx="790" cy="430" r="160" fill="none" stroke="#34d39955" stroke-dasharray="6 10" stroke-width="3"/>` + `<path d="M880 500 l40 110 l18 -46 l46 -18 z" fill="#ffffff"/>`))
-  await save("interactions/shimmer-text/thumb.webp", canvas(I.w, I.h, dark, `<linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fafafa"/><stop offset="0.45" stop-color="#fafafa"/><stop offset="0.6" stop-color="#34d399"/><stop offset="0.75" stop-color="#22d3ee"/><stop offset="0.9" stop-color="#6366f1"/></linearGradient>` + rect(170, 300, 860, 70, 35, "url(#sh)") + rect(300, 420, 600, 24, 12, "#ffffff", 'opacity="0.3"')))
+  // Hiệu ứng tương tác: ảnh chụp từ demo thật (12/12/2026), không sinh ảnh mẫu nữa.
 
   // Lab, 1200x750
   const L = { w: 1200, h: 750 }
   const lab = (theme: Theme, inner: string) => canvas(L.w, L.h, theme, browser(80, 70, 1040, 640, theme, inner))
   const site = (t: Theme, content: string) => rect(0, 0, 1040, 600, 0, t.screen) + rect(40, 30, 36, 36, 10, t.accent) + bars(90, 42, [120], t, 12, 0, t.ink) + content
-  await save("lab/healing-icons/thumb.webp", lab(THEMES.healing, site(THEMES.healing, iconGrid(ICONS_A.slice(0, 18), 9, 60, 110, 102, "#111827", "#ffffff", "#e5e7eb"))))
-  await save("lab/healing-ui/thumb.webp", lab(THEMES.fintech, site(THEMES.fintech, (() => {
-    let s = ""
-    const sw = ["#2563eb", "#22c55e", "#0f172a", "#dbeafe", "#f59e0b", "#ef4444"]
-    sw.forEach((col, i) => (s += rect(60 + i * 150, 110, 130, 130, 20, col)))
-    s += rect(60, 280, 200, 52, 26, "#2563eb") + rect(280, 280, 200, 52, 26, "#ffffff", 'stroke="#cbd5e1"') + rect(500, 280, 52, 52, 26, "#0f172a")
-    s += rect(60, 370, 440, 160, 20, "#ffffff", 'stroke="#e2e8f0"') + bars(90, 400, [200, 300, 260], THEMES.fintech, 12, 30) + rect(540, 370, 440, 160, 20, "#ffffff", 'stroke="#e2e8f0"') + rect(570, 400, 380, 44, 12, "#f8fafc", 'stroke="#cbd5e1"') + rect(570, 460, 380, 44, 12, "#f8fafc", 'stroke="#2563eb" stroke-width="2"')
-    return s
-  })())))
+  // Healing Icons, Healing UI: ảnh chụp trang thật (12/12/2026), không sinh ảnh mẫu nữa.
   await save("lab/component-lab/thumb.webp", lab(THEMES.dusk, site(THEMES.dusk, (() => {
     let s = ""
     for (let i = 0; i < 6; i++) s += rect(60 + (i % 3) * 320, 110 + Math.floor(i / 3) * 230, 290, 200, 20, "#ffffff", 'stroke="#e7e5e4"') + rect(90 + (i % 3) * 320, 150 + Math.floor(i / 3) * 230, 120 + (i % 2) * 60, 40, 20, i % 2 ? "#ea580c" : "#1c1917") + bars(90 + (i % 3) * 320, 230 + Math.floor(i / 3) * 230, [180, 120], THEMES.dusk, 9, 20)
