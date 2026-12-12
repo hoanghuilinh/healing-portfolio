@@ -103,10 +103,14 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 - CI 12/12/2026 (#45, sau khi merge #48): `check:flows` một lần báo "Ctrl+bấm thẻ mà không mở tab mới" ở `/khoanh-khac` 375px; chạy lại job thì qua, máy cloud chạy 3 lần đều qua, chưa rõ nguyên nhân. Bài kiểm tra giờ chờ tab mới 10 giây và khi lỗi thì ghi bấm trúng phần tử nào, có Ctrl không, có bị chặn mặc định không, trang có tự chuyển không. Lỗi lặp lại thì đọc dòng đó trước khi sửa.
 
+- Đăng 12/12/2026 (Linh giao: "các việc cần tôi đều duyệt và làm giúp tôi"): "Luật Hick" và "Hiệu ứng thẩm mỹ và khả dụng" (VI và EN). Trước khi đăng, Claude đối chiếu mọi câu nói về FanPlus Live và Healing UI với case study và ảnh màn hình (bảng 参加者 có ba tab 出演中, リクエスト, 視聴者); viết lại một câu diễn giải ở bài Hick cho bám đúng màn hình (hai đường mời fan gắn với thứ nghệ sĩ đang xem). axe 0 lỗi, `check:layout` đạt ở cả hai bài, RSS VI và EN 3 bài.
+- `npm run shots -- /du-an /en/writing/luat-hick`: chụp trang ở 375 và 1280px, sáng và tối, cả trang (từ lg kéo cao khung nhìn cho đủ nội dung trong tấm nền), vào `shots/` (không đưa vào git). Dùng để Linh duyệt khi không có link preview.
+
 ## Quyết định đã chốt
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 12/12/2026 | Linh duyệt chung mọi việc đang chờ mình: giữ repo public; duyệt app v03 đến v06; giữ nguyên các thông tin đang ghi trong case study Healing UI (bắt đầu 10/2026, vai trò) và FanPlus Live (UX/UI Designer, 11/2026 đến nay, khách FanPlus, quy mô đội để trống, không link công khai); đăng hết bài Nháp | Linh nhắn "các việc cần tôi đều duyệt và làm giúp tôi". Thông tin chỉ Linh biết (link mạng xã hội, email, số liệu trang chủ, ảnh thật) Claude không tự điền |
 | 12/12/2026 | Vercel bỏ qua build khi từ lần deploy thành công trước chỉ đổi `scripts/`, `docs/`, `.github/`, `reviews/` hoặc `.md` ở gốc (`vercel.json` `ignoreCommand`, `scripts/vercel-ignore.sh`); trạng thái Vercel "bỏ qua" trên PR như vậy coi là đạt. Mỗi PR cố gắng chỉ push một lần (kiểm tra hết trên máy rồi mới push) | 12/12/2026 hết hạn mức 100 deploy/ngày của gói Hobby. Theo cộng đồng Vercel, lượt bị bỏ qua có thể vẫn tính vào hạn mức, nên cách chắc nhất là push ít lần |
 | 11/12/2026 | Keystatic giữ nguyên định dạng `content/` (thêm field `handle` làm tên định danh); trang quản trị chỉ mở khi dev hoặc đã có GitHub App | Không phải chuyển dữ liệu; không lộ trang quản trị trống trên web |
 | 11/12/2026 | Không có dự án NDA; bỏ toàn bộ phần ẩn danh và làm mờ ảnh (thay quyết định NDA trước đó) | Linh chỉ chọn dự án được công khai |
@@ -137,19 +141,15 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 ## Việc Linh cần làm
 
-- Duyệt app v06 (https://claude.ai/artifact/VG1Sh3s4j8XkPNih3PfUJT), app v05 (https://claude.ai/artifact/GJva7Hkz5h4QiXAj4tvsjk), app v04 (https://claude.ai/artifact/EpgRzJ3uG2rj2U5Njhs5os), app v03 (https://claude.ai/artifact/H7FoR2Vq2Uj6NFuLoaXXVS) (rà soát UX/UI v01 đã làm hết 16 mục: https://claude.ai/artifact/5G5D2qu4YY8HkLQZ42xknB), bấm Copy kết quả, dán vào chat.
-- Quyết định repo public hay private: https://github.com/hoanghuilinh/healing-portfolio/settings (Danger Zone). GitHub Free không áp dụng luật bảo vệ nhánh cho repo private.
-- Repo: bật "Automatically delete head branches" ở https://github.com/hoanghuilinh/healing-portfolio/settings
+- Repo: bật "Automatically delete head branches" ở https://github.com/hoanghuilinh/healing-portfolio/settings (proxy của phiên cloud chặn sửa cài đặt repo, Claude không bật được).
 - Bảo vệ `main` (nếu giữ public): https://github.com/hoanghuilinh/healing-portfolio/settings/branches, nhánh `main`, tick "Require status checks to pass", chọn `check`.
-- Xoá các nhánh `claude/...` đã merge: https://github.com/hoanghuilinh/healing-portfolio/branches
+- Xoá các nhánh `claude/...` đã merge (proxy của phiên cloud chặn xoá nhánh, HTTP 403): https://github.com/hoanghuilinh/healing-portfolio/branches. Claude đã kiểm 12/12/2026: 47 nhánh `claude/...` (trừ nhánh của PR đang mở) đều trỏ đúng commit của PR đã đóng, xoá an toàn. Không xoá `main`, `lighthouse-history`; nhánh `test` không rõ nguồn gốc, Linh tự quyết.
 - Xem Speed Insights sau vài ngày có người truy cập: https://vercel.com/hoanghuilinhs-projects/healing-portfolio/speed-insights
-- Đo Lighthouse bản thật ở https://pagespeed.web.dev (mobile và desktop), gửi kết quả.
+- Đo Lighthouse bản thật ở https://pagespeed.web.dev (mobile và desktop) cho `/`, `/du-an`, `/en/projects/fanplus-live`, gửi kết quả. Claude không đo được: phiên cloud chặn `*.vercel.app`, API PageSpeed không khoá hết lượt trong ngày (thử 12/12/2026).
 - Khoảng 1 tháng nữa: mua tên miền, rồi tạo Resend (https://resend.com/signup) và Cloudflare Turnstile (https://dash.cloudflare.com/?to=/:account/turnstile).
 - Keystatic trên web: client secret đã đổi (Linh xác nhận 11/12/2026). Khi có tên miền: sửa Homepage URL và Callback URL của app ở https://github.com/settings/apps/healing-portfolio-cms.
-- Đọc case study Healing UI (`/du-an/healing-ui`) và xác nhận: thời gian bắt đầu (đang ghi 10/2026), vai trò, có muốn công khai link file Figma hoặc repo `healing-ui` không.
-- Đọc case study FanPlus Live (`/du-an/fanplus-live`) và xác nhận: vai trò (đang ghi UX/UI Designer), thời gian (đang ghi 11/2026 đến nay), tên khách (đang ghi FanPlus), quy mô đội (đang bỏ trống), có link công khai nào không.
 - Gửi link LinkedIn, Behance, Dribbble (nếu có), email liên hệ muốn hiện trên web, và xác nhận các con số ở trang chủ (năm kinh nghiệm, số dự án, số khách Nhật) để thay `profile.yaml`.
-- Đọc bài đã đăng "Hiệu ứng mỏ neo" và góp ý (gỡ về Nháp nếu chưa ưng). Chọn bài Nháp tiếp theo muốn đăng (Claude chỉ đổi Trạng thái khi Linh xác nhận). Đọc 3 bài "Hiệu ứng mỏ neo", "Luật Hick" và "Hiệu ứng thẩm mỹ và khả dụng" (cả ba có VI và EN) bằng nút Preview trong Keystatic (Bài viết, mục đó), góp ý hoặc đổi Trạng thái sang Published để đăng. Bài Hick nói về FanPlus Live: kiểm tra cách diễn giải có đúng ý bạn không.
+- (Tuỳ chọn) Đọc 3 bài đã đăng ("Hiệu ứng mỏ neo", "Luật Hick", "Hiệu ứng thẩm mỹ và khả dụng"); chưa ưng bài nào thì gỡ về Nháp trong Keystatic hoặc báo Claude. Hết bài Nháp.
 - (Tuỳ chọn) Vẽ icon RSS trong file [HL] Icons và phát hành `@healing-icons/react` bản mới; báo Claude để thay `BellPlusIcon`.
 - Gửi ảnh thật cho 6 Khoảnh khắc thiết kế (shot) mẫu, kèm một câu ghi chú mỗi ảnh; hoặc tạo trực tiếp trong Keystatic.
 - Dần thay nội dung mẫu: `npm run check:sample` liệt kê file cần thay. Case study gửi theo `docs/case-study-brief.md`.
