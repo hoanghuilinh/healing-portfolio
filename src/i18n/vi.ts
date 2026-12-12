@@ -117,7 +117,7 @@ export const vi = {
     title: "Dự án cá nhân",
     lead: "Các web mình tự vibe code và chia sẻ miễn phí cho cộng đồng thiết kế: bộ icon và design system. Bấm vào thẻ để mở web trong tab mới.",
     open: "Mở web",
-    ideaTitle: "Bạn cần một công cụ cho cộng đồng?",
+    ideaTitle: "Bạn muốn mình làm gì tiếp?",
     ideaText: "Gửi ý tưởng, mình sẽ cân nhắc làm tiếp theo.",
     ideaCta: "Gửi ý tưởng",
   },

@@ -118,7 +118,7 @@ export const en: Dict = {
     title: "Side projects",
     lead: "Sites I vibe code myself and share for free with the design community: an icon set and a design system. Click a card to open it in a new tab.",
     open: "Open site",
-    ideaTitle: "Need a tool for the community?",
+    ideaTitle: "What should I build next?",
     ideaText: "Send an idea and I will consider building it next.",
     ideaCta: "Send an idea",
   },

@@ -6,8 +6,8 @@ tagline:
 url: "https://healing-ui.vercel.app/docs"
 thumbnail: /images/lab/healing-ui/thumb.webp
 thumbnailAlt:
-  vi: "Trang Colors của Healing UI: khung đổi chủ đề lồng nhau và bảng màu semantic"
-  en: "The Healing UI Colors page: a nested theme switcher and the semantic color table"
+  vi: "Trang tài liệu component Badge của Healing UI, nhãn Stable, bảng 6 kiểu nhân 12 màu"
+  en: "The Healing UI Badge component docs page, marked Stable, with a 6 type by 12 color grid"
 category: design-system
 state: beta
 launchedAt: "2026-10"
