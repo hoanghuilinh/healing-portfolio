@@ -1,0 +1,15 @@
+handle: "Healing UI: đổi chủ đề trên khung con"
+title: { vi: "Đổi chủ đề trên một khung con", en: "Theming a nested frame" }
+kind: screen
+note:
+  vi: "Đặt data-brand, data-neutral, data-theme lên một khung là đổi chủ đề cho mọi thứ bên trong, giống đặt mode cho frame trong Figma; lồng nhiều cấp vẫn đúng."
+  en: "Setting data-brand, data-neutral and data-theme on a frame re-themes everything inside it, like setting a mode on a Figma frame, and it still works when nested."
+media:
+  - image: /images/shots/healing-ui-doi-chu-de/1.webp
+    alt:
+      vi: "Ba khung lồng nhau: brand cam, thêm neutral stone, trong cùng nền tối, mỗi khung có một nút brand"
+      en: "Three nested frames: orange brand, then stone neutral, then a dark theme, each with a brand button"
+date: "2026-12-12"
+tags: [design-system, theming]
+project: healing-ui
+featured: true

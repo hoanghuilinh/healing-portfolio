@@ -1,0 +1,15 @@
+handle: "Healing UI: token màu chế độ tối"
+title: { vi: "Token màu kèm tỉ lệ tương phản", en: "Color tokens with contrast ratios" }
+kind: screen
+note:
+  vi: "Trang Colors ở chế độ tối: 396 màu semantic lấy từ Figma, mỗi màu ghi giá trị sáng, tối và tỉ lệ tương phản thấp nhất trên 10 brand, 5 neutral, cả sáng lẫn tối."
+  en: "The Colors page in dark mode: 396 semantic colors from Figma. Each shows its light and dark value and the lowest contrast ratio across 10 brands, 5 neutrals, light and dark."
+media:
+  - image: /images/shots/healing-ui-token-toi/1.webp
+    alt:
+      vi: "Danh sách token chữ trên nền tối, mỗi dòng có ô màu, tên token, mã màu và tỉ lệ tương phản"
+      en: "A list of text tokens on a dark background, each row with a swatch, token name, color values and contrast ratio"
+date: "2026-12-12"
+tags: [design-system, dark-mode]
+project: healing-ui
+featured: false

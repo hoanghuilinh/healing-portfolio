@@ -1,0 +1,15 @@
+handle: "FanPlus: lời mời lên sân khấu"
+title: { vi: "Lời mời lên sân khấu", en: "Invitation to the stage" }
+kind: screen
+note:
+  vi: "Fan xem trước camera, bật tắt camera và mic, đọc câu báo rằng hình và tiếng sẽ phát tới mọi người xem, rồi mới bấm đồng ý. Lời mời tự hết hạn có đếm ngược."
+  en: "Fans preview their camera, toggle camera and mic, and read that their video and audio will reach every viewer before they agree. The invitation expires on a countdown."
+media:
+  - image: /images/shots/fanplus-loi-moi-len-san-khau/1.webp
+    alt:
+      vi: "Bảng lời mời tiếng Nhật: ảnh nghệ sĩ mời, xem trước camera, công tắc camera và mic, hộp thông báo, nút đồng ý và nút từ chối"
+      en: "Japanese invitation sheet: the inviting artist, a camera preview, camera and mic toggles, a notice, an accept button and a decline link"
+date: "2026-12-12"
+tags: [live, mobile]
+project: fanplus-live
+featured: true

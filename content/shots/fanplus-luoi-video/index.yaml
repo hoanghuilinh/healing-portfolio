@@ -1,0 +1,15 @@
+handle: "FanPlus: lưới video 7/12"
+title: { vi: "Mỗi ô video tự nói trạng thái", en: "Every video tile shows its state" }
+kind: screen
+note:
+  vi: "Sân khấu 7 trên 12 chỗ: viền sáng cho người đang nói, nhãn GUEST cho fan, biểu tượng mic tắt, nghệ sĩ xuống nền thì ô tối nhưng vẫn giữ tên."
+  en: "A stage at 7 of 12 seats: a bright border for the speaker, a GUEST label for fans, a muted mic icon. An artist who steps back keeps a dark tile with their name."
+media:
+  - image: /images/shots/fanplus-luoi-video/1.webp
+    alt:
+      vi: "Lưới 7 ô video trên nền tối, ô Ren viền xanh, hai ô có nhãn GUEST, ô Kai tối chỉ còn tên"
+      en: "A dark grid of 7 video tiles: Ren has a green border, two tiles carry GUEST labels, Kai's tile is dark with only the name"
+date: "2026-12-12"
+tags: [live, mobile]
+project: fanplus-live
+featured: false
