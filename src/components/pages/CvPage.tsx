@@ -32,9 +32,10 @@ export async function CvPage({ locale }: { locale: Locale }) {
       </div>
 
       <article className="cv-sheet rounded-block border border-border bg-card p-6 text-card-foreground sm:p-10 print:rounded-none print:border-0 print:p-0">
-        <header className="flex items-start gap-5 border-b border-border pb-6">
+        {/* Dưới 400px ảnh nằm trên chữ: cạnh ảnh 80px, cột chữ chỉ còn khoảng 140px. min-w-0 và wrap-break-word để tên, email, địa chỉ web dài xuống dòng thay vì đẩy tràn trang. */}
+        <header className="flex flex-col items-start gap-5 border-b border-border pb-6 min-[400px]:flex-row">
           <Image src={profile.avatar} alt="" width={80} height={80} className="size-20 rounded-block object-cover" />
-          <div className="flex flex-1 flex-col gap-1">
+          <div className="flex min-w-0 flex-1 flex-col gap-1 wrap-break-word">
             <p className="text-2xl font-semibold tracking-tight">{profile.name}</p>
             <p className="font-medium text-brand-foreground">{pick(profile.headline, locale)}</p>
             <p className="text-sm text-muted-foreground">
