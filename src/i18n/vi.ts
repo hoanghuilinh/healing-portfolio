@@ -31,6 +31,7 @@ export const vi = {
     placeholder: "Tìm dự án, bài viết, khoảnh khắc...",
     empty: "Không thấy kết quả phù hợp.",
     loading: "Đang tải...",
+    results: "Kết quả tìm kiếm",
     pages: "Trang",
   },
   ui: {

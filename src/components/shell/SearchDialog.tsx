@@ -109,8 +109,15 @@ export default function SearchDialog({
           placeholder={labels.placeholder}
           aria-label={labels.title}
         />
-        <CommandList className="max-h-[min(60dvh,26rem)]">
+        {/* Dòng "không có kết quả" nằm ngoài danh sách (listbox chỉ được chứa option, group) và trong vùng
+            role="status" để trình đọc màn hình đọc lên khi gõ không ra gì. */}
+        <div role="status" aria-live="polite">
           <CommandEmpty>{items ? labels.empty : labels.loading}</CommandEmpty>
+        </div>
+        <CommandList
+          label={labels.results}
+          className="max-h-[min(60dvh,26rem)]"
+        >
           {groups.map((g) => (
             <CommandGroup key={g} heading={g}>
               {items!
