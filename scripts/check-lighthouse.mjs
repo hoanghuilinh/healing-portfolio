@@ -5,7 +5,7 @@
 // Cần lighthouse (CI cài riêng, không lưu vào package.json) và Chromium của Playwright.
 // Dùng: npm run build && npm run check:lighthouse   (đổi trang bằng LH_PAGES="/,/en/projects")
 import { execFileSync, execSync, spawn } from "node:child_process"
-import { existsSync, mkdtempSync, readFileSync } from "node:fs"
+import { appendFileSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import os from "node:os"
 import path from "node:path"
@@ -47,6 +47,8 @@ const stop = () => {
 
 const errors = []
 const warnings = []
+// Một dòng mỗi trang cho lịch sử điểm (CI ghi vào nhánh lighthouse-history khi chạy trên main).
+const rows = []
 try {
   for (let i = 0; ; i++) {
     try {
@@ -98,6 +100,9 @@ try {
       }
     const perf = result.performance
     const slow = runs.at(-1).audits
+    // LCP, TBT lấy trung vị như điểm, đơn vị ms.
+    const metric = (id) => Math.round(median(runs.map((r) => r.audits[id].numericValue)))
+    rows.push({ page, ...result, lcp: metric("largest-contentful-paint"), tbt: metric("total-blocking-time") })
     const detail = ["largest-contentful-paint", "total-blocking-time", "cumulative-layout-shift"]
       .map((id) => `${id} ${slow[id].displayValue}`)
       .join(", ")
@@ -109,6 +114,29 @@ try {
 } finally {
   stop()
 }
+
+// LH_ROWS=đường-dẫn: ghi các dòng CSV (ngày, commit, trang, 4 điểm, LCP, TBT) để nối vào lịch sử.
+if (process.env.LH_ROWS && rows.length) {
+  const sha = (process.env.GITHUB_SHA || execSync("git rev-parse HEAD").toString()).trim().slice(0, 7)
+  const date = new Date().toISOString().slice(0, 16).replace("T", " ")
+  writeFileSync(
+    process.env.LH_ROWS,
+    rows.map((r) => [date, sha, r.page, ...CATS.map((c) => r[c]), r.lcp, r.tbt].join(",")).join("\n") + "\n",
+  )
+}
+// Bảng tóm tắt trên trang của lần chạy GitHub Actions.
+if (process.env.GITHUB_STEP_SUMMARY && rows.length)
+  appendFileSync(
+    process.env.GITHUB_STEP_SUMMARY,
+    [
+      "### Lighthouse điện thoại (trung vị 3 lần)",
+      "",
+      "| Trang | Performance | Accessibility | Best Practices | SEO | LCP | TBT |",
+      "|---|---|---|---|---|---|---|",
+      ...rows.map((r) => `| ${r.page} | ${CATS.map((c) => r[c]).join(" | ")} | ${(r.lcp / 1000).toFixed(1)} s | ${r.tbt} ms |`),
+      "",
+    ].join("\n"),
+  )
 
 warnings.forEach((w) => console.warn(`Cảnh báo: ${w}`))
 if (errors.length) {
