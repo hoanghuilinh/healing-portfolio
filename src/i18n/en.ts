@@ -86,6 +86,7 @@ export const en: Dict = {
     services: "Services",
     results: "Results",
     nextProject: "Next project",
+    relatedPosts: "Related writing",
     filterIndustry: "Filter by industry",
   },
   shots: {

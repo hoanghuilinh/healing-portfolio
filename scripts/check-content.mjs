@@ -10,8 +10,12 @@
 //   7. Bản EN (file *-en.mdx và field `en` trong YAML) không còn chữ tiếng Việt có dấu (quên dịch).
 //      Tên riêng tiếng Việt được phép nằm trong VI_NAMES.
 //   8. Tên thư mục (slug) chỉ chữ thường ASCII, số và gạch nối; ngày (date, updatedAt) dạng YYYY-MM-DD có thật;
-//      `project` của Khoảnh khắc trỏ tới dự án có thật.
-//   Cảnh báo (không làm CI đỏ): lead hoặc note dưới 50 ký tự, hoặc câu đầu dài hơn 160 ký tự
+//      `project` của Khoảnh khắc và `projects` của Bài viết trỏ tới dự án có thật.
+//   9. Link nội bộ trong MDX ([chữ](/du-an/x)) trỏ tới trang có thật: đường dẫn mục lấy từ src/lib/routes.ts,
+//      slug phải có thư mục trong content/, link EN cần mục đó có bản EN, bài đã đăng không link tới mục Nháp
+//      (khách sẽ gặp 404). File trong public/ (ảnh, PDF) cũng tính là có thật.
+//   Cảnh báo (không làm CI đỏ): link sang trang khác ngôn ngữ (bản EN link tới trang VI và ngược lại);
+//   lead hoặc note dưới 50 ký tự, hoặc câu đầu dài hơn 160 ký tự
 //   (meta description lấy trọn câu tới 160 ký tự, câu đầu dài hơn thì bị cắt giữa câu).
 //   Trong GitHub Actions, lỗi và cảnh báo in kèm dạng annotation để hiện đúng dòng trên trang commit.
 // Dùng: npm run check:content [thư mục, mặc định content]
@@ -63,9 +67,13 @@ const REQUIRED_TEXT = { Figure: ["alt"], Compare: ["alt"], Video: ["label"] }
 // Plugin remark: duyệt cây MDX, kiểm block theo thuộc tính.
 // media[file] = danh sách "Block src" theo thứ tự xuất hiện, để so VI với EN.
 const media = {}
+// links[file] = link nội bộ trong file, kiểm ở mục 9 sau khi đọc hết.
+const links = {}
 const checkBlocks = (file) => () => (tree) => {
   media[file] = []
+  links[file] = []
   const walk = (node) => {
+    if (node.type === "link" && node.url.startsWith("/")) links[file].push({ url: node.url, line: node.position?.start.line ?? 1 })
     if (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement") checkBlock(file, node)
     node.children?.forEach(walk)
   }
@@ -120,7 +128,7 @@ for (const file of files) {
   const text = readFileSync(file, "utf8")
 
   // 1. Đường dẫn file trong public/
-  for (const m of text.matchAll(/\/(?:images|videos)\/[^\s"'`)\]},]+/g)) {
+  for (const m of text.matchAll(/\/(?:images|videos)\/[^\s"'`)\]},#?]+/g)) {
     const rel = m[0].replace(/[.:]+$/, "")
     if (!existsSync(path.join("public", rel))) errors.push(`${file}:${lineOf(text, m.index)}: thiếu file public${rel}`)
   }
@@ -167,6 +175,11 @@ for (const file of files) {
     // project của Khoảnh khắc
     if (typeof data?.project === "string" && data.project && !existsSync(path.join(ROOT, "projects", data.project)))
       errors.push(`${file}:${lineOf(text, text.indexOf("project:"))}: project "${data.project}" không có trong ${ROOT}/projects`)
+    // projects của Bài viết (Dự án liên quan)
+    if (Array.isArray(data?.projects))
+      for (const slug of data.projects)
+        if (!existsSync(path.join(ROOT, "projects", String(slug))))
+          errors.push(`${file}:${lineOf(text, text.indexOf("projects:"))}: dự án liên quan "${slug}" không có trong ${ROOT}/projects`)
     // Cảnh báo độ dài lead, note
     for (const key of ["lead", "note"]) {
       for (const [lang, v] of Object.entries(data?.[key] ?? {})) {
@@ -212,6 +225,58 @@ for (const vi of Object.keys(media).filter((f) => f.endsWith("-vi.mdx"))) {
     const k = i === -1 ? Math.min(a.length, b.length) : i
     const has = (lang, x) => (x ? `${lang} có ${x}` : `${lang} không có`)
     errors.push(`${vi}: ảnh, video thứ ${k + 1} khác bản EN: ${has("VI", a[k])}, ${has("EN", b[k])}`)
+  }
+}
+
+// 9. Link nội bộ
+const SECTIONS = [...readFileSync("src/lib/routes.ts", "utf8").matchAll(/(\w+): \{ vi: "([^"]+)", en: "([^"]+)" \}/g)].map(
+  ([, key, vi, en]) => ({ key, vi, en }),
+)
+const DETAIL = ["projects", "shots", "interactions", "posts"]
+const readYaml = (dir) => {
+  try {
+    return parse(readFileSync(path.join(dir, "index.yaml"), "utf8")) ?? {}
+  } catch {
+    return null
+  }
+}
+// Mục có bản EN: giống src/lib/known-slugs.ts.
+const hasEn = (col, dir, data) =>
+  col === "projects"
+    ? existsSync(path.join(dir, "body-en.mdx"))
+    : col === "posts"
+      ? existsSync(path.join(dir, "body-en.mdx")) && !!data?.title?.en
+      : !!data?.title?.en
+for (const [file, list] of Object.entries(links)) {
+  const fromDraft = readYaml(path.dirname(file))?.status === "draft"
+  const fromEn = isEnMdx(file)
+  for (const { url, line } of list) {
+    const at = `${file}:${line}: link ${url}`
+    const clean = url.replace(/[?#].*$/, "").replace(/\/+$/, "") || "/"
+    if (existsSync(path.join("public", clean)) && clean !== "/") continue
+    let hit = null
+    for (const s of SECTIONS)
+      for (const locale of ["vi", "en"]) {
+        const base = s[locale]
+        if (clean === base) hit ??= { s, locale }
+        else if (base !== "/" && clean.startsWith(base + "/") && (!hit || base.length > hit.s[hit.locale].length))
+          hit = { s, locale, slug: clean.slice(base.length + 1) }
+      }
+    if (!hit) {
+      errors.push(`${at}: không có trang này`)
+      continue
+    }
+    if (hit.locale === "en" !== fromEn) warnings.push(`${at}: trỏ sang trang ${hit.locale.toUpperCase()} từ bản ${fromEn ? "EN" : "VI"}`)
+    if (hit.slug === undefined) continue
+    if (!DETAIL.includes(hit.s.key) || hit.slug.includes("/")) {
+      errors.push(`${at}: không có trang này`)
+      continue
+    }
+    const dir = path.join(ROOT, hit.s.key, hit.slug)
+    const data = existsSync(dir) ? readYaml(dir) : null
+    if (!data) errors.push(`${at}: không có ${ROOT}/${hit.s.key}/${hit.slug}`)
+    else if (data.status === "draft" && !fromDraft) errors.push(`${at}: trỏ tới mục Nháp, khách sẽ gặp 404`)
+    else if (hit.locale === "en" && !hasEn(hit.s.key, dir, data)) errors.push(`${at}: mục chưa có bản EN, trang EN là 404`)
   }
 }
 

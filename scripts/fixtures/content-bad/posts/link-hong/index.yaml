@@ -1,0 +1,4 @@
+title: { vi: "Bài có link hỏng", en: "Post with broken links" }
+lead: { vi: "Bài mẫu chứa các link nội bộ hỏng để kiểm tra mục 9 của check:content.", en: "Sample post with broken internal links to test rule 9 of check:content." }
+date: "2026-12-01"
+projects: [sai-mau, khong-co-du-an]

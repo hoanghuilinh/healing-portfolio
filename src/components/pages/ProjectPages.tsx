@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProject, getProjects, headings } from "@/lib/content";
+import { getPosts, getProject, getProjects, headings, readingTime } from "@/lib/content";
 import { formatRange, getDict, pick } from "@/i18n";
 import { href, type Locale } from "@/lib/routes";
 import { CONTAINER, CONTAINER_WIDE, COVER_QUALITY, WIDE_IMAGE_SIZES } from "@/lib/site";
@@ -9,7 +9,7 @@ import { ReadingProgress, TocNav } from "@/components/TocNav";
 import { MDX } from "@/components/mdx/MDX";
 import { FilterGrid } from "@/components/FilterGrid";
 import { PageHeader, SampleBadge } from "@/components/PageHeader";
-import { ProjectCard } from "@/components/cards";
+import { PostRow, ProjectCard } from "@/components/cards";
 import { ArrowLeftIcon, ArrowRightIcon } from "@healing-icons/react";
 import { ContactCta } from "@/components/pages/HomePage";
 
@@ -50,6 +50,7 @@ export async function ProjectDetail({
   if (!p) notFound();
   const all = await getProjects(locale);
   const next = all[(all.findIndex((x) => x.slug === slug) + 1) % all.length];
+  const related = (await getPosts(locale)).filter((x) => x.projects.includes(slug));
   const body = pick(p.body, locale) ?? "";
   const toc = headings(body);
   const meta: [string, string][] = [
@@ -146,6 +147,19 @@ export async function ProjectDetail({
             </nav>
           )}
           <MDX source={body} className="mt-10" />
+
+          {related.length > 0 && (
+            <section aria-labelledby="related-posts" className="mt-16">
+              <h2 id="related-posts" className="text-xl font-semibold tracking-tight">
+                {t.projects.relatedPosts}
+              </h2>
+              <div className="mt-3 divide-y divide-border">
+                {related.map((x) => (
+                  <PostRow key={x.slug} p={x} locale={locale} minutes={readingTime(pick(x.body, locale))} />
+                ))}
+              </div>
+            </section>
+          )}
 
           {next && next.slug !== p.slug && (
             <Link

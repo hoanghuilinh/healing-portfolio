@@ -1,0 +1,77 @@
+Walk into a canteen with thirty dishes lined up behind the glass and you stand there for a while, as the person behind you starts to fidget. Walk into a noodle shop that serves only three kinds of pho and you order before you even sit down. And the TV remote at home, with forty buttons of which the family uses exactly five, has probably left all of us fumbling at some point.
+
+Have you ever opened an app, seen a whole strip of icons and menus, and frozen for a few seconds just to find where to tap? We tend to think more choice means more freedom. Yet the Google search box lets you type anything, an almost infinite number of choices, and nobody freezes in front of it. It sounds contradictory, because the problem was never the raw number of options, but how much information each option forces the brain to process.
+
+Designers call this relationship Hick's law, or more fully the Hick-Hyman law.
+
+## What is Hick's law (and where does it come from)?
+
+In 1952, British psychologist William Edmund Hick published *On the rate of gain of information* in the *Quarterly Journal of Experimental Psychology*. He measured how long people took to react when one of several possible signals appeared, and varied the number of those signals. A year later, Ray Hyman in the United States repeated and extended the experiment in *Stimulus information as a determinant of reaction time* (*Journal of Experimental Psychology*, 1953).
+
+Their results fit into one formula: decision time T = a + b × log₂(n + 1), where n is the number of equally likely choices. The detail worth remembering is the log₂: time does not grow in a straight line but logarithmically. Doubling the number of choices does not double the time; it adds a roughly fixed amount. Going from 2 to 4 options costs about that much extra, and going from 16 to 32 costs only about that much as well.
+
+Jon Yablonski's [Laws of UX](https://lawsofux.com/hicks-law/) sums it up for product people: the time it takes to make a decision increases with the number and complexity of choices. The word "complexity" matters as much as "number", and the next section explains why.
+
+## Why do more choices slow us down?
+
+### The brain halves to eliminate
+
+Hick worked just as Claude Shannon's information theory was taking shape, and he borrowed that very lens. The log₂ implies that the brain does not weigh options one by one, but groups them and rules out about half at each step, like the game of "twenty questions": "is it food?", "is it bigger than a box?". Each yes or no answer is one bit of information. Eight options need three bits, sixteen need four. More options mean more questions, only each question carries more options than we expect.
+
+At the noodle shop with three choices, you need one or two questions in your head. At the canteen with thirty dishes you need five, and each one is harder because the dishes are not grouped for you.
+
+### Uncertainty slows us, not the count
+
+Hyman's big contribution was showing that the law measures information, not the number of options. When he kept the number of signals fixed but made some appear more often, reaction times fell, because a predictable option carries less information. That is why you hit "Send" in a messaging app almost by reflex even though the screen has dozens of other buttons: you already know where it is and that you need it.
+
+For designers, this is the key: reducing uncertainty works as well as reducing quantity. An option marked "recommended", a familiar position, a group with a clear label all lighten the calculation in the user's head without removing anything.
+
+### Moments of pressure make every choice more expensive
+
+Hick's law measures time in a quiet lab. In real life, people rarely do just one thing. When attention is already split, every extra bit of information costs more. A button lost among ten others may not matter when you are relaxed, but it becomes a problem when you are driving, holding a child, or standing in front of a camera.
+
+## Looking at a real project through Hick's law
+
+### Fewest actions where the pressure is highest
+
+In the [FanPlus Live case study](/en/projects/fanplus-live), artists who are live have to perform, read comments and approve fans asking to join, all at once. This is exactly the moment of pressure described above, so the Problem section of the case study sets a requirement: every secondary action has to take one or two taps. Muting a guest or asking them to leave takes a single tap, with no multi-level menu in between.
+
+The fan side follows the same idea. When invited on stage, a fan sees a dedicated sheet with a camera preview, camera and mic toggles, one sentence explaining that their video and voice will reach every viewer, and one main button, "Agree and join". There are no five equal buttons to weigh, just one clear decision.
+
+### Group instead of cut
+
+The artist's participants sheet (参加者) holds quite a lot: who is on stage, who is watching, who is asking to join. Instead of removing things, the design splits it into three tabs and puts a seat bar at the top so the artist sees at once how many seats are left before inviting anyone. That follows Hyman's spirit: the amount of information stays the same, but each glance asks the user to answer only one question.
+
+### Give familiar choices a fixed place
+
+There are two ways to invite a fan: pick a comment and invite, or review requests in the participants sheet. It sounds like adding options, but each path sits exactly where the artist is already looking at that moment. When an option is where people expect it, it adds almost no decision time.
+
+<Callout tone="insight">
+A question to ask before adding a button: when will people need it, and how much attention will they have left at that moment?
+</Callout>
+
+## Do not turn Hick's law into scissors
+
+Hick's law is often shortened to the slogan "fewer choices are always better", then used to justify hiding everything behind a three-dot menu. There are three reasons to be careful.
+
+First, Hick's law holds under fairly narrow conditions: familiar, equally likely options, and users who know what they want. When people have to scan a messy list to find an item, time grows almost linearly, and that is a problem of ordering and search, no longer Hick's law.
+
+Second, hiding options has a cost too. Thomas Landauer and D. W. Nachbar's study of touch-screen menus (CHI, 1985) found that broad, shallow menus usually performed better than narrow, deep ones. Every extra menu level adds a wait, a read and a chance to tap the wrong thing. Turning ten buttons into three plus a submenu can end up slower.
+
+Third, "choice overload" is less certain than the stories suggest. Sheena Iyengar and Mark Lepper's famous jam study (2000) found that a tasting table with 6 jams sold more than one with 24. But a meta-analysis of 50 experiments by Benjamin Scheibehenne, Rainer Greifeneder and Peter Todd (2010) found an average effect close to zero. A later analysis by Alexander Chernev, Ulf Böckenholt and Joseph Goodman (2015) explains that overload shows up clearly only when the options are complex, the task is hard and people do not yet know what they prefer. In other words, the problem is rarely the number, but whether we help people understand the options.
+
+## Closing thoughts
+
+The three-dish noodle shop and the thirty-dish canteen both have their regulars. People do not walk away from the canteen because there are too many dishes, but because nobody helps them decide what to eat today.
+
+Every option added to a screen has a cost, but how much it costs depends on how we arrange it. A designer's job is not to count buttons and cut, but to make each decision lighter, right when people need it most.
+
+## References
+
+- Hick, W. E. (1952). On the rate of gain of information. *Quarterly Journal of Experimental Psychology*, 4(1), 11 to 26.
+- Hyman, R. (1953). Stimulus information as a determinant of reaction time. *Journal of Experimental Psychology*, 45(3), 188 to 196.
+- Yablonski, J. [Hick's Law](https://lawsofux.com/hicks-law/). Laws of UX.
+- Landauer, T. K. and Nachbar, D. W. (1985). [Selection from alphabetic and numeric menu trees using a touch screen: breadth, depth, and width](https://researchr.org/publication/LandauerN85). *CHI '85*.
+- Iyengar, S. S. and Lepper, M. R. (2000). When choice is demotivating: Can one desire too much of a good thing? *Journal of Personality and Social Psychology*, 79(6).
+- Scheibehenne, B., Greifeneder, R. and Todd, P. M. (2010). [Can There Ever Be Too Many Options? A Meta-Analytic Review of Choice Overload](https://ideas.repec.org/a/oup/jconrs/v37y2010i3p409-425.html). *Journal of Consumer Research*, 37(3).
+- Chernev, A., Böckenholt, U. and Goodman, J. (2015). [Choice overload: A conceptual review and meta-analysis](https://www.kellogg.northwestern.edu/faculty/research/detail/2015/when-product-assortment-leads-to-choice-overload-a-conceptual). *Journal of Consumer Psychology*, 25(2).
