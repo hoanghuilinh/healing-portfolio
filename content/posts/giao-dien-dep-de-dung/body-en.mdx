@@ -1,0 +1,81 @@
+Two coffee shops on the same street, same prices, same beans. One has light wooden tables, warm lamps and white porcelain cups; the other has plastic tables, fluorescent tubes and chipped glasses. You have not taken a sip yet, but you have almost certainly guessed that the first one makes better coffee. And if the pretty shop's coffee is a little weak that day, you might even tell yourself "maybe I just ordered the wrong thing".
+
+Have you ever downloaded an app with pleasant colors, airy type and smooth motion, and felt it was "easy to use" from the very first screen, before you had finished anything? Or stayed patient with a beautiful app that stutters, while deleting an ugly one over a small bug? It sounds unfair, because beauty and ease of use are two different things. But in people's minds, the two often merge into one.
+
+Designers call this the aesthetic-usability effect: people tend to assume that a more attractive design is also easier to use.
+
+## What is the aesthetic-usability effect (and where does it come from)?
+
+In 1995, Masaaki Kurosu and Kaori Kashimura at Hitachi's Design Center in Japan ran a small experiment that would later be cited again and again. They collected 26 layouts for an ATM screen, differing in how buttons and display areas were arranged, and asked participants to rate two things: how beautiful each layout was, and how easy it looked to use. As they report in *Apparent Usability vs. Inherent Usability* (CHI '95), "looks easy to use" was closely tied to beauty, and had almost nothing to do with the factors designers believe make an interface genuinely usable.
+
+Two years later, Noam Tractinsky in Israel suspected the result might only hold in Japanese culture, which places great value on aesthetics. He re-ran the experiment with the same ATM layouts for participants in Israel and published it at [CHI '97](https://chi1997.acm.org/proceedings/paper/nt.html). The link between beauty and apparent usability did not weaken; it grew stronger.
+
+But both studies only asked people before they used anything. In 2000, Tractinsky, Adi Shoval-Katz and Dror Ikar took the next step in *What is beautiful is usable* (*Interacting with Computers*): participants actually used a simulated ATM to complete tasks, then rated it again. The link between beauty and perceived usability survived actual use. Beauty does not only shape the first impression; it colors the whole experience that follows.
+
+## Why do we believe beautiful things are easier to use?
+
+### The halo effect
+
+In 1920, psychologist Edward Thorndike noticed that officers rating their soldiers let one good impression (a neat appearance, for example) spill over into every other quality, such as intelligence or reliability. He called it the halo effect. In 1972, Karen Dion, Ellen Berscheid and Elaine Walster gave it a more memorable name in *What is beautiful is good*: participants attributed more positive traits to good-looking people, based on photos alone.
+
+Interfaces have "looks" too. A beautiful first impression becomes a halo, and every judgment that follows, including how easy the product is to use, is seen through that glow. Fine feathers do not just make fine birds; they make us believe the bird can fly better.
+
+### Positive emotions make us more patient
+
+In *Emotional Design* (2004), Don Norman offered another explanation: when we are in a good mood, we think more flexibly and are willing to try another route when something goes wrong. When we are stressed, we tend to get rigid and press the same button over and over. He summed it up in a line designers love to quote: "attractive things work better". More precisely, they do not necessarily work better; the people using them cope with problems better.
+
+### A polished surface signals care
+
+The third reason is closest to common sense. When a product has even spacing, consistent color and clear type, people infer that the team behind it also cared about the parts they cannot see. That is a reasonable inference in everyday life, like trusting that a restaurant with a clean dining room also has a clean kitchen. It just is not always right.
+
+## A real project: when beauty nearly hid a bug
+
+The [Healing UI case study](/en/projects/healing-ui) contains a moment that shows the downside of this effect clearly. While trying a new glossy style for Checkbox, Radio and Switch, everything looked great in the default Blue brand color. Only after switching to Amber, Yellow and Lime in light mode did the bright brand background drop the white check mark to a contrast of 1.5 to 1.7:1, far below the minimum for interface components. A style that looks beautiful in one color can be hard to use in another, and if you only look at the prettiest version, the bug slips through.
+
+How the case study handled it is worth noting too: keep the control's own background, copy only the effect layer, and from then on check every new style in all 10 brand colors, light and dark. The system also keeps a contrast-checking script inside the file, run after every round of color changes. In other words, once you know your eyes are easily persuaded by beauty, the safe move is to let an emotionless measurement do the checking.
+
+<Callout tone="insight">
+A beautiful design needs more checking, not less: its very beauty makes both the designer and test participants more likely to overlook problems.
+</Callout>
+
+## Applying it: use beauty without being fooled by it
+
+### In user research, watch what people do rather than what they say
+
+Nielsen Norman Group has an [article on this effect](https://www.nngroup.com/articles/aesthetic-usability-effect/) about a participant testing the Fitbit website: she ran into quite a few problems while doing tasks, yet still rated the site highly at the end, and when asked for feedback only mentioned its attractive design. The lesson is not to rely on satisfaction scores after a session. Count wrong taps, pauses and time to completion, because those numbers are not bent by beauty.
+
+### Beautiful in every variant, not just in the screenshot
+
+The images that go into a portfolio or a slide deck are always the best-case state: data that fits, default colors, light mode. Real users meet long names, empty lists, dark mode and other clients' brand colors. A good design system is where beauty holds across all those variants, thanks to tokens and rules rather than an eye checking each time.
+
+### Treat goodwill as a loan, not a gift
+
+The patience that beauty buys is like a loan: it gives the product extra time for people to get past a few small hiccups. But every loan has to be repaid. If the problems keep coming, the goodwill disappears, and once people realize they were won over by appearances, they may be harsher than they would have been with a plain product from the start.
+
+## Do not turn beauty into makeup over bugs
+
+The aesthetic-usability effect is easy to misuse in two opposite directions.
+
+The first is putting beauty first and treating usability as an afterthought. NN/g stresses that attractive design makes people more forgiving of minor problems, not major ones. A checkout button that does not work is useless no matter how good it looks.
+
+The second is subtler: believing the relationship only runs one way. Marc Hassenzahl's 2004 study of four MP3 player skins found that people's sense of "beautiful" was fairly stable and tied to how well the product expressed who they are, while their overall judgment of the product after use depended heavily on usability. In 2012, Alexandre Tuch and colleagues even found the reverse direction in *Is beautiful really usable?* (*Computers in Human Behavior*): when an online shop was deliberately made hard to use, participants rated it as less beautiful after using it. It is not only that "beautiful is usable"; sometimes "usable is beautiful".
+
+The most careful conclusion may be this: beauty opens the door, usability decides whether people stay. The two need to go together, and a designer should not let one testify for the other.
+
+## Closing thoughts
+
+A beautiful coffee shop can make you overlook one weak cup. But if every cup is weak, the wooden tables and warm lamps will not keep you coming back for long.
+
+Interfaces are the same. Beauty gives a product a chance to be forgiven, and a designer's job is not to spend that chance on bugs that should have been fixed. Make it beautiful, then test it as if it were not.
+
+## References
+
+- Kurosu, M. and Kashimura, K. (1995). [Apparent Usability vs. Inherent Usability: Experimental analysis on the determinants of the apparent usability](https://chi1995.chistatic.hosting.acm.org/proceedings/shortppr/mk_bdy.htm). *CHI '95 Conference Companion*, 292 to 293.
+- Tractinsky, N. (1997). [Aesthetics and Apparent Usability: Empirically Assessing Cultural and Methodological Issues](https://chi1997.acm.org/proceedings/paper/nt.html). *CHI '97*.
+- Tractinsky, N., Shoval-Katz, A. and Ikar, D. (2000). [What is beautiful is usable](https://academic.oup.com/iwc/article-abstract/13/2/127/898608). *Interacting with Computers*, 13(2), 127 to 145.
+- Thorndike, E. L. (1920). A constant error in psychological ratings. *Journal of Applied Psychology*, 4(1).
+- Dion, K., Berscheid, E. and Walster, E. (1972). What is beautiful is good. *Journal of Personality and Social Psychology*, 24(3).
+- Norman, D. A. (2004). *Emotional Design: Why We Love (or Hate) Everyday Things*. Basic Books.
+- Hassenzahl, M. (2004). The Interplay of Beauty, Goodness, and Usability in Interactive Products. *Human-Computer Interaction*, 19(4), 319 to 349.
+- Tuch, A. N., Roth, S. P., Hornbæk, K., Opwis, K. and Bargas-Avila, J. A. (2012). Is beautiful really usable? Toward understanding the relation between usability, aesthetics, and affect in HCI. *Computers in Human Behavior*, 28(5).
+- Nielsen Norman Group. [The Aesthetic-Usability Effect](https://www.nngroup.com/articles/aesthetic-usability-effect/).

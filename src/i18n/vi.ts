@@ -104,6 +104,7 @@ export const vi = {
     title: "Bài viết",
     lead: "Chia sẻ về nghề thiết kế, sự nghiệp và cuộc sống.",
     filter: "Lọc theo chủ đề",
+    rss: "Theo dõi bài mới qua RSS",
   },
   lab: {
     title: "Dự án cá nhân",

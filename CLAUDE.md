@@ -61,7 +61,7 @@ Portfolio cá nhân của Linh (Hoàng Huy Linh), UX/UI Designer 10 năm kinh ng
 - `npm run check:rules`: 6 lệnh kiểm tra trước commit (hex, class màu Tailwind, lucide-react, dấu gạch ngang dài, ảnh trên 350 KB, video trên 1 MB)
 - `npm run check:content`: kiểm tra nội dung (file ảnh, video có thật, MDX biên dịch được, phụ đề video hợp lệ, alt ảnh và label video không trống, Metrics tối đa 3, VI và EN cùng ảnh, video, bản EN không sót tiếng Việt, link nội bộ trỏ tới trang có thật và không trỏ tới mục Nháp; cảnh báo khi bản VI sửa sau bản EN); CI chạy trước build
 - `npm run check:content:test`: tự kiểm tra `check:content` bằng nội dung lỗi mẫu ở `scripts/fixtures/content-bad/` (thêm `-- --update` sau khi đổi luật)
-- `npm run check:404`: sau `npm run build`, kiểm tra URL trong sitemap trả 200, slug lạ trả 404, RSS Bài viết VI và EN trả 200 và khớp danh sách bài trong sitemap (CI chạy sau build)
+- `npm run check:404`: sau `npm run build`, kiểm tra URL trong sitemap trả 200, slug lạ trả 404, RSS Bài viết VI và EN trả 200 và khớp danh sách bài trong sitemap, route cố định cùng cấp với `[slug]` (tự quét `src/app`) trả 200 (CI chạy sau build)
 - `npm run images:optimize`: nén ảnh trên 350 KB trong `public/images` sang WebP và sửa đường dẫn trong `content/` (CI tự chạy khi push vào `main`)
 - `npm run check:sample`: liệt kê nội dung còn là mẫu
 - `npm run check:launch`: danh sách việc còn lại trước khi bật cho Google index (`ALLOW_INDEX=1`)

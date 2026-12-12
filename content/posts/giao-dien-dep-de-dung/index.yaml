@@ -1,8 +1,10 @@
 handle: "Hiệu ứng thẩm mỹ và khả dụng: vì sao giao diện đẹp được tha thứ nhiều hơn"
 title:
   vi: "Hiệu ứng thẩm mỹ và khả dụng: vì sao giao diện đẹp được tha thứ nhiều hơn"
+  en: "The aesthetic-usability effect: why beautiful interfaces get forgiven more"
 lead:
   vi: "Người dùng tin rằng một giao diện đẹp thì cũng dễ dùng, kể cả khi chưa bấm vào nút nào. Bài này giải thích hiệu ứng thẩm mỹ và khả dụng từ thí nghiệm máy ATM năm 1995, vì sao cái đẹp che được lỗi, và vì sao chính điều đó khiến người thiết kế phải cẩn thận hơn."
+  en: "People believe a beautiful interface is also easy to use, even before they tap a single button. This post explains the aesthetic-usability effect from the 1995 ATM experiment, why beauty hides problems, and why that is exactly what should make designers more careful."
 category: thiet-ke
 tags: [tam-ly-hoc, laws-of-ux, ux]
 projects: [healing-ui]
