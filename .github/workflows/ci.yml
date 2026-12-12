@@ -48,4 +48,13 @@ jobs:
       - name: Cài Chromium và Lighthouse
         run: npm install --no-save playwright@1.63.0 lighthouse@12.8.2 && npx playwright install --with-deps chromium
       - run: npm run check:layout
+      # check:layout lỗi thì tải ảnh chụp (khoanh đỏ chỗ chồng, tràn) lên mục Artifacts của lần chạy, giữ 14 ngày.
+      - name: Lưu ảnh chụp lỗi bố cục
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-failures
+          path: layout-failures/
+          if-no-files-found: ignore
+          retention-days: 14
       - run: npm run check:lighthouse
