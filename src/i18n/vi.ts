@@ -17,6 +17,8 @@ export const vi = {
     about: "Giới thiệu",
     cv: "CV",
     contact: "Cộng tác",
+    /** Nhãn nút liên hệ trên thanh đầu trang ở màn dưới 400px. */
+    contactShort: "Cộng tác",
     menu: "Mở menu",
     closeMenu: "Đóng menu",
     primary: "Điều hướng chính",

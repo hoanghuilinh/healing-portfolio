@@ -74,9 +74,10 @@ export function TopBar({ locale, labels }: { locale: Locale; labels: Labels }) {
           </SheetContent>
         </Sheet>
 
-        <Link href={href(locale, "home")} className={cn("flex items-center gap-2 rounded-lg lg:hidden", current?.shown && "hidden")}>
+        {/* Dưới 400px chỉ còn logo (chữ Healing vẫn là tên của link cho trình đọc màn hình), để nút bên phải không bị đẩy tràn. */}
+        <Link href={href(locale, "home")} className={cn("flex shrink-0 items-center gap-2 rounded-lg lg:hidden", current?.shown && "hidden")}>
           <Image src="/images/brand/logo.png" alt="" width={24} height={24} className="size-6" />
-          <span className="font-semibold tracking-tight">Healing</span>
+          <span className="font-semibold tracking-tight max-[399px]:sr-only">Healing</span>
         </Link>
         {/* Điện thoại: tên trang thay logo khi tiêu đề lớn đã cuộn khỏi khung */}
         {current?.shown && (
@@ -122,7 +123,10 @@ export function TopBar({ locale, labels }: { locale: Locale; labels: Labels }) {
             <Link href={href(locale, "cv")}>{labels.nav.cv}</Link>
           </Button>
           <Button asChild className="rounded-full px-3.5">
-            <Link href={href(locale, "contact")}>{labels.nav.contact}</Link>
+            <Link href={href(locale, "contact")}>
+              <span className="max-[399px]:hidden">{labels.nav.contact}</span>
+              <span className="min-[400px]:hidden">{labels.nav.contactShort}</span>
+            </Link>
           </Button>
         </div>
       </div>

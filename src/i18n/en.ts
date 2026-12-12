@@ -19,6 +19,7 @@ export const en: Dict = {
     about: "About",
     cv: "CV",
     contact: "Work with me",
+    contactShort: "Hire me",
     menu: "Open menu",
     closeMenu: "Close menu",
     primary: "Main navigation",
