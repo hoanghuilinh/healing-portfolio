@@ -16,9 +16,14 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
           <SiteShell locale={locale}>{children}</SiteShell>
           <PreviewBar locale={locale} />
         </ThemeProvider>
-        {/* Chỉ gửi số liệu khi chạy trên Vercel; bật ở tab Analytics và Speed Insights của project. */}
-        <Analytics />
-        <SpeedInsights />
+        {/* Chỉ gửi số liệu khi chạy trên Vercel; bật ở tab Analytics và Speed Insights của project.
+            Ngoài Vercel (npm start, CI) không gắn: script /_vercel/* trả 404, Lighthouse trừ điểm Best Practices. */}
+        {process.env.VERCEL && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   )

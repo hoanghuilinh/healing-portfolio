@@ -1,0 +1,212 @@
+// Kiểm tra bố cục ở màn hẹp (chạy sau npm run build, CI chạy sau check:404):
+//   ở mỗi bề rộng điện thoại và máy tính bảng, trên mọi trang danh sách và một trang chi tiết mỗi mục, VI và EN,
+//   các link, nút, ô nhập không chồng lên nhau, không tràn khỏi màn hình, không dính sát nhau, và trang không cuộn ngang.
+//   Thêm một lượt có cookie Xem trước để kiểm cả thanh Xem trước và bài nháp.
+// axe không bắt được lỗi chữ chồng chữ: lỗi "Healing" dính icon tìm kiếm ở bản EN 375px đã lọt qua như vậy.
+// Đổi chữ trên nút (i18n), thêm nút hay bộ lọc thì lệnh này báo ngay.
+// Dùng: npm run build && npm run check:layout
+import { execSync, spawn } from "node:child_process"
+import { readFileSync } from "node:fs"
+import { createRequire } from "node:module"
+import path from "node:path"
+
+// Dùng playwright của dự án nếu có, không thì bản cài toàn cục (giống scripts/cv-pdf.mjs).
+async function loadPlaywright() {
+  try {
+    return await import("playwright")
+  } catch {
+    const root = execSync("npm root -g").toString().trim()
+    return createRequire(path.join(root, "noop.js"))("playwright")
+  }
+}
+const { chromium } = await loadPlaywright()
+
+const PORT = 3998
+const BASE = `http://localhost:${PORT}`
+const WIDTHS = [320, 360, 375, 400, 414, 768]
+const PREVIEW_WIDTHS = [320, 375]
+
+const server = spawn("node_modules/.bin/next", ["start", "-p", String(PORT)], { detached: true, stdio: "ignore" })
+const stop = () => {
+  try {
+    process.kill(-server.pid)
+  } catch {}
+}
+
+// Trang lấy từ sitemap: mọi trang không có slug, cộng trang chi tiết đầu tiên của mỗi mục.
+function pickPages(urls) {
+  const pages = []
+  const seen = new Set()
+  for (const u of urls) {
+    const parts = u.split("/").filter(Boolean)
+    const depth = parts[0] === "en" ? parts.length - 1 : parts.length
+    if (depth <= 1) pages.push(u)
+    else {
+      const section = u.slice(0, u.lastIndexOf("/"))
+      if (!seen.has(section)) {
+        seen.add(section)
+        pages.push(u)
+      }
+    }
+  }
+  return pages
+}
+
+// Chạy trong trình duyệt: trả về danh sách lỗi của trang đang mở.
+function inspect() {
+  const vw = document.documentElement.clientWidth
+  const visible = (el) => {
+    const s = getComputedStyle(el)
+    return s.visibility !== "hidden" && s.display !== "none" && Number(s.opacity) > 0
+  }
+  const clips = (s) => s.overflowX !== "visible" || s.overflowY !== "visible" || s.clipPath !== "none" || s.clip !== "auto"
+  const meet = (a, b) => ({
+    left: Math.max(a.left, b.left),
+    right: Math.min(a.right, b.right),
+    top: Math.max(a.top, b.top),
+    bottom: Math.min(a.bottom, b.bottom),
+  })
+  const ALL = { left: -Infinity, right: Infinity, top: -Infinity, bottom: Infinity }
+  // Khung cắt bởi các phần tử từ from lên tới stop (không tính stop): dải bộ lọc cuộn ngang, chữ sr-only...
+  const clipBetween = (from, stop) => {
+    let c = ALL
+    for (let p = from; p && p !== stop; p = p.parentElement) if (clips(getComputedStyle(p))) c = meet(c, p.getBoundingClientRect())
+    return c
+  }
+  const clipOf = (el) => clipBetween(el.parentElement, document.body)
+  const fixedRoot = (el) => {
+    for (let p = el; p; p = p.parentElement) {
+      const pos = getComputedStyle(p).position
+      if (pos === "fixed" || pos === "sticky") return p
+    }
+    return null
+  }
+  const items = [...document.querySelectorAll("a, button, input, select, textarea, [role=button]")]
+    .filter((el) => !el.closest("[aria-hidden=true], [inert], dialog:not([open])") && visible(el) && el.type !== "hidden")
+    .map((el) => {
+      // Khung tính cả phần tử con và chữ: link bị flex co lại thì chữ bên trong vẫn tràn ra và đè lên nút bên cạnh.
+      const boxes = [el.getBoundingClientRect()]
+      for (const x of el.querySelectorAll("*"))
+        if (visible(x)) boxes.push(meet(x.getBoundingClientRect(), clipBetween(x.parentElement, el.parentElement)))
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+      for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+        if (!t.textContent.trim() || !visible(t.parentElement)) continue
+        const range = document.createRange()
+        range.selectNodeContents(t)
+        const c = clipBetween(t.parentElement, el.parentElement)
+        for (const b of range.getClientRects()) boxes.push(meet(b, c))
+      }
+      boxes.splice(0, boxes.length, ...boxes.filter((b) => b.right - b.left > 1 && b.bottom - b.top > 1))
+      if (!boxes.length) return null
+      let r = {
+        left: Math.min(...boxes.map((b) => b.left)),
+        right: Math.max(...boxes.map((b) => b.right)),
+        top: Math.min(...boxes.map((b) => b.top)),
+        bottom: Math.max(...boxes.map((b) => b.bottom)),
+      }
+      const raw = r
+      const c = clipOf(el)
+      r = {
+        left: Math.max(r.left, c.left),
+        right: Math.min(r.right, c.right),
+        top: Math.max(r.top, c.top),
+        bottom: Math.min(r.bottom, c.bottom),
+      }
+      if (r.right - r.left <= 2 || r.bottom - r.top <= 2) return null // sr-only, hoặc nằm ngoài vùng cuộn
+      const name =
+        (el.getAttribute("aria-label") || el.textContent || el.getAttribute("placeholder") || el.name || "")
+          .trim()
+          .replace(/\s+/g, " ")
+          .slice(0, 28) || el.tagName
+      return { el, name, r, raw, fixed: fixedRoot(el) }
+    })
+    .filter(Boolean)
+  const out = []
+  for (const { name, raw } of items)
+    if (raw.left < -1 || raw.right > vw + 1) {
+      // Chỉ báo khi phần tràn không nằm trong một vùng cuộn ngang có chủ đích.
+      const c = items.find((x) => x.raw === raw)
+      const clipped = clipOf(c.el)
+      if (clipped.left <= -1 || clipped.right >= vw + 1)
+        out.push(`"${name}" tràn khỏi màn hình (${Math.round(raw.left)} đến ${Math.round(raw.right)}, rộng ${vw})`)
+    }
+  for (let i = 0; i < items.length; i++)
+    for (let j = i + 1; j < items.length; j++) {
+      const A = items[i]
+      const B = items[j]
+      if (A.el.contains(B.el) || B.el.contains(A.el)) continue
+      // Thanh cố định đè nội dung đang cuộn là bình thường; chỉ so các phần tử cùng lớp.
+      if (A.fixed !== B.fixed) continue
+      const [a, b] = [A.r, B.r]
+      const x = Math.min(a.right, b.right) - Math.max(a.left, b.left)
+      const y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)
+      if (x > 1 && y > 1) out.push(`"${A.name}" chồng lên "${B.name}" ${Math.round(x)}×${Math.round(y)}px`)
+      // Cùng hàng mà khoảng hở dưới 2px: dính sát nhìn như chồng.
+      else if (y > 4 && x > -2 && x <= 1) out.push(`"${A.name}" và "${B.name}" sát nhau (${(-x).toFixed(1)}px)`)
+    }
+  if (document.documentElement.scrollWidth > vw + 1) out.push(`trang cuộn ngang (${document.documentElement.scrollWidth}px)`)
+  return out
+}
+
+const errors = []
+let checked = 0
+try {
+  for (let i = 0; ; i++) {
+    try {
+      await fetch(BASE + "/")
+      break
+    } catch {
+      if (i > 60) throw new Error("next start không chạy được sau 60 giây")
+      await new Promise((r) => setTimeout(r, 1000))
+    }
+  }
+  const xml = await (await fetch(BASE + "/sitemap.xml")).text()
+  const pages = pickPages([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname))
+  if (pages.length < 4) throw new Error(`sitemap chỉ có ${pages.length} trang`)
+
+  // Lượt Xem trước: trang chủ và bài nháp đầu tiên (nếu có) mỗi ngôn ngữ, có thanh Xem trước.
+  const { previewModeId } = JSON.parse(readFileSync(".next/prerender-manifest.json", "utf8")).preview
+  const drafts = execSync("grep -l '^status: draft' content/posts/*/index.yaml || true").toString().trim().split("\n").filter(Boolean)
+  const draft = drafts.map((f) => f.split("/")[2]).find((s) => !s.startsWith("_"))
+  const previewPages = ["/", "/en", ...(draft ? [`/bai-viet/${draft}`, `/en/writing/${draft}`] : [])]
+
+  const only = process.env.LAYOUT_ONLY // gỡ lỗi: chỉ chạy các trang chứa chuỗi này
+  const runs = [
+    ...WIDTHS.flatMap((width) => pages.map((page) => ({ width, page, preview: false }))),
+    ...PREVIEW_WIDTHS.flatMap((width) => previewPages.map((page) => ({ width, page, preview: true }))),
+  ]
+  const browser = await chromium.launch()
+  for (const { width, page, preview } of runs.filter((r) => !only || r.page.includes(only))) {
+    const ctx = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: "reduce" })
+    if (preview)
+      await ctx.addCookies(
+        [
+          ["__prerender_bypass", previewModeId],
+          ["hp-preview", "1"],
+        ].map(([name, value]) => ({ name, value, domain: "localhost", path: "/" })),
+      )
+    const p = await ctx.newPage()
+    await p.goto(BASE + page, { waitUntil: "load" })
+    await p.waitForTimeout(300)
+    if (preview && !(await p.locator("[role=status]", { hasText: /xem trước|previewing/i }).count()))
+      errors.push(`${page} (xem trước): không thấy thanh Xem trước`)
+    const found = await p.evaluate(inspect)
+    found.forEach((e) => errors.push(`${page}${preview ? " (xem trước)" : ""} @${width}px: ${e}`))
+    checked++
+    await ctx.close()
+  }
+  await browser.close()
+  console.log(
+    `Đã kiểm ${checked} trường hợp${only ? ` (chỉ trang chứa "${only}")` : ""}: ${pages.length} trang × ${WIDTHS.join(", ")} px, cộng ${previewPages.length} trang xem trước × ${PREVIEW_WIDTHS.join(", ")} px.`,
+  )
+} catch (e) {
+  errors.push(e.message)
+} finally {
+  stop()
+}
+
+if (errors.length) {
+  console.error(`Bố cục lỗi (${errors.length}):\n` + errors.map((e) => `  ${e}`).join("\n"))
+  process.exit(1)
+}
+console.log("OK: link, nút, ô nhập không chồng, không tràn, trang không cuộn ngang ở màn hẹp.")

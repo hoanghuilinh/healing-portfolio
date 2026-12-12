@@ -11,9 +11,11 @@ import { Card } from "@/components/ui/card"
 
 /** Thẻ dùng Card của shadcn, bo `rounded-block`; cả thẻ bấm được nhờ link phủ (STRETCH) đặt trên tiêu đề. */
 /** Ảnh trong thẻ: phóng nhẹ cùng một nhịp với thẻ khi rê chuột. */
-const CARD_IMG = "object-cover transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+const CARD_IMG =
+  "object-cover transition-transform duration-200 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
 
-const CARD = "group relative gap-0 rounded-block py-0 text-base transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-foreground/15 dark:hover:ring-foreground/25 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+const CARD =
+  "group relative gap-0 rounded-block py-0 text-base transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-foreground/15 dark:hover:ring-foreground/25 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0"
 const STRETCH = "outline-none after:absolute after:inset-0 after:content-['']"
 
 export function ProjectCard({ p, locale, priority, large }: { p: Entry<Project>; locale: Locale; priority?: boolean; large?: boolean }) {
@@ -65,10 +67,15 @@ export function ShotCard({ s, locale, index }: { s: Entry<Shot>; locale: Locale;
   return (
     <Card className={cn(CARD, "bg-muted")}>
       <div className="relative aspect-[4/3] overflow-hidden">
-        <Image src={m.image} alt={pick(m.alt, locale)!} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className={CARD_IMG} />
+        <Image src={m.image} alt={pick(m.alt, locale)!} fill sizes="(min-width: 1024px) 33vw, 50vw" className={CARD_IMG} />
       </div>
-      <div className="flex items-center justify-between gap-2 bg-card px-4 py-3">
-        <Link href={href(locale, "shots", s.slug)} data-shot={index} className={cn(STRETCH, "truncate text-sm font-medium")}>
+      {/* Điện thoại (lưới 2 cột, thẻ hẹp): tên tối đa 2 dòng, loại xuống dòng dưới, thay vì cắt còn vài chữ. */}
+      <div className="flex flex-col gap-0.5 bg-card px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:px-4">
+        <Link
+          href={href(locale, "shots", s.slug)}
+          data-shot={index}
+          className={cn(STRETCH, "line-clamp-2 text-sm font-medium sm:line-clamp-1")}
+        >
           {pick(s.title, locale)}
         </Link>
         <span className="shrink-0 text-xs text-muted-foreground">{t.enums.shotKind[s.kind]}</span>
@@ -128,7 +135,13 @@ export function LabCard({ l, locale }: { l: Entry<LabItem>; locale: Locale }) {
   return (
     <Card className={CARD}>
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
-        <Image src={l.thumbnail} alt={pick(l.thumbnailAlt, locale)!} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className={CARD_IMG} />
+        <Image
+          src={l.thumbnail}
+          alt={pick(l.thumbnailAlt, locale)!}
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className={CARD_IMG}
+        />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="flex items-center justify-between gap-2">
@@ -138,7 +151,10 @@ export function LabCard({ l, locale }: { l: Entry<LabItem>; locale: Locale }) {
               <span className="sr-only"> ({t.ui.newTab})</span>
             </a>
           </h3>
-          <ArrowUpRightIcon size={18} className="text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground motion-reduce:transition-none" />
+          <ArrowUpRightIcon
+            size={18}
+            className="text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground motion-reduce:transition-none"
+          />
         </div>
         <p className="text-sm leading-relaxed text-muted-foreground">{pick(l.tagline, locale)}</p>
         <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-2 text-xs">
@@ -153,7 +169,10 @@ export function LabCard({ l, locale }: { l: Entry<LabItem>; locale: Locale }) {
 
 export function MoreLink({ to, children }: { to: string; children: React.ReactNode }) {
   return (
-    <Link href={to} className="group inline-flex items-center gap-1 rounded-md text-sm font-medium text-brand-foreground hover:underline underline-offset-4">
+    <Link
+      href={to}
+      className="group inline-flex items-center gap-1 rounded-md text-sm font-medium text-brand-foreground hover:underline underline-offset-4"
+    >
       {children}
       <ArrowRightIcon size={14} className="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
     </Link>
