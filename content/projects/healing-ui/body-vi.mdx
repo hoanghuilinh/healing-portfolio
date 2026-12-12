@@ -25,10 +25,10 @@ Từ bản 2.0.0 (27/10/2026), mình làm lại thành một design system dùng
 
 <Figure src="/images/projects/healing-ui/brands-light-dark.webp" zoomParam="brand" zoomAreas={{ blue: [1.39, 3.23, 18.52, 20.43], orange: [21.06, 3.23, 18.52, 20.43], amber: [40.74, 3.23, 18.52, 20.43], yellow: [60.42, 3.23, 18.52, 20.43], lime: [80.09, 3.23, 18.52, 20.43], green: [1.39, 26.34, 18.52, 20.43], emerald: [21.06, 26.34, 18.52, 20.43], cyan: [40.74, 26.34, 18.52, 20.43], violet: [60.42, 26.34, 18.52, 20.43], rose: [80.09, 26.34, 18.52, 20.43] }} alt="Hai hàng mười thẻ giống hệt nhau, nửa trên nền sáng, nửa dưới nền tối, mỗi thẻ một màu thương hiệu Blue, Orange, Amber, Yellow, Lime, Green, Emerald, Cyan, Violet, Rose, gồm nhãn, hai nút, công tắc, ô tích và thanh tiến độ" caption="Cùng các instance Badge, Button, Switch, Checkbox và Progress bar, chỉ khác mode 1. Brand (10 màu) và 3. Color (sáng ở trên, tối ở dưới). Ở Amber, Yellow, Lime chữ trên nút tự chuyển sang màu tối để giữ tương phản. Bấm vào ảnh để xem to." size="wide" />
 
-<Video src="/videos/projects/healing-ui/brand-switch.mp4" poster="/images/projects/healing-ui/brand-switch-poster.webp" cues={[
-  { start: 0, end: 8.3, text: "Sáng: đổi lần lượt 10 thương hiệu" },
-  { start: 8.3, end: 11.8, text: "Tối: cùng token, dải màu brand vẫn đổi theo" }
-]} label="Quay màn hình trang Colors của Healing UI bản code: chọn lần lượt 10 thương hiệu Blue, Orange, Amber, Yellow, Lime, Green, Emerald, Cyan, Violet, Rose, mỗi lần cả dải 18 ô màu brand đổi theo; rồi chuyển sang chế độ tối và đổi thêm vài thương hiệu" caption="Quay từ trang Colors của Healing UI bản code: đổi thương hiệu là cả dải màu brand đổi theo, sáng lẫn tối. Mã hex ghi giá trị của Blue để đối chiếu (12 giây, không tiếng)." />
+<Video src="/videos/projects/healing-ui/button-brand.mp4" poster="/images/projects/healing-ui/button-brand-poster.webp" cues={[
+  { start: 0, end: 8.2, text: "Sáng: đổi lần lượt 10 thương hiệu" },
+  { start: 8.2, end: 11, text: "Tối: cùng component, nút brand vẫn đổi theo" }
+]} label="Quay màn hình mục Hierarchy trên trang Button của Healing UI bản code: tám nút New project; lần lượt đổi 10 thương hiệu Blue, Orange, Amber, Yellow, Lime, Green, Emerald, Cyan, Violet, Rose, bốn nút primary, secondary-brand, tertiary-brand đổi màu theo, các nút trung tính giữ nguyên; rồi chuyển sang chế độ tối và đổi thêm Blue, Emerald, Violet" caption="Quay từ trang Button của Healing UI bản code: chỉ đổi thuộc tính data-brand và data-theme trên trang, các nút gắn với màu thương hiệu tự đổi, nút trung tính giữ nguyên (11 giây, không tiếng)." />
 
 <Metrics items={[
   { value: "1.565", label: "biến trong 16 collection" },
@@ -50,6 +50,16 @@ Từ bản 2.0.0 (27/10/2026), mình làm lại thành một design system dùng
 **Một lỗi chỉ lộ ra khi đổi thương hiệu.** Khi thử kiểu nút bóng mới cho Checkbox, Radio và Switch, mọi thứ ổn ở màu Blue mặc định. Đổi sang Amber, Yellow, Lime ở chế độ sáng thì nền thương hiệu quá sáng, dấu tích trắng chỉ đạt 1,5 đến 1,7:1. Mình giữ nền control riêng và chỉ chép lớp hiệu ứng. Từ đó mỗi style mới đều được kiểm ở đủ 10 màu thương hiệu, sáng và tối.
 </Callout>
 
+## Từ Figma tới code
+
+[Healing UI bản code](https://healing-ui.vercel.app/docs) dựng từng component theo một quy trình sáu bước, Figma đi trước. Claude đọc mọi biến thể của set trong Figma, lập bảng ánh xạ prop để mình duyệt, rồi mới viết code trên khung shadcn (Base UI) và gắn token. Mình duyệt bằng mắt trên trang đặt ảnh Figma cạnh bản render thật, ở sáng, tối, vài thương hiệu, 375 và 1280 px. Chỉ khi qua bước đó component mới lên **Stable**.
+
+<Figure src="/images/projects/healing-ui/badge-docs.webp" alt="Trang tài liệu Badge của Healing UI bản code, có nhãn Stable: bảng 6 kiểu outline-pill, outline, soft, strong, solid, modern nhân 12 màu, bên trái là mục lục Foundations và Components" caption="Trang Badge trên docs site: nhãn Stable, nguồn dẫn về set trong Figma, mỗi kiểu một hàng đủ 12 màu." size="wide" />
+
+**Code phản biện ngược lại Figma.** Chỗ nào không chuyển sang code được (một trục variant lẫn hai ý, thiếu slot cho avatar, ánh xạ màu sang token không ghi ở đâu) được ghi vào một file góp ý, sửa trong Figma rồi mới code tiếp. Sau hơn 30 góp ý như vậy, file Figma sạch hơn cho cả designer dùng tay.
+
+**Máy canh những gì mắt dễ bỏ sót.** Mỗi trang docs chạy axe, phải 0 lỗi. CI chụp ảnh từng trang component và so với ảnh gốc; chi tiết nhỏ mà mang nghĩa như màu chấm, quầng, viền 1 px có thêm test kiểm style tính ra, vì so ảnh bỏ qua lệch rất nhỏ.
+
 ## Kết quả
 
 <Metrics items={[
@@ -58,7 +68,7 @@ Từ bản 2.0.0 (27/10/2026), mình làm lại thành một design system dùng
   { value: "875", label: "dòng changelog ghi lại từng đợt thay đổi" }
 ]} />
 
-Điểm audit là mình tự chấm theo cùng một bộ 12 trục để so được giữa các lần, không phải đánh giá bên ngoài. Hệ thống đang được đưa sang code: token đã xuất ra JSON (13 collection, 1.344 biến), 316 component đã lên kế hoạch, và trang Code sync trong Figma theo dõi hai chiều giữa file và code.
+Điểm audit là mình tự chấm theo cùng một bộ 12 trục để so được giữa các lần, không phải đánh giá bên ngoài. Hệ thống đang được đưa sang code: token đã xuất ra JSON (13 collection, 1.344 biến), 316 component đã lên kế hoạch, 8 component đã Stable (Button và cả họ Badge, tính tới 12/12/2026), và trang Code sync trong Figma theo dõi hai chiều giữa file và code.
 
 ## Bài học
 
