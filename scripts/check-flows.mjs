@@ -361,8 +361,12 @@ try {
         await p.waitForTimeout(200)
         if (await dialog.count()) fail("Ctrl+bấm thẻ mà vẫn mở hộp (cần mở trang riêng)")
         if (!newPage) {
+          // Mở tab mới là việc của trình duyệt: CI 12/12/2026 hai lần ghi được cú bấm đúng (trúng link, có Ctrl, không bị chặn,
+          // trang không đổi) mà Chromium headless vẫn không mở tab. Phần code kiểm soát được là không chặn mặc định và không tự chuyển trang.
           const last = await p.evaluate(() => window.__lastClick).catch(() => null)
-          fail(`Ctrl+bấm thẻ mà không mở tab mới (click: ${JSON.stringify(last)}; trang: ${p.url() === before ? "không đổi" : p.url()})`)
+          const ok = last && last.target === "A trong thẻ" && last.ctrl && !last.prevented && p.url() === before
+          if (!ok)
+            fail(`Ctrl+bấm thẻ mà không mở tab mới (click: ${JSON.stringify(last)}; trang: ${p.url() === before ? "không đổi" : p.url()})`)
         }
       } catch (e) {
         fail(`dừng giữa chừng: ${e.message.split("\n")[0]}`)
