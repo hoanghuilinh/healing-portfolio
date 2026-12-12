@@ -1,14 +1,16 @@
-sample: true
+sample: false
 name: Healing UI
 tagline:
   vi: "Design system Figma và code dùng chung cho các sản phẩm Healing."
   en: "A shared Figma and code design system for Healing products."
-url: "https://example.com/healing-ui"
+url: "https://healing-ui.vercel.app"
 thumbnail: /images/lab/healing-ui/thumb.webp
-thumbnailAlt: { vi: "Ảnh chụp trang Healing UI", en: "Screenshot of Healing UI" }
+thumbnailAlt:
+  vi: "Trang Colors của Healing UI: khung đổi chủ đề lồng nhau và bảng màu semantic"
+  en: "The Healing UI Colors page: a nested theme switcher and the semantic color table"
 category: design-system
 state: beta
 launchedAt: "2026-10"
-tech: [Figma, React]
+tech: [Figma, Next.js]
 featured: true
 order: 2

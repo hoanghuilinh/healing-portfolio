@@ -6,9 +6,6 @@
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import sharp from "sharp"
-import { createElement } from "react"
-import { renderToStaticMarkup } from "react-dom/server"
-import * as Icons from "@healing-icons/react"
 
 const OUT = path.join(process.cwd(), "public", "images")
 
@@ -158,22 +155,6 @@ async function save(rel: string, svg: string, blur = 0) {
   console.log("  ", rel)
 }
 
-function iconGrid(names: string[], cols: number, x: number, y: number, cell: number, color: string, tile: string, tileStroke: string) {
-  let s = ""
-  names.forEach((n, i) => {
-    const comp = (Icons as Record<string, unknown>)[n] as React.ComponentType<{ size: number; color: string }> | undefined
-    if (!comp) throw new Error("Thiếu icon " + n)
-    const svg = renderToStaticMarkup(createElement(comp, { size: cell * 0.42, color }))
-    const cx = x + (i % cols) * cell
-    const cy = y + Math.floor(i / cols) * cell
-    s += rect(cx + 6, cy + 6, cell - 12, cell - 12, cell * 0.22, tile, `stroke="${tileStroke}"`)
-    s += `<g transform="translate(${cx + cell * 0.29} ${cy + cell * 0.29})">${svg}</g>`
-  })
-  return s
-}
-
-const ICONS_A = ["HouseIcon", "MagnifierIcon", "BellIcon", "GearIcon", "UserIcon", "StarIcon", "HeartIcon", "CameraIcon", "CalendarIcon", "EnvelopeIcon", "LockIcon", "RocketIcon", "PaletteIcon", "SparkleIcon", "LayersIcon", "GiftIcon", "WalletIcon", "ChartBarIcon", "MessageIcon", "FolderIcon", "ClockIcon", "GlobeIcon", "DownloadIcon", "ShieldCheckIcon"]
-
 async function main() {
   const W = 1600
   const H = 1000
@@ -202,15 +183,7 @@ async function main() {
   const L = { w: 1200, h: 750 }
   const lab = (theme: Theme, inner: string) => canvas(L.w, L.h, theme, browser(80, 70, 1040, 640, theme, inner))
   const site = (t: Theme, content: string) => rect(0, 0, 1040, 600, 0, t.screen) + rect(40, 30, 36, 36, 10, t.accent) + bars(90, 42, [120], t, 12, 0, t.ink) + content
-  await save("lab/healing-icons/thumb.webp", lab(THEMES.healing, site(THEMES.healing, iconGrid(ICONS_A.slice(0, 18), 9, 60, 110, 102, "#111827", "#ffffff", "#e5e7eb"))))
-  await save("lab/healing-ui/thumb.webp", lab(THEMES.fintech, site(THEMES.fintech, (() => {
-    let s = ""
-    const sw = ["#2563eb", "#22c55e", "#0f172a", "#dbeafe", "#f59e0b", "#ef4444"]
-    sw.forEach((col, i) => (s += rect(60 + i * 150, 110, 130, 130, 20, col)))
-    s += rect(60, 280, 200, 52, 26, "#2563eb") + rect(280, 280, 200, 52, 26, "#ffffff", 'stroke="#cbd5e1"') + rect(500, 280, 52, 52, 26, "#0f172a")
-    s += rect(60, 370, 440, 160, 20, "#ffffff", 'stroke="#e2e8f0"') + bars(90, 400, [200, 300, 260], THEMES.fintech, 12, 30) + rect(540, 370, 440, 160, 20, "#ffffff", 'stroke="#e2e8f0"') + rect(570, 400, 380, 44, 12, "#f8fafc", 'stroke="#cbd5e1"') + rect(570, 460, 380, 44, 12, "#f8fafc", 'stroke="#2563eb" stroke-width="2"')
-    return s
-  })())))
+  // Healing Icons, Healing UI: ảnh chụp trang thật (12/12/2026), không sinh ảnh mẫu nữa.
   await save("lab/component-lab/thumb.webp", lab(THEMES.dusk, site(THEMES.dusk, (() => {
     let s = ""
     for (let i = 0; i < 6; i++) s += rect(60 + (i % 3) * 320, 110 + Math.floor(i / 3) * 230, 290, 200, 20, "#ffffff", 'stroke="#e7e5e4"') + rect(90 + (i % 3) * 320, 150 + Math.floor(i / 3) * 230, 120 + (i % 2) * 60, 40, 20, i % 2 ? "#ea580c" : "#1c1917") + bars(90 + (i % 3) * 320, 230 + Math.floor(i / 3) * 230, [180, 120], THEMES.dusk, 9, 20)
