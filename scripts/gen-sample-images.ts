@@ -194,27 +194,7 @@ async function main() {
   await save("projects/dat-lich-phong-kham/before.webp", canvas(W, H, { ...k, accent: "#737373", accent2: "#a3a3a3", soft: "#e5e5e5" }, phone(560, 70, 400, "list", { ...k, accent: "#737373", accent2: "#a3a3a3", soft: "#e5e5e5" }), true))
   await save("projects/dat-lich-phong-kham/after.webp", canvas(W, H, k, phone(560, 70, 400, "calendar", k), true))
 
-  // Khoảnh khắc (shot), 1200x900
-  const S = { w: 1200, h: 900 }
-  await save("shots/the-vi-gradient/1.webp", canvas(S.w, S.h, THEMES.fintech, (() => {
-    let s = ""
-    for (let i = 0; i < 3; i++) s += `<g transform="rotate(${-12 + i * 10} 600 450)">${rect(330, 300 - i * 20, 540, 330, 34, `url(#g-${THEMES.fintech.accent.slice(1)})`, `opacity="${0.55 + i * 0.2}"`)}${rect(380, 360 - i * 20, 90, 64, 12, "#ffffff", 'opacity="0.55"')}${rect(380, 520 - i * 20, 260, 26, 13, "#ffffff", 'opacity="0.7"')}${circle(810, 560 - i * 20, 28, "#ffffff")}</g>`
-    return s
-  })()))
-  await save("shots/dashboard-toi/1.webp", canvas(S.w, S.h, { ...THEMES.healing, screen: "#0a0a0a", card: "#171717", line: "#262626", ink: "#fafafa", soft: "#064e3b" }, browser(60, 80, 1080, 740, THEMES.healing, dashboard(1080, 700, { ...THEMES.healing, screen: "#0a0a0a", card: "#171717", line: "#262626", ink: "#fafafa", soft: "#064e3b" }, 6))))
-  await save("shots/luoi-icon/1.webp", canvas(S.w, S.h, THEMES.healing, iconGrid(ICONS_A, 6, 150, 150, 150, "#052e16", "#ffffff", "#d1fae5"), true))
-  await save("shots/lich-hen/1.webp", canvas(S.w, S.h, THEMES.clinic, phone(280, 60, 300, "calendar", THEMES.clinic, -4) + phone(640, 90, 300, "confirm", THEMES.clinic, 4)))
-  await save("shots/onboarding/1.webp", canvas(S.w, S.h, THEMES.dusk, (() => {
-    let s = circle(600, 400, 230, "#ffffff22") + circle(600, 400, 160, "#ffffff33") + circle(600, 400, 90, THEMES.dusk.accent)
-    for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; s += circle(600 + Math.cos(a) * 300, 400 + Math.sin(a) * 300, 18 + (i % 3) * 8, i % 2 ? "#fed7aa" : "#ffffff55") }
-    s += rect(420, 730, 360, 22, 11, "#ffffff", 'opacity="0.85"') + rect(480, 770, 240, 14, 7, "#ffffff", 'opacity="0.5"')
-    return s
-  })()))
-  await save("shots/the-gia/1.webp", canvas(S.w, S.h, THEMES.creator, (() => {
-    let s = ""
-    for (let i = 0; i < 3; i++) { const x = 130 + i * 330; const hi = i === 1; s += rect(x, hi ? 150 : 190, 290, hi ? 600 : 520, 28, hi ? "#ffffff" : "#ffffff26", hi ? "" : 'stroke="#ffffff40"') + rect(x + 30, (hi ? 150 : 190) + 40, 100, 14, 7, hi ? THEMES.creator.accent : "#ffffffaa") + rect(x + 30, (hi ? 150 : 190) + 76, 150, 40, 10, hi ? THEMES.creator.ink : "#ffffff") + bars(x + 30, (hi ? 150 : 190) + 160, [200, 170, 190, 140], { ...THEMES.creator, line: hi ? "#e9e3f5" : "#ffffff40" }, 10, 34) + rect(x + 30, (hi ? 150 : 190) + (hi ? 520 : 440), 230, 48, 24, hi ? THEMES.creator.accent : "#ffffff40") }
-    return s
-  })()))
+  // Khoảnh khắc: đã thay bằng ảnh thật (12/12/2026), không sinh ảnh mẫu nữa.
 
   // Hiệu ứng tương tác, 1200x750
   const I = { w: 1200, h: 750 }

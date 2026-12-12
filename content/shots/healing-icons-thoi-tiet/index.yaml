@@ -1,0 +1,15 @@
+handle: "Healing Icons: nhóm Weather"
+title: { vi: "24 icon thời tiết", en: "24 weather icons" }
+kind: shot
+note:
+  vi: "Một phần nhóm Weather, kiểu Outline: cùng lưới 18px và nét 1,5px nên đặt cạnh nhau vẫn đều."
+  en: "Part of the Weather category in Outline: the same 18px grid and 1.5px stroke keep them even side by side."
+media:
+  - image: /images/shots/healing-icons-thoi-tiet/1.webp
+    alt:
+      vi: "Lưới 24 ô trắng, mỗi ô một icon thời tiết nét mảnh kèm tên như cloud, moon, rainbow"
+      en: "A grid of 24 white tiles, each with a thin-line weather icon and its name such as cloud, moon, rainbow"
+date: "2026-12-12"
+tags: [icons]
+project: healing-icons
+featured: false

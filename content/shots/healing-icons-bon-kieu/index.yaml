@@ -1,0 +1,15 @@
+handle: "Healing Icons: một icon, bốn kiểu"
+title: { vi: "Một icon, bốn kiểu", en: "One icon, four styles" }
+kind: shot
+note:
+  vi: "Sáu icon trong bốn kiểu Outline, Outline Duo, Fill, Fill Duo. Kiểu Duo thêm một lớp mờ để tách phần chính và phần phụ."
+  en: "Six icons in the four styles Outline, Outline Duo, Fill and Fill Duo. The Duo styles add a faded layer to separate the main shape from the secondary one."
+media:
+  - image: /images/shots/healing-icons-bon-kieu/1.webp
+    alt:
+      vi: "Bảng 4 hàng 6 cột: chuông, tim, tên lửa, hộp quà, con mắt, mặt trời ở bốn kiểu icon"
+      en: "A 4 by 6 table: bell, heart, rocket, gift, eye and sun in four icon styles"
+date: "2026-12-12"
+tags: [icons]
+project: healing-icons
+featured: true
