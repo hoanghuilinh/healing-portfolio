@@ -160,7 +160,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 ## Việc tiếp theo
 
-0. PR #54 (Hiệu ứng thật + Dự án cá nhân thật): CI xanh, chờ Vercel hồi hạn mức (hết 100 lượt ngày 12/12/2026) rồi merge; Claude đã hẹn quay lại 13/12/2026 16:00 UTC. Sau merge kiểm tra production `/khoanh-khac` hiện "Một icon, bốn kiểu", `/hieu-ung` và `/du-an-ca-nhan` hiện ảnh thật.
+0. PR #54 đã merge 12/12/2026 (Vercel build xong commit có toàn bộ code; commit cuối chỉ đổi HANDOFF bị Vercel bỏ vì hết lượt). Sau khi production deploy: kiểm tra `/khoanh-khac` hiện "Một icon, bốn kiểu", `/hieu-ung` và `/du-an-ca-nhan` hiện ảnh thật, case study Healing UI có mục "Từ Figma tới code".
 1. Nhận kết quả duyệt app v06 và rà soát UX/UI v01, làm các mục được duyệt.
 2. Đọc kết quả Lighthouse và Speed Insights trên bản thật; quyết định có cần tự host hoặc thu nhỏ font Inter không.
 3. Bật `ALLOW_INDEX=1` khi `npm run check:launch` không còn việc trong repo (Linh gửi link mạng xã hội, email, số liệu trang chủ; thay nội dung mẫu).
