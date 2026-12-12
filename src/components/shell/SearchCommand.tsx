@@ -14,6 +14,7 @@ export type SearchLabels = {
   placeholder: string;
   empty: string;
   loading: string;
+  results: string;
 };
 
 const loadDialog = () => import("@/components/shell/SearchDialog");

@@ -43,10 +43,10 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm run check:404
-      # Playwright và Lighthouse chỉ cài trong CI (không vào package.json, máy Claude đã có bản riêng).
+      # Playwright, Lighthouse và axe-core chỉ cài trong CI (không vào package.json, máy Claude đã có bản riêng).
       # Cài chung một lệnh: npm install lần sau sẽ gỡ gói --no-save của lần trước.
       - name: Cài Chromium và Lighthouse
-        run: npm install --no-save playwright@1.63.0 lighthouse@12.8.2 && npx playwright install --with-deps chromium
+        run: npm install --no-save playwright@1.63.0 lighthouse@12.8.2 axe-core@4.14.1 && npx playwright install --with-deps chromium
       - run: npm run check:layout
       # check:layout lỗi thì tải ảnh chụp (khoanh đỏ chỗ chồng, tràn) lên mục Artifacts của lần chạy, giữ 14 ngày.
       - name: Lưu ảnh chụp lỗi bố cục
@@ -57,4 +57,5 @@ jobs:
           path: layout-failures/
           if-no-files-found: ignore
           retention-days: 14
+      - run: npm run check:search
       - run: npm run check:lighthouse

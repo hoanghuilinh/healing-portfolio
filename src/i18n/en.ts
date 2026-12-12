@@ -32,6 +32,7 @@ export const en: Dict = {
     placeholder: "Search projects, writing, moments...",
     empty: "No matching results.",
     loading: "Loading...",
+    results: "Search results",
     pages: "Pages",
   },
   ui: {
