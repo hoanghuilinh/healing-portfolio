@@ -90,8 +90,10 @@ export const en: Dict = {
     nextProject: "Next project",
     relatedPosts: "Related writing",
     filterIndustry: "Filter by industry",
+    unit: ["project", "projects"],
   },
   shots: {
+    unit: ["moment", "moments"],
     title: "Design moments",
     lead: "Shots, single screens and spontaneous ideas: things I draw for fun, to try something out, or that never became a project.",
     filter: "Filter by type",
@@ -105,12 +107,14 @@ export const en: Dict = {
     reduced: "Reduced motion is on, so the demo stays still.",
   },
   posts: {
+    unit: ["post", "posts"],
     title: "Writing",
     lead: "Notes on design craft, career and life.",
     filter: "Filter by topic",
     rss: "Follow new posts via RSS",
   },
   lab: {
+    unit: ["project", "projects"],
     title: "Side projects",
     lead: "Sites I vibe code myself and share for free with the design community: icons, a design system, tools. Click a card to open it in a new tab.",
     open: "Open site",

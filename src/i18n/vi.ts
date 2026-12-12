@@ -89,8 +89,10 @@ export const vi = {
     nextProject: "Dự án tiếp theo",
     relatedPosts: "Bài viết liên quan",
     filterIndustry: "Lọc theo lĩnh vực",
+    unit: ["dự án", "dự án"],
   },
   shots: {
+    unit: ["khoảnh khắc", "khoảnh khắc"],
     title: "Khoảnh khắc thiết kế",
     lead: "Shot, màn hình lẻ và ý tưởng ngẫu hứng: những thứ mình vẽ cho vui, cho thử, hoặc chưa kịp thành dự án.",
     filter: "Lọc theo loại",
@@ -104,12 +106,14 @@ export const vi = {
     reduced: "Máy bạn đang bật giảm chuyển động nên demo đứng yên.",
   },
   posts: {
+    unit: ["bài viết", "bài viết"],
     title: "Bài viết",
     lead: "Chia sẻ về nghề thiết kế, sự nghiệp và cuộc sống.",
     filter: "Lọc theo chủ đề",
     rss: "Theo dõi bài mới qua RSS",
   },
   lab: {
+    unit: ["dự án", "dự án"],
     title: "Dự án cá nhân",
     lead: "Các web mình tự vibe code và chia sẻ miễn phí cho cộng đồng thiết kế: icon, design system, công cụ. Bấm vào thẻ để mở web trong tab mới.",
     open: "Mở web",

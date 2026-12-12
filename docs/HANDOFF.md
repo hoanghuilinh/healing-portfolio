@@ -89,11 +89,13 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - Rà soát UX/UI v01 (16 đề xuất): `reviews/ux-review_v01.html`, bản web https://claude.ai/artifact/5G5D2qu4YY8HkLQZ42xknB
 - Repo GitHub: https://github.com/hoanghuilinh/healing-portfolio (đang public, Linh tạo nhầm; chờ Linh quyết định chuyển private). Đã merge #1 (Analytics, Speed Insights) và #2 (Healing Icons 1.0.4).
 - GitHub từ phiên cloud: dùng `env -u GH_TOKEN gh api ...` (REST, không GraphQL); biến `GH_TOKEN` của môi trường bị hỏng. Proxy chặn ghi cài đặt repo, luật bảo vệ nhánh và xoá nhánh: những việc này Linh làm tay.
+- Bộ lọc ở Dự án, Khoảnh khắc, Bài viết, Dự án cá nhân: trình đọc màn hình đọc "6 khoảnh khắc" / "6 moments" thay vì số trơn (prop `unit` của `FilterGrid`, chữ ở `unit` trong `src/i18n`).
 
 ## Quyết định đã chốt
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 12/12/2026 | Vercel bỏ qua build khi từ lần deploy thành công trước chỉ đổi `scripts/`, `docs/`, `.github/`, `reviews/` hoặc `.md` ở gốc (`vercel.json` `ignoreCommand`, `scripts/vercel-ignore.sh`); trạng thái Vercel "bỏ qua" trên PR như vậy coi là đạt. Mỗi PR cố gắng chỉ push một lần (kiểm tra hết trên máy rồi mới push) | 12/12/2026 hết hạn mức 100 deploy/ngày của gói Hobby. Theo cộng đồng Vercel, lượt bị bỏ qua có thể vẫn tính vào hạn mức, nên cách chắc nhất là push ít lần |
 | 11/12/2026 | Keystatic giữ nguyên định dạng `content/` (thêm field `handle` làm tên định danh); trang quản trị chỉ mở khi dev hoặc đã có GitHub App | Không phải chuyển dữ liệu; không lộ trang quản trị trống trên web |
 | 11/12/2026 | Không có dự án NDA; bỏ toàn bộ phần ẩn danh và làm mờ ảnh (thay quyết định NDA trước đó) | Linh chỉ chọn dự án được công khai |
 | 11/12/2026 | Case study thật chỉ dùng dữ kiện có trong tài liệu dự án; chưa có số liệu thì nêu phạm vi bàn giao, không ước đoán | Portfolio cho khách thật đọc |

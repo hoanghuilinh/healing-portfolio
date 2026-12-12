@@ -28,6 +28,7 @@ export async function ProjectsPage({ locale }: { locale: Locale }) {
           label: t.enums.industry[v],
         }))}
         cats={projects.map((p) => [p.industry])}
+        unit={t.projects.unit}
         className="md:grid-cols-2"
       >
         {projects.map((p, i) => (

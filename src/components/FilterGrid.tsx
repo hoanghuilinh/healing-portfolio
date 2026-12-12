@@ -7,12 +7,14 @@ import { cn } from "@/lib/utils"
 /**
  * Lưới có bộ lọc. Thẻ được dựng sẵn ở server (children), client chỉ ẩn hiện.
  * cats[i] là danh sách nhóm của thẻ thứ i.
+ * unit = [số ít, số nhiều]: trình đọc màn hình đọc "6 khoảnh khắc" thay vì số trơn.
  */
 export function FilterGrid({
   label,
   allLabel,
   options,
   cats,
+  unit,
   className,
   children,
 }: {
@@ -20,6 +22,7 @@ export function FilterGrid({
   allLabel: string
   options: { value: string; label: string }[]
   cats: string[][]
+  unit: string[]
   className?: string
   children: React.ReactNode[]
 }) {
@@ -50,7 +53,7 @@ export function FilterGrid({
         </ToggleGroup>
       )}
       <p className="sr-only" aria-live="polite">
-        {count}
+        {count} {count === 1 ? unit[0] : unit[1]}
       </p>
       <ul className={cn("grid gap-4", className)}>
         {children.map((child, i) => (

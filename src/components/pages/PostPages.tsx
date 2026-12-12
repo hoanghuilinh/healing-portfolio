@@ -38,6 +38,7 @@ export async function PostsPage({ locale }: { locale: Locale }) {
           allLabel={t.ui.all}
           options={cats.map((v) => ({ value: v, label: t.enums.postCategory[v] }))}
           cats={posts.map((p) => [p.category])}
+          unit={t.posts.unit}
           className="gap-0"
         >
           {posts.map((p) => (

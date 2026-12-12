@@ -25,6 +25,7 @@ export async function ShotsPage({ locale }: { locale: Locale }) {
           allLabel={t.ui.all}
           options={kinds.map((v) => ({ value: v, label: t.enums.shotKind[v] }))}
           cats={shots.map((s) => [s.kind])}
+          unit={t.shots.unit}
           className="grid-cols-2 lg:grid-cols-3"
         >
           {shots.map((s, i) => (
