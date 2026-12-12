@@ -5,8 +5,25 @@
 // Lần nâng cấp Next sau có thể làm hỏng âm thầm, nên kiểm tra tự động.
 //   - RSS Bài viết (VI, EN) trả 200, đúng ngôn ngữ, mỗi bài có tiêu đề và mô tả, và đúng bằng danh sách bài
 //     trong sitemap (bài đã đăng, không mẫu, có bản ngôn ngữ đó).
+//   - Route cố định nằm cùng cấp với [slug] trong src/app (như rss.xml) không bị luật rewrite 404 chặn:
+//     tự quét thư mục, nên route mới thêm sau này cũng được kiểm mà không cần sửa script.
 // Dùng: npm run build && npm run check:404
 import { spawn } from "node:child_process"
+import { readdirSync } from "node:fs"
+import path from "node:path"
+
+// Route cố định cùng cấp với một thư mục [slug]: bỏ route group "(vi)", thư mục động "[...]" và "_riêng".
+const siblingRoutes = (dir = "src/app", url = "") => {
+  const entries = readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory())
+  const out = []
+  if (entries.some((e) => e.name.startsWith("[")))
+    for (const e of entries) if (!/^[[(_@]/.test(e.name)) out.push(`${url}/${e.name}`)
+  for (const e of entries) {
+    if (e.name.startsWith("[") || e.name.startsWith("_") || e.name.startsWith("@")) continue
+    out.push(...siblingRoutes(path.join(dir, e.name), e.name.startsWith("(") ? url : `${url}/${e.name}`))
+  }
+  return out
+}
 
 const PORT = 3999
 const BASE = `http://localhost:${PORT}`
@@ -65,7 +82,13 @@ try {
     if (inRss.join() !== inMap.join()) errors.push(`${at}: bài trong RSS (${inRss.join(", ") || "trống"}) khác sitemap (${inMap.join(", ") || "trống"})`)
     rssCount[locale] = items.length
   }
-  console.log(`Đã kiểm ${urls.length} URL trong sitemap, ${DETAIL.length} slug lạ, RSS VI ${rssCount.vi} bài, EN ${rssCount.en} bài.`)
+  const routes = siblingRoutes()
+  for (const r of routes) {
+    const code = await status(r)
+    if (code !== 200) errors.push(`${r}: ${code}, route cố định cùng cấp với [slug] cần 200 (thêm vào ROUTES ở src/lib/known-slugs.ts)`)
+  }
+
+  console.log(`Đã kiểm ${urls.length} URL trong sitemap, ${DETAIL.length} slug lạ, ${routes.length} route cố định (${routes.join(", ")}), RSS VI ${rssCount.vi} bài, EN ${rssCount.en} bài.`)
 } catch (e) {
   errors.push(e.message)
 } finally {

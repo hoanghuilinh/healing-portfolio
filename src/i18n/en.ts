@@ -106,6 +106,7 @@ export const en: Dict = {
     title: "Writing",
     lead: "Notes on design craft, career and life.",
     filter: "Filter by topic",
+    rss: "Follow new posts via RSS",
   },
   lab: {
     title: "Side projects",

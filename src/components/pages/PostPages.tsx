@@ -9,7 +9,8 @@ import { MDX } from "@/components/mdx/MDX"
 import { FilterGrid } from "@/components/FilterGrid"
 import { Chip, PageHeader, SampleBadge } from "@/components/PageHeader"
 import { PostRow } from "@/components/cards"
-import { ArrowLeftIcon } from "@healing-icons/react"
+import { ArrowLeftIcon, BellPlusIcon } from "@healing-icons/react"
+import { rssPath } from "@/lib/rss"
 import { ContactCta } from "@/components/pages/HomePage"
 
 export async function PostsPage({ locale }: { locale: Locale }) {
@@ -18,7 +19,17 @@ export async function PostsPage({ locale }: { locale: Locale }) {
   const cats = [...new Set(posts.map((p) => p.category))]
   return (
     <div className={`${CONTAINER} pb-8`}>
-      <PageHeader title={t.posts.title} lead={t.posts.lead} />
+      <PageHeader title={t.posts.title} lead={t.posts.lead}>
+        {/* Bộ Healing Icons chưa có icon RSS: dùng chuông có dấu cộng (theo dõi). */}
+        <a
+          href={rssPath(locale)}
+          type="application/rss+xml"
+          className="inline-flex w-fit items-center gap-1.5 rounded-md text-sm text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <BellPlusIcon size={16} aria-hidden />
+          {t.posts.rss}
+        </a>
+      </PageHeader>
       {posts.length === 0 ? (
         <p className="text-muted-foreground">{t.ui.empty}</p>
       ) : (
