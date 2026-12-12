@@ -14,13 +14,15 @@
 //   9. Link nội bộ trong MDX ([chữ](/du-an/x)) trỏ tới trang có thật: đường dẫn mục lấy từ src/lib/routes.ts,
 //      slug phải có thư mục trong content/, link EN cần mục đó có bản EN, bài đã đăng không link tới mục Nháp
 //      (khách sẽ gặp 404). File trong public/ (ảnh, PDF) cũng tính là có thật.
-//   Cảnh báo (không làm CI đỏ): link sang trang khác ngôn ngữ (bản EN link tới trang VI và ngược lại);
+//   Cảnh báo (không làm CI đỏ): bản VI sửa sau bản EN (theo commit cuối trong git, hoặc VI đang sửa chưa commit),
+//   nhắc dịch lại; link sang trang khác ngôn ngữ (bản EN link tới trang VI và ngược lại);
 //   lead hoặc note dưới 50 ký tự, hoặc câu đầu dài hơn 160 ký tự
 //   (meta description lấy trọn câu tới 160 ký tự, câu đầu dài hơn thì bị cắt giữa câu).
 //   Trong GitHub Actions, lỗi và cảnh báo in kèm dạng annotation để hiện đúng dòng trên trang commit.
 // Dùng: npm run check:content [thư mục, mặc định content]
 //       npm run check:content:test (chạy với file lỗi mẫu trong scripts/fixtures/content-bad)
 import { compile } from "@mdx-js/mdx"
+import { execFileSync } from "node:child_process"
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
 import { parse } from "yaml"
@@ -277,6 +279,33 @@ for (const [file, list] of Object.entries(links)) {
     if (!data) errors.push(`${at}: không có ${ROOT}/${hit.s.key}/${hit.slug}`)
     else if (data.status === "draft" && !fromDraft) errors.push(`${at}: trỏ tới mục Nháp, khách sẽ gặp 404`)
     else if (hit.locale === "en" && !hasEn(hit.s.key, dir, data)) errors.push(`${at}: mục chưa có bản EN, trang EN là 404`)
+  }
+}
+
+// 10. Bản VI sửa sau bản EN: chỉ cảnh báo, vì sửa chính tả bản VI không cần dịch lại.
+// CI cần checkout đủ lịch sử (fetch-depth: 0), clone nông thì mọi file cùng một commit và không cảnh báo gì.
+const git = (...args) => {
+  try {
+    return execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trimEnd()
+  } catch {
+    return ""
+  }
+}
+const dirty = new Set(
+  git("status", "--porcelain", "--", ROOT)
+    .split("\n")
+    .filter(Boolean)
+    .map((l) => l.slice(3)),
+)
+const lastCommit = (f) => Number(git("log", "-1", "--format=%ct", "--", f)) || 0
+const day = (t) => new Date(t * 1000).toISOString().slice(0, 10)
+for (const vi of files.filter((f) => f.endsWith("body-vi.mdx"))) {
+  const en = vi.replace(/-vi\.mdx$/, "-en.mdx")
+  if (!existsSync(en)) continue
+  if (dirty.has(vi) && !dirty.has(en)) warnings.push(`${vi}: bản VI đang sửa mà bản EN chưa đổi, nhớ dịch lại phần đã sửa`)
+  else if (!dirty.has(vi)) {
+    const [a, b] = [lastCommit(vi), lastCommit(en)]
+    if (a && b && a > b) warnings.push(`${vi}: bản VI sửa ngày ${day(a)}, sau bản EN (${day(b)}), kiểm tra bản EN còn khớp không`)
   }
 }
 

@@ -13,6 +13,9 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Đủ lịch sử để check:content so ngày sửa bản VI và EN.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22

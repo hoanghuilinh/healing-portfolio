@@ -11,7 +11,8 @@ export const rssPath = (locale: Locale) => `${href(locale, "posts")}/rss.xml`
 /** RSS 2.0 của Bài viết, tạo lúc build. */
 export async function rssResponse(locale: Locale) {
   const t = getDict(locale)
-  const posts = await getPosts(locale)
+  // Bỏ bài mẫu, giống sitemap: người theo dõi RSS chỉ nhận bài thật.
+  const posts = (await getPosts(locale)).filter((p) => !p.sample)
   const url = (p: string) => new URL(p, SITE_URL).toString()
   const items = posts
     .map((p) => {

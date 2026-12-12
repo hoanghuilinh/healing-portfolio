@@ -3,6 +3,8 @@
 //   - Slug lạ ở mọi trang chi tiết, VI và EN, trả 404 thật (không phải 200 với chữ "Không tìm thấy").
 // Next 16 mặc định trả 200 cho slug chưa có sẵn; luật rewrite ở src/lib/known-slugs.ts sửa việc này.
 // Lần nâng cấp Next sau có thể làm hỏng âm thầm, nên kiểm tra tự động.
+//   - RSS Bài viết (VI, EN) trả 200, đúng ngôn ngữ, mỗi bài có tiêu đề và mô tả, và đúng bằng danh sách bài
+//     trong sitemap (bài đã đăng, không mẫu, có bản ngôn ngữ đó).
 // Dùng: npm run build && npm run check:404
 import { spawn } from "node:child_process"
 
@@ -19,6 +21,7 @@ const stop = () => {
 
 const status = async (path) => (await fetch(BASE + path, { redirect: "manual" })).status
 const errors = []
+const rssCount = {}
 try {
   for (let i = 0; ; i++) {
     try {
@@ -43,7 +46,26 @@ try {
     const code = await status(path)
     if (code !== 404) errors.push(`${path}: ${code}, slug lạ cần 404`)
   }
-  console.log(`Đã kiểm ${urls.length} URL trong sitemap và ${DETAIL.length} slug lạ.`)
+  for (const [locale, base] of [["vi", "/bai-viet"], ["en", "/en/writing"]]) {
+    const res = await fetch(`${BASE}${base}/rss.xml`)
+    const rss = await res.text()
+    const at = `${base}/rss.xml`
+    if (res.status !== 200) {
+      errors.push(`${at}: ${res.status}, cần 200`)
+      continue
+    }
+    if (!res.headers.get("content-type")?.includes("rss")) errors.push(`${at}: content-type ${res.headers.get("content-type")}`)
+    if (!rss.includes(`<language>${locale}</language>`)) errors.push(`${at}: thiếu <language>${locale}</language>`)
+    const items = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1])
+    const tag = (item, name) => item.match(new RegExp(`<${name}>([^<]*)</${name}>`))?.[1]?.trim() ?? ""
+    for (const item of items)
+      for (const name of ["title", "description", "pubDate"]) if (!tag(item, name)) errors.push(`${at}: bài ${tag(item, "link")} thiếu ${name}`)
+    const inRss = items.map((it) => new URL(tag(it, "link")).pathname).sort()
+    const inMap = urls.filter((u) => u.startsWith(base + "/")).sort()
+    if (inRss.join() !== inMap.join()) errors.push(`${at}: bài trong RSS (${inRss.join(", ") || "trống"}) khác sitemap (${inMap.join(", ") || "trống"})`)
+    rssCount[locale] = items.length
+  }
+  console.log(`Đã kiểm ${urls.length} URL trong sitemap, ${DETAIL.length} slug lạ, RSS VI ${rssCount.vi} bài, EN ${rssCount.en} bài.`)
 } catch (e) {
   errors.push(e.message)
 } finally {
@@ -54,4 +76,4 @@ if (errors.length) {
   console.error(`Mã HTTP sai (${errors.length}):\n` + errors.map((e) => `  ${e}`).join("\n"))
   process.exit(1)
 }
-console.log("OK: trang thật 200, slug lạ 404.")
+console.log("OK: trang thật 200, slug lạ 404, RSS khớp sitemap.")
