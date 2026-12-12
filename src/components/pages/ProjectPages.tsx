@@ -32,7 +32,7 @@ export async function ProjectsPage({ locale }: { locale: Locale }) {
         className="md:grid-cols-2"
       >
         {projects.map((p, i) => (
-          <ProjectCard key={p.slug} p={p} locale={locale} priority={i < 2} />
+          <ProjectCard key={p.slug} p={p} locale={locale} priority={i === 0} />
         ))}
       </FilterGrid>
     </div>

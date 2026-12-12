@@ -91,6 +91,8 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - GitHub từ phiên cloud: dùng `env -u GH_TOKEN gh api ...` (REST, không GraphQL); biến `GH_TOKEN` của môi trường bị hỏng. Proxy chặn ghi cài đặt repo, luật bảo vệ nhánh và xoá nhánh: những việc này Linh làm tay.
 - Bộ lọc ở Dự án, Khoảnh khắc, Bài viết, Dự án cá nhân: trình đọc màn hình đọc "6 khoảnh khắc" / "6 moments" thay vì số trơn (prop `unit` của `FilterGrid`, chữ ở `unit` trong `src/i18n`).
 
+- `/du-an` LCP (đo 12/12/2026, máy cloud, Lighthouse điện thoại, 5 lần mỗi bản): phần tử LCP là ảnh bìa thẻ FanPlus (21 KB, tải sớm ngay từ đầu). Phần lớn thời gian là Lighthouse giả lập băng thông chia cho JS và ảnh khác, cộng thời gian hiển thị chờ luồng chính. Bỏ ưu tiên ảnh thẻ thứ hai (chỉ thẻ đầu `priority`; trên điện thoại thẻ thứ hai nằm dưới màn hình): điểm 91, 92, 96, 97, 97 thành 92, 96, 97, 98, 98. Thử nén ảnh thẻ ở chất lượng 60: ảnh không nhỏ đi (24 KB so với 21 KB), điểm không khá hơn, nên không giữ. CI đo `/du-an` 91 vì máy CI chậm hơn; cần số PageSpeed trên Vercel trước khi tối ưu tiếp.
+
 ## Quyết định đã chốt
 
 | Ngày | Quyết định | Lý do |
