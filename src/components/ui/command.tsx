@@ -39,12 +39,15 @@ function CommandDialog({
   children,
   className,
   showCloseButton = false,
+  onCloseAutoFocus,
   ...props
 }: React.ComponentProps<typeof Dialog> & {
   title?: string
   description?: string
   className?: string
   showCloseButton?: boolean
+  /** Không có DialogTrigger thì Radix không biết trả focus về đâu khi đóng: truyền hàm này để trả về nút mở. */
+  onCloseAutoFocus?: (event: Event) => void
 }) {
   return (
     <Dialog {...props}>
@@ -54,6 +57,7 @@ function CommandDialog({
           className
         )}
         showCloseButton={showCloseButton}
+        onCloseAutoFocus={onCloseAutoFocus}
       >
         {/* Tiêu đề phải nằm trong DialogContent để Radix gắn aria-labelledby */}
         <DialogHeader className="sr-only">

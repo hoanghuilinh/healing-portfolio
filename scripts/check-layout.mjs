@@ -6,7 +6,7 @@
 // Đổi chữ trên nút (i18n), thêm nút hay bộ lọc thì lệnh này báo ngay.
 // Dùng: npm run build && npm run check:layout
 import { execSync, spawn } from "node:child_process"
-import { readFileSync } from "node:fs"
+import { mkdirSync, readFileSync, rmSync } from "node:fs"
 import { createRequire } from "node:module"
 import path from "node:path"
 
@@ -22,6 +22,8 @@ async function loadPlaywright() {
 const { chromium } = await loadPlaywright()
 
 const PORT = 3998
+const SHOTS = "layout-failures" // ảnh chụp các trường hợp lỗi (đã gitignore)
+rmSync(SHOTS, { recursive: true, force: true })
 const BASE = `http://localhost:${PORT}`
 // 1024: mốc chuyển sang sidebar và khung cố định; 1280: nút tìm kiếm hiện chữ.
 const WIDTHS = [320, 360, 375, 400, 414, 768, 1024, 1280]
@@ -73,6 +75,28 @@ function lengthen() {
   }
   for (const t of nodes) t.textContent = `${t.textContent.trim()} ${t.textContent.trim()} Internationalization`
   return nodes.length
+}
+
+// Chạy trong trình duyệt, ở chế độ in: phần tử trong tờ CV không vượt mép tờ, chữ không bị cắt.
+// Trả về lỗi và số trang ước tính (chiều cao tờ chia chiều cao trang A4 trừ lề).
+function inspectPrint() {
+  const sheet = document.querySelector(".cv-sheet")
+  if (!sheet) return { out: ["không thấy .cv-sheet"], pages: 0 }
+  const box = sheet.getBoundingClientRect()
+  const out = []
+  for (const el of sheet.querySelectorAll("*")) {
+    const r = el.getBoundingClientRect()
+    if (r.width === 0 || r.height === 0) continue
+    if (r.right > box.right + 1 || r.left < box.left - 1) {
+      el.setAttribute("data-layout-error", "")
+      const name = (el.textContent || el.getAttribute("alt") || el.tagName).trim().replace(/\s+/g, " ").slice(0, 28)
+      out.push(
+        `"${name}" vượt mép tờ CV khi in (${Math.round(r.left)} đến ${Math.round(r.right)}, tờ ${Math.round(box.left)} đến ${Math.round(box.right)})`,
+      )
+    }
+  }
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) out.push("bản in rộng hơn khổ giấy")
+  return { out: out.slice(0, 5), height: box.height }
 }
 
 // Chạy trong trình duyệt: trả về danh sách lỗi của trang đang mở.
@@ -145,11 +169,14 @@ function inspect() {
     })
     .filter(Boolean)
   const out = []
+  // Đánh dấu phần tử lỗi để ảnh chụp khi lỗi (CI) khoanh đúng chỗ.
+  const mark = (...els) => els.forEach((e) => e.setAttribute("data-layout-error", ""))
   for (const { name, raw } of items)
     if (raw.left < -1 || raw.right > vw + 1) {
       // Chỉ báo khi phần tràn không nằm trong một vùng cuộn ngang có chủ đích.
       const c = items.find((x) => x.raw === raw)
       const clipped = clipOf(c.el)
+      if (clipped.left <= -1 || clipped.right >= vw + 1) mark(c.el)
       if (clipped.left <= -1 || clipped.right >= vw + 1)
         out.push(`"${name}" tràn khỏi màn hình (${Math.round(raw.left)} đến ${Math.round(raw.right)}, rộng ${vw})`)
     }
@@ -163,6 +190,7 @@ function inspect() {
       const [a, b] = [A.r, B.r]
       const x = Math.min(a.right, b.right) - Math.max(a.left, b.left)
       const y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)
+      if ((x > 1 && y > 1) || (y > 4 && x > -2 && x <= 1)) mark(A.el, B.el)
       if (x > 1 && y > 1) out.push(`"${A.name}" chồng lên "${B.name}" ${Math.round(x)}×${Math.round(y)}px`)
       // Cùng hàng mà khoảng hở dưới 2px: dính sát nhìn như chồng.
       else if (y > 4 && x > -2 && x <= 1) out.push(`"${A.name}" và "${B.name}" sát nhau (${(-x).toFixed(1)}px)`)
@@ -195,17 +223,26 @@ function inspect() {
     for (const b of range.getClientRects())
       if (b.width > 0 && (b.right > box.right + 1 || b.left < box.left - 1)) {
         const name = t.textContent.trim().replace(/\s+/g, " ").slice(0, 28)
+        mark(el)
         if (!clippedText.has(name))
           out.push(`chữ "${name}" bị cắt ngang (tràn ${Math.round(Math.max(b.right - box.right, box.left - b.left))}px)`)
         clippedText.add(name)
         break
       }
   }
-  if (document.documentElement.scrollWidth > vw + 1) out.push(`trang cuộn ngang (${document.documentElement.scrollWidth}px)`)
+  if (document.documentElement.scrollWidth > vw + 1) {
+    // Khoanh các phần tử sâu nhất vượt mép phải: thường là thủ phạm làm trang cuộn ngang.
+    const wide = (e) => e.getBoundingClientRect().right > vw + 1 && visible(e)
+    const culprits = [...document.body.querySelectorAll("*")].filter((e) => wide(e) && ![...e.children].some(wide)).slice(0, 10)
+    mark(...culprits)
+    const names = culprits.slice(0, 3).map((e) => `"${(e.textContent || e.tagName).trim().replace(/\s+/g, " ").slice(0, 28)}"`)
+    out.push(`trang cuộn ngang (${document.documentElement.scrollWidth}px)${names.length ? `, do ${names.join(", ")}` : ""}`)
+  }
   return out
 }
 
 const errors = []
+const printPages = {}
 let checked = 0
 try {
   for (let i = 0; ; i++) {
@@ -232,9 +269,13 @@ try {
     ...WIDTHS.flatMap((width) => pages.map((page) => ({ width, page, preview: false }))),
     ...PREVIEW_WIDTHS.flatMap((width) => previewPages.map((page) => ({ width, page, preview: true }))),
     ...STRESS_WIDTHS.flatMap((width) => pages.map((page) => ({ width, page, stress: true }))),
+    // Bản in CV (A4, 794px ở 96dpi), cả nội dung thật và nội dung dài: CV in ra là thứ khách hay lưu lại.
+    ...pages
+      .filter((u) => /^(\/en)?\/cv$/.test(u))
+      .flatMap((page) => [false, true].map((stress) => ({ width: 794, page, stress, print: true }))),
   ]
   const browser = await chromium.launch()
-  for (const { width, page, preview, stress } of runs.filter((r) => !only || r.page.includes(only))) {
+  for (const { width, page, preview, stress, print } of runs.filter((r) => !only || r.page.includes(only))) {
     const ctx = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: "reduce" })
     if (preview)
       await ctx.addCookies(
@@ -248,16 +289,31 @@ try {
     await p.waitForTimeout(300)
     if (preview && !(await p.locator("[role=status]", { hasText: /xem trước|previewing/i }).count()))
       errors.push(`${page} (xem trước): không thấy thanh Xem trước`)
+    if (print) await p.emulateMedia({ media: "print" })
     if (stress) await p.evaluate(lengthen)
-    const found = await p.evaluate(inspect)
-    const tag = preview ? " (xem trước)" : stress ? " (nội dung dài)" : ""
-    found.forEach((e) => errors.push(`${page}${tag} @${width}px: ${e}`))
+    let found
+    if (print) {
+      const res = await p.evaluate(inspectPrint)
+      found = res.out
+      if (!stress) printPages[page] = (await p.pdf({ format: "A4" })).toString("latin1").match(/\/Type\s*\/Page[^s]/g)?.length ?? 0
+    } else found = await p.evaluate(inspect)
+    const tag = [preview && "xem trước", print && "bản in", stress && "nội dung dài"].filter(Boolean).join(", ")
+    found = found.map((e) => (tag ? `(${tag}) ${e}` : e))
+    found.forEach((e) => errors.push(`${page} @${width}px: ${e}`))
+    if (found.length) {
+      // Ảnh chụp cả trang, khoanh phần tử lỗi; CI tải thư mục này lên mục Artifacts khi bước lỗi.
+      mkdirSync(SHOTS, { recursive: true })
+      await p.addStyleTag({ content: "[data-layout-error]{outline:3px solid red !important;outline-offset:1px}" })
+      const file = `${page.replace(/\//g, "_") || "_"}-${width}${preview ? "-xem-truoc" : ""}${stress ? "-noi-dung-dai" : ""}${print ? "-ban-in" : ""}.png`
+      await p.screenshot({ path: path.join(SHOTS, file), fullPage: true })
+    }
     checked++
     await ctx.close()
   }
   await browser.close()
+  for (const [page, n] of Object.entries(printPages)) console.log(`Bản in ${page}: ${n} trang A4.`)
   console.log(
-    `Đã kiểm ${checked} trường hợp${only ? ` (chỉ trang chứa "${only}")` : ""}: ${pages.length} trang × ${WIDTHS.join(", ")} px, cộng ${previewPages.length} trang xem trước × ${PREVIEW_WIDTHS.join(", ")} px, cộng nội dung dài × ${STRESS_WIDTHS.join(", ")} px.`,
+    `Đã kiểm ${checked} trường hợp${only ? ` (chỉ trang chứa "${only}")` : ""}: ${pages.length} trang × ${WIDTHS.join(", ")} px, cộng ${previewPages.length} trang xem trước × ${PREVIEW_WIDTHS.join(", ")} px, cộng nội dung dài × ${STRESS_WIDTHS.join(", ")} px, cộng bản in CV (A4), thường và nội dung dài.`,
   )
 } catch (e) {
   errors.push(e.message)
@@ -267,6 +323,7 @@ try {
 
 if (errors.length) {
   console.error(`Bố cục lỗi (${errors.length}):\n` + errors.map((e) => `  ${e}`).join("\n"))
+  console.error(`Ảnh chụp khoanh chỗ lỗi: ${SHOTS}/`)
   process.exit(1)
 }
 console.log("OK: link, nút, ô nhập không chồng, không tràn, trang không cuộn ngang ở màn hẹp.")
