@@ -68,7 +68,7 @@ export function FigureZoom({
           /* shadcn-ok: cả ảnh là nút phóng to, kiểu Button (cao 32px, chữ) không hợp */
           type="button"
           onClick={() => setLang(pageLang())}
-          className="group relative block w-full cursor-zoom-in rounded-block outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="group relative block w-full cursor-zoom-in rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <Image
             src={src}
@@ -101,14 +101,14 @@ export function FigureZoom({
               width={width}
               height={height}
               sizes="(max-width: 639px) 56rem, 96vw"
-              className="block h-auto max-h-[calc(100dvh-6rem)] w-auto max-w-full rounded-block max-sm:w-[56rem] max-sm:max-w-none max-sm:max-h-none"
+              className="block h-auto max-h-[calc(100dvh-6rem)] w-auto max-w-full rounded-lg max-sm:w-[56rem] max-sm:max-w-none max-sm:max-h-none"
             />
             {area && (
               <span
                 aria-hidden="true"
                 // Màn hẹp ảnh rộng hơn khung: cuộn tới vùng được khoanh.
                 ref={(el) => el?.scrollIntoView({ block: "center", inline: "center" })}
-                className="pointer-events-none absolute rounded-block ring-4 ring-ring ring-offset-2 ring-offset-background"
+                className="pointer-events-none absolute rounded-lg ring-4 ring-ring ring-offset-2 ring-offset-background"
                 style={{ left: `${area[0]}%`, top: `${area[1]}%`, width: `${area[2]}%`, height: `${area[3]}%` }}
               />
             )}

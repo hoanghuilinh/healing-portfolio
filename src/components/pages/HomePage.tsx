@@ -40,7 +40,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
             width={72}
             height={72}
             loading="eager"
-            className="size-16 rounded-block object-cover sm:size-[72px]"
+            className="size-16 rounded-lg object-cover sm:size-[72px]"
           />
           {profile.availability !== "busy" && (
             <Badge variant="outline" className="h-auto max-w-full min-w-0 shrink whitespace-normal wrap-anywhere">
@@ -165,7 +165,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
 export function ContactCta({ locale }: { locale: Locale }) {
   const t = getDict(locale)
   return (
-    <section className="reveal relative overflow-hidden rounded-block bg-sidebar p-6 text-sidebar-foreground sm:p-10">
+    <section className="reveal relative overflow-hidden rounded-lg bg-sidebar p-6 text-sidebar-foreground sm:p-10">
       <div aria-hidden className="shell-glow absolute inset-0 opacity-90" />
       <div className="relative flex flex-col gap-3">
         <h2 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{t.home.ctaTitle}</h2>

@@ -11,11 +11,11 @@ const nextConfig: NextConfig = {
     // CSS Tailwind nhỏ: nhúng thẳng vào HTML để bỏ một lượt tải chặn hiển thị (LCP mobile).
     inlineCss: true,
   },
-  // Lab đổi tên thành Dự án cá nhân / Side projects (11/12/2026)
+  // Mục Lab: đường dẫn cũ (11/12 đến 13/12/2026) chuyển sang /lab, /en/lab
   async redirects() {
     return [
-      { source: "/lab", destination: "/du-an-ca-nhan", permanent: true },
-      { source: "/en/lab", destination: "/en/side-projects", permanent: true },
+      { source: "/du-an-ca-nhan", destination: "/lab", permanent: true },
+      { source: "/en/side-projects", destination: "/en/lab", permanent: true },
     ]
   },
   // Slug lạ ở trang chi tiết trả 404 thật thay vì 200 (xem src/lib/known-slugs.ts).

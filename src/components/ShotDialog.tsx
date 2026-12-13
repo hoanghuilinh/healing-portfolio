@@ -65,7 +65,7 @@ export default function ShotDialog({
                 width={m.width}
                 height={m.height}
                 sizes="(min-width: 1024px) 960px, 100vw"
-                className="mx-auto h-auto max-h-[calc(100dvh-15rem)] w-auto max-w-full rounded-block border border-border bg-muted"
+                className="mx-auto h-auto max-h-[calc(100dvh-15rem)] w-auto max-w-full rounded-lg border border-border bg-muted"
               />
             ))}
             {shot.note && <p className="text-sm leading-relaxed text-muted-foreground">{shot.note}</p>}

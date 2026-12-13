@@ -92,7 +92,7 @@ export async function ShotDetail({
             preload={k === 0}
             fetchPriority={k === 0 ? "high" : undefined}
             sizes={WIDE_IMAGE_SIZES}
-            className="h-auto w-full rounded-block border border-border bg-muted"
+            className="h-auto w-full rounded-lg border border-border bg-muted"
           />
         ))}
       </div>

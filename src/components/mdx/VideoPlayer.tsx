@@ -160,7 +160,7 @@ export function VideoPlayer({
                 {/* Màn hẹp: video rộng hơn khung, cuộn ngang để đọc chi tiết (giống ảnh phóng to). */}
                 <div className="mt-8 min-h-0 overflow-auto" tabIndex={0}>
                   <video
-                    className="block h-auto max-h-[calc(100dvh-7rem)] w-full rounded-block max-sm:w-[56rem] max-sm:max-w-none max-sm:max-h-none"
+                    className="block h-auto max-h-[calc(100dvh-7rem)] w-full rounded-lg max-sm:w-[56rem] max-sm:max-w-none max-sm:max-h-none"
                     width={width}
                     height={height}
                     poster={poster}

@@ -35,12 +35,12 @@ export async function PostDetail({ locale, slug }: { locale: Locale; slug: strin
       <h1 className="mt-3 text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-[2.5rem]">{pick(p.title, locale)}</h1>
       <p className="mt-4 text-lg leading-relaxed text-pretty text-muted-foreground">{pick(p.lead, locale)}</p>
       {p.cover && (
-        <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-block bg-muted">
+        <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-lg bg-muted">
           <Image src={p.cover} alt={pick(p.coverAlt, locale) ?? ""} fill preload fetchPriority="high" quality={COVER_QUALITY} sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
         </div>
       )}
       {toc.length > 2 && (
-        <nav aria-label={t.ui.onThisPage} className="mt-8 rounded-block bg-muted p-4">
+        <nav aria-label={t.ui.onThisPage} className="mt-8 rounded-lg bg-muted p-4">
           <p className="text-xs font-medium text-muted-foreground">{t.ui.onThisPage}</p>
           <ol className="mt-2 flex flex-col gap-1.5 text-sm">
             {toc.map((h) => (
