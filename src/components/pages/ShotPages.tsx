@@ -1,3 +1,4 @@
+import { Separator } from "@/components/ui/separator"
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -109,7 +110,9 @@ export async function ShotDetail({
             </Link>
           )}
         </div>
-        <nav className="flex justify-between gap-4 border-t border-border pt-6 text-sm">
+        <div className="flex flex-col gap-6">
+          <Separator />
+          <nav className="flex justify-between gap-4 text-sm">
           {prev ? (
             <Link
               href={href(locale, "shots", prev.slug)}
@@ -131,6 +134,7 @@ export async function ShotDetail({
             </Link>
           )}
         </nav>
+        </div>
       </div>
     </article>
   );

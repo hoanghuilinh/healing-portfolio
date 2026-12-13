@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge"
 import Image from "next/image"
 import Link from "next/link"
 import { getCv, getExperience, getLab, getPosts, getProfile, getProjects, getShots, readingTime } from "@/lib/content"
@@ -42,13 +43,13 @@ export async function HomePage({ locale }: { locale: Locale }) {
             className="size-16 rounded-block object-cover sm:size-[72px]"
           />
           {profile.availability !== "busy" && (
-            <p className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs font-medium">
-              <span className="relative flex size-2">
+            <Badge variant="outline" className="h-auto max-w-full min-w-0 shrink gap-2 justify-start px-3 py-1 text-left whitespace-normal wrap-anywhere">
+              <span className="relative flex size-2 shrink-0">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60 motion-reduce:hidden" />
                 <span className="relative inline-flex size-2 rounded-full bg-brand" />
               </span>
               {t.home.available}
-            </p>
+            </Badge>
           )}
         </div>
         <h1 id="hello" className="text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-[2.5rem]">

@@ -57,12 +57,20 @@ Phiên bản: v01 (11/12/2026). Nguồn gốc: bản Framer dang dở của Linh
 - Tìm kiếm ⌘K / Ctrl+K: `CommandDialog` (`SearchCommand`), chỉ mục JSON tạo lúc build ở `/search-index/{vi,en}`, tải khi mở lần đầu; lọc theo chữ đã bỏ dấu.
 - Ảnh OG: vẽ lúc build ở `/og/{locale}/{section}/{slug|index}` (`next/og`, font Inter trong `src/assets/fonts`), màu ở `src/lib/og-theme.ts` (bản rgb của token, Satori không đọc biến CSS; đổi token thì đổi luôn ở đây).
 - Chuyển động: đổi trang mờ dần 100/150ms qua `ViewTransition` bọc `main` (sidebar, header đứng yên); khối có lớp `reveal` hiện dần một lần khi cuộn tới (`RevealOnScroll`, 400ms, trượt 8px). Cả hai tắt khi giảm chuyển động; không có JS thì nội dung hiện sẵn.
-- Nút chính (`Button` default, `Badge` có link) khi rê chuột: đậm lên 14% ở nền sáng, sáng lên 14% ở nền tối (`color-mix` với token). Không dùng `bg-primary/80`: nhạt đi chỉ đạt tương phản 3.56:1.
+- Nút chính (`Button` default) khi rê chuột: đậm lên 14% ở nền sáng, sáng lên 14% ở nền tối (`color-mix` với token). Không dùng `bg-primary/80`: nhạt đi chỉ đạt tương phản 3.56:1.
 - Form Cộng tác: nút "Copy email" (`CopyButton`, báo qua `aria-live`), dòng thời gian phản hồi ngay trên nút gửi; sau lần gửi lỗi, ô nào sửa đúng thì lỗi tự mất; lỗi máy chủ kèm email để gửi tay.
 - RSS Bài viết: `/bai-viet/rss.xml`, `/en/writing/rss.xml` (tạo lúc build, `src/lib/rss.ts`), có thẻ `link rel="alternate"` trên mọi trang và link ở chân trang.
 - Callout trong MDX: `Alert` (`role="note"`). 404: `Empty`.
 - Form Cộng tác: `Field`, `FieldLabel`, `FieldError`, `FieldSet`; Dịch vụ `Checkbox`, Ngân sách `RadioGroup` dạng ô chọn.
 - Không dùng `Avatar` vì cần `next/image` để tối ưu ảnh chân dung (LCP).
+- Rà soát 13/12/2026, phần nào khớp component shadcn thì dùng component đó:
+  - Bộ lọc (Dự án, Khoảnh khắc, Lab): `ToggleGroup` chọn một, viền, mục đang chọn nền `primary`; focus vào mục nào thì chọn mục đó (phím mũi tên chọn luôn như nhóm radio). Radix chuyển focus sau `setTimeout`: bài kiểm tra phải chờ trạng thái đổi, không đọc ngay.
+  - Nhãn nhỏ (`Chip`, `SampleBadge`, "Đang nhận dự án", nhãn Trước/Sau): `Badge`. Nhãn có thể dài thì thêm `h-auto whitespace-normal wrap-anywhere`, nằm trong hàng flex thì thêm `min-w-0 shrink` (Badge mặc định không xuống dòng, không co).
+  - Nút tròn trên video: `Button` outline `size="icon-lg"`. Nút đổi sáng tối, nút VI/EN: `Tooltip` (tên nút vẫn ở `aria-label`, Tooltip chỉ để người dùng chuột thấy).
+  - Đường phân cách đứng riêng (chân trang, điều hướng ảnh trước/sau): `Separator`. Viền của khung (header dính, mục lục, khối số liệu, đầu CV) vẫn là `border`.
+  - So sánh trước/sau: `Slider` phủ cả khung; đường chia tính cùng độ lệch Radix giữ nút kéo trong khung.
+  - Ngoại lệ có ghi lý do `/* shadcn-ok: ... */`: ảnh bấm để phóng to (cả ảnh là nút), ô bẫy spam của form. `npm run check:rules` báo lỗi khi có `button`, `input`, `select`, `textarea` tự viết ngoài `src/components/ui/` mà không có ghi chú này.
+  - Thanh bên trái vẫn tự dựng (theo Framer); bản thử `Sidebar` shadcn làm ở PR riêng chờ Linh duyệt.
 - Case study từ 1280px: mục lục dính cột phải (`TocNav`, sáng mục đang đọc), thanh tiến độ đọc dưới header (`ReadingProgress`); ảnh khổ rộng không tràn sang cột mục lục.
 - Phần tử đang giữ focus biến mất (gửi form xong, đóng hộp thoại không có `DialogTrigger`) thì chuyển focus có chủ đích: tới lời báo kết quả (`tabIndex={-1}`) hoặc về nút đã mở. Thêm luồng mới thì thêm vào `npm run check:flows`.
 - Hộp thoại, menu trượt chỉ dùng khi người dùng bấm: tải khi cần (`next/dynamic`, gắn sau lần bấm đầu, tải trước khi rê chuột hoặc focus) và tự trả focus về nút mở khi đóng. Trang danh sách để riêng file với trang chi tiết.

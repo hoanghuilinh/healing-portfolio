@@ -1,5 +1,6 @@
 "use client"
 
+import { Button } from "@/components/ui/button"
 import { useEffect, useRef, useState } from "react"
 import { ArrowsExpandDiagonalIcon, MediaPauseIcon, MediaPlayIcon } from "@healing-icons/react"
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
@@ -103,8 +104,8 @@ export function VideoPlayer({
   const t = LABELS[lang]
   const Icon = playing ? MediaPauseIcon : MediaPlayIcon
 
-  const ROUND =
-    "grid size-10 place-items-center rounded-full border border-border bg-background/90 text-foreground shadow-sm backdrop-blur-sm transition-colors hover:bg-background outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+  // Nút tròn nổi trên video: Button outline của shadcn, nền mờ để đọc được trên mọi khung hình.
+  const ROUND = "size-10 rounded-full bg-background/90 shadow-sm backdrop-blur-sm hover:bg-background dark:bg-background/90 dark:hover:bg-background"
 
   return (
     <div>
@@ -147,9 +148,9 @@ export function VideoPlayer({
               }}
             >
               <DialogTrigger asChild>
-                <button type="button" aria-label={t.zoom} className={ROUND}>
+                <Button type="button" variant="outline" size="icon-lg" aria-label={t.zoom} className={ROUND}>
                   <ArrowsExpandDiagonalIcon size={18} aria-hidden="true" />
-                </button>
+                </Button>
               </DialogTrigger>
               <DialogContent
                 closeLabel={t.close}
@@ -180,9 +181,9 @@ export function VideoPlayer({
               </DialogContent>
             </Dialog>
           )}
-          <button type="button" onClick={toggle} aria-label={playing ? t.pause : t.play} className={ROUND}>
+          <Button type="button" variant="outline" size="icon-lg" onClick={toggle} aria-label={playing ? t.pause : t.play} className={ROUND}>
             <Icon size={20} aria-hidden="true" />
-          </button>
+          </Button>
         </div>
       </div>
     </div>

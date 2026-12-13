@@ -1,3 +1,4 @@
+import { Separator } from "@/components/ui/separator"
 import Link from "next/link"
 import { getProfile } from "@/lib/content"
 import { getDict } from "@/i18n"
@@ -20,7 +21,8 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
   const t = getDict(locale)
   const profile = await getProfile()
   return (
-    <footer className="mt-24 border-t border-border">
+    <footer className="mt-24">
+      <Separator />
       <div className={`${CONTAINER_WIDE} flex flex-col gap-6 py-10 text-sm sm:flex-row sm:items-start sm:justify-between`}>
         <div className="flex flex-col gap-2">
           <a href={`mailto:${profile.email}`} className="w-fit font-medium underline-offset-4 hover:underline">

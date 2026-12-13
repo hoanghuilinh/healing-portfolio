@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 
 export function PageHeader({ title, lead, children, className }: { title: string; lead?: string; children?: React.ReactNode; className?: string }) {
@@ -21,19 +22,20 @@ export function SectionTitle({ children, action, id }: { children: React.ReactNo
   )
 }
 
+/** Nhãn nhỏ (thẻ, kỹ năng, tag): `Badge` outline của shadcn, chữ nhạt. */
 export function Chip({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground", className)}>
+    <Badge variant="outline" className={cn("h-auto min-h-5 max-w-full px-2.5 font-normal whitespace-normal wrap-anywhere text-muted-foreground", className)}>
       {children}
-    </span>
+    </Badge>
   )
 }
 
 /** Nhãn "Nội dung mẫu": hiện khi mục đang là dữ liệu giả, nhắc thay trước khi công khai. */
 export function SampleBadge({ locale }: { locale: "vi" | "en" }) {
   return (
-    <span className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium tracking-wide tabular-nums text-muted-foreground uppercase">
+    <Badge variant="secondary" className="bg-muted text-[10px] tracking-wide text-muted-foreground uppercase">
       {locale === "vi" ? "Mẫu" : "Sample"}
-    </span>
+    </Badge>
   )
 }
