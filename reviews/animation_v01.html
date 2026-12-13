@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hệ thống animation v01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Bảng duyệt đề xuất animation cho Healing Portfolio. Màu theo site: nền trung tính, xanh Healing làm điểm nhấn. */
+:root{color-scheme:light;--bg:#fcfcfc;--card:#fff;--ink:#252525;--muted:#666;--line:#e8e8e8;--brand:#047857;--brand-ink:#fff;--soft:color-mix(in srgb,var(--brand) 9%,transparent);--warn:#b45309;--must:#047857;--should:#1d4ed8;--opt:#6b7280;
+--fast:150ms;--base:250ms;--slow:400ms;--ease:cubic-bezier(.2,0,0,1);--ease-em:cubic-bezier(.22,1,.36,1);--ease-exit:cubic-bezier(.4,0,1,1)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1e1e1e;--card:#262626;--ink:#f5f5f5;--muted:#b0b0b0;--line:rgba(255,255,255,.12);--brand:#34d399;--brand-ink:#111;--should:#93c5fd;--opt:#a3a3a3;--must:#34d399}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1e1e1e;--card:#262626;--ink:#f5f5f5;--muted:#b0b0b0;--line:rgba(255,255,255,.12);--brand:#34d399;--brand-ink:#111;--should:#93c5fd;--opt:#a3a3a3;--must:#34d399}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(3vw,16px) 140px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+.lead{color:var(--muted);margin:0;max-width:74ch;font-size:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--muted);font:600 14px Inter,sans-serif;padding:0 14px;min-height:40px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+h2{font-size:20px;margin:36px 0 8px;letter-spacing:-.01em}
+.hint{color:var(--muted);margin:0 0 12px}
+.tokens{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tok{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tok code{font:600 13px ui-monospace,monospace}
+.tok p{margin:4px 0 8px;color:var(--muted);font-size:13px}
+.track{height:28px;border-radius:8px;background:var(--soft);position:relative;overflow:hidden}
+.track i{position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:6px;background:var(--brand)}
+.play .track i{transform:translateX(calc(var(--w,180px) - 28px))}
+.tok button{margin-top:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px Inter,sans-serif;border-radius:10px;min-height:36px;padding:0 12px;cursor:pointer}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:980px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;background:var(--bg);position:sticky;top:0}
+tr.grp td{background:var(--soft);font-weight:700;font-size:14px}
+td.id{font-weight:700;color:var(--muted);white-space:nowrap}
+td small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.pri{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.pri.must{color:var(--must)}.pri.should{color:var(--should)}.pri.opt{color:var(--opt)}
+tr[data-s=ok] td.id{color:var(--brand)}
+tr[data-s=fix] td.id{color:var(--warn)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.acts button{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px Inter,sans-serif;padding:0 12px;min-height:36px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.acts button[data-v=ok][aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.acts button[data-v=fix][aria-pressed=true]{background:var(--warn);border-color:var(--warn);color:#fff}
+tr textarea{display:none;width:100%;margin-top:8px;min-height:60px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:15px/1.5 Inter,sans-serif;background:var(--bg);color:var(--ink)}
+tr[data-s=fix] textarea{display:block}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.box h3{margin:0 0 8px;font-size:16px}
+.box ul{margin:0;padding-left:18px}
+.box li{margin:4px 0}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:9}
+.dock div{max-width:1180px;margin:0 auto;padding:12px max(3vw,16px);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.dock span{font-size:14px;color:var(--muted)}
+.copy{border:0;background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;padding:0 20px;min-height:44px;border-radius:12px;cursor:pointer}
+.log{font-size:13px;color:var(--muted);margin-top:28px}
+@media (prefers-reduced-motion:reduce){.track i{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div>
+      <h1 data-i="title"></h1>
+      <p class="lead" data-i="lead"></p>
+    </div>
+    <div class="seg" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-lang="vi" aria-pressed="true">VI</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+
+  <h2 data-i="h-tokens"></h2>
+  <p class="hint" data-i="hint-tokens"></p>
+  <div class="tokens" id="tokens"></div>
+
+  <h2 data-i="h-table"></h2>
+  <p class="hint" data-i="hint-table"></p>
+  <div class="tablewrap"><table>
+    <thead><tr><th data-i="c-id">#</th><th data-i="c-where"></th><th data-i="c-effect"></th><th data-i="c-time"></th><th data-i="c-tech"></th><th data-i="c-pri"></th><th data-i="c-review"></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+
+  <h2 data-i="h-advice"></h2>
+  <div class="cols" id="advice"></div>
+
+  <p class="log" data-i="log"></p>
+</main>
+<footer class="dock"><div><span id="count" aria-live="polite"></span><button class="copy" type="button" id="copy" data-i="copy"></button></div></footer>
+
+<script>
+const P={must:["Bắt buộc","Must"],should:["Nên có","Should"],opt:["Tuỳ chọn","Optional"]};
+// [id, nhóm, vị trí, hiệu ứng (+ghi chú), thời lượng/easing, công nghệ, ưu tiên] mỗi ô [vi, en]
+const ROWS=[
+["g",["A. Nền tảng","A. Foundations"]],
+["A1",["Toàn site","Whole site"],["Token chuyển động trong globals.css: --duration-fast 150ms, base 250ms, slow 400ms; --ease-standard, --ease-emphasized, --ease-exit. Mọi transition và keyframe dùng token, không viết số tay.","Motion tokens in globals.css: --duration-fast 150ms, base 250ms, slow 400ms; --ease-standard, --ease-emphasized, --ease-exit. Every transition and keyframe uses tokens, no hand-written numbers."],["Xem khung token ở trên","See the token panel above"],["CSS @theme (Tailwind 4: duration-fast, ease-emphasized...)","CSS @theme (Tailwind 4: duration-fast, ease-emphasized...)"],"must"],
+["A2",["Toàn site","Whole site"],["prefers-reduced-motion: bỏ mọi chuyển động trượt, phóng, nghiêng; chỉ giữ đổi màu và mờ dần rất ngắn (≤150ms) để vẫn thấy trạng thái thay đổi.","prefers-reduced-motion: drop all slide, scale and tilt; keep only colour changes and very short fades (≤150ms) so state changes stay visible."],["fast, standard","fast, standard"],["CSS @media, kiểm bằng check:flows (reducedMotion)","CSS @media, tested in check:flows (reducedMotion)"],"must"],
+["A3",["Toàn site","Whole site"],["Luật check:rules: cấm transition-all, transition/animate width, height, top, left, margin, box-shadow; cấm thời lượng viết tay. Chặn lỗi hiệu suất ngay khi commit.","check:rules rule: ban transition-all, animating width, height, top, left, margin, box-shadow, and hand-written durations. Stops performance mistakes at commit time."],["Không áp dụng","N/A"],["scripts/check-rules.sh","scripts/check-rules.sh"],"must"],
+["g",["B. Chuyển trang","B. Page transitions"]],
+["B1",["Mọi trang (nội dung trong tấm nền; thanh bên, header đứng yên)","Every page (panel content; sidebar and header stay still)"],["Trang cũ mờ đi; trang mới mờ vào và nhích lên 8px. Nâng cấp hiệu ứng đang có (chỉ mờ 100/150ms). Trình duyệt không hỗ trợ: đổi trang ngay, không hiệu ứng.","Old page fades out; new page fades in and rises 8px. Upgrades the current fade-only 100/150ms. Unsupported browsers: instant swap, no effect."],["Ra: fast + exit. Vào: base + emphasized","Out: fast + exit. In: base + emphasized"],["View Transitions API qua React <ViewTransition> (đã có), CSS ::view-transition","View Transitions API via React <ViewTransition> (already in place), CSS ::view-transition"],"must"],
+["B2",["Thẻ dự án → trang chi tiết dự án","Project card → project detail"],["Shared element: ảnh bìa trên thẻ “bay” thành ảnh lớn đầu trang chi tiết, tiêu đề đi theo. Back thì bay ngược lại. Firefox chưa hỗ trợ: dùng B1.","Shared element: the card cover morphs into the large detail cover, the title follows. Back morphs in reverse. Firefox lacks support: falls back to B1."],["slow + emphasized","slow + emphasized"],["view-transition-name theo slug (CSS), không thêm JS","view-transition-name per slug (CSS), no extra JS"],"should"],
+["B3",["Thẻ khoảnh khắc, bài viết, Lab → chi tiết","Moment, post, Lab cards → detail"],["Như B2 cho ảnh bìa. Làm sau B2 nếu B2 ổn.","Same as B2 for covers. After B2 proves stable."],["slow + emphasized","slow + emphasized"],["view-transition-name","view-transition-name"],"opt"],
+["g",["C. Xuất hiện khi cuộn","C. Appear on scroll"]],
+["C1",["Khối nội dung dưới màn đầu (mục trang chủ, Giới thiệu, case study)","Blocks below the fold (home sections, About, case study)"],["Mờ vào + trượt lên 12px, một lần. Chuyển RevealOnScroll từ sự kiện scroll sang IntersectionObserver; khi nhảy cuộn (phím End, mục lục) các khối phía trên khối vừa hiện cũng được đánh dấu hiện.","Fade in + rise 12px, once. Move RevealOnScroll from scroll events to IntersectionObserver; on jump scrolls (End key, TOC) blocks above the revealed one are marked visible too."],["slow + emphasized","slow + emphasized"],["IntersectionObserver (khoảng 1 KB), CSS transform/opacity","IntersectionObserver (about 1 KB), CSS transform/opacity"],"must"],
+["C2",["Lưới thẻ: Dự án, Khoảnh khắc, Bài viết, Lab, Hiệu ứng","Card grids: Projects, Moments, Writing, Lab, Interactions"],["Stagger: mỗi thẻ trễ 40ms, tối đa 6 thẻ (thẻ thứ 7 trở đi hiện cùng lúc) để không ai phải chờ.","Stagger: 40ms per card, capped at 6 (7th onward appear together) so nobody waits."],["base + emphasized, trễ 40ms × i (i ≤ 5)","base + emphasized, delay 40ms × i (i ≤ 5)"],["CSS biến --i trên từng thẻ, chung C1","CSS --i variable per card, shares C1"],"must"],
+["C3",["Màn đầu mọi trang (hero, ảnh LCP)","Above the fold on every page (hero, LCP image)"],["Không ẩn, không chờ: nội dung màn đầu hiện ngay khi HTML tới (giữ như hiện tại).","Never hidden, never waiting: above-the-fold content shows as soon as HTML arrives (as today)."],["Không áp dụng","N/A"],["Quy tắc trong ui-rules.md","Rule in ui-rules.md"],"must"],
+["g",["D. Chữ","D. Text"]],
+["D1",["Tên “Linh” trong tiêu đề trang chủ","“Linh” in the home title"],["Gradient xanh quét qua một lần rồi dừng (đã có). Chỉ chuyển sang token, không đổi hình thức. Chữ hiện ngay, chỉ màu chạy.","Green gradient sweeps once then stops (already there). Only move to tokens. Text is visible immediately, only the colour moves."],["Giữ 2.8s một lần, emphasized","Keep 2.8s once, emphasized"],["CSS background-position (chỉ vùng chữ nhỏ, không lặp)","CSS background-position (small text area, no loop)"],"must"],
+["D2",["Dòng phụ dưới tiêu đề hero, đoạn dẫn trang danh sách","Hero subline, list page lead"],["Hiện theo dòng: mỗi dòng mờ vào + nhích lên 6px, cách nhau 60ms. Tiêu đề h1 không ẩn (là ứng viên LCP).","Line-by-line: each line fades in + rises 6px, 60ms apart. The h1 is never hidden (it is an LCP candidate)."],["base + emphasized, trễ 60ms","base + emphasized, 60ms steps"],["CSS animation, chạy một lần khi tải","CSS animation, runs once on load"],"should"],
+["D3",["Không dùng","Not used"],["Gõ chữ (typing), xáo chữ, tách từng ký tự: đọc chậm, trình đọc màn hình đọc vụn, dễ xê dịch bố cục.","Typing, scramble, per-character splits: slow to read, screen readers read fragments, layout shifts."],["Không áp dụng","N/A"],["Không áp dụng","N/A"],"opt"],
+["g",["E. Component","E. Components"]],
+["E1",["Dialog, Sheet (menu điện thoại), hộp tìm kiếm, xem ảnh","Dialog, Sheet (mobile menu), search, lightbox"],["Mở: mờ + phóng từ 96% (Sheet trượt từ cạnh). Đóng nhanh hơn mở. Chuẩn hoá các lớp animate-in/out đang có về token.","Open: fade + scale from 96% (Sheet slides from its edge). Closing is faster than opening. Normalise existing animate-in/out classes to tokens."],["Mở: base + emphasized. Đóng: fast + exit","Open: base + emphasized. Close: fast + exit"],["tw-animate-css (đã có), sửa trong src/components/ui","tw-animate-css (already installed), edit in src/components/ui"],"must"],
+["E2",["Tooltip","Tooltip"],["Mờ + phóng từ 96%, trễ hiện 300ms (đã có), ẩn ngay.","Fade + scale from 96%, 300ms show delay (already), hides instantly."],["fast + standard","fast + standard"],["tw-animate-css","tw-animate-css"],"must"],
+["E3",["Bộ lọc (Dự án, Khoảnh khắc, Lab, Bài viết)","Filters (Projects, Moments, Lab, Writing)"],["Đổi bộ lọc: thẻ còn lại trượt về chỗ mới, thẻ bị lọc mờ đi, thay vì nhảy cụt. Đây là chỗ thay cho tab.","Filter change: remaining cards glide to new spots, filtered ones fade, instead of jumping. This plays the role of tabs."],["base + emphasized","base + emphasized"],["View Transition cục bộ (startViewTransition + view-transition-name từng thẻ); không hỗ trợ thì đổi ngay","Scoped View Transition (startViewTransition + per-card view-transition-name); instant when unsupported"],"should"],
+["E4",["Thu gọn / mở rộng thanh bên","Collapse / expand sidebar"],["Thanh bên và tấm nền trượt về vị trí mới bằng ảnh chụp (transform), không animate bề rộng (hiện đang đổi tức thì).","Sidebar and panel glide to their new place via snapshots (transform), without animating width (currently instant)."],["base + emphasized","base + emphasized"],["document.startViewTransition quanh toggleSidebar","document.startViewTransition around toggleSidebar"],"should"],
+["E5",["Nút Copy (email, kết quả)","Copy buttons (email, results)"],["Icon copy đổi thành dấu tích: mờ + phóng 80%→100%. Thay cho toast (site không dùng toast; báo bằng aria-live như hiện tại).","Copy icon swaps to a check: fade + scale 80%→100%. Replaces a toast (the site has no toasts; announced via aria-live as today)."],["fast + emphasized","fast + emphasized"],["CSS","CSS"],"should"],
+["E6",["Accordion, tab, dropdown","Accordion, tabs, dropdown"],["Site chưa có các component này. Không thêm chỉ để có animation; khi cần sẽ dùng bản shadcn, áp token E1.","The site has none of these. Not added just for animation; when needed, use shadcn versions with E1 tokens."],["Theo E1","Per E1"],["shadcn","shadcn"],"opt"],
+["g",["F. Vi tương tác","F. Micro-interactions"]],
+["F1",["Mọi Button, ToggleGroup","Every Button, ToggleGroup"],["Hover: đổi màu (đã có). Bấm: thu nhỏ 97%. Thêm vào variant trong ui/button.tsx để mọi nút như nhau.","Hover: colour change (already). Press: scale to 97%. Added in ui/button.tsx variants so every button matches."],["Hover: fast + standard. Bấm: 100ms","Hover: fast + standard. Press: 100ms"],["CSS :active transform","CSS :active transform"],"must"],
+["F2",["Link chữ (trong bài, footer, “Xem tất cả”)","Text links (body, footer, “See all”)"],["Gạch chân chạy từ trái sang khi hover (giả lập bằng ::after scaleX, không animate text-decoration).","Underline grows left to right on hover (::after scaleX, not text-decoration)."],["base + emphasized","base + emphasized"],["CSS transform","CSS transform"],"should"],
+["F3",["Icon mũi tên trong nút, link","Arrow icons in buttons and links"],["Mũi tên nhích 2px theo hướng của nó khi hover (đã có ở vài chỗ, mất ở “Xem tất cả” sau PR #63).","Arrow nudges 2px in its direction on hover (exists in places, lost on “See all” after PR #63)."],["fast + emphasized","fast + emphasized"],["CSS transform","CSS transform"],"should"],
+["F4",["Vòng focus bàn phím, ô nhập","Keyboard focus ring, inputs"],["Hiện ngay, không animate: người dùng bàn phím cần thấy tức thì. Ô nhập chỉ đổi màu viền (đã có).","Instant, not animated: keyboard users need it immediately. Inputs only change border colour (already)."],["Không áp dụng","N/A"],["Không áp dụng","N/A"],"must"],
+["g",["G. Thẻ","G. Cards"]],
+["G1",["Thẻ dự án, khoảnh khắc, Lab, hiệu ứng","Project, moment, Lab, interaction cards"],["Hover: nổi 2px; bóng đổ là lớp ::after có sẵn, chỉ đổi opacity (không animate box-shadow). Lưu ý: Linh đã chốt bỏ hover thẻ ngày 13/12; dòng này đổi lại quyết định đó nếu duyệt.","Hover: lift 2px; the shadow is a pre-rendered ::after layer, only its opacity changes (no box-shadow animation). Note: Linh removed card hover on 13/12; approving this reverses that."],["base + emphasized","base + emphasized"],["CSS, chỉ pointer: fine","CSS, pointer: fine only"],"should"],
+["G2",["Ảnh bìa trong thẻ","Card cover images"],["Ảnh phóng nhẹ 103% trong khung khi hover thẻ.","Cover zooms gently to 103% inside its frame on card hover."],["slow + emphasized","slow + emphasized"],["CSS transform","CSS transform"],"should"],
+["G3",["Thẻ Lab, Hiệu ứng (không áp cho thẻ dự án)","Lab and Interaction cards (not project cards)"],["Nghiêng tối đa 3° theo con trỏ, về thẳng khi rời. Chỉ chuột (pointer: fine), tắt khi giảm chuyển động. Thẻ dự án giữ nghiêm túc.","Tilt up to 3° following the pointer, settles on leave. Mouse only (pointer: fine), off with reduced motion. Project cards stay calm."],["Theo con trỏ trong rAF; về: base + emphasized","Follows pointer in rAF; settle: base + emphasized"],["JS nhỏ (khoảng 1 KB), pointermove + requestAnimationFrame","Small JS (about 1 KB), pointermove + requestAnimationFrame"],"opt"],
+["G4",["Thẻ → trang chi tiết","Card → detail page"],["Xem B2 (shared element).","See B2 (shared element)."],["slow + emphasized","slow + emphasized"],["View Transitions","View Transitions"],"should"],
+["g",["H. Hiệu ứng khác","H. Other effects"]],
+["H1",["Thanh tiến độ đọc case study","Case study reading progress"],["Đã có. Đổi transition-all mặc định của Progress thành chỉ transform, thời lượng fast.","Already there. Change Progress's default transition-all to transform only, fast."],["fast + standard","fast + standard"],["CSS (ui/progress.tsx)","CSS (ui/progress.tsx)"],"must"],
+["H2",["Ảnh bìa đầu case study","Case study hero cover"],["Parallax rất nhẹ: ảnh trôi chậm hơn nội dung 8% khi cuộn qua. Vì sao: tạo chiều sâu cho trang dài nhất, không tốn JS. Chỉ trình duyệt hỗ trợ scroll-driven animation; còn lại đứng yên.","Very light parallax: the cover moves 8% slower than content while scrolling past. Why: adds depth to the longest pages at zero JS. Only in browsers with scroll-driven animations; static elsewhere."],["Gắn theo cuộn (không thời lượng)","Scroll-linked (no duration)"],["CSS animation-timeline: view()","CSS animation-timeline: view()"],"opt"],
+["H3",["Chấm “Đang nhận dự án”","“Available” dot"],["Nhịp ping hiện chạy mãi; giới hạn 3 nhịp rồi dừng. Vì sao: chuyển động lặp vô hạn gây xao nhãng và tốn pin.","The ping currently loops forever; cap at 3 pulses. Why: infinite loops distract and drain battery."],["slow, 3 lần","slow, 3 times"],["CSS animation-iteration-count","CSS animation-iteration-count"],"should"],
+["H4",["Không dùng","Not used"],["Hiệu ứng con trỏ (cursor theo chuột), số đếm chạy, nền chuyển động liên tục: không hợp định vị UX/UI nghiêm túc, không có trên cảm ứng, tốn CPU liên tục.","Custom cursors, counting numbers, continuously animated backgrounds: off-brand for a serious UX/UI portfolio, absent on touch, constant CPU cost."],["Không áp dụng","N/A"],["Không áp dụng","N/A"],"opt"]
+];
+const ADVICE={
+vi:[["Không nên thêm animation ở","- Tiêu đề h1 và ảnh màn đầu (ảnh hưởng LCP).|- Thân bài case study, bài viết (người đọc cần yên).|- Form Cộng tác khi báo lỗi (lỗi hiện ngay, không trượt).|- Vòng focus, bản in CV, trang /keystatic.|- Bất cứ thứ gì lặp vô hạn."],
+["Rủi ro hiệu suất và cách tránh","- View Transition chụp cả trang: giữ phạm vi trong tấm nền (đã vậy), không đặt view-transition-name cho quá 20 phần tử.|- will-change: chỉ đặt khi đang hover hoặc đang chạy, không đặt sẵn hàng loạt.|- Header mờ nền (backdrop-blur) + chuyển trang trên điện thoại: kiểm FPS, tắt blur nếu tụt.|- Stagger dài làm người dùng chờ: tối đa 6 thẻ.|- Safari dưới 18 và Firefox chưa có shared element: đã có đường lui B1.|- Thêm thư viện: không cần. Mọi thứ là CSS + API trình duyệt, chỉ thêm khoảng 2 KB JS (C1, G3); Motion (khoảng 18 KB) hay GSAP (khoảng 25 KB) không đáng."],
+["Cách đo kiểm","- Lighthouse điện thoại (npm run check:lighthouse): CLS = 0, LCP không tăng, TBT không tăng so với trước.|- Chrome DevTools, Performance: CPU chậm 4 lần, ghi lúc cuộn trang chủ và chuyển trang; không có khung đỏ, không có Layout/Paint dài trong lúc chạy.|- Rendering: bật Paint flashing và Frame rendering stats, xem chỉ vùng nhỏ nhấp nháy, FPS gần 60.|- check:flows thêm lượt prefers-reduced-motion: không còn transform đang chạy.|- check:rules chặn thuộc tính cấm (A3).|- Speed Insights trên Vercel sau khi lên: INP, CLS của người dùng thật."]],
+en:[["Where not to animate","- The h1 and above-the-fold image (LCP).|- Case study and article body text (readers need calm).|- Contact form errors (errors appear instantly, no slide).|- Focus rings, the CV print view, /keystatic.|- Anything that loops forever."],
+["Performance risks and mitigations","- View Transitions snapshot the page: keep the scope inside the panel (already), no more than 20 view-transition-name elements.|- will-change: only while hovering or animating, never set in bulk.|- Header backdrop blur + page transitions on phones: check FPS, drop the blur if it dips.|- Long staggers make people wait: cap at 6 cards.|- Safari below 18 and Firefox lack shared elements: B1 is the fallback.|- Libraries: not needed. Everything is CSS + browser APIs, about 2 KB of JS added (C1, G3); Motion (about 18 KB) or GSAP (about 25 KB) are not worth it."],
+["How to measure","- Mobile Lighthouse (npm run check:lighthouse): CLS = 0, LCP and TBT no worse than before.|- Chrome DevTools Performance: 4x CPU slowdown, record scrolling the home page and navigating; no red frames, no long Layout/Paint while animating.|- Rendering: Paint flashing and Frame rendering stats, only small areas flash, FPS near 60.|- check:flows adds a prefers-reduced-motion pass: no running transforms.|- check:rules blocks banned properties (A3).|- Vercel Speed Insights after launch: real-user INP and CLS."]]};
+const T={
+vi:{title:"Hệ thống animation: bảng đề xuất",lead:"Nhẹ, tinh tế, theo tinh thần Apple, Linear, Stripe, Vercel: chuyển động để giải thích thay đổi, không để trang trí. Chỉ transform và opacity, IntersectionObserver cho cuộn, tôn trọng giảm chuyển động, không xê dịch bố cục, không làm chậm LCP. Không thêm thư viện.",
+"h-tokens":"Token chuyển động","hint-tokens":"Bấm “Chạy thử” để xem từng thời lượng và easing. Mọi hiệu ứng bên dưới chỉ dùng các token này.",
+"h-table":"Bảng đề xuất","hint-table":"Duyệt từng dòng. Dòng nào Cần sửa thì ghi ngắn cần đổi gì.",
+"c-where":"Vị trí","c-effect":"Hiệu ứng","c-time":"Thời lượng / easing","c-tech":"Công nghệ","c-pri":"Ưu tiên","c-review":"Duyệt",
+"h-advice":"Tư vấn thêm",copy:"Copy kết quả",ok:"Ổn",fix:"Cần sửa",note:"Cần sửa gì?",copied:"Đã copy",play:"Chạy thử",counted:(a,b)=>`Đã duyệt ${a}/${b}`,
+log:"v01 (13/12/2026): bản đầu, chờ Linh duyệt. Sau khi duyệt mới triển khai; bản sửa lưu thành animation_v02.html.",
+tok:[["--duration-fast","150ms: hover, bấm, tooltip, đóng hộp"],["--duration-base","250ms: mở hộp, chuyển trang, thẻ"],["--duration-slow","400ms: xuất hiện khi cuộn, shared element"],["--ease-standard","cubic-bezier(.2, 0, 0, 1): đổi trạng thái thường"],["--ease-emphasized","cubic-bezier(.22, 1, .36, 1): vào màn, nhấn mạnh"],["--ease-exit","cubic-bezier(.4, 0, 1, 1): rời màn, đóng"]]},
+en:{title:"Animation system: proposal",lead:"Light and refined, in the spirit of Apple, Linear, Stripe, Vercel: motion explains change, it does not decorate. Transform and opacity only, IntersectionObserver for scroll, reduced motion respected, no layout shift, no slower LCP. No new library.",
+"h-tokens":"Motion tokens","hint-tokens":"Press “Play” to see each duration and easing. Every effect below uses only these tokens.",
+"h-table":"Proposal table","hint-table":"Review each row. For Needs changes, note briefly what should change.",
+"c-where":"Where","c-effect":"Effect","c-time":"Duration / easing","c-tech":"Technology","c-pri":"Priority","c-review":"Review",
+"h-advice":"Further advice",copy:"Copy results",ok:"Looks good",fix:"Needs changes",note:"What should change?",copied:"Copied",play:"Play",counted:(a,b)=>`Reviewed ${a}/${b}`,
+log:"v01 (13/12/2026): first version, awaiting Linh's review. Implementation starts after approval; revisions are saved as animation_v02.html.",
+tok:[["--duration-fast","150ms: hover, press, tooltip, closing"],["--duration-base","250ms: opening dialogs, page transitions, cards"],["--duration-slow","400ms: appear on scroll, shared element"],["--ease-standard","cubic-bezier(.2, 0, 0, 1): ordinary state changes"],["--ease-emphasized","cubic-bezier(.22, 1, .36, 1): entering, emphasis"],["--ease-exit","cubic-bezier(.4, 0, 1, 1): leaving, closing"]]}};
+const TOKV=[["var(--base)","var(--ease)",150],["var(--base)","var(--ease)",250],["var(--slow)","var(--ease)",400],["var(--base)","cubic-bezier(.2,0,0,1)",400],["var(--base)","cubic-bezier(.22,1,.36,1)",400],["var(--base)","cubic-bezier(.4,0,1,1)",400]];
+let lang="vi";const st={};const L=()=>lang==="vi"?0:1;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function render(){
+  const t=T[lang],l=L();document.documentElement.lang=lang;
+  $$("[data-i]").forEach(e=>{const v=t[e.dataset.i];if(typeof v==="string")e.textContent=v});
+  $$("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  const tk=$("#tokens");tk.innerHTML="";
+  t.tok.forEach(([n,d],i)=>{const el=document.createElement("div");el.className="tok";const ms=TOKV[i][2],ez=TOKV[i][1];
+    el.innerHTML=`<code>${n}</code><p>${esc(d)}</p><div class="track"><i style="transition:transform ${ms}ms ${ez}"></i></div><button type="button">${t.play}</button>`;
+    $("button",el).onclick=()=>{el.style.setProperty("--w",$(".track",el).clientWidth+"px");el.classList.toggle("play")};tk.appendChild(el)});
+  const tb=$("#rows");tb.innerHTML="";let n=0,total=0;
+  ROWS.forEach(r=>{if(r[0]==="g"){const tr=document.createElement("tr");tr.className="grp";tr.innerHTML=`<td colspan="7">${esc(r[1][l])}</td>`;tb.appendChild(tr);return}
+    total++;const [id,where,eff,time,tech,pri]=r;const s=st[id]||{};if(s.v)n++;
+    const tr=document.createElement("tr");if(s.v)tr.dataset.s=s.v;
+    tr.innerHTML=`<td class="id">${id}</td><td>${esc(where[l])}</td><td>${esc(eff[l])}</td><td>${esc(time[l])}</td><td>${esc(tech[l])}</td><td><span class="pri ${pri}">${P[pri][l]}</span></td><td><div class="acts"><button type="button" data-v="ok" aria-pressed="${s.v==="ok"}" aria-label="${id}: ${t.ok}">${t.ok}</button><button type="button" data-v="fix" aria-pressed="${s.v==="fix"}" aria-label="${id}: ${t.fix}">${t.fix}</button></div><textarea aria-label="${id}: ${t.note}" placeholder="${t.note}"></textarea></td>`;
+    const ta=$("textarea",tr);ta.value=s.n||"";ta.oninput=()=>{st[id]={...st[id],n:ta.value}};
+    $$(".acts button",tr).forEach(b=>b.onclick=()=>{const v=st[id]&&st[id].v===b.dataset.v?null:b.dataset.v;st[id]={...st[id],v};render();if(v==="fix")$(`textarea[aria-label^="${id}:"]`).focus()});
+    tb.appendChild(tr)});
+  $("#count").textContent=t.counted(n,total);
+  const ad=$("#advice");ad.innerHTML="";
+  ADVICE[lang].forEach(([h,b])=>{const el=document.createElement("div");el.className="box";el.innerHTML=`<h3>${esc(h)}</h3><ul>${b.split("|").map(x=>`<li>${esc(x.replace(/^- /,""))}</li>`).join("")}</ul>`;ad.appendChild(el)});
+}
+$$("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;render()});
+$("#copy").onclick=async()=>{const t=T[lang],l=L();const lines=[`${t.title} (animation_v01)`];
+  ROWS.forEach(r=>{if(r[0]==="g")return;const s=st[r[0]]||{};lines.push(`${r[0]} ${r[1][l]}: ${s.v?t[s.v]:"-"}${s.n?` (${s.n})`:""}`)});
+  try{await navigator.clipboard.writeText(lines.join("\n"))}catch(e){const ta=document.createElement("textarea");ta.value=lines.join("\n");document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}
+  const b=$("#copy");b.textContent=t.copied;setTimeout(()=>b.textContent=t.copy,1500)};
+render();
+</script>
+</body>
+</html>
