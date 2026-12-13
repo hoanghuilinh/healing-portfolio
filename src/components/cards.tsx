@@ -16,15 +16,25 @@ import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader,
  * Thẻ dùng bộ Card của shadcn với style gốc (bo góc, bóng, khoảng cách mặc định).
  * Chỉ thêm: `relative` + link phủ (STRETCH) để cả thẻ bấm được, `pt-0` vì ảnh nằm sát mép trên,
  * và vòng focus khi link trong thẻ được focus bằng bàn phím.
- * Hover (reviews/animation_v01.html G1, G2; Linh duyệt 13/12/2026, đổi quyết định "không hover" trước đó):
- * lớp bọc `.card-lift` (globals.css) nhấc thẻ 2px và hiện bóng vẽ sẵn (chỉ đổi opacity), ảnh phóng 103%;
- * chỉ với chuột, không chạy khi giảm chuyển động. Card giữ nguyên class gốc.
+ * Hover (reviews/animation_v02_card-hover.html): lớp bọc `.card-lift` (globals.css) nhấc thẻ 4px, hiện viền
+ * màu chính và bóng vẽ sẵn (chỉ đổi opacity), vệt sáng theo con trỏ (`Spot`, `CardSpotlight`), ảnh phóng 104%,
+ * tên đổi màu, mũi tên góc nhích; bàn phím focus cũng vậy; cảm ứng nhấn thì thu 98%. Card giữ nguyên class gốc.
  */
 const CARD = "relative pt-0 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring"
-const CARD_IMG = "object-cover transition-transform duration-slow ease-emphasized motion-safe:pointer-fine:group-hover/card:scale-103"
+const CARD_IMG = "object-cover transition-transform duration-slow ease-emphasized motion-safe:pointer-fine:group-hover/card:scale-104"
+// Tên thẻ đổi sang màu chính khi rê; mũi tên ở góc nhích theo hướng đi (G7).
+const TITLE_HOVER = "transition-colors duration-fast ease-standard pointer-fine:group-hover/card:text-primary"
+const ARROW = "text-muted-foreground transition-[color,translate] duration-base ease-emphasized pointer-fine:group-hover/card:text-primary"
+const NUDGE_RIGHT = "motion-safe:pointer-fine:group-hover/card:translate-x-0.5"
+const NUDGE_OUT = "motion-safe:pointer-fine:group-hover/card:translate-x-0.5 motion-safe:pointer-fine:group-hover/card:-translate-y-0.5"
 
 function Lift({ children }: { children: React.ReactNode }) {
   return <div className="card-lift">{children}</div>
+}
+
+/** Vệt sáng theo con trỏ (G5), nằm trong Card để bị cắt theo bo góc. */
+function Spot() {
+  return <span aria-hidden className="card-spot" />
 }
 const STRETCH = "outline-none after:absolute after:inset-0 after:content-['']"
 
@@ -33,6 +43,7 @@ export function ProjectCard({ p, locale, priority, large }: { p: Entry<Project>;
   return (
     <Lift>
       <Card className={CARD}>
+        <Spot />
         <ViewTransition name={`cover-${p.slug}`} share="cover-morph" default="none">
           <div className="relative aspect-[16/10] overflow-hidden bg-muted">
             <Image
@@ -47,18 +58,21 @@ export function ProjectCard({ p, locale, priority, large }: { p: Entry<Project>;
           </div>
         </ViewTransition>
         <CardHeader>
-          <CardDescription className="flex flex-wrap items-center gap-2 text-xs">
+          <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
             <span className="font-medium text-foreground">{p.personal ? t.projects.personal : p.client}</span>
             <span aria-hidden>·</span>
             <span>{t.enums.industry[p.industry]}</span>
-          </CardDescription>
+          </p>
           <CardTitle>
             <h3>
-              <Link href={href(locale, "projects", p.slug)} className={STRETCH}>
+              <Link href={href(locale, "projects", p.slug)} className={cn(STRETCH, TITLE_HOVER)}>
                 {pick(p.title, locale)}
               </Link>
             </h3>
           </CardTitle>
+          <CardAction>
+            <ArrowRightIcon size={18} className={cn(ARROW, NUDGE_RIGHT)} />
+          </CardAction>
           <CardDescription className="line-clamp-2">{pick(p.lead, locale)}</CardDescription>
         </CardHeader>
         {p.metrics.length > 0 && (
@@ -85,17 +99,18 @@ export function ShotCard({ s, locale, index }: { s: Entry<Shot>; locale: Locale;
   return (
     <Lift>
       <Card size="sm" className={CARD}>
+        <Spot />
         <div className="relative aspect-[4/3] overflow-hidden">
           <Image src={m.image} alt={pick(m.alt, locale)!} fill sizes="(min-width: 1024px) 33vw, 50vw" className={CARD_IMG} />
         </div>
         {/* Điện thoại (lưới 2 cột, thẻ hẹp): tên tối đa 2 dòng, loại xuống dòng dưới, thay vì cắt còn vài chữ. */}
         <CardContent className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
           <CardTitle className="min-w-0">
-            <Link href={href(locale, "shots", s.slug)} data-shot={index} className={cn(STRETCH, "line-clamp-2 sm:line-clamp-1")}>
+            <Link href={href(locale, "shots", s.slug)} data-shot={index} className={cn(STRETCH, TITLE_HOVER, "line-clamp-2 sm:line-clamp-1")}>
               {pick(s.title, locale)}
             </Link>
           </CardTitle>
-          <CardDescription className="shrink-0 text-xs">{t.enums.shotKind[s.kind]}</CardDescription>
+          <p className="shrink-0 text-xs text-muted-foreground">{t.enums.shotKind[s.kind]}</p>
         </CardContent>
       </Card>
     </Lift>
@@ -106,17 +121,21 @@ export function InteractionCard({ it, locale }: { it: Entry<Interaction>; locale
   return (
     <Lift>
       <Card className={CARD}>
+        <Spot />
         <div className="relative aspect-[16/10] overflow-hidden bg-muted">
           <Image src={it.thumbnail} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className={CARD_IMG} />
         </div>
         <CardHeader>
           <CardTitle>
             <h3>
-              <Link href={href(locale, "interactions", it.slug)} className={STRETCH}>
+              <Link href={href(locale, "interactions", it.slug)} className={cn(STRETCH, TITLE_HOVER)}>
                 {pick(it.title, locale)}
               </Link>
             </h3>
           </CardTitle>
+          <CardAction>
+            <ArrowRightIcon size={18} className={cn(ARROW, NUDGE_RIGHT)} />
+          </CardAction>
           <CardDescription className="line-clamp-2">{pick(it.lead, locale)}</CardDescription>
         </CardHeader>
         <CardFooter className="mt-auto flex-wrap gap-1.5">
@@ -163,6 +182,7 @@ export function LabCard({ l, locale }: { l: Entry<LabItem>; locale: Locale }) {
   return (
     <Lift>
       <Card className={CARD}>
+        <Spot />
         <div className="relative aspect-[16/10] overflow-hidden bg-muted">
           <Image
             src={l.thumbnail}
@@ -175,21 +195,21 @@ export function LabCard({ l, locale }: { l: Entry<LabItem>; locale: Locale }) {
         <CardHeader>
           <CardTitle>
             <h3>
-              <a href={l.url} target="_blank" rel="noopener noreferrer" className={STRETCH}>
+              <a href={l.url} target="_blank" rel="noopener noreferrer" className={cn(STRETCH, TITLE_HOVER)}>
                 {l.name}
                 <span className="sr-only"> ({t.ui.newTab})</span>
               </a>
             </h3>
           </CardTitle>
           <CardAction>
-            <ArrowUpRightIcon size={18} className="text-muted-foreground" />
+            <ArrowUpRightIcon size={18} className={cn(ARROW, NUDGE_OUT)} />
           </CardAction>
           <CardDescription>{pick(l.tagline, locale)}</CardDescription>
         </CardHeader>
         <CardFooter className="mt-auto flex-wrap gap-1.5">
           <Chip>{t.enums.labState[l.state]}</Chip>
           <Chip>{t.enums.labCategory[l.category]}</Chip>
-          <CardDescription className="ml-auto text-xs">{formatMonth(l.launchedAt, locale)}</CardDescription>
+          <p className="ml-auto text-xs text-muted-foreground">{formatMonth(l.launchedAt, locale)}</p>
         </CardFooter>
       </Card>
     </Lift>

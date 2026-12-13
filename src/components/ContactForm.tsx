@@ -101,7 +101,7 @@ export function ContactForm({ locale, t, email }: { locale: Locale; t: Dict["con
   const err = (f: Field) => (errors[f] ? { "aria-invalid": true as const, "aria-describedby": `${f}-error` } : {})
   const msg = (f: Field) =>
     errors[f] && (
-      <FieldError id={`${f}-error`} role={undefined} className="text-sm">
+      <FieldError id={`${f}-error`} role={undefined}>
         {t.errors[f]}
       </FieldError>
     )

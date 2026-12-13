@@ -589,9 +589,60 @@ try {
     }
   const motionCount = checked - searchCount - formCount - lightboxCount - menuCount - progressCount - sidebarCount
 
+  // 8. Khi không giảm chuyển động: đổi bộ lọc, thu gọn thanh bên chạy View Transition cục bộ và phải dọn
+  // tên view-transition sau khi xong (sót tên thì lần đổi trang sau tách thẻ ra lạ); hover thẻ nhấc 4px,
+  // hiện viền; giảm chuyển động thì không nhấc, không vệt sáng.
+  for (const reduce of [false, true]) {
+    const at = `chuyển động thẻ, bộ lọc, thanh bên @1280px${reduce ? " (giảm chuyển động)" : ""}`
+    const fail = (m) => errors.push(`${at}: ${m}`)
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: reduce ? "reduce" : "no-preference" })
+    ctx.setDefaultTimeout(5000)
+    const p = await ctx.newPage()
+    try {
+      await p.goto(BASE + "/khoanh-khac", { waitUntil: "networkidle" })
+      const radios = p.locator("main").getByRole("radio")
+      const shown = () => p.locator("main ul > li:not([hidden])").count()
+      const all = await shown()
+      await radios.nth(1).click()
+      await p.waitForTimeout(800)
+      if ((await shown()) >= all) fail("đổi bộ lọc mà số thẻ không đổi")
+      const left = await p.evaluate(() => [...document.querySelectorAll("main ul > li")].filter((li) => li.style.viewTransitionName).length)
+      if (left) fail(`đổi bộ lọc xong còn ${left} thẻ giữ view-transition-name`)
+
+      const bar = p.locator('[data-slot="sidebar"][data-state]')
+      await p.locator('header [data-sidebar="trigger"]').click()
+      await p.waitForTimeout(800)
+      if ((await bar.getAttribute("data-state")) !== "collapsed") fail("bấm nút mà thanh bên không thu gọn")
+      if (await p.evaluate(() => document.documentElement.hasAttribute("data-vt-sidebar"))) fail("thu gọn xong còn data-vt-sidebar trên html")
+      await p.locator('header [data-sidebar="trigger"]').click()
+      await p.waitForTimeout(800)
+
+      await p.goto(BASE + "/du-an", { waitUntil: "networkidle" })
+      const card = p.locator(".card-lift").first()
+      await card.hover()
+      await p.waitForTimeout(600)
+      const st = await card.evaluate((e) => ({
+        y: getComputedStyle(e).translate,
+        ring: getComputedStyle(e, "::after").opacity,
+        spot: getComputedStyle(e.querySelector(".card-spot")).opacity,
+      }))
+      if (st.ring !== "1") fail(`rê chuột lên thẻ mà viền, bóng không hiện (opacity ${st.ring})`)
+      if (!reduce && st.y !== "0px -4px") fail(`rê chuột lên thẻ mà thẻ không nhấc 4px (translate ${st.y})`)
+      if (!reduce && st.spot !== "1") fail("rê chuột lên thẻ mà không có vệt sáng")
+      if (reduce && st.y !== "none") fail(`giảm chuyển động mà thẻ vẫn nhấc (translate ${st.y})`)
+      if (reduce && st.spot !== "0") fail("giảm chuyển động mà vẫn có vệt sáng")
+    } catch (e) {
+      fail(`dừng giữa chừng: ${e.message.split("\n")[0]}`)
+    } finally {
+      checked++
+      await ctx.close()
+    }
+  }
+  const cardCount = checked - searchCount - formCount - lightboxCount - menuCount - progressCount - sidebarCount - motionCount
+
   await browser.close()
   console.log(
-    `Đã kiểm ${searchCount} luồng tìm kiếm, ${formCount} luồng form Cộng tác, ${lightboxCount} luồng xem ảnh (VI, EN × ${WIDTHS.join(", ")} px), ${menuCount} luồng menu điện thoại, ${progressCount} luồng thanh tiến độ đọc, ${sidebarCount} luồng thu gọn thanh bên, ${motionCount} luồng giảm chuyển động.`,
+    `Đã kiểm ${searchCount} luồng tìm kiếm, ${formCount} luồng form Cộng tác, ${lightboxCount} luồng xem ảnh (VI, EN × ${WIDTHS.join(", ")} px), ${menuCount} luồng menu điện thoại, ${progressCount} luồng thanh tiến độ đọc, ${sidebarCount} luồng thu gọn thanh bên, ${motionCount} luồng giảm chuyển động, ${cardCount} luồng hover thẻ, bộ lọc, thanh bên có chuyển động.`,
   )
 } catch (e) {
   errors.push(e.message)
@@ -603,4 +654,4 @@ if (errors.length) {
   console.error(`Luồng tương tác lỗi (${errors.length}):\n` + errors.map((e) => `  ${e}`).join("\n"))
   process.exit(1)
 }
-console.log("OK: tìm kiếm, form Cộng tác, xem ảnh, menu điện thoại, tiến độ đọc, thanh bên, giảm chuyển động: focus đúng, bàn phím đủ, axe 0 lỗi.")
+console.log("OK: tìm kiếm, form Cộng tác, xem ảnh, menu điện thoại, tiến độ đọc, thanh bên, giảm chuyển động, hover thẻ: focus đúng, bàn phím đủ, axe 0 lỗi.")

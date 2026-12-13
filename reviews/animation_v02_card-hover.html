@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiệu ứng thẻ v02</title>
+<style>
+/* v02 của reviews/animation_v01.html, chỉ phần thẻ (G). Bản v01 giữ nguyên.
+   Changelog: v02 (13/12/2026) làm lại hover thẻ: nhấc 4px, viền màu chính, bóng hai lớp, vệt sáng theo con trỏ,
+   ảnh 104%, tên và mũi tên đổi màu, cảm ứng nhấn thu 98%; chốt không làm B3, G3, H2. */
+:root{color-scheme:light;--bg:#fcfcfc;--card:#fff;--ink:#252525;--muted:#666;--line:#e8e8e8;--brand:#047857;--brand-ink:#fff;--soft:color-mix(in srgb,var(--brand) 9%,transparent);--warn:#b45309;--glow:#10b981;
+--fast:150ms;--base:250ms;--slow:400ms;--ease:cubic-bezier(.2,0,0,1);--ease-em:cubic-bezier(.22,1,.36,1);
+--ring:color-mix(in srgb,var(--brand) 45%,transparent);--sh:rgba(0,0,0,.16);--sh2:rgba(0,0,0,.22)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1e1e1e;--card:#262626;--ink:#f5f5f5;--muted:#b0b0b0;--line:rgba(255,255,255,.12);--brand:#34d399;--brand-ink:#111;--ring:color-mix(in srgb,var(--brand) 60%,transparent);--sh:rgba(0,0,0,.45);--sh2:rgba(0,0,0,.55)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:28px max(3vw,16px) 140px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:20px;margin:36px 0 8px}
+.lead,.hint{color:var(--muted);margin:0 0 12px;max-width:76ch}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--muted);font:600 14px Inter,sans-serif;padding:0 14px;min-height:40px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap}
+.demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;padding:28px;border:1px dashed var(--line);border-radius:20px}
+.demo figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.demo figcaption{font-size:13px;font-weight:600;color:var(--muted)}
+/* Thẻ mẫu */
+.lift{position:relative;isolation:isolate;display:grid;border-radius:24px}
+.c{position:relative;overflow:hidden;border-radius:24px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px var(--line);display:flex;flex-direction:column}
+.cover{aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#065f46,#10b981 60%,#a7f3d0)}
+.cover i{display:block;width:100%;height:100%;background:radial-gradient(40% 50% at 30% 40%,rgba(255,255,255,.35),transparent 70%),radial-gradient(30% 40% at 75% 70%,rgba(0,0,0,.25),transparent 70%);transition:transform var(--slow) var(--ease-em)}
+.body{padding:16px 20px 20px;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.meta{font-size:12px;color:var(--muted);grid-column:1}
+.t{font-weight:600;grid-column:1;transition:color var(--fast) var(--ease)}
+.d{font-size:14px;color:var(--muted);grid-column:1/-1}
+.arw{grid-column:2;grid-row:1/3;color:var(--muted);transition:color var(--base) var(--ease-em),transform var(--base) var(--ease-em)}
+.c a{color:inherit;text-decoration:none;outline:none}
+.c a::after{content:"";position:absolute;inset:0}
+/* v01: nhấc 2px, bóng nhạt */
+.v1{transition:transform var(--base) var(--ease-em)}
+.v1::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:24px;box-shadow:0 12px 28px -12px rgba(0,0,0,.22);opacity:0;transition:opacity var(--base) var(--ease);pointer-events:none}
+.v1:hover{transform:translateY(-2px)}.v1:hover::after{opacity:1}.v1:hover .cover i{transform:scale(1.03)}
+/* v02 */
+.v2{transition:transform var(--base) var(--ease-em),scale var(--fast) var(--ease)}
+.v2::after{content:"";position:absolute;inset:0;z-index:1;border-radius:24px;box-shadow:0 0 0 1px var(--ring),0 2px 6px -2px var(--sh),0 18px 36px -14px var(--sh2);opacity:0;transition:opacity var(--base) var(--ease);pointer-events:none}
+.spot{position:absolute;top:0;left:0;z-index:1;width:28rem;height:28rem;margin:-14rem 0 0 -14rem;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 16%,transparent),transparent);opacity:0;transform:translate(var(--x,50%),var(--y,50%));transition:opacity var(--base) var(--ease);pointer-events:none}
+.v2:hover,.v2:has(a:focus-visible){transform:translateY(-4px)}
+.v2:active{transform:translateY(-2px)}
+.v2:hover::after,.v2:has(a:focus-visible)::after{opacity:1}
+.v2:hover .spot{opacity:1}
+.v2:hover .cover i{transform:scale(1.04)}
+.v2:hover .t,.v2:hover .arw{color:var(--brand)}
+.v2:hover .arw{transform:translateX(2px)}
+@media (hover:none){.v2:active{scale:.98}}
+@media (prefers-reduced-motion:reduce){.v1,.v2,.cover i,.arw{transition-property:opacity,color}.v1:hover,.v2:hover,.v2:active{transform:none;scale:1}.v2:hover .cover i,.v1:hover .cover i,.v2:hover .arw{transform:none}.spot{display:none}}
+/* Bảng */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:820px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--bg)}
+td.id{font-weight:700;color:var(--muted);white-space:nowrap}
+tr[data-s=ok] td.id{color:var(--brand)}tr[data-s=fix] td.id{color:var(--warn)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.acts button,.copy{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px Inter,sans-serif;padding:0 12px;min-height:36px;border-radius:10px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.acts button[data-v=ok][aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.acts button[data-v=fix][aria-pressed=true]{background:var(--warn);border-color:var(--warn);color:#fff}
+tr textarea{display:none;width:100%;margin-top:8px;min-height:60px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:15px/1.5 Inter,sans-serif;background:var(--bg);color:var(--ink)}
+tr[data-s=fix] textarea{display:block}
+.copy{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);min-height:40px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:9}
+.dock div{max-width:1100px;margin:0 auto;padding:12px max(3vw,16px);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.dock span{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-arrow-right" viewBox="0 0 18 18"><line x1="15.25" y1="9" x2="2.75" y2="9" fill="none" style="stroke:var(--hl-c2,currentColor)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/><polyline points="11 4.75 15.25 9 11 13.25" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 18 18"><path d="M2.25 6.75V13.25C2.25 14.355 3.145 15.25 4.25 15.25H11.75" style="stroke:var(--hl-c2,currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M7.25 12.25H13.75C14.8546 12.25 15.75 11.355 15.75 10.25V4.75C15.75 3.645 14.8546 2.75 13.75 2.75H7.25C6.1454 2.75 5.25 3.645 5.25 4.75V10.25C5.25 11.355 6.1454 12.25 7.25 12.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-check" viewBox="0 0 18 18"><polyline points="2.75 9.25 6.75 14.25 15.25 3.75" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+</defs></svg>
+<main class="wrap">
+  <div class="top">
+    <div>
+      <h1 data-vi="Hiệu ứng thẻ v02" data-en="Card hover v02"></h1>
+      <p class="lead" data-vi="Làm lại phần thẻ (G) của bảng animation v01: bản v01 nhấc 2px với bóng nhạt, gần như không thấy. Rê chuột lên hai thẻ mẫu dưới đây để so; dùng Tab để thử bằng bàn phím. Đã có trong code (PR mới), lên production khi Vercel mở lại hạn mức deploy." data-en="Redo of the card rows (G) from animation table v01: v01 lifted 2px with a faint shadow, barely visible. Hover the two sample cards below to compare; press Tab to try with the keyboard. Already in code (new PR), goes live when Vercel's deploy quota resets."></p>
+    </div>
+    <div class="ctrls">
+      <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="vi" aria-pressed="true">VI</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-btn="light" aria-pressed="true" data-vi="Sáng" data-en="Light"></button><button type="button" data-theme-btn="dark" aria-pressed="false" data-vi="Tối" data-en="Dark"></button></div>
+    </div>
+  </div>
+
+  <h2 data-vi="Demo chạy thật" data-en="Live demo"></h2>
+  <div class="demo">
+    <figure>
+      <figcaption data-vi="v01 (PR #69): nhấc 2px, bóng nhạt, ảnh 103%" data-en="v01 (PR #69): 2px lift, faint shadow, image 103%"></figcaption>
+      <div class="lift v1"><article class="c">
+        <div class="cover"><i></i></div>
+        <div class="body"><span class="meta">FanPlus · Giải trí</span><a class="t" href="#" data-vi="FanPlus Live: nghệ sĩ và fan cùng lên sân khấu" data-en="FanPlus Live: artists and fans on one stage"></a><span class="d" data-vi="Thẻ hiện tại: rê chuột gần như không thấy khác." data-en="Current card: hovering barely changes anything."></span></div>
+      </article></div>
+    </figure>
+    <figure>
+      <figcaption data-vi="v02 (đề xuất, đã làm): nhấc 4px, viền xanh, bóng hai lớp, vệt sáng, ảnh 104%, tên và mũi tên đổi màu" data-en="v02 (proposed, built): 4px lift, green ring, two-layer shadow, spotlight, image 104%, title and arrow tint"></figcaption>
+      <div class="lift v2"><article class="c">
+        <span class="spot" aria-hidden="true"></span>
+        <div class="cover"><i></i></div>
+        <div class="body"><span class="meta">FanPlus · Giải trí</span><a class="t" href="#" data-vi="FanPlus Live: nghệ sĩ và fan cùng lên sân khấu" data-en="FanPlus Live: artists and fans on one stage"></a><svg class="arw" width="18" height="18" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="d" data-vi="Rê chuột: thẻ nổi lên rõ, viền xanh, vệt sáng đi theo con trỏ." data-en="Hover: the card clearly rises, green ring, a glow follows the pointer."></span></div>
+      </article></div>
+    </figure>
+  </div>
+
+  <h2 data-vi="Bảng thay đổi" data-en="Changes"></h2>
+  <p class="hint" data-vi="Mọi hiệu ứng chỉ đổi transform và opacity (riêng màu chữ đổi màu), chỉ chạy với chuột; giảm chuyển động thì không nhấc, không vệt sáng, viền vẫn hiện." data-en="Every effect only changes transform and opacity (text uses a colour change), mouse only; with reduced motion there is no lift or glow, the ring still shows."></p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>ID</th><th data-vi="Hiệu ứng" data-en="Effect"></th><th data-vi="Thời lượng, easing" data-en="Duration, easing"></th><th data-vi="Duyệt" data-en="Review"></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</main>
+<footer class="dock"><div><span id="count" aria-live="polite"></span><button class="copy" type="button" id="copy"><svg width="16" height="16" aria-hidden="true"><use id="copyIcon" href="#i-copy"/></svg><span id="copyLabel"></span></button></div></footer>
+<script>
+const ROWS = [
+  ["G1", ["Nhấc 4px (v01: 2px). Viền 1px màu chính và bóng hai lớp (gần, xa) vẽ sẵn trong ::after, chỉ đổi opacity. Focus bằng bàn phím vào thẻ cũng nhấc và hiện viền.", "Lift 4px (v01: 2px). A 1px primary ring and a two-layer shadow (near, far) pre-rendered in ::after, only opacity changes. Keyboard focus on the card lifts it and shows the ring too."], ["base + emphasized", "base + emphasized"]],
+  ["G2", ["Ảnh bìa phóng 104% trong khung (v01: 103%).", "Cover zooms to 104% inside its frame (v01: 103%)."], ["slow + emphasized", "slow + emphasized"]],
+  ["G5", ["Mới: vệt sáng tròn màu xanh trong thẻ đi theo con trỏ. Một bộ nghe pointermove cho cả trang, gộp theo khung hình, chỉ dịch vệt bằng transform; khoảng 0,5 KB JS.", "New: a soft green glow inside the card follows the pointer. One page-wide pointermove listener, batched per frame, moves the glow with transform only; about 0.5 KB of JS."], ["Hiện: base + standard", "Fade in: base + standard"]],
+  ["G6", ["Mới: trên điện thoại (cảm ứng) nhấn thẻ thì thu 98%, để có phản hồi khi chạm.", "New: on touch screens, pressing a card scales it to 98% for tactile feedback."], ["fast + standard", "fast + standard"]],
+  ["G7", ["Mới: tên thẻ đổi sang màu chính; thẻ dự án và thẻ hiệu ứng có thêm mũi tên ở góc (như thẻ Lab), mũi tên đổi màu và nhích 2px theo hướng đi.", "New: the card title turns primary; project and interaction cards gain a corner arrow (like Lab cards) that tints and nudges 2px in its direction."], ["fast / base", "fast / base"]],
+  ["B3", ["Chốt không làm: thẻ Khoảnh khắc mở hộp xem ảnh tại chỗ, không chuyển trang, nên ảnh nối trang hầu như không bao giờ chạy.", "Decided against: moment cards open an in-place lightbox, not a new page, so a shared element would almost never run."], ["", ""]],
+  ["G3", ["Chốt không làm: nghiêng thẻ theo con trỏ trông kiểu trình diễn, lấn nội dung portfolio; vệt sáng G5 đã cho cảm giác thẻ phản hồi con trỏ.", "Decided against: pointer tilt feels showy and competes with portfolio content; the G5 glow already makes cards respond to the pointer."], ["", ""]],
+  ["H2", ["Chốt không làm: parallax cần đọc vị trí cuộn liên tục, trái ràng buộc chỉ dùng IntersectionObserver, và dễ gây chóng mặt.", "Decided against: parallax needs continuous scroll reads, against the IntersectionObserver-only rule, and can cause motion sickness."], ["", ""]],
+]
+const UI = { vi: { ok: "Ổn", fix: "Cần sửa", note: "Cần sửa gì?", copy: "Copy kết quả", copied: "Đã copy", count: (a, b) => `Đã duyệt ${a}/${b}` }, en: { ok: "OK", fix: "Needs work", note: "What should change?", copy: "Copy results", copied: "Copied", count: (a, b) => `Reviewed ${a}/${b}` } }
+let lang = "vi"
+const state = {}
+const rows = document.getElementById("rows")
+function render() {
+  document.documentElement.lang = lang
+  document.querySelectorAll("[data-vi]").forEach((el) => (el.textContent = el.dataset[lang]))
+  rows.innerHTML = ""
+  ROWS.forEach(([id, d, t]) => {
+    const s = state[id] || {}
+    const tr = document.createElement("tr")
+    if (s.v) tr.dataset.s = s.v
+    tr.innerHTML = `<td class="id">${id}</td><td>${d[lang === "vi" ? 0 : 1]}<textarea aria-label="${id}: ${UI[lang].note}" placeholder="${UI[lang].note}"></textarea></td><td>${t[lang === "vi" ? 0 : 1]}</td><td><div class="acts"><button type="button" data-v="ok" aria-pressed="${s.v === "ok"}">${UI[lang].ok}</button><button type="button" data-v="fix" aria-pressed="${s.v === "fix"}">${UI[lang].fix}</button></div></td>`
+    const ta = tr.querySelector("textarea")
+    ta.value = s.note || ""
+    ta.oninput = () => (state[id] = { ...state[id], note: ta.value })
+    tr.querySelectorAll("button").forEach((b) => (b.onclick = () => { state[id] = { ...state[id], v: state[id]?.v === b.dataset.v ? undefined : b.dataset.v }; render() }))
+    rows.appendChild(tr)
+  })
+  document.getElementById("count").textContent = UI[lang].count(Object.values(state).filter((s) => s.v).length, ROWS.length)
+  document.getElementById("copyLabel").textContent = UI[lang].copy
+}
+document.querySelectorAll("[data-lang]").forEach((b) => (b.onclick = () => { lang = b.dataset.lang; document.querySelectorAll("[data-lang]").forEach((x) => x.setAttribute("aria-pressed", x === b)); render() }))
+document.querySelectorAll("[data-theme-btn]").forEach((b) => (b.onclick = () => { document.documentElement.dataset.theme = b.dataset.themeBtn; document.querySelectorAll("[data-theme-btn]").forEach((x) => x.setAttribute("aria-pressed", x === b)) }))
+document.getElementById("copy").onclick = () => {
+  const out = ["Hiệu ứng thẻ v02 (reviews/animation_v02_card-hover.html)"].concat(ROWS.map(([id]) => { const s = state[id] || {}; return `${id}: ${s.v === "ok" ? "Ổn" : s.v === "fix" ? "Cần sửa" + (s.note ? " (" + s.note + ")" : "") : "chưa duyệt"}` })).join("\n")
+  navigator.clipboard.writeText(out).then(() => { document.getElementById("copyLabel").textContent = UI[lang].copied; document.getElementById("copyIcon").setAttribute("href", "#i-check"); setTimeout(() => { document.getElementById("copyIcon").setAttribute("href", "#i-copy"); render() }, 1600) })
+}
+// Vệt sáng theo con trỏ (giống CardSpotlight trên site)
+let f = 0, ev = null
+document.addEventListener("pointermove", (e) => { ev = e; if (!f) f = requestAnimationFrame(() => { f = 0; const c = ev.target.closest && ev.target.closest(".v2 .c"); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty("--x", ev.clientX - r.left + "px"); c.style.setProperty("--y", ev.clientY - r.top + "px") }) }, { passive: true })
+render()
+</script>
+</body>
+</html>
