@@ -65,6 +65,7 @@ export function FigureZoom({
     >
       <DialogTrigger asChild>
         <button
+          /* shadcn-ok: cả ảnh là nút phóng to, kiểu Button (cao 32px, chữ) không hợp */
           type="button"
           onClick={() => setLang(pageLang())}
           className="group relative block w-full cursor-zoom-in rounded-block outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"

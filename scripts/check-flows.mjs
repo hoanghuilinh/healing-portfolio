@@ -305,7 +305,7 @@ try {
         if ((await focusedInfo(p)).shot !== secondShot) fail("đóng hộp sau khi chuyển ảnh mà focus không về thẻ của ảnh đang xem")
 
         // Bộ lọc: chỉ chuyển giữa các ảnh đang hiện.
-        // getByRole nhận cả radio có sẵn của trình duyệt (vai trò ngầm định) lẫn role="radio".
+        // Bộ lọc là ToggleGroup chọn một (Radix): role="radiogroup" và role="radio".
         const filters = p.locator("main").getByRole("radiogroup").first().getByRole("radio")
         if ((await filters.count()) < 2) fail("không thấy bộ lọc (radiogroup) để thử")
         else {
@@ -316,10 +316,17 @@ try {
           await p.waitForTimeout(200)
           if (!(await filters.nth(1).isChecked())) fail("bấm bộ lọc mà bộ lọc không được chọn")
           // Phím mũi tên chuyển bộ lọc (hành vi chuẩn của nhóm radio), rồi quay lại bộ lọc thứ hai.
+          // Radix ToggleGroup chuyển focus sau một setTimeout, nên chờ trạng thái đổi (tối đa 1 giây) thay vì đọc ngay.
+          const checkedSoon = (loc) => loc.evaluate((el) => new Promise((r) => {
+            const t0 = Date.now()
+            const tick = () => (el.getAttribute("aria-checked") === "true" || el.checked ? r(true) : Date.now() - t0 > 1000 ? r(false) : setTimeout(tick, 20))
+            tick()
+          }))
           await p.keyboard.press("ArrowRight")
-          if ((await filters.count()) > 2 && !(await filters.nth(2).isChecked())) fail("phím → không chuyển sang bộ lọc kế tiếp")
+          if ((await filters.count()) > 2 && !(await checkedSoon(filters.nth(2)))) fail("phím → không chuyển sang bộ lọc kế tiếp")
           await p.keyboard.press("ArrowLeft")
-          if (!(await filters.nth(1).isChecked())) fail("phím ← không quay lại bộ lọc trước")
+          if (!(await checkedSoon(filters.nth(1)))) fail("phím ← không quay lại bộ lọc trước")
+          await p.waitForTimeout(100)
           const shown = await p.evaluate(
             () => [...document.querySelectorAll("main [data-shot]")].filter((a) => !a.closest("[hidden]")).length,
           )

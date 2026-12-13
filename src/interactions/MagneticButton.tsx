@@ -3,6 +3,7 @@
 import { useRef } from "react"
 import { useReducedMotion } from "@/interactions/useReducedMotion"
 import { MagnetIcon } from "@healing-icons/react"
+import { Button } from "@/components/ui/button"
 
 /** Nút hút theo con trỏ trong bán kính gần, nhả ra mượt khi rời. */
 export default function MagneticButton() {
@@ -21,14 +22,15 @@ export default function MagneticButton() {
   }
   return (
     <div onPointerMove={move} onPointerLeave={leave} className="flex h-56 w-full max-w-md items-center justify-center rounded-2xl border border-dashed border-border">
-      <button
+      <Button
         ref={ref}
         type="button"
-        className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground shadow-md transition-transform duration-200 ease-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+        size="lg"
+        className="h-12 gap-2 rounded-full px-6 text-base shadow-md transition-transform duration-200 ease-out"
       >
         <MagnetIcon size={18} />
         Magnetic
-      </button>
+      </Button>
     </div>
   )
 }
