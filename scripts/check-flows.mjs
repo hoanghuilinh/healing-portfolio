@@ -590,8 +590,8 @@ try {
   const motionCount = checked - searchCount - formCount - lightboxCount - menuCount - progressCount - sidebarCount
 
   // 8. Khi không giảm chuyển động: đổi bộ lọc, thu gọn thanh bên chạy View Transition cục bộ và phải dọn
-  // tên view-transition sau khi xong (sót tên thì lần đổi trang sau tách thẻ ra lạ); hover thẻ nhấc 4px,
-  // hiện viền; giảm chuyển động thì không nhấc, không vệt sáng.
+  // tên view-transition sau khi xong (sót tên thì lần đổi trang sau tách thẻ ra lạ); hover thẻ nhấc 2px,
+  // hiện bóng; giảm chuyển động thì không nhấc.
   for (const reduce of [false, true]) {
     const at = `chuyển động thẻ, bộ lọc, thanh bên @1280px${reduce ? " (giảm chuyển động)" : ""}`
     const fail = (m) => errors.push(`${at}: ${m}`)
@@ -621,16 +621,10 @@ try {
       const card = p.locator(".card-lift").first()
       await card.hover()
       await p.waitForTimeout(600)
-      const st = await card.evaluate((e) => ({
-        y: getComputedStyle(e).translate,
-        ring: getComputedStyle(e, "::after").opacity,
-        spot: getComputedStyle(e.querySelector(".card-spot")).opacity,
-      }))
-      if (st.ring !== "1") fail(`rê chuột lên thẻ mà viền, bóng không hiện (opacity ${st.ring})`)
-      if (!reduce && st.y !== "0px -4px") fail(`rê chuột lên thẻ mà thẻ không nhấc 4px (translate ${st.y})`)
-      if (!reduce && st.spot !== "1") fail("rê chuột lên thẻ mà không có vệt sáng")
+      const st = await card.evaluate((e) => ({ y: getComputedStyle(e).translate, shadow: getComputedStyle(e, "::after").opacity }))
+      if (st.shadow !== "1") fail(`rê chuột lên thẻ mà bóng không hiện (opacity ${st.shadow})`)
+      if (!reduce && st.y !== "0px -2px") fail(`rê chuột lên thẻ mà thẻ không nhấc 2px (translate ${st.y})`)
       if (reduce && st.y !== "none") fail(`giảm chuyển động mà thẻ vẫn nhấc (translate ${st.y})`)
-      if (reduce && st.spot !== "0") fail("giảm chuyển động mà vẫn có vệt sáng")
     } catch (e) {
       fail(`dừng giữa chừng: ${e.message.split("\n")[0]}`)
     } finally {
@@ -640,9 +634,74 @@ try {
   }
   const cardCount = checked - searchCount - formCount - lightboxCount - menuCount - progressCount - sidebarCount - motionCount
 
+  // 9. Vị trí cuộn khi chuyển trang: đang ở cuối một trang dài, bấm sang mục khác thì trang mới hiện ở
+  // đầu ngay (không hiện ở độ cuộn cũ rồi nhảy, không có khối nào trượt theo độ cuộn trong View Transition);
+  // Back thì về lại chỗ đang đọc. Chạy khi không giảm chuyển động để có View Transition thật.
+  for (const width of WIDTHS) {
+    const at = `vị trí cuộn khi chuyển trang @${width}px`
+    const fail = (m) => errors.push(`${at}: ${m}`)
+    const ctx = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: "no-preference" })
+    ctx.setDefaultTimeout(5000)
+    const p = await ctx.newPage()
+    const y = () =>
+      p.evaluate(() => {
+        const el = document.querySelector("[data-panel-scroll]")
+        return Math.round(getComputedStyle(el).overflowY === "auto" ? el.scrollTop : window.scrollY)
+      })
+    try {
+      await p.goto(BASE + "/du-an/healing-ui", { waitUntil: "networkidle" })
+      await p.evaluate(() => {
+        document.querySelector("[data-panel-scroll]").scrollTop = 1e6
+        window.scrollTo(0, 1e6)
+      })
+      await p.waitForTimeout(400)
+      const bottom = await y()
+      if (bottom < 1000) fail(`không cuộn được tới cuối trang dài (y ${bottom})`)
+      // Ghi các nhóm View Transition có trượt (vị trí đầu khác vị trí cuối), trừ ảnh bìa nối trang.
+      await p.evaluate(() => {
+        window.__moving = new Set()
+        const t0 = performance.now()
+        const tick = () => {
+          for (const a of document.getAnimations()) {
+            const pe = a.effect?.pseudoElement ?? ""
+            if (!pe.startsWith("::view-transition-group(") || pe.includes("(root)") || pe.includes("cover-")) continue
+            const k = a.effect.getKeyframes()
+            if (k.length > 1 && k[0].transform !== k[k.length - 1].transform) window.__moving.add(pe)
+          }
+          if (performance.now() - t0 < 1500) requestAnimationFrame(tick)
+        }
+        requestAnimationFrame(tick)
+      })
+      if (width >= 1024) await p.locator('[data-slot="sidebar"] a[href="/bai-viet"]').click()
+      else {
+        await p.locator("header button[aria-haspopup=dialog]").click()
+        await p.getByRole("dialog").locator('a[href="/bai-viet"]').click()
+      }
+      await p.waitForURL(BASE + "/bai-viet")
+      const first = await y()
+      if (first !== 0) fail(`trang mới hiện ở độ cuộn ${first}px thay vì đầu trang`)
+      await p.waitForTimeout(1000)
+      const moving = await p.evaluate(() => [...window.__moving])
+      if (moving.length) fail(`khối trượt theo độ cuộn khi đổi trang: ${moving.join(", ")}`)
+      if ((await y()) !== 0) fail("trang mới không ở đầu sau khi chuyển xong")
+
+      await p.goBack()
+      await p.waitForURL(BASE + "/du-an/healing-ui")
+      await p.waitForTimeout(800)
+      const back = await y()
+      if (Math.abs(back - bottom) > 40) fail(`Back mà không về chỗ đang đọc (${bottom}px, giờ ${back}px)`)
+    } catch (e) {
+      fail(`dừng giữa chừng: ${e.message.split("\n")[0]}`)
+    } finally {
+      checked++
+      await ctx.close()
+    }
+  }
+  const scrollCount = checked - searchCount - formCount - lightboxCount - menuCount - progressCount - sidebarCount - motionCount - cardCount
+
   await browser.close()
   console.log(
-    `Đã kiểm ${searchCount} luồng tìm kiếm, ${formCount} luồng form Cộng tác, ${lightboxCount} luồng xem ảnh (VI, EN × ${WIDTHS.join(", ")} px), ${menuCount} luồng menu điện thoại, ${progressCount} luồng thanh tiến độ đọc, ${sidebarCount} luồng thu gọn thanh bên, ${motionCount} luồng giảm chuyển động, ${cardCount} luồng hover thẻ, bộ lọc, thanh bên có chuyển động.`,
+    `Đã kiểm ${searchCount} luồng tìm kiếm, ${formCount} luồng form Cộng tác, ${lightboxCount} luồng xem ảnh (VI, EN × ${WIDTHS.join(", ")} px), ${menuCount} luồng menu điện thoại, ${progressCount} luồng thanh tiến độ đọc, ${sidebarCount} luồng thu gọn thanh bên, ${motionCount} luồng giảm chuyển động, ${cardCount} luồng hover thẻ, bộ lọc, thanh bên có chuyển động, ${scrollCount} luồng vị trí cuộn khi chuyển trang.`,
   )
 } catch (e) {
   errors.push(e.message)
@@ -654,4 +713,4 @@ if (errors.length) {
   console.error(`Luồng tương tác lỗi (${errors.length}):\n` + errors.map((e) => `  ${e}`).join("\n"))
   process.exit(1)
 }
-console.log("OK: tìm kiếm, form Cộng tác, xem ảnh, menu điện thoại, tiến độ đọc, thanh bên, giảm chuyển động, hover thẻ: focus đúng, bàn phím đủ, axe 0 lỗi.")
+console.log("OK: tìm kiếm, form Cộng tác, xem ảnh, menu điện thoại, tiến độ đọc, thanh bên, giảm chuyển động, hover thẻ, vị trí cuộn: focus đúng, bàn phím đủ, axe 0 lỗi.")

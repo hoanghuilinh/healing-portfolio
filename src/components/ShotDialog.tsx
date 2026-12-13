@@ -41,7 +41,7 @@ export default function ShotDialog({
               link.focus()
             }
           }}
-          className="flex max-h-[calc(100dvh-2rem)] flex-col gap-4 overflow-hidden p-4 sm:max-w-5xl sm:p-6"
+          className="flex max-h-[calc(100dvh-2rem)] flex-col gap-4 overflow-hidden p-4 sm:max-w-5xl sm:p-6" /* shadcn-ok: hộp xem Khoảnh khắc có ảnh và chữ, cần rộng 5xl, lề vừa; khác size media chỉ có ảnh */
           onKeyDown={(e) => {
             if (e.key === "ArrowRight") step(1)
             if (e.key === "ArrowLeft") step(-1)

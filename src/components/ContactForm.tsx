@@ -86,7 +86,7 @@ export function ContactForm({ locale, t, email }: { locale: Locale; t: Dict["con
         <p className="text-muted-foreground">{t.successText}</p>
         <Button
           variant="outline"
-          className="mt-2 rounded-full"
+          className="mt-2"
           onClick={() => {
             returning.current = true
             setResult(null)

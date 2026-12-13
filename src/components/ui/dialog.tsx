@@ -52,18 +52,23 @@ function DialogContent({
   children,
   showCloseButton = true,
   closeLabel = "Close",
+  size = "default",
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean
   closeLabel?: string
+  /** media: hộp xem ảnh, video cỡ lớn (rộng gần hết màn, lề mỏng). Thêm cho portfolio. */
+  size?: "default" | "media"
 }) {
   return (
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Content
         data-slot="dialog-content"
+        data-size={size}
         className={cn(
           "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 rounded-[min(var(--radius-4xl),24px)] bg-popover p-6 text-sm text-popover-foreground shadow-xl ring-1 ring-foreground/5 data-open:duration-base data-open:ease-emphasized data-closed:duration-fast data-closed:ease-exit outline-none sm:max-w-md dark:ring-foreground/10 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-96 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-96",
+          size === "media" && "flex w-[calc(100vw-2rem)] max-w-none flex-col gap-3 p-3 sm:max-w-[min(96vw,1600px)] sm:p-4",
           className
         )}
         {...props}

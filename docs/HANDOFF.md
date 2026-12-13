@@ -116,6 +116,8 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 13/12/2026 | Hover thẻ quay về kiểu v01 (nhấc 2px, bóng nhạt, ảnh 103%), bỏ viền, vệt sáng, mũi tên của v02 | Linh chọn sau khi so demo `reviews/animation_v02_card-hover.html` |
+| 13/12/2026 | Chuyển trang luôn mở trang mới ở đầu ngay, không hiện ở độ cuộn cũ rồi nhảy; `ViewTransition` bọc vùng cuộn thay vì `main`; `check:flows` kiểm vị trí cuộn | Linh thấy phải "cuộn từ trang đang đọc lên đầu trang mới" sau khi đọc bài dài |
 | 13/12/2026 | Hover thẻ làm lại rõ hơn (`reviews/animation_v02_card-hover.html`): nhấc 4px, viền màu chính, bóng hai lớp, vệt sáng theo con trỏ, ảnh 104%, tên và mũi tên đổi màu; không làm B3, G3, H2 | Linh thấy thẻ không có hiệu ứng (production chưa có PR #69 vì Vercel hết hạn mức deploy) và bản 2px quá nhẹ |
 | 13/12/2026 | Thẻ có hover trở lại: nhấc 2px, bóng vẽ sẵn chỉ đổi opacity, ảnh phóng 103%, chỉ với chuột, tắt khi giảm chuyển động (đổi quyết định "thẻ không hover riêng" cùng ngày) | Linh duyệt dòng G1, G2 trong bảng animation |
 | 13/12/2026 | Hệ chuyển động theo `reviews/animation_v01.html`: token `duration-fast/base/slow` (150/250/400ms), `ease-standard/emphasized/exit`; chỉ animate transform, opacity, màu; giảm chuyển động bỏ trượt, phóng to; `check:rules` chặn chuyển động viết tay | Linh duyệt bảng đề xuất; làm phần nền (A1 đến A3) thành PR riêng trước |
@@ -177,7 +179,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 ## Việc tiếp theo
 
-0f. Xong 13/12/2026: hệ chuyển động theo `reviews/animation_v01.html` (PR #67, #68, #69) và hover thẻ v02 (`reviews/animation_v02_card-hover.html`). Lượt deploy production của PR #69 bị Vercel từ chối vì hết 100 lượt/ngày (13/12, khoảng 10:20 UTC): sau khi hạn mức mở lại phải Redeploy bản mới nhất của `main` trên Vercel thì production mới có phần Nên có và hover thẻ. Tuỳ chọn B3, G3, H2 chốt không làm.
+0f. Xong 13/12/2026: hệ chuyển động theo `reviews/animation_v01.html` (PR #67 đến #69), hover thẻ chốt kiểu v01 sau khi Linh so demo v02; sửa vị trí cuộn khi chuyển trang. Lượt deploy production từ PR #69 bị Vercel từ chối vì hết 100 lượt/ngày (13/12, khoảng 10:20 UTC): sau khi hạn mức mở lại phải Redeploy bản mới nhất của `main` trên Vercel. Tuỳ chọn B3, G3, H2 chốt không làm.
 0. Xong 13/12/2026: PR #54 và #55 đã lên production (Vercel hồi lượt lúc 04:16 UTC). Đã kiểm 200 và không ảnh hỏng ở `/khoanh-khac` (6 Khoảnh khắc thật), `/hieu-ung` (ảnh demo thật), `/du-an-ca-nhan` (2 mục thật), case study Healing UI VI và EN (mục "Từ Figma tới code", video trang Button, 1.345 biến).
 0b. Xong 13/12/2026: rà soát component shadcn (Linh hỏi vì bộ lọc trông như nút mà không phải nút). Bộ lọc sang `ToggleGroup`, nhãn sang `Badge`, nút video sang `Button`, sáng tối và VI/EN có `Tooltip`, `Separator`, so sánh ảnh sang `Slider`, gỡ `sonner` không dùng; `check:rules` chặn nút, ô nhập tự viết. Chi tiết ở `docs/ui-rules.md`. Bản thử `Sidebar` shadcn (PR #59) đã đóng, không merge: giao diện y như cũ mà thêm khoảng 4 KB JS, phải sửa file shadcn và mất phím Ctrl/⌘ + B; làm lại khi cần thanh bên thu gọn. Nhánh `claude/sidebar-shadcn-thu` còn trên GitHub.
 0e. Xong 13/12/2026: thẻ (Dự án, Khoảnh khắc, Hiệu ứng, Lab) dùng đủ bộ `Card` gốc, bỏ hover nhấc thẻ, phóng ảnh; bỏ token `--radius-block`, `--radius-panel` (thay `rounded-lg`, cùng 12px); `command.tsx`, `slider.tsx` về bo góc, màu gốc. Mục Lab đổi đường dẫn sang `/lab`, `/en/lab` (`/du-an-ca-nhan`, `/en/side-projects` chuyển hướng 308).
