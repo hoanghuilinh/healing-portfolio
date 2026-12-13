@@ -1,7 +1,7 @@
 // So số liệu code trong case study Healing UI với repo healing-ui (repo riêng tư, nên chạy ở máy, không chạy trên CI).
 //   npm run check:healing-ui                 (repo healing-ui nằm cạnh repo này: ../healing-ui)
 //   HEALING_UI_DIR=/duong/dan npm run check:healing-ui
-// Đếm: component Stable trong docs/figma-map.md, số file collection và số biến trong tokens/*.json.
+// Đếm: component Stable có trang docs (như trang chủ healing-ui), số file collection và số biến trong tokens/*.json.
 // Lệch thì báo dòng cần sửa trong content/projects/healing-ui/body-{vi,en}.mdx và thoát mã 1.
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
@@ -12,8 +12,14 @@ if (!existsSync(path.join(dir, "docs/figma-map.md"))) {
   process.exit(1)
 }
 
+// Cùng cách đếm với trang chủ healing-ui: component Stable trong figma-map có trang docs trong DOCS_NAV (src/lib/site.ts).
 const map = readFileSync(path.join(dir, "docs/figma-map.md"), "utf8")
-const stable = map.split("\n").filter((l) => /\|\s*Stable\s*\|\s*[^|]*\|\s*$/.test(l)).length
+const docs = new Set([...readFileSync(path.join(dir, "src/lib/site.ts"), "utf8").matchAll(/label: "([^"]+)"/g)].map((m) => m[1]))
+const stable = map
+  .split("\n")
+  .filter((l) => /\|\s*Stable\s*\|\s*[^|]*\|\s*$/.test(l))
+  .map((l) => l.split("|")[2].trim())
+  .filter((name) => docs.has(name)).length
 
 const tokenFiles = readdirSync(path.join(dir, "tokens")).filter((f) => f.endsWith(".json"))
 let variables = 0
