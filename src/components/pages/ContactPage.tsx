@@ -12,7 +12,7 @@ export async function ContactPage({ locale }: { locale: Locale }) {
   return (
     <div className={`${CONTAINER} pt-10 pb-8 sm:pt-14`}>
       <p className="text-sm font-medium text-brand-foreground">{t.contact.title}</p>
-      <h1 className="mt-2 text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-[2.5rem]">{t.contact.heading}</h1>
+      <h1 className="mt-2 text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">{t.contact.heading}</h1>
       <p className="mt-3 text-lg leading-relaxed text-pretty text-muted-foreground">{t.contact.lead}</p>
       <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
         <li>

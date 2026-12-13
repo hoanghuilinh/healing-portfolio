@@ -7,6 +7,8 @@ import { href, type Locale } from "@/lib/routes"
 import { cn } from "@/lib/utils"
 import { ArrowRightIcon, ArrowUpRightIcon } from "@healing-icons/react"
 import { Chip } from "@/components/PageHeader"
+import { Button } from "@/components/ui/button"
+import { Item, ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item"
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 
 /**
@@ -115,22 +117,28 @@ export function InteractionCard({ it, locale }: { it: Entry<Interaction>; locale
 
 export function PostRow({ p, locale, minutes }: { p: Entry<Post>; locale: Locale; minutes: number }) {
   const t = getDict(locale)
+  // Bọc ngoài kéo lề âm bằng đúng padding của `Item` để chữ thẳng hàng với tiêu đề mục; `Item` giữ style gốc.
   return (
-    <Link
-      href={href(locale, "posts", p.slug)}
-      className="group -mx-3 flex flex-col gap-1.5 rounded-lg px-3 py-4 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring sm:flex-row sm:items-baseline sm:gap-6"
-    >
-      <time dateTime={p.date} className="shrink-0 text-xs text-muted-foreground tabular-nums sm:w-24">
-        {formatDate(p.date, locale)}
-      </time>
-      <div className="flex min-w-0 flex-col gap-1">
-        <h3 className="font-semibold tracking-tight text-balance group-hover:text-brand-foreground">{pick(p.title, locale)}</h3>
-        <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">{pick(p.lead, locale)}</p>
-        <p className="text-xs text-muted-foreground">
-          {t.enums.postCategory[p.category]} · {minutes} {t.ui.minRead}
-        </p>
-      </div>
-    </Link>
+    <div className="-mx-4">
+      <Item asChild>
+        <Link href={href(locale, "posts", p.slug)}>
+          <ItemContent>
+            <ItemDescription>
+              <time dateTime={p.date} className="tabular-nums">
+                {formatDate(p.date, locale)}
+              </time>
+            </ItemDescription>
+            <ItemTitle>
+              <h3>{pick(p.title, locale)}</h3>
+            </ItemTitle>
+            <ItemDescription>{pick(p.lead, locale)}</ItemDescription>
+            <ItemDescription>
+              {t.enums.postCategory[p.category]} · {minutes} {t.ui.minRead}
+            </ItemDescription>
+          </ItemContent>
+        </Link>
+      </Item>
+    </div>
   )
 }
 
@@ -172,12 +180,11 @@ export function LabCard({ l, locale }: { l: Entry<LabItem>; locale: Locale }) {
 
 export function MoreLink({ to, children }: { to: string; children: React.ReactNode }) {
   return (
-    <Link
-      href={to}
-      className="group inline-flex items-center gap-1 rounded-md text-sm font-medium text-brand-foreground hover:underline underline-offset-4"
-    >
-      {children}
-      <ArrowRightIcon size={14} className="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
-    </Link>
+    <Button asChild variant="link">
+      <Link href={to}>
+        {children}
+        <ArrowRightIcon size={14} />
+      </Link>
+    </Button>
   )
 }

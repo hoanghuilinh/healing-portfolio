@@ -32,7 +32,7 @@ export async function PostDetail({ locale, slug }: { locale: Locale; slug: strin
         </span>
         {p.sample && <SampleBadge locale={locale} />}
       </div>
-      <h1 className="mt-3 text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-[2.5rem]">{pick(p.title, locale)}</h1>
+      <h1 className="mt-3 text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">{pick(p.title, locale)}</h1>
       <p className="mt-4 text-lg leading-relaxed text-pretty text-muted-foreground">{pick(p.lead, locale)}</p>
       {p.cover && (
         <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-lg bg-muted">

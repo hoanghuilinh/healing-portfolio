@@ -116,6 +116,8 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 13/12/2026 | Giữ hover `color-mix` (đậm/sáng 14%) cho `Button`, `Badge` thay `bg-primary/80` của registry | `/80` chỉ đạt tương phản 3.56:1, dưới mức 4.5:1 |
+| 13/12/2026 | Thanh tiến độ đọc dùng `Progress`, dòng bài viết dùng `Item`, "Xem tất cả" dùng `Button variant="link"`; cỡ chữ, cỡ ảnh về thang Tailwind | Linh duyệt theo đề xuất |
 | 13/12/2026 | Thẻ dùng `Card` gốc, không hover riêng; đường dẫn Lab là `/lab` | Linh duyệt theo đề xuất |
 | 13/12/2026 | Component shadcn giữ style gốc, chỉ thêm class bố cục | Linh: tự chỉnh giao diện component làm khó phân biệt (bộ lọc trông như nút) |
 | 13/12/2026 | Mục Lab hiển thị "Lab" thay "Dự án cá nhân" / "Side projects" | Trùng nhãn "Dự án cá nhân" trên thẻ dự án; đường dẫn giữ nguyên |
