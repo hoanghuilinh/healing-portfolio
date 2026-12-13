@@ -45,8 +45,8 @@ export async function HomePage({ locale }: { locale: Locale }) {
           {profile.availability !== "busy" && (
             <Badge variant="outline" className="h-auto max-w-full min-w-0 shrink whitespace-normal wrap-anywhere">
               <span className="relative flex size-2 shrink-0">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60 motion-reduce:hidden" />
-                <span className="relative inline-flex size-2 rounded-full bg-brand" />
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:hidden" />
+                <span className="relative inline-flex size-2 rounded-full bg-primary" />
               </span>
               {t.home.available}
             </Badge>
@@ -59,7 +59,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
         <p className="text-lg font-medium text-pretty">{pick(profile.headline, locale)}</p>
         <p className="leading-relaxed text-pretty text-muted-foreground">{pick(profile.intro, locale)}</p>
         {profile.values.length > 0 && (
-          <ul className="flex flex-col gap-1.5 border-l-2 border-brand pl-4 text-sm text-muted-foreground italic">
+          <ul className="flex flex-col gap-1.5 border-l-2 border-primary pl-4 text-sm text-muted-foreground italic">
             {profile.values.map((v, i) => (
               <li key={i}>{pick(v, locale)}</li>
             ))}
@@ -95,7 +95,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                 <span className="size-7 rounded-lg bg-muted" />
               )}
               {e.company}
-              {!e.end && <span className="text-xs font-normal text-brand-foreground">/{t.home.current}</span>}
+              {!e.end && <span className="text-xs font-normal text-primary">/{t.home.current}</span>}
             </li>
           ))}
         </ul>
@@ -169,7 +169,7 @@ export function ContactCta({ locale }: { locale: Locale }) {
       <div aria-hidden className="shell-glow absolute inset-0 opacity-90" />
       <div className="relative flex flex-col gap-3">
         <h2 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{t.home.ctaTitle}</h2>
-        <p className="max-w-xl text-sidebar-muted-foreground">{t.home.ctaText}</p>
+        <p className="max-w-xl text-sidebar-foreground/70">{t.home.ctaText}</p>
         <div className="mt-3">
           <Button asChild size="lg" variant="secondary">
             <Link href={href(locale, "contact")}>

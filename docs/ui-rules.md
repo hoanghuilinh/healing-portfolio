@@ -4,7 +4,7 @@ Phiên bản: v01 (11/12/2026). Nguồn gốc: bản Framer dang dở của Linh
 
 ## Khung trang
 
-- Desktop (từ 1024px): sidebar tối `w-64` cố định bên trái, nền `bg-sidebar` + lớp `.shell-glow` (ánh `--brand`, `--brand-2`, `--brand-3` ở đáy). Nội dung trong tấm nền `bg-background` cố định, cách mép trên, phải, dưới 8px, bo `rounded-panel` (12px như Framer). Khối lớn và thẻ trong trang dùng `rounded-block` (12px, không tròn hơn tấm nền); chi tiết nhỏ (logo, ô chọn) `rounded-lg`. Hai token ở `@theme` trong `globals.css`; không viết tay `rounded-[...]`. Header đứng yên ở đầu tấm nền; chỉ phần nội dung bên trong cuộn (`PanelScroll`, tự nhớ vị trí khi Back / Forward). Trang không cuộn.
+- Desktop (từ 1024px): sidebar tối `w-64` cố định bên trái, nền `bg-sidebar` + lớp `.shell-glow` (ánh `--chart-1`, `--chart-2`, `--chart-3` ở đáy). Nội dung trong tấm nền `bg-background` cố định, cách mép trên, phải, dưới 8px, bo `rounded-panel` (12px như Framer). Khối lớn và thẻ trong trang dùng `rounded-block` (12px, không tròn hơn tấm nền); chi tiết nhỏ (logo, ô chọn) `rounded-lg`. Hai token ở `@theme` trong `globals.css`; không viết tay `rounded-[...]`. Header đứng yên ở đầu tấm nền; chỉ phần nội dung bên trong cuộn (`PanelScroll`, tự nhớ vị trí khi Back / Forward). Trang không cuộn.
 - Mobile và tablet: không có sidebar, không có khung; cả trang cuộn như thường, header dính trên cùng (cuộn trong khung trên điện thoại làm hỏng thanh địa chỉ thu gọn và kéo để tải lại). Nút menu mở Sheet bên trái chứa đúng nội dung sidebar.
 - Thanh trên (sticky, mờ nền): breadcrumb (desktop), logo (mobile), đổi VI/EN, sáng tối, nút CV viền, nút "Cộng tác" xanh. Nút trong thanh trên luôn `rounded-full`.
 - Sidebar: logo + "Healing", nhóm menu có nhãn nhỏ: Trang chủ; Tác phẩm (Dự án thực tế, Khoảnh khắc thiết kế, Hiệu ứng tương tác); Chia sẻ (Bài viết, Lab); Giới thiệu, CV. Mục Lab trong code (`key: "lab"`) hiển thị là "Lab" ở cả VI và EN (đổi 13/12/2026 để khỏi trùng nhãn "Dự án cá nhân" trên thẻ dự án) (`/lab`, `/en/lab` từ 13/12/2026; `/du-an-ca-nhan`, `/en/side-projects` chuyển hướng 301). mục đang mở có nền `bg-sidebar-accent` và icon fill màu `text-sidebar-primary`, mục thường icon outline.
@@ -19,8 +19,7 @@ Phiên bản: v01 (11/12/2026). Nguồn gốc: bản Framer dang dở của Linh
 
 ## Màu
 
-- Chỉ dùng token. Nút chính: `bg-primary` (xanh đậm, chữ trắng đạt 4.5:1). Chữ nhấn màu xanh: `text-brand-foreground`. Nền nhấn nhẹ: `bg-brand-soft`. Chấm trạng thái, viền nhấn: `bg-brand`, `border-brand`.
-- Không dùng `text-brand` cho chữ thường (tương phản thấp ở nền trắng).
+- Chỉ dùng token. Nút chính: `bg-primary` (xanh đậm, chữ trắng đạt 4.5:1). Chữ nhấn màu xanh: `text-primary`. Nền nhấn nhẹ: `bg-primary/10`. Chấm trạng thái, viền nhấn: `bg-primary`, `border-primary`. Chữ phụ trong sidebar: `text-sidebar-foreground/70`. Màu trang trí (ánh sáng, chữ chuyển màu, spotlight): `--chart-1..3`. Không thêm token màu riêng (bỏ `--brand*` ngày 13/12/2026).
 - Chế độ tối: cùng ý tưởng, sidebar tối hơn nền nội dung một bậc.
 
 ## Chữ

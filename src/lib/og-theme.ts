@@ -1,7 +1,7 @@
 /**
  * Màu cho ảnh OG. Ảnh vẽ bằng Satori (next/og) nên không đọc được biến CSS;
- * đây là bản rgb của token trong globals.css (--sidebar, --brand, --brand-2,
- * --brand-3, --primary bản tối). Đổi token thì đổi luôn ở đây.
+ * đây là bản rgb của token trong globals.css (--sidebar, --chart-1, --chart-2,
+ * --chart-3, --primary bản tối). Đổi token thì đổi luôn ở đây.
  */
 export const OG = {
   bg: "rgb(10, 10, 10)",

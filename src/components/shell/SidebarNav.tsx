@@ -36,7 +36,7 @@ export function SidebarNav({
         {NAV.map((group, gi) => (
           <div key={gi} className="flex flex-col gap-1">
             {group.label && (
-              <p className="px-3 pb-1 text-xs font-medium text-sidebar-muted-foreground">{nav[group.label]}</p>
+              <p className="px-3 pb-1 text-xs font-medium text-sidebar-foreground/70">{nav[group.label]}</p>
             )}
             <ul className="flex flex-col gap-0.5">
               {group.items.map((item) => {
@@ -52,7 +52,7 @@ export function SidebarNav({
                         active && "bg-sidebar-accent",
                       )}
                     >
-                      <NavIcon name={item.icon} active={active} className={active ? "text-sidebar-primary" : "text-sidebar-muted-foreground"} />
+                      <NavIcon name={item.icon} active={active} className={active ? "text-sidebar-primary" : "text-sidebar-foreground/70"} />
                       {nav[item.key]}
                     </Link>
                   </li>
