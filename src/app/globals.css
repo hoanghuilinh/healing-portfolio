@@ -53,8 +53,6 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
   /* Tấm nền nội dung (như Framer) và khối lớn trong trang */
-  --radius-panel: 12px;
-  --radius-block: 12px;
 }
 
 :root {

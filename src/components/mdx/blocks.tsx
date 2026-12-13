@@ -54,7 +54,7 @@ export async function Figure({
         alt={alt}
         width={width}
         height={height}
-        className={cn("h-auto w-full rounded-block", frame === "soft" && "border border-border bg-muted")}
+        className={cn("h-auto w-full rounded-lg", frame === "soft" && "border border-border bg-muted")}
       />
       {caption && <figcaption className="mt-3 text-center text-sm text-muted-foreground">{caption}</figcaption>}
     </figure>
@@ -105,7 +105,7 @@ export async function Video({
           zoomable={!portrait}
           width={width}
           height={height}
-          className={cn("block h-auto w-full border border-border bg-muted", portrait ? "rounded-[2rem]" : "rounded-block")}
+          className={cn("block h-auto w-full border border-border bg-muted", portrait ? "rounded-[2rem]" : "rounded-lg")}
         />
       </div>
       {caption && <figcaption className="mt-3 text-center text-sm text-muted-foreground">{caption}</figcaption>}
@@ -115,7 +115,7 @@ export async function Video({
 
 export function Quote({ who, role, children }: { who: string; role?: string; children: React.ReactNode }) {
   return (
-    <figure className="not-prose rounded-block border border-border p-5 sm:p-6">
+    <figure className="not-prose rounded-lg border border-border p-5 sm:p-6">
       <QuoteIcon size={22} className="text-brand-foreground" />
       <blockquote className="mt-3 text-lg leading-relaxed font-medium tracking-tight text-balance">{children}</blockquote>
       <figcaption className="mt-4 text-sm text-muted-foreground">
@@ -130,7 +130,7 @@ export function Steps({ items }: { items: { title: string; text: string }[] }) {
   return (
     <ol className="not-prose grid gap-3 sm:grid-cols-2">
       {items.map((s, i) => (
-        <li key={i} className="rounded-block border border-border p-4">
+        <li key={i} className="rounded-lg border border-border p-4">
           <span className="text-xs font-semibold text-brand-foreground tabular-nums">{String(i + 1).padStart(2, "0")}</span>
           <p className="mt-1 font-semibold">{s.title}</p>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
@@ -144,7 +144,7 @@ export function Metrics({ items }: { items: { value: string; label: string }[] }
   return (
     <dl className="not-prose grid gap-3 sm:grid-cols-3">
       {items.map((m, i) => (
-        <div key={i} className="rounded-block bg-brand-soft p-4">
+        <div key={i} className="rounded-lg bg-brand-soft p-4">
           <dt className="sr-only">{m.label}</dt>
           <dd className="text-2xl font-semibold tracking-tight text-brand-foreground">{m.value}</dd>
           <dd className="mt-1 text-sm text-muted-foreground">{m.label}</dd>
@@ -177,7 +177,7 @@ export async function Gallery({
             width={sizes[i].width}
             height={sizes[i].height}
             sizes={single ? "(min-width: 1024px) 896px, 100vw" : "(min-width: 640px) 33vw, 100vw"}
-            className="h-auto w-full rounded-block border border-border bg-muted"
+            className="h-auto w-full rounded-lg border border-border bg-muted"
           />
         ))}
       </div>

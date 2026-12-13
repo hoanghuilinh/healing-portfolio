@@ -17,7 +17,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
       <div>
         <PageHeader title={t.about.title} lead={pick(profile.headline, locale)} />
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-          <Image src={profile.avatar} alt={pick(profile.avatarAlt, locale)!} width={160} height={160} loading="eager" className="size-32 rounded-block object-cover sm:size-40" />
+          <Image src={profile.avatar} alt={pick(profile.avatarAlt, locale)!} width={160} height={160} loading="eager" className="size-32 rounded-lg object-cover sm:size-40" />
           <div className="flex flex-col gap-3">
             <p className="text-xl font-semibold">{profile.name}</p>
             <p className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
@@ -33,7 +33,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
       {profile.stats.length > 0 && (
         <dl className="-mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {profile.stats.map((s) => (
-            <div key={s.value + s.label.vi} className="rounded-block bg-muted p-4">
+            <div key={s.value + s.label.vi} className="rounded-lg bg-muted p-4">
               <dt className="sr-only">{pick(s.label, locale)}</dt>
               <dd className="text-2xl font-semibold tracking-tight">{s.value}</dd>
               <dd className="mt-0.5 text-xs text-muted-foreground">{pick(s.label, locale)}</dd>
@@ -47,7 +47,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
           <SectionTitle id="values">{t.about.values}</SectionTitle>
           <ul className="grid gap-3 sm:grid-cols-2">
             {profile.values.map((v, i) => (
-              <li key={i} className="rounded-block bg-brand-soft p-5 text-pretty italic">
+              <li key={i} className="rounded-lg bg-brand-soft p-5 text-pretty italic">
                 {pick(v, locale)}
               </li>
             ))}
@@ -89,7 +89,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
           <SectionTitle id="process">{t.about.process}</SectionTitle>
           <ol className="grid gap-3 sm:grid-cols-2">
             {profile.process.map((s, i) => (
-              <li key={i} className="rounded-block border border-border p-4">
+              <li key={i} className="rounded-lg border border-border p-4">
                 <span className="text-xs font-semibold text-brand-foreground tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <p className="mt-1 font-semibold">{pick(s.title, locale)}</p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{pick(s.text, locale)}</p>

@@ -73,7 +73,7 @@ export async function ProjectDetail({
       </div>
 
       <div className={`${CONTAINER_WIDE} mt-8`}>
-        <div className="relative aspect-[16/10] overflow-hidden rounded-block border border-border bg-muted">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-border bg-muted">
           <Image
             src={p.cover}
             alt={pick(p.coverAlt, locale)!}
@@ -102,7 +102,7 @@ export async function ProjectDetail({
           {toc.length > 2 && (
             <nav
               aria-label={t.ui.onThisPage}
-              className="mt-8 rounded-block bg-muted p-4 xl:hidden"
+              className="mt-8 rounded-lg bg-muted p-4 xl:hidden"
             >
               <p className="text-xs font-medium text-muted-foreground">
                 {t.ui.onThisPage}
@@ -139,7 +139,7 @@ export async function ProjectDetail({
           {next && next.slug !== p.slug && (
             <Link
               href={href(locale, "projects", next.slug)}
-              className="group mt-16 flex items-center justify-between gap-4 rounded-block border border-border p-5 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+              className="group mt-16 flex items-center justify-between gap-4 rounded-lg border border-border p-5 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
             >
               <div>
                 <p className="text-xs text-muted-foreground">
