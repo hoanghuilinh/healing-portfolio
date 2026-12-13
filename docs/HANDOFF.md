@@ -116,6 +116,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 13/12/2026 | `check:flows` kiểm thêm thanh tiến độ đọc; sửa lỗi thanh chỉ lên 98% ở cuối bài khi cuộn trong tấm nền | Trước đây chỉ kiểm bằng tay |
 | 13/12/2026 | Bỏ 6 token màu riêng (`--brand*`, `--sidebar-muted-foreground`), dùng `primary`, `primary/10`, `chart-1..3`, `sidebar-foreground/70` | Chỉ dùng token shadcn; Linh duyệt ảnh trước và sau |
 | 13/12/2026 | Giữ hover `color-mix` (đậm/sáng 14%) cho `Button`, `Badge` thay `bg-primary/80` của registry | `/80` chỉ đạt tương phản 3.56:1, dưới mức 4.5:1 |
 | 13/12/2026 | Thanh tiến độ đọc dùng `Progress`, dòng bài viết dùng `Item`, "Xem tất cả" dùng `Button variant="link"`; cỡ chữ, cỡ ảnh về thang Tailwind | Linh duyệt theo đề xuất |
