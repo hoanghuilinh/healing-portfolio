@@ -69,7 +69,7 @@ export function TopBar({
   return (
     <header
       data-scrolled={scrolled || undefined}
-      className="sticky top-0 z-30 shrink-0 border-b border-transparent bg-background/85 transition-colors duration-200 data-[scrolled]:border-border motion-reduce:transition-none backdrop-blur-md supports-[backdrop-filter]:bg-background/70 lg:static lg:bg-background lg:backdrop-blur-none print:hidden"
+      className="sticky top-0 z-30 shrink-0 border-b border-transparent bg-background/85 transition-colors duration-base data-[scrolled]:border-border motion-reduce:transition-none backdrop-blur-md supports-[backdrop-filter]:bg-background/70 lg:static lg:bg-background lg:backdrop-blur-none print:hidden"
     >
       <div className="flex h-14 items-center gap-2 px-3 sm:px-5">
         <Button
@@ -110,7 +110,7 @@ export function TopBar({
         {current?.shown && (
           <p
             aria-hidden
-            className="line-clamp-2 min-w-0 animate-in text-sm leading-tight font-medium duration-200 fade-in-0 motion-reduce:animate-none lg:hidden"
+            className="line-clamp-2 min-w-0 animate-in text-sm leading-tight font-medium duration-base fade-in-0 motion-reduce:animate-none lg:hidden"
           >
             {current.text}
           </p>
@@ -126,11 +126,11 @@ export function TopBar({
                   </BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator
-                  className={cn("transition-opacity duration-200 motion-reduce:transition-none", !current?.shown && "opacity-0")}
+                  className={cn("transition-opacity duration-base motion-reduce:transition-none", !current?.shown && "opacity-0")}
                 />
                 <BreadcrumbItem
                   className={cn(
-                    "min-w-0 transition-[opacity,translate] duration-200 motion-reduce:transition-none",
+                    "min-w-0 transition-[opacity,translate] duration-base ease-emphasized motion-reduce:transition-none",
                     !current?.shown && "translate-y-1 opacity-0 motion-reduce:translate-y-0",
                   )}
                 >

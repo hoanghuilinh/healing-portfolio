@@ -63,6 +63,12 @@ const WIDTHS = [375, 1280]
 const PROGRESS = ["/du-an/healing-ui", "/en/projects/healing-ui"]
 // Thu gọn thanh bên (từ 1024px): nút cạnh breadcrumb, Ctrl+B, nhớ sau khi tải lại.
 const SIDEBAR = ["/", "/en/projects"]
+// 7. Giảm chuyển động: mở menu (Sheet), tìm kiếm (Dialog), tooltip; không phần tử nào còn trượt, phóng to.
+const MOTION = [
+  { name: "menu điện thoại", path: "/", width: 375, open: "header button[aria-haspopup=dialog]" },
+  { name: "tìm kiếm", path: "/en", width: 1280, open: 'button[aria-keyshortcuts~="Control+K"]:visible' },
+  { name: "tooltip thanh bên", path: "/", width: 1280, collapse: true, hover: '[data-slot="sidebar"] nav a >> nth=1' },
+]
 
 // Bỏ khoá Resend khỏi môi trường của server thử: form không bao giờ gửi mail thật.
 const env = { ...process.env }
@@ -529,9 +535,63 @@ try {
   }
   const sidebarCount = checked - searchCount - formCount - lightboxCount - menuCount - progressCount
 
+  // 7. Giảm chuyển động: ghi transform, translate, scale, rotate của mọi phần tử đang có animation
+  // hay transition trong 1 giây sau khi mở; giá trị đổi theo khung hình là còn chuyển động.
+  // Lượt đối chứng không bật giảm chuyển động phải thấy chuyển động, để phép kiểm không rỗng.
+  const sampleMotion = (p) =>
+    p.evaluate(
+      () =>
+        new Promise((done) => {
+          const seen = new Map()
+          const t0 = performance.now()
+          const tick = () => {
+            for (const a of document.getAnimations()) {
+              const el = a.effect?.target
+              if (!(el instanceof Element)) continue
+              const cs = getComputedStyle(el)
+              const v = [cs.transform, cs.translate, cs.scale, cs.rotate].join(" | ")
+              const key = el.getAttribute("data-slot") || el.getAttribute("role") || el.tagName.toLowerCase()
+              const k = seen.get(el) ?? { key, values: new Set() }
+              k.values.add(v)
+              seen.set(el, k)
+            }
+            if (performance.now() - t0 < 1000) requestAnimationFrame(tick)
+            else done([...seen.values()].filter((k) => k.values.size > 1).map((k) => k.key))
+          }
+          requestAnimationFrame(tick)
+        }),
+    )
+  for (const c of MOTION)
+    for (const reduce of [true, false]) {
+      const at = `giảm chuyển động ${c.name} ${c.path} @${c.width}px${reduce ? "" : " (đối chứng)"}`
+      const fail = (m) => errors.push(`${at}: ${m}`)
+      const ctx = await browser.newContext({ viewport: { width: c.width, height: 800 }, reducedMotion: reduce ? "reduce" : "no-preference" })
+      ctx.setDefaultTimeout(5000)
+      const p = await ctx.newPage()
+      try {
+        await p.goto(BASE + c.path, { waitUntil: "networkidle" })
+        if (c.collapse) {
+          await p.locator('header [data-sidebar="trigger"]').click()
+          await p.waitForTimeout(500)
+        }
+        const sampling = sampleMotion(p)
+        if (c.open) await p.locator(c.open).click()
+        else await p.locator(c.hover).hover()
+        const moving = await sampling
+        if (reduce && moving.length) fail(`vẫn còn trượt, phóng to: ${[...new Set(moving)].join(", ")}`)
+        if (!reduce && !moving.length) fail("không thấy chuyển động nào khi không giảm chuyển động (phép kiểm không còn tác dụng)")
+      } catch (e) {
+        fail(`dừng giữa chừng: ${e.message.split("\n")[0]}`)
+      } finally {
+        checked++
+        await ctx.close()
+      }
+    }
+  const motionCount = checked - searchCount - formCount - lightboxCount - menuCount - progressCount - sidebarCount
+
   await browser.close()
   console.log(
-    `Đã kiểm ${searchCount} luồng tìm kiếm, ${formCount} luồng form Cộng tác, ${lightboxCount} luồng xem ảnh (VI, EN × ${WIDTHS.join(", ")} px), ${menuCount} luồng menu điện thoại, ${progressCount} luồng thanh tiến độ đọc, ${sidebarCount} luồng thu gọn thanh bên.`,
+    `Đã kiểm ${searchCount} luồng tìm kiếm, ${formCount} luồng form Cộng tác, ${lightboxCount} luồng xem ảnh (VI, EN × ${WIDTHS.join(", ")} px), ${menuCount} luồng menu điện thoại, ${progressCount} luồng thanh tiến độ đọc, ${sidebarCount} luồng thu gọn thanh bên, ${motionCount} luồng giảm chuyển động.`,
   )
 } catch (e) {
   errors.push(e.message)
@@ -543,4 +603,4 @@ if (errors.length) {
   console.error(`Luồng tương tác lỗi (${errors.length}):\n` + errors.map((e) => `  ${e}`).join("\n"))
   process.exit(1)
 }
-console.log("OK: tìm kiếm, form Cộng tác, xem ảnh, menu điện thoại, tiến độ đọc, thanh bên: focus đúng, bàn phím đủ, axe 0 lỗi.")
+console.log("OK: tìm kiếm, form Cộng tác, xem ảnh, menu điện thoại, tiến độ đọc, thanh bên, giảm chuyển động: focus đúng, bàn phím đủ, axe 0 lỗi.")

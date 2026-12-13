@@ -26,7 +26,7 @@ export default function MagneticButton() {
         ref={ref}
         type="button"
         size="lg"
-        className="transition-transform duration-200 ease-out"
+        className="transition-transform duration-base ease-emphasized"
       >
         <MagnetIcon size={18} />
         Magnetic
