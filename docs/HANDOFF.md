@@ -116,6 +116,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 13/12/2026 | Thanh bên `Sidebar` shadcn thu gọn còn icon (Ctrl+B / ⌘B, nhớ bằng cookie); tìm kiếm lên đầu thanh bên; hồ sơ và cài đặt ở đáy; header chỉ còn Cộng tác, bỏ nút CV | Linh duyệt mockup `reviews/shell_v01.html` |
 | 13/12/2026 | `check:flows` kiểm thêm thanh tiến độ đọc; sửa lỗi thanh chỉ lên 98% ở cuối bài khi cuộn trong tấm nền | Trước đây chỉ kiểm bằng tay |
 | 13/12/2026 | Trang Giới thiệu có meta description (dòng giới thiệu + đoạn mở đầu trong hồ sơ) | Lighthouse production: SEO trang này 61, thiếu mô tả |
 | 13/12/2026 | Bỏ 6 token màu riêng (`--brand*`, `--sidebar-muted-foreground`), dùng `primary`, `primary/10`, `chart-1..3`, `sidebar-foreground/70` | Chỉ dùng token shadcn; Linh duyệt ảnh trước và sau |
