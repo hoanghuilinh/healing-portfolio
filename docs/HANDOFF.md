@@ -189,6 +189,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 0a. Xong 13/12/2026: phiên "Healing UI: trang chủ" làm trang chủ healing-ui.vercel.app (healing-ui PR #31). Link Healing UI ở thẻ Dự án cá nhân và case study trỏ lại trang gốc; ảnh đại diện chụp trang chủ mới. `check:healing-ui` đếm component Stable giống trang chủ đó (chỉ tính component có trang docs): 7, không tính Button loading icon.
 0g. 14/12/2026 sau khi Linh Redeploy `main` (hạn mức Vercel mở lại khoảng 10:20 UTC): kiểm production có `card-lift`, chuyển trang mở ở đầu trang; đo Lighthouse điện thoại trên production (cách đo như mục Trạng thái, 3 lần mỗi trang) và gửi bảng điểm (lần đầu hệ chuyển động lên bản thật). Từ PR #72 nhánh `claude/*` không deploy nữa: mỗi merge vào `main` là một deploy.
 0h. Xong 13/12/2026: `docs/chay-tren-may.md` hướng dẫn Linh chạy web trên máy, kéo code mới, xem PR. Remote Control không có trong trang Cài đặt, Code của app Linh (13/12/2026), nên Claude chưa sửa thẳng trên máy Linh được.
+0i. 13/12/2026: `reviews/bai-viet_v01.html` rà soát 3 bài đã đăng; chờ Linh duyệt P1 đến P6 rồi làm các mục Ổn.
 1. Nhận kết quả duyệt app v06 và rà soát UX/UI v01, làm các mục được duyệt.
 2. Lighthouse trên production đã đo lại 13/12/2026 (xem mục Trạng thái): trung vị mọi trang từ 96 trở lên, chưa cần tối ưu font. Còn chờ Speed Insights của người dùng thật.
 3. Bật `ALLOW_INDEX=1` khi `npm run check:launch` không còn việc trong repo (Linh gửi link mạng xã hội, email, số liệu trang chủ; thay nội dung mẫu).
