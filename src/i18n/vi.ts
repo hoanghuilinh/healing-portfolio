@@ -118,6 +118,8 @@ export const vi = {
     lead: "Chia sẻ về nghề thiết kế, sự nghiệp và cuộc sống.",
     filter: "Lọc theo chủ đề",
     rss: "Theo dõi bài mới qua RSS",
+    keepReading: "Đọc tiếp",
+    relatedProject: "Dự án liên quan",
   },
   lab: {
     unit: ["dự án", "dự án"],
