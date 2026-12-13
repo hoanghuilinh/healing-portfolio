@@ -31,7 +31,7 @@ Phiên bản: v01 (11/12/2026). Nguồn gốc: bản Framer dang dở của Linh
 
 ## Thành phần
 
-- Thẻ: `rounded-2xl border bg-card`, hover nhấc 2px + bóng, tắt khi giảm chuyển động.
+- Thẻ: `Card` gốc bọc `.card-lift`: hover nhấc 2px + bóng vẽ sẵn, chỉ với chuột, không nhấc khi giảm chuyển động.
 - Bộ lọc: `FilterGrid`, nút tròn, mục chọn nền `bg-primary`. Thẻ dựng ở server, client chỉ ẩn hiện.
 - Chip: `rounded-full border text-xs`.
 - Nội dung mẫu: nhãn `SampleBadge` ("Mẫu" / "Sample") ở trang chi tiết.
@@ -51,6 +51,7 @@ Bảng đề xuất đã duyệt: `reviews/animation_v01.html`.
 - Chỉ animate `transform`, `translate`, `scale`, `opacity`; đổi màu (`transition-colors`) được phép. Không `transition-all`, không animate width, height, top, left, margin, padding, box-shadow. Vòng focus hiện tức thì, không chuyển động.
 - `check:rules` chặn `transition-all`, `transition-shadow`, `transition` trơn, `transition-[...]` có thuộc tính gây layout, `duration-200`, `duration-[...]`, `ease-in`, `ease-out`, `ease-linear`, `ease-[...]`, và CSS `transition`, `animation` viết số tay. Ngoại lệ có lý do: `/* motion-ok: lý do */` trên cùng dòng.
 - Đang có (dòng Bắt buộc): đổi trang (B1) trang cũ mờ đi `fast`/`exit`, trang mới mờ vào và nhích lên 8px `base`/`emphasized` qua `ViewTransition`; khối `reveal` hiện khi cuộn tới (C1) bằng IntersectionObserver, trượt 12px `slow`, khối trong màn đầu không bao giờ bị ẩn (C3), nhảy cuộn thì khối phía trên cũng hiện; lưới có lớp `stagger` (C2) hiện từng thẻ cách 40ms, tối đa 6; Dialog, Sheet (gồm tìm kiếm, xem ảnh, menu) mở `base`/`emphasized` từ 96%, đóng `fast`/`exit` (E1); Tooltip mờ và phóng từ 96%, `fast` (E2); `Button` nhấn thu 97% (F1, chỉ khi không giảm chuyển động); `Progress` chỉ chuyển transform (H1). `ToggleGroup` không thu khi nhấn vì các nút dính liền, thu lại sẽ hở viền.
+- Đang có (dòng Nên có): ảnh bìa nối từ thẻ dự án sang trang chi tiết (B2, G4: `<ViewTransition name="cover-<slug>" share="cover-morph">` ở cả hai nơi, tên phải duy nhất trong trang); dòng giới thiệu hero và đoạn dẫn `PageHeader` hiện lần lượt bằng lớp `rise-in` + `[--i:n]`, 60ms mỗi bước (D2, h1 không bị ẩn); đổi bộ lọc `FilterGrid` và thu gọn thanh bên dùng `scopedViewTransition` (`src/lib/view-transition.ts`): tên view-transition chỉ đặt trong lúc đổi rồi dọn (E3, E4); icon nút Copy đổi bằng mờ và phóng từ 80% (E5); gạch chân `Button variant="link"` hiện bằng đổi màu `text-decoration-color` (F2, thay `::after` scaleX vì padding của Button làm gạch lệch chữ và gạch chân nhiều dòng sẽ gãy); mũi tên nhích 2px khi rê (F3); thẻ bọc trong `.card-lift` nhấc 2px, bóng vẽ sẵn chỉ đổi opacity, ảnh phóng 103%, chỉ với chuột (G1, G2; đổi quyết định "không hover thẻ" 13/12); chấm "Nhận dự án" nháy 3 lần rồi dừng (H3). Chưa làm (Tuỳ chọn): B3, E6, G3 nghiêng thẻ, H2 parallax.
 - Giảm chuyển động: `globals.css` đưa biến trượt, phóng to, xoay, nhoè của tw-animate-css về 0 và thời lượng về `fast`, nên Dialog, Sheet, Tooltip chỉ còn mờ dần. Hiệu ứng tự viết đặt trong `motion-safe:` hoặc `@media (prefers-reduced-motion: no-preference)`. `check:flows` kiểm: mở menu, tìm kiếm, tooltip khi giảm chuyển động thì không phần tử nào còn đổi transform.
 
 ## Component shadcn đang dùng (11/12/2026)

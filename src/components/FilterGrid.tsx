@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
+import { scopedViewTransition } from "@/lib/view-transition"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
@@ -32,6 +33,23 @@ export function FilterGrid({
   children: React.ReactNode[]
 }) {
   const [value, setValue] = useState("all")
+  const list = useRef<HTMLUListElement>(null)
+  // E3 (reviews/animation_v01.html): đổi bộ lọc thì thẻ còn lại trượt về chỗ mới, thẻ ẩn hiện mờ dần.
+  // Tên view-transition chỉ đặt trong lúc đổi, để không tách thẻ ra khi chuyển trang.
+  const choose = (v: string) => {
+    if (v === value) return
+    scopedViewTransition(
+      () => setValue(v),
+      () => {
+        const items = [...(list.current?.children ?? [])] as HTMLElement[]
+        items.forEach((li, i) => {
+          li.style.viewTransitionName = `filter-${i}`
+          li.style.setProperty("view-transition-class", "filter-item")
+        })
+        return () => items.forEach((li) => (li.style.viewTransitionName = ""))
+      }
+    )
+  }
   const visible = cats.map((c) => value === "all" || c.includes(value))
   const count = visible.filter(Boolean).length
   return (
@@ -43,7 +61,7 @@ export function FilterGrid({
           variant="outline"
           spacing={0}
           value={value}
-          onValueChange={(v) => v && setValue(v)}
+          onValueChange={(v) => v && choose(v)}
           aria-label={label}
           className="flex-wrap"
         >
@@ -51,7 +69,7 @@ export function FilterGrid({
             <ToggleGroupItem
               key={o.value}
               value={o.value}
-              onFocus={() => setValue(o.value)}
+              onFocus={() => choose(o.value)}
             >
               {o.label}
             </ToggleGroupItem>
@@ -61,7 +79,7 @@ export function FilterGrid({
       <p className="sr-only" aria-live="polite">
         {count} {count === 1 ? unit[0] : unit[1]}
       </p>
-      <ul className={cn("grid gap-4", className)}>
+      <ul ref={list} className={cn("grid gap-4", className)}>
         {children.map((child, i) => (
           <li key={i} hidden={!visible[i]} className="[&>*]:h-full">
             {child}

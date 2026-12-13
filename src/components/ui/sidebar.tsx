@@ -6,6 +6,7 @@ import { cn } from "cn"
 import { Slot } from "radix-ui"
 
 import { useIsMobile } from "@/hooks/use-mobile"
+import { scopedViewTransition } from "@/lib/view-transition"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
@@ -91,7 +92,16 @@ function SidebarProvider({
 
   // Helper to toggle the sidebar.
   const toggleSidebar = React.useCallback(() => {
-    return isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open)
+    if (isMobile) return setOpenMobile((open) => !open)
+    // E4 (reviews/animation_v01.html): thanh bên và tấm nền chuyển kích thước bằng View Transition
+    // (chỉ trong lúc đổi), thay vì animate width, left.
+    scopedViewTransition(
+      () => setOpen((open) => !open),
+      () => {
+        document.documentElement.setAttribute("data-vt-sidebar", "")
+        return () => document.documentElement.removeAttribute("data-vt-sidebar")
+      }
+    )
   }, [isMobile, setOpen, setOpenMobile])
 
   // Adds a keyboard shortcut to toggle the sidebar.

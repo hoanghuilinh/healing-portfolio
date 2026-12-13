@@ -43,7 +43,7 @@ export async function SiteShell({ locale, children }: { locale: Locale; children
           <Sidebar variant="inset" collapsible="icon" role="complementary" aria-label={t.meta.siteName} className="print:hidden">
             <SidebarNav locale={locale} labels={labels} profile={sidebarProfile} />
           </Sidebar>
-          <div className="flex min-h-dvh w-full min-w-0 flex-col bg-background lg:fixed lg:w-auto lg:inset-y-2 lg:right-2 lg:left-(--sidebar-width) lg:min-h-0 lg:overflow-hidden lg:rounded-lg lg:shadow-sm lg:peer-data-[state=collapsed]:left-[calc(var(--sidebar-width-icon)+(--spacing(4)))] print:static print:block">
+          <div data-shell-panel className="flex min-h-dvh w-full min-w-0 flex-col bg-background lg:fixed lg:w-auto lg:inset-y-2 lg:right-2 lg:left-(--sidebar-width) lg:min-h-0 lg:overflow-hidden lg:rounded-lg lg:shadow-sm lg:peer-data-[state=collapsed]:left-[calc(var(--sidebar-width-icon)+(--spacing(4)))] print:static print:block">
             <TopBar locale={locale} labels={labels} detail={t.ui.detail} profile={sidebarProfile} />
             <PanelScroll>
               <ViewTransition update="page-fade" default="none">

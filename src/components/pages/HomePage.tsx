@@ -45,7 +45,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
           {profile.availability !== "busy" && (
             <Badge variant="outline" className="h-auto max-w-full min-w-0 shrink whitespace-normal wrap-anywhere">
               <span className="relative flex size-2 shrink-0">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:hidden" />
+                <span className="absolute inline-flex size-full animate-ping rounded-full [animation-iteration-count:3] bg-primary opacity-60 motion-reduce:hidden" />
                 <span className="relative inline-flex size-2 rounded-full bg-primary" />
               </span>
               {t.home.available}
@@ -56,16 +56,16 @@ export async function HomePage({ locale }: { locale: Locale }) {
           {t.home.hello} {rest}
           <span className="text-shimmer">{first}</span>
         </h1>
-        <p className="text-lg font-medium text-pretty">{pick(profile.headline, locale)}</p>
-        <p className="leading-relaxed text-pretty text-muted-foreground">{pick(profile.intro, locale)}</p>
+        <p className="rise-in text-lg font-medium text-pretty [--i:1]">{pick(profile.headline, locale)}</p>
+        <p className="rise-in leading-relaxed text-pretty text-muted-foreground [--i:2]">{pick(profile.intro, locale)}</p>
         {profile.values.length > 0 && (
-          <ul className="flex flex-col gap-1.5 border-l-2 border-primary pl-4 text-sm text-muted-foreground italic">
+          <ul className="rise-in flex flex-col gap-1.5 border-l-2 border-primary pl-4 text-sm text-muted-foreground italic [--i:3]">
             {profile.values.map((v, i) => (
               <li key={i}>{pick(v, locale)}</li>
             ))}
           </ul>
         )}
-        <div className="flex flex-wrap gap-2">
+        <div className="rise-in flex flex-wrap gap-2 [--i:4]">
           <Button asChild size="lg">
             <Link href={href(locale, "projects")}>
               {t.home.viewProjects}
@@ -124,7 +124,9 @@ export async function HomePage({ locale }: { locale: Locale }) {
         <p className="-mt-2 mb-4 text-sm text-muted-foreground">{t.home.labIntro}</p>
         <div className="stagger grid gap-4 sm:grid-cols-2">
           {lab.slice(0, 2).map((l) => (
-            <LabCard key={l.slug} l={l} locale={locale} />
+            <div key={l.slug}>
+              <LabCard l={l} locale={locale} />
+            </div>
           ))}
         </div>
       </section>
@@ -137,7 +139,9 @@ export async function HomePage({ locale }: { locale: Locale }) {
         <ShotGallery shots={shots.slice(0, 6)} locale={locale}>
           <div className="stagger grid grid-cols-2 gap-3 sm:grid-cols-3">
             {shots.slice(0, 6).map((s, i) => (
-              <ShotCard key={s.slug} s={s} locale={locale} index={i} />
+              <div key={s.slug}>
+                <ShotCard s={s} locale={locale} index={i} />
+              </div>
             ))}
           </div>
         </ShotGallery>

@@ -116,6 +116,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 13/12/2026 | Thẻ có hover trở lại: nhấc 2px, bóng vẽ sẵn chỉ đổi opacity, ảnh phóng 103%, chỉ với chuột, tắt khi giảm chuyển động (đổi quyết định "thẻ không hover riêng" cùng ngày) | Linh duyệt dòng G1, G2 trong bảng animation |
 | 13/12/2026 | Hệ chuyển động theo `reviews/animation_v01.html`: token `duration-fast/base/slow` (150/250/400ms), `ease-standard/emphasized/exit`; chỉ animate transform, opacity, màu; giảm chuyển động bỏ trượt, phóng to; `check:rules` chặn chuyển động viết tay | Linh duyệt bảng đề xuất; làm phần nền (A1 đến A3) thành PR riêng trước |
 | 13/12/2026 | Thanh bên `Sidebar` shadcn thu gọn còn icon (Ctrl+B / ⌘B, nhớ bằng cookie); tìm kiếm lên đầu thanh bên; hồ sơ và cài đặt ở đáy; header chỉ còn Cộng tác, bỏ nút CV | Linh duyệt mockup `reviews/shell_v01.html` |
 | 13/12/2026 | `check:flows` kiểm thêm thanh tiến độ đọc; sửa lỗi thanh chỉ lên 98% ở cuối bài khi cuộn trong tấm nền | Trước đây chỉ kiểm bằng tay |
@@ -175,7 +176,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 ## Việc tiếp theo
 
-0f. Đang làm 13/12/2026: hệ chuyển động theo `reviews/animation_v01.html`. Xong phần nền A1 đến A3 (PR #67) và các dòng Bắt buộc B1, C1 đến C3, D1, E1, E2, F1, F4, H1 (chi tiết ở `docs/ui-rules.md`, mục Chuyển động). Tiếp theo: các dòng Nên có (B2, D2, E3 đến E5, F2, F3, G1, G2, G4, H3). Tuỳ chọn để sau.
+0f. Xong 13/12/2026: hệ chuyển động theo `reviews/animation_v01.html`: phần nền A1 đến A3 (PR #67), dòng Bắt buộc (PR #68), dòng Nên có (B2, D2, E3, E4, E5, F2, F3, G1, G2, G4, H3). Chi tiết ở `docs/ui-rules.md`, mục Chuyển động. Tuỳ chọn (B3, G3, H2) chờ Linh xem bản chạy thật rồi quyết.
 0. Xong 13/12/2026: PR #54 và #55 đã lên production (Vercel hồi lượt lúc 04:16 UTC). Đã kiểm 200 và không ảnh hỏng ở `/khoanh-khac` (6 Khoảnh khắc thật), `/hieu-ung` (ảnh demo thật), `/du-an-ca-nhan` (2 mục thật), case study Healing UI VI và EN (mục "Từ Figma tới code", video trang Button, 1.345 biến).
 0b. Xong 13/12/2026: rà soát component shadcn (Linh hỏi vì bộ lọc trông như nút mà không phải nút). Bộ lọc sang `ToggleGroup`, nhãn sang `Badge`, nút video sang `Button`, sáng tối và VI/EN có `Tooltip`, `Separator`, so sánh ảnh sang `Slider`, gỡ `sonner` không dùng; `check:rules` chặn nút, ô nhập tự viết. Chi tiết ở `docs/ui-rules.md`. Bản thử `Sidebar` shadcn (PR #59) đã đóng, không merge: giao diện y như cũ mà thêm khoảng 4 KB JS, phải sửa file shadcn và mất phím Ctrl/⌘ + B; làm lại khi cần thanh bên thu gọn. Nhánh `claude/sidebar-shadcn-thu` còn trên GitHub.
 0e. Xong 13/12/2026: thẻ (Dự án, Khoảnh khắc, Hiệu ứng, Lab) dùng đủ bộ `Card` gốc, bỏ hover nhấc thẻ, phóng ảnh; bỏ token `--radius-block`, `--radius-panel` (thay `rounded-lg`, cùng 12px); `command.tsx`, `slider.tsx` về bo góc, màu gốc. Mục Lab đổi đường dẫn sang `/lab`, `/en/lab` (`/du-an-ca-nhan`, `/en/side-projects` chuyển hướng 308).
