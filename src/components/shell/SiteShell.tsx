@@ -7,6 +7,7 @@ import { TopBar } from "@/components/shell/TopBar"
 import { SiteFooter } from "@/components/shell/SiteFooter"
 import { PanelScroll } from "@/components/shell/PanelScroll"
 import { RevealOnScroll } from "@/components/shell/RevealOnScroll"
+import { CardSpotlight } from "@/components/shell/CardSpotlight"
 import { SearchProvider } from "@/components/shell/SearchCommand"
 import { Sidebar, SidebarProvider } from "@/components/ui/sidebar"
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -53,6 +54,7 @@ export async function SiteShell({ locale, children }: { locale: Locale; children
               </ViewTransition>
               <SiteFooter locale={locale} />
               <RevealOnScroll />
+              <CardSpotlight />
             </PanelScroll>
           </div>
         </SidebarProvider>
