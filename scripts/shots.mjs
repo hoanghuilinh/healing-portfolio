@@ -24,7 +24,7 @@ if (!pages.length || pages.some((p) => !p.startsWith("/"))) {
 }
 const PORT = 3993
 const BASE = `http://localhost:${PORT}`
-const OUT = "shots"
+const OUT = process.env.SHOTS_OUT || "shots"
 const WIDTHS = [375, 1280]
 const SCHEMES = ["light", "dark"]
 mkdirSync(OUT, { recursive: true })
