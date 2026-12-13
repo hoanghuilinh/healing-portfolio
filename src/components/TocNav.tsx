@@ -68,8 +68,15 @@ export function ReadingProgress({ targetId }: { targetId: string }) {
       if (!el) return
       const r = el.getBoundingClientRect()
       const scroller = document.querySelector<HTMLElement>("[data-panel-scroll]")
-      const view = scroller && scroller.scrollHeight > scroller.clientHeight ? scroller.clientHeight : window.innerHeight
-      setValue(Math.round(100 * Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - view * 0.6)))))
+      const panel = scroller && scroller.scrollHeight > scroller.clientHeight ? scroller : null
+      // Đo từ mép trên vùng cuộn (tấm nền ở desktop cách mép cửa sổ một khoảng), cuối vùng cuộn luôn là 100%.
+      const view = panel ? panel.clientHeight : window.innerHeight
+      const top = r.top - (panel ? panel.getBoundingClientRect().top : 0)
+      const atEnd = panel
+        ? panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2
+        : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+      const p = atEnd ? 1 : Math.min(1, Math.max(0, -top / Math.max(1, r.height - view * 0.6)))
+      setValue(Math.round(100 * p))
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)

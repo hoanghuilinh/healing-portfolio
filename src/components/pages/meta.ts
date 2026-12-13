@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { getInteractions, getPosts, getProjects, getShots } from "@/lib/content"
+import { getInteractions, getPosts, getProfile, getProjects, getShots } from "@/lib/content"
 import { getDict, pick } from "@/i18n"
 import { pageMetadata } from "@/lib/seo"
 import { imageSize } from "@/lib/image-size"
@@ -29,6 +29,14 @@ export function listMeta(locale: Locale, section: SectionKey): Metadata {
   const m = listInfo(locale, section)
   if (section === "home") return { ...pageMetadata(locale, "home", { description: t.meta.description }), title: { absolute: t.meta.title } }
   return pageMetadata(locale, section, { title: m.title, description: m.lead })
+}
+
+/** Trang Giới thiệu: mô tả lấy từ hồ sơ (dòng giới thiệu + đoạn mở đầu), vì trang không có đoạn dẫn cố định. */
+export async function aboutMeta(locale: Locale): Promise<Metadata> {
+  const t = getDict(locale)
+  const profile = await getProfile()
+  const description = [pick(profile.headline, locale), pick(profile.intro, locale)].filter(Boolean).join(". ")
+  return pageMetadata(locale, "about", { title: t.about.title, description })
 }
 
 export async function detailItems(locale: Locale, section: Detail) {

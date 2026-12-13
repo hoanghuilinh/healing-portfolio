@@ -1,7 +1,7 @@
 import { AboutPage } from "@/components/pages/AboutPage"
-import { listMeta } from "@/components/pages/meta"
+import { aboutMeta } from "@/components/pages/meta"
 
-export const metadata = listMeta("vi", "about")
+export const generateMetadata = () => aboutMeta("vi")
 
 export default function Page() {
   return <AboutPage locale="vi" />

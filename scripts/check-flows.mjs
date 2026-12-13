@@ -59,6 +59,8 @@ const MENU = [
   { home: "/en", link: "/en/projects" },
 ]
 const WIDTHS = [375, 1280]
+// Case study có thanh tiến độ đọc (ReadingProgress): 375px cuộn cả trang, 1280px cuộn trong tấm nền.
+const PROGRESS = ["/du-an/healing-ui", "/en/projects/healing-ui"]
 
 // Bỏ khoá Resend khỏi môi trường của server thử: form không bao giờ gửi mail thật.
 const env = { ...process.env }
@@ -433,9 +435,52 @@ try {
   }
   const menuCount = checked - searchCount - formCount - lightboxCount
 
+  // 5. Thanh tiến độ đọc: 0% ở đầu trang, tăng khi cuộn giữa bài, 100% ở cuối bài
+  for (const path of PROGRESS)
+    for (const width of WIDTHS) {
+      const at = `tiến độ đọc ${path} @${width}px`
+      const fail = (m) => errors.push(`${at}: ${m}`)
+      const ctx = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: "reduce" })
+      ctx.setDefaultTimeout(5000)
+      const p = await ctx.newPage()
+      try {
+        await p.goto(BASE + path, { waitUntil: "networkidle" })
+        const bar = p.locator('[data-slot="progress-indicator"]')
+        const read = async () => {
+          await p.waitForTimeout(150)
+          const t = await bar.evaluate((e) => e.style.transform)
+          return 100 - Number((t.match(/-?([\d.]+)%/) || [, "100"])[1])
+        }
+        // Cuộn đúng vùng đang cuộn: tấm nền nếu nó cuộn được, không thì cả trang.
+        const scrollTo = (frac) =>
+          p.evaluate((f) => {
+            const s = document.querySelector("[data-panel-scroll]")
+            const el = s && s.scrollHeight > s.clientHeight ? s : document.scrollingElement
+            el.scrollTop = (el.scrollHeight - el.clientHeight) * f
+            el.dispatchEvent(new Event("scroll"))
+          }, frac)
+        const start = await read()
+        if (start !== 0) fail(`đầu trang mà thanh đã ở ${start}%`)
+        await scrollTo(0.5)
+        const mid = await read()
+        if (!(mid > 0 && mid < 100)) fail(`cuộn giữa bài mà thanh ở ${mid}%`)
+        await scrollTo(1)
+        const end = await read()
+        if (end !== 100) fail(`cuối trang mà thanh chỉ ở ${end}%`)
+        if (!(await p.locator('[data-slot="progress"]').evaluate((e) => e.closest("[aria-hidden=true]") !== null)))
+          fail("thanh tiến độ không ẩn khỏi trình đọc màn hình (mục lục đã báo vị trí)")
+      } catch (e) {
+        fail(`dừng giữa chừng: ${e.message.split("\n")[0]}`)
+      } finally {
+        checked++
+        await ctx.close()
+      }
+    }
+  const progressCount = checked - searchCount - formCount - lightboxCount - menuCount
+
   await browser.close()
   console.log(
-    `Đã kiểm ${searchCount} luồng tìm kiếm, ${formCount} luồng form Cộng tác, ${lightboxCount} luồng xem ảnh (VI, EN × ${WIDTHS.join(", ")} px), ${menuCount} luồng menu điện thoại.`,
+    `Đã kiểm ${searchCount} luồng tìm kiếm, ${formCount} luồng form Cộng tác, ${lightboxCount} luồng xem ảnh (VI, EN × ${WIDTHS.join(", ")} px), ${menuCount} luồng menu điện thoại, ${progressCount} luồng thanh tiến độ đọc.`,
   )
 } catch (e) {
   errors.push(e.message)
@@ -447,4 +492,4 @@ if (errors.length) {
   console.error(`Luồng tương tác lỗi (${errors.length}):\n` + errors.map((e) => `  ${e}`).join("\n"))
   process.exit(1)
 }
-console.log("OK: tìm kiếm, form Cộng tác, xem ảnh, menu điện thoại: focus đúng, bàn phím đủ, axe 0 lỗi.")
+console.log("OK: tìm kiếm, form Cộng tác, xem ảnh, menu điện thoại, tiến độ đọc: focus đúng, bàn phím đủ, axe 0 lỗi.")
