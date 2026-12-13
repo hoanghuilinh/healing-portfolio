@@ -6,6 +6,7 @@ lead:
   vi: "Mình muốn một bộ icon vừa đủ lớn để dựng mọi giao diện, vừa đồng nhất như do một người vẽ. Healing Icons có 3.505 icon ở 4 kiểu, mỗi icon có chuyển động riêng, phát hành thành gói React và Vue miễn phí."
   en: "I wanted an icon set large enough for any interface yet as consistent as if one person drew it. Healing Icons has 3,505 icons in 4 styles, each with its own motion, published as free React and Vue packages."
 client: Healing
+personal: true
 role: { vi: "Thiết kế icon, sản phẩm và front-end", en: "Icon design, product and front-end" }
 start: "2026-10"
 end: "2026-12"

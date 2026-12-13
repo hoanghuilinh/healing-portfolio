@@ -174,6 +174,7 @@ export default config({
         title: bi("Tên dự án"),
         lead: bi("Đoạn dẫn (2 đến 3 câu)", { multiline: true, description: LEAD_NOTE }),
         client: fields.text({ label: "Khách hàng", validation: { length: { min: 1 } } }),
+        personal: fields.checkbox({ label: "Dự án cá nhân", description: "Bật thì thẻ và trang hiện \"Dự án cá nhân\" thay tên khách hàng." }),
         role: bi("Vai trò"),
         team: biOptional("Đội ngũ"),
         start: month("Bắt đầu"),

@@ -80,6 +80,7 @@ export const vi = {
     title: "Dự án thực tế",
     lead: "Case study các sản phẩm mình thiết kế cho khách hàng: vấn đề, cách làm, kết quả đo được.",
     client: "Khách hàng",
+    personal: "Dự án cá nhân",
     role: "Vai trò",
     timeline: "Thời gian",
     team: "Nhóm",

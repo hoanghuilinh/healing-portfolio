@@ -28,7 +28,8 @@ export async function ProjectDetail({
   const body = pick(p.body, locale) ?? "";
   const toc = headings(body);
   const meta: [string, string][] = [
-    [t.projects.client, p.client],
+    // Dự án cá nhân: không có khách, phần đầu trang đã ghi "Dự án cá nhân".
+    ...(p.personal ? [] : [[t.projects.client, p.client] as [string, string]]),
     [t.projects.role, pick(p.role, locale)!],
     [t.projects.timeline, formatRange(p.start, p.end, locale, t.ui.present)],
     ...(p.team
@@ -57,7 +58,7 @@ export async function ProjectDetail({
         </Link>
         <div className="mt-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <span className="font-medium text-foreground">
-            {p.client}
+            {p.personal ? t.projects.personal : p.client}
           </span>
           <span aria-hidden>·</span>
           <span>{t.enums.industry[p.industry]}</span>
