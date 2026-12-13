@@ -208,21 +208,34 @@
   }
 }
 
-/* E3: khối hiện dần một lần khi cuộn tới (mờ sang rõ, trượt 8px). RevealOnScroll chỉ
-   bật lớp .reveal-ready khi máy không giảm chuyển động; không có JS thì mọi thứ hiện sẵn. */
+/* C1 đến C3: khối hiện dần một lần khi cuộn tới (mờ sang rõ, trượt 12px). RevealOnScroll chỉ
+   bật lớp .reveal-ready khi máy không giảm chuyển động; không có JS thì mọi thứ hiện sẵn.
+   C2: con trực tiếp của .stagger hiện lần lượt, mỗi thẻ trễ 40ms, tối đa 6 thẻ. */
 @media screen {
-  .reveal-ready .reveal {
+  .reveal-ready .reveal,
+  .reveal-ready .reveal .stagger > * {
     transition:
       opacity var(--duration-slow) var(--ease-emphasized),
       translate var(--duration-slow) var(--ease-emphasized);
   }
-  .reveal-ready .reveal:not([data-revealed]) {
-    opacity: 0;
-    translate: 0 8px;
+  .reveal-ready .reveal .stagger > * {
+    transition-delay: calc(min(var(--i, 0), 5) * 40ms); /* motion-ok: bước stagger 40ms */
   }
+  .reveal-ready .reveal:not([data-revealed]),
+  .reveal-ready .reveal:not([data-revealed]) .stagger > * {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  .stagger > :nth-child(2) { --i: 1; }
+  .stagger > :nth-child(3) { --i: 2; }
+  .stagger > :nth-child(4) { --i: 3; }
+  .stagger > :nth-child(5) { --i: 4; }
+  .stagger > :nth-child(n + 6) { --i: 5; }
 }
 
-/* E1: đổi trang mờ dần trong khung; sidebar và header đứng yên. */
+/* B1: đổi trang trong khung, sidebar và header đứng yên. Trang cũ mờ đi (fast, exit),
+   trang mới mờ vào và nhích lên 8px (base, emphasized). Trình duyệt không hỗ trợ View
+   Transitions thì đổi tức thì. */
 @keyframes page-out {
   to {
     opacity: 0;
@@ -231,6 +244,7 @@
 @keyframes page-in {
   from {
     opacity: 0;
+    translate: 0 8px;
   }
 }
 ::view-transition-old(.page-fade) {

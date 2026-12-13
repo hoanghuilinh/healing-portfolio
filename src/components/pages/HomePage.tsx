@@ -106,7 +106,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
         <SectionTitle id="featured" action={<MoreLink to={href(locale, "projects")}>{t.ui.viewAll}</MoreLink>}>
           {t.home.featured}
         </SectionTitle>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="stagger grid gap-4 sm:grid-cols-2">
           {featured.map((p, i) => (
             <div key={p.slug} className={i === 0 ? "sm:col-span-2" : undefined}>
               {/* Không ưu tiên tải: khối này nằm dưới phần giới thiệu, ngoài màn hình đầu ở cả điện thoại và máy tính. */}
@@ -122,7 +122,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
           {t.home.lab}
         </SectionTitle>
         <p className="-mt-2 mb-4 text-sm text-muted-foreground">{t.home.labIntro}</p>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="stagger grid gap-4 sm:grid-cols-2">
           {lab.slice(0, 2).map((l) => (
             <LabCard key={l.slug} l={l} locale={locale} />
           ))}
@@ -135,7 +135,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
           {t.home.shots}
         </SectionTitle>
         <ShotGallery shots={shots.slice(0, 6)} locale={locale}>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="stagger grid grid-cols-2 gap-3 sm:grid-cols-3">
             {shots.slice(0, 6).map((s, i) => (
               <ShotCard key={s.slug} s={s} locale={locale} index={i} />
             ))}
