@@ -67,6 +67,7 @@ Portfolio cá nhân của Linh (Hoàng Huy Linh), UX/UI Designer 10 năm kinh ng
 - `npm run shots -- /du-an /en/writing/luat-hick`: sau `npm run build`, chụp các trang ở 375 và 1280px, sáng và tối, cả trang, vào `shots/` để Linh duyệt khi không có link preview (cần Playwright)
 - `npm run check:lighthouse`: sau `npm run build`, Lighthouse điện thoại cho `/`, `/en`, `/du-an`, `/en/projects/fanplus-live` (đổi bằng `LH_PAGES`): Accessibility, Best Practices, SEO dưới 95 là lỗi; Performance lấy trung vị 3 lần, dưới 95 cảnh báo, dưới 80 lỗi; CI ghi bảng điểm vào trang tóm tắt của lần chạy, và trên `main` nối điểm vào `history.csv` ở nhánh `lighthouse-history` (cần `lighthouse` cài `--no-save` hoặc `LIGHTHOUSE_BIN`; CI cài riêng)
 - `npm run images:optimize`: nén ảnh trên 350 KB trong `public/images` sang WebP và sửa đường dẫn trong `content/` (CI tự chạy khi push vào `main`)
+- `npm run check:healing-ui`: so số liệu code trong case study Healing UI (số component Stable, số collection và số biến token) với repo `healing-ui` clone cạnh repo này (đổi bằng `HEALING_UI_DIR`); chạy ở máy vì repo đó riêng tư, chạy lại mỗi khi `healing-ui` có component mới lên Stable
 - `npm run check:sample`: liệt kê nội dung còn là mẫu
 - `npm run check:launch`: danh sách việc còn lại trước khi bật cho Google index (`ALLOW_INDEX=1`)
 - `npm run sample:images`: sinh lại ảnh mẫu

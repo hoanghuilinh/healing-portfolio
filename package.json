@@ -21,7 +21,8 @@
     "check:layout": "node scripts/check-layout.mjs",
     "check:lighthouse": "node scripts/check-lighthouse.mjs",
     "check:flows": "node scripts/check-flows.mjs",
-    "shots": "node scripts/shots.mjs"
+    "shots": "node scripts/shots.mjs",
+    "check:healing-ui": "node scripts/check-healing-ui.mjs"
   },
   "dependencies": {
     "@healing-icons/react": "^1.0.4",

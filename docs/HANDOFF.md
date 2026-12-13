@@ -164,7 +164,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 1. Nhận kết quả duyệt app v06 và rà soát UX/UI v01, làm các mục được duyệt.
 2. Đọc kết quả Lighthouse và Speed Insights trên bản thật; quyết định có cần tự host hoặc thu nhỏ font Inter không.
 3. Bật `ALLOW_INDEX=1` khi `npm run check:launch` không còn việc trong repo (Linh gửi link mạng xã hội, email, số liệu trang chủ; thay nội dung mẫu).
-4. Xong 12/12/2026: mục "Từ Figma tới code" và video trang Button trong case study Healing UI. Khi `healing-ui` có thêm component Stable (Icon button đang Aligned), cập nhật con số 8 trong phần Kết quả.
+4. Xong 12/12/2026: mục "Từ Figma tới code" và video trang Button trong case study Healing UI. Khi `healing-ui` có thêm component Stable (Icon button đang Aligned), chạy `npm run check:healing-ui` rồi sửa số theo lời báo. Lần chạy đầu (13/12/2026) bắt được số biến token cũ: 1.344, repo đang có 1.345.
 4a. Nếu `check:lighthouse` trên CI hay cảnh báo Performance dưới 95: xem LCP và TBT trong log; so với Speed Insights của người dùng thật trước khi tối ưu.
 4b. Bài viết: sửa bài mỏ neo theo góp ý của Linh (lưu bản mới trong lịch sử git, không ghi đè ý cũ ở PR); đọc trường "Ý chính" của các bài Nháp để viết tiếp.
 5. Thử ảnh OG thật bằng công cụ xem trước link khi có tên miền.
