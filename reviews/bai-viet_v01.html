@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rà soát bài viết v01</title>
+<style>
+/* Rà soát 3 bài viết đã đăng.
+   Changelog: v01 (13/12/2026) 5 mục đã đạt, 6 đề xuất P1 đến P6. */
+:root{color-scheme:light;--bg:#fcfcfc;--card:#fff;--ink:#252525;--muted:#666;--line:#e8e8e8;--brand:#047857;--brand-ink:#fff;--soft:color-mix(in srgb,var(--brand) 9%,transparent);--warn:#b45309;--glow:#10b981;
+--fast:150ms;--base:250ms;--slow:400ms;--ease:cubic-bezier(.2,0,0,1);--ease-em:cubic-bezier(.22,1,.36,1);
+--ring:color-mix(in srgb,var(--brand) 45%,transparent);--sh:rgba(0,0,0,.16);--sh2:rgba(0,0,0,.22)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1e1e1e;--card:#262626;--ink:#f5f5f5;--muted:#b0b0b0;--line:rgba(255,255,255,.12);--brand:#34d399;--brand-ink:#111;--ring:color-mix(in srgb,var(--brand) 60%,transparent);--sh:rgba(0,0,0,.45);--sh2:rgba(0,0,0,.55)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:28px max(3vw,16px) 140px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:20px;margin:36px 0 8px}
+.lead,.hint{color:var(--muted);margin:0 0 12px;max-width:76ch}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--muted);font:600 14px Inter,sans-serif;padding:0 14px;min-height:40px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap}
+/* Bảng */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:820px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--bg)}
+td.id{font-weight:700;color:var(--muted);white-space:nowrap}
+tr[data-s=ok] td.id{color:var(--brand)}tr[data-s=fix] td.id{color:var(--warn)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.acts button,.copy{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px Inter,sans-serif;padding:0 12px;min-height:36px;border-radius:10px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.acts button[data-v=ok][aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.acts button[data-v=fix][aria-pressed=true]{background:var(--warn);border-color:var(--warn);color:#fff}
+tr textarea{display:none;width:100%;margin-top:8px;min-height:60px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:15px/1.5 Inter,sans-serif;background:var(--bg);color:var(--ink)}
+tr[data-s=fix] textarea{display:block}
+.copy{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);min-height:40px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:9}
+.dock div{max-width:1100px;margin:0 auto;padding:12px max(3vw,16px);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.dock #count{font-size:14px;color:var(--muted)}
+
+.pass{list-style:none;padding:0;margin:0;display:grid;gap:10px;max-width:86ch}
+.pass li{display:flex;gap:10px;align-items:flex-start}
+.pass svg{flex:none;color:var(--brand);margin-top:3px}
+:root[data-theme=dark]{--warn:#fbbf24}
+:root[data-theme=dark] .acts button[data-v=fix][aria-pressed=true]{color:#111}
+td.id .lvl{display:block;font-size:12px;font-weight:600;margin-top:4px}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-copy" viewBox="0 0 18 18"><path d="M2.25 6.75V13.25C2.25 14.355 3.145 15.25 4.25 15.25H11.75" style="stroke:var(--hl-c2,currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M7.25 12.25H13.75C14.8546 12.25 15.75 11.355 15.75 10.25V4.75C15.75 3.645 14.8546 2.75 13.75 2.75H7.25C6.1454 2.75 5.25 3.645 5.25 4.75V10.25C5.25 11.355 6.1454 12.25 7.25 12.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-check" viewBox="0 0 18 18"><polyline points="2.75 9.25 6.75 14.25 15.25 3.75" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></symbol>
+</defs></svg>
+<main class="wrap">
+  <div class="top">
+    <div>
+      <h1 data-vi="Rà soát 3 bài viết đã đăng v01" data-en="Review of the 3 published posts v01"></h1>
+      <p class="lead" data-vi="Claude đọc lại cả ba bài (Hiệu ứng mỏ neo, Luật Hick, Hiệu ứng thẩm mỹ và khả dụng), bản VI và EN, theo checklist bài viết trong CLAUDE.md. Phần trên là những gì đã đạt; bảng dưới là 6 đề xuất. Bấm Ổn để Claude làm, Cần sửa để ghi ý khác, rồi Copy kết quả gửi lại trong chat." data-en="Claude re-read all three posts (Anchoring effect, Hick's law, Aesthetic-usability effect), VI and EN, against the post checklist in CLAUDE.md. Above: what already passes; the table below: 6 proposals. Click OK for Claude to do it, Needs work to note something else, then Copy results and paste them in the chat."></p>
+    </div>
+    <div class="ctrls">
+      <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="vi" aria-pressed="true">VI</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-btn="light" aria-pressed="true" data-vi="Sáng" data-en="Light"></button><button type="button" data-theme-btn="dark" aria-pressed="false" data-vi="Tối" data-en="Dark"></button></div>
+    </div>
+  </div>
+
+  <h2 data-vi="Đã đạt" data-en="Already passing"></h2>
+  <ul class="pass">
+    <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Tiêu đề, đoạn dẫn 2 câu tự đủ nghĩa, rồi thân bài. Câu đầu của mọi đoạn dẫn dài 77 đến 95 ký tự, nên khi Google cắt mô tả ở khoảng 155 ký tự vẫn còn trọn một câu." data-en="Title, a self-contained 2-sentence lead, then the body. Every lead's first sentence is 77 to 95 characters, so when Google cuts the description around 155 characters a full sentence still remains."></span></li>
+    <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Bản VI và EN cùng cấu trúc: cùng số mục H2, H3, link, Callout trong cả ba bài." data-en="VI and EN share the same structure: same number of H2, H3, links and Callouts in all three posts."></span></li>
+    <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Khuôn bài đều: chuyện đời thường mở đầu, nguồn gốc nghiên cứu, cơ chế, ứng dụng, phản biện, lời kết quay lại hình ảnh mở đầu, mục Nguồn tham khảo cuối bài." data-en="Consistent structure: everyday opening story, research origin, mechanisms, application, counterpoints, a closing that returns to the opening image, References at the end."></span></li>
+    <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Phần dự án chỉ dùng chi tiết có thật trong case study FanPlus Live và Healing UI (đã đối chiếu khi đăng 12/12); link nội bộ đúng (check:content); không có dấu gạch ngang dài." data-en="Project sections only use details that exist in the FanPlus Live and Healing UI case studies (cross-checked when published on 12/12); internal links valid (check:content); no em dashes."></span></li>
+    <li><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Các con số chính khớp nguồn: vòng quay 25% và 45%, phép nhân 2.250 và 512, Many Labs hơn 6.000 người ở 36 nhóm, 26 bố cục ATM, 50 thí nghiệm trong phân tích của Scheibehenne." data-en="Key numbers match their sources: wheel 25% and 45%, multiplication 2,250 and 512, Many Labs 6,000+ people in 36 samples, 26 ATM layouts, 50 experiments in Scheibehenne's meta-analysis."></span></li>
+  </ul>
+
+  <h2 data-vi="Đề xuất" data-en="Proposals"></h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>ID</th><th data-vi="Thấy gì" data-en="Finding"></th><th data-vi="Đề xuất" data-en="Proposal"></th><th data-vi="Duyệt" data-en="Review"></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</main>
+<footer class="dock"><div><span id="count" aria-live="polite"></span><button class="copy" type="button" id="copy"><svg width="16" height="16" aria-hidden="true"><use id="copyIcon" href="#i-copy"/></svg><span id="copyLabel"></span></button></div></footer>
+<script>
+// Mỗi dòng: [ID, mức, [thấy gì VI, EN], [đề xuất VI, EN]]
+const ROWS = [
+  ["P1", ["Nên làm", "Should do"], ["Cuối bài không có đường đọc tiếp: trang bài viết kết thúc bằng thẻ tag rồi khối Cộng tác. Ba bài cùng chủ đề tâm lý học trong UX (chung tag tam-ly-hoc, ux) nhưng không trỏ sang nhau. Trường projects của bài đã có, trang dự án dùng nó để hiện bài liên quan, còn trang bài viết thì chưa hiện dự án.", "Posts end with no way to keep reading: the page ends with tags then the Contact block. The three posts share a topic (psychology in UX, tags tam-ly-hoc, ux) but never point to each other. Posts already have a projects field; project pages use it to show related posts, but post pages don't show the project."], ["Thêm khối Đọc tiếp trước khối Cộng tác: tối đa 2 bài cùng tag (dùng thẻ bài viết sẵn có) và thẻ dự án liên quan nếu bài có projects. Tự động, không phải sửa nội dung.", "Add a Keep reading block before Contact: up to 2 posts sharing a tag (existing post cards) and the related project card when the post has projects. Automatic, no content edits."]],
+  ["P2", ["Nên làm", "Should do"], ["Bài dài 1.700 đến 2.000 chữ nhưng không có hình nào, chỉ có chữ và một Callout. Với portfolio của designer, một bài toàn chữ khó đọc lướt và ảnh chia sẻ chỉ là ảnh OG tự sinh.", "Posts are 1,700 to 2,000 words with no images, only text and one Callout. For a designer's portfolio, an all-text post is hard to skim and the share image is just the generated OG image."], ["Mỗi bài một hình minh họa vẽ bằng token màu của web, có alt VI và EN: mỏ neo là bảng giá ba gói xếp theo hai thứ tự; Hick là đồ thị thời gian quyết định theo số lựa chọn (đường log2 so với đường thẳng); thẩm mỹ dùng ảnh Checkbox Amber 1,5:1 và bản đã sửa có sẵn trong case study Healing UI.", "One illustration per post, drawn with the site's colour tokens, with VI and EN alt text: anchoring shows a three-tier pricing table in two orders; Hick shows decision time versus number of choices (log2 curve vs straight line); aesthetic-usability reuses the Amber 1.5:1 Checkbox and fixed version already in the Healing UI case study."]],
+  ["P3", ["Nên làm", "Should do"], ["Câu về Frederick, Lee và Baskin (2014) trong bài mỏ neo hơi lệch: bài viết nói hiệu ứng mồi nhử không xuất hiện \"khi các lựa chọn được mô tả bằng sản phẩm thật thay vì bảng thông số\". Nghiên cứu gốc nói hiệu ứng này hầu như chỉ thấy khi thuộc tính ghi bằng con số, và hiếm khi thấy khi thể hiện bằng hình ảnh hay cảm nhận.", "The sentence about Frederick, Lee and Baskin (2014) in the anchoring post is slightly off: it says the decoy effect disappears \"when options are described as real products instead of spec sheets\". The original study says the effect shows up almost only with numeric attributes and rarely with pictorial or perceptual ones."], ["Viết lại câu đó ở cả VI và EN cho đúng nguồn, thêm link DOI cho nguồn này.", "Rewrite that sentence in VI and EN to match the source, and add the DOI link."]],
+  ["P4", ["Nên làm", "Should do"], ["13 nguồn tham khảo chỉ có tên, chưa có link (mỏ neo 5, Hick 3, thẩm mỹ 5), ví dụ Strack và Mussweiler (1997), Hick (1952), Thorndike (1920). Người đọc muốn kiểm phải tự tìm.", "13 references have a title but no link (anchoring 5, Hick 3, aesthetic 5), e.g. Strack and Mussweiler (1997), Hick (1952), Thorndike (1920). Readers who want to check must search themselves."], ["Thêm link DOI (hoặc trang nhà xuất bản) cho từng nguồn, kiểm từng link mở được trước khi đăng; sách (Emotional Design) để trang nhà xuất bản.", "Add a DOI (or publisher page) link for each one, checking every link opens before publishing; the book (Emotional Design) links to the publisher page."]],
+  ["P5", ["Tuỳ chọn", "Optional"], ["Bài mỏ neo là bài duy nhất không có link nội bộ và không gắn dự án; hai bài còn lại đều nối về case study. Đoạn về hiệu ứng mồi nhử (thêm một lựa chọn kém hơn) liên quan thẳng tới luật Hick.", "The anchoring post is the only one without internal links or a linked project; the other two connect to case studies. Its decoy-effect paragraph (adding a worse option) relates directly to Hick's law."], ["Thêm liên kết chéo trong thân bài: mỏ neo trỏ sang luật Hick ở đoạn mồi nhử, luật Hick trỏ lại ở đoạn quá tải lựa chọn. Không gắn dự án cho bài mỏ neo vì không có chi tiết thật nào về bảng giá trong các case study.", "Add in-body cross-links: anchoring links to Hick's law at the decoy paragraph, Hick's law links back at the choice-overload paragraph. No project for the anchoring post, since no case study has a real pricing detail."]],
+  ["P6", ["Tuỳ chọn", "Optional"], ["Linh chưa đọc kỹ cả ba bài (ghi trong HANDOFF). Bài viết bằng giọng chung, không kể trải nghiệm riêng của Linh, nên an toàn nhưng chưa có dấu ấn cá nhân.", "Linh hasn't read all three posts closely (noted in HANDOFF). They're written in a general voice without Linh's own experience: safe, but with no personal mark."], ["Linh đọc và gửi mỗi bài một hai chuyện thật từ công việc (ví dụ một lần bảng giá hay giá trị mặc định làm khách hiểu sai). Claude chèn vào phần ứng dụng, đánh dấu rõ là trải nghiệm của Linh. Không có thì giữ nguyên.", "Linh reads them and sends one or two real stories per post from work (e.g. a time a pricing table or default value misled a client). Claude adds them to the application section, clearly marked as Linh's experience. If none, leave as is."]],
+]
+const UI = { vi: { ok: "Ổn", fix: "Cần sửa", note: "Cần sửa gì?", copy: "Copy kết quả", copied: "Đã copy", count: (a, b) => `Đã duyệt ${a}/${b}` }, en: { ok: "OK", fix: "Needs work", note: "What should change?", copy: "Copy results", copied: "Copied", count: (a, b) => `Reviewed ${a}/${b}` } }
+let lang = "vi"
+const state = Object.fromEntries(ROWS.map(([id]) => [id, { v: "", note: "" }]))
+const tbody = document.getElementById("rows")
+function render() {
+  document.documentElement.lang = lang
+  const L = lang === "vi" ? 0 : 1
+  document.querySelectorAll("[data-vi]").forEach((el) => (el.textContent = el.dataset[lang]))
+  tbody.innerHTML = ""
+  for (const [id, lvl, d, p] of ROWS) {
+    const s = state[id]
+    const tr = document.createElement("tr")
+    tr.dataset.s = s.v
+    tr.innerHTML = `<td class="id">${id}<span class="lvl">${lvl[L]}</span></td><td>${d[L]}</td><td>${p[L]}<textarea aria-label="${id}: ${UI[lang].note}" placeholder="${UI[lang].note}"></textarea></td><td><div class="acts"><button type="button" data-v="ok" aria-pressed="${s.v === "ok"}">${UI[lang].ok}</button><button type="button" data-v="fix" aria-pressed="${s.v === "fix"}">${UI[lang].fix}</button></div></td>`
+    const ta = tr.querySelector("textarea")
+    ta.value = s.note
+    ta.oninput = () => (s.note = ta.value)
+    tr.querySelectorAll("[data-v]").forEach((b) => (b.onclick = () => { s.v = s.v === b.dataset.v ? "" : b.dataset.v; render(); if (s.v === "fix") tbody.querySelector(`textarea[aria-label^="${id}:"]`).focus() }))
+    tbody.append(tr)
+  }
+  document.getElementById("count").textContent = UI[lang].count(Object.values(state).filter((s) => s.v).length, ROWS.length)
+  document.getElementById("copyLabel").textContent = UI[lang].copy
+}
+document.querySelectorAll("[data-lang]").forEach((b) => (b.onclick = () => { lang = b.dataset.lang; document.querySelectorAll("[data-lang]").forEach((x) => x.setAttribute("aria-pressed", x === b)); render() }))
+document.querySelectorAll("[data-theme-btn]").forEach((b) => (b.onclick = () => { document.documentElement.dataset.theme = b.dataset.themeBtn; document.querySelectorAll("[data-theme-btn]").forEach((x) => x.setAttribute("aria-pressed", x === b)) }))
+document.getElementById("copy").onclick = () => {
+  const out = [lang === "vi" ? "Kết quả duyệt bai-viet_v01" : "Review results bai-viet_v01", ...ROWS.map(([id]) => { const s = state[id]; return `${id}: ${s.v ? UI[lang][s.v] : "-"}${s.note ? " | " + s.note : ""}` })].join("\n")
+  navigator.clipboard.writeText(out).then(() => { document.getElementById("copyLabel").textContent = UI[lang].copied; document.getElementById("copyIcon").setAttribute("href", "#i-check"); setTimeout(() => { document.getElementById("copyIcon").setAttribute("href", "#i-copy"); render() }, 1600) })
+}
+render()
+</script>
+</body>
+</html>
