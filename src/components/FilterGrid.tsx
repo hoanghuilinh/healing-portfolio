@@ -6,7 +6,9 @@ import { cn } from "@/lib/utils"
 
 /**
  * Lưới có bộ lọc. Thẻ được dựng sẵn ở server (children), client chỉ ẩn hiện.
- * Bộ lọc là `ToggleGroup` chọn một của shadcn (Radix: vai trò radiogroup và radio).
+ * Bộ lọc là `ToggleGroup` chọn một của shadcn, giữ nguyên style gốc (`variant="outline"`, `spacing={0}`: các mục dính liền thành một khối,
+ * mục đang chọn nền `muted`), không chèn class màu hay bo góc để khỏi trông như một hàng nút rời.
+ * Radix: vai trò radiogroup và radio.
  * Luôn có một mục được chọn (bấm lại mục đang chọn không bỏ chọn).
  * Focus vào mục nào thì chọn mục đó (phím mũi tên chuyển và chọn luôn, như nhóm radio chuẩn); Tab vào nhóm rơi đúng mục đang chọn nên không đổi bộ lọc.
  * cats[i] là danh sách nhóm của thẻ thứ i.
@@ -39,7 +41,7 @@ export function FilterGrid({
         <ToggleGroup
           type="single"
           variant="outline"
-          spacing={1.5}
+          spacing={0}
           value={value}
           onValueChange={(v) => v && setValue(v)}
           aria-label={label}
@@ -50,7 +52,6 @@ export function FilterGrid({
               key={o.value}
               value={o.value}
               onFocus={() => setValue(o.value)}
-              className="rounded-full border-border px-3.5 data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary data-[state=on]:hover:text-primary-foreground"
             >
               {o.label}
             </ToggleGroupItem>

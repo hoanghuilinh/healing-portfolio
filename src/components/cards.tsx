@@ -158,7 +158,7 @@ export function LabCard({ l, locale }: { l: Entry<LabItem>; locale: Locale }) {
         </div>
         <p className="text-sm leading-relaxed text-muted-foreground">{pick(l.tagline, locale)}</p>
         <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-2 text-xs">
-          <Chip className={cn(l.state === "live" && "border-brand/40 text-brand-foreground")}>{t.enums.labState[l.state]}</Chip>
+          <Chip>{t.enums.labState[l.state]}</Chip>
           <Chip>{t.enums.labCategory[l.category]}</Chip>
           <span className="ml-auto text-muted-foreground">{formatMonth(l.launchedAt, locale)}</span>
         </div>

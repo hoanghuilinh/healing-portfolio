@@ -62,7 +62,7 @@ export async function InteractionDetail({ locale, slug }: { locale: Locale; slug
             </Chip>
           ))}
           {it.sourceUrl && (
-            <Button asChild variant="outline" size="sm" className="ml-auto rounded-full">
+            <Button asChild variant="outline" size="sm" className="ml-auto">
               <a href={it.sourceUrl} target="_blank" rel="noopener noreferrer">
                 <CodeIcon size={16} />
                 {t.interactions.source}

@@ -44,13 +44,13 @@ export async function NotFoundView({ locale }: { locale: Locale }) {
         <NotFoundSuggest items={items} label={t.notFound.suggest} />
         <EmptyContent>
           <div className="flex flex-wrap justify-center gap-2">
-            <Button asChild className="rounded-full">
+            <Button asChild>
               <Link href={href(locale, "home")}>
                 <ArrowLeftIcon size={16} />
                 {t.notFound.home}
               </Link>
             </Button>
-            <Button asChild variant="outline" className="rounded-full">
+            <Button asChild variant="outline">
               <Link href={href(locale, "projects")}>{t.nav.projects}</Link>
             </Button>
           </div>

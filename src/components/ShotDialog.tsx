@@ -49,7 +49,7 @@ export default function ShotDialog({
         >
           <div className="flex items-start justify-between gap-4 pr-10">
             <div className="min-w-0">
-              <DialogTitle className="text-lg font-semibold tracking-tight">{shot.title}</DialogTitle>
+              <DialogTitle>{shot.title}</DialogTitle>
               <DialogDescription>
                 {shot.kind}
                 {list.length > 1 && ` · ${list.indexOf(index!) + 1} ${labels.of} ${list.length}`}
@@ -73,15 +73,15 @@ export default function ShotDialog({
           <div className="flex flex-wrap items-center gap-2">
             {list.length > 1 && (
               <>
-                <Button variant="outline" size="icon" className="rounded-full" onClick={() => step(-1)} aria-label={labels.previous}>
+                <Button variant="outline" size="icon" onClick={() => step(-1)} aria-label={labels.previous}>
                   <ArrowLeftIcon size={16} />
                 </Button>
-                <Button variant="outline" size="icon" className="rounded-full" onClick={() => step(1)} aria-label={labels.next}>
+                <Button variant="outline" size="icon" onClick={() => step(1)} aria-label={labels.next}>
                   <ArrowRightIcon size={16} />
                 </Button>
               </>
             )}
-            <Button asChild variant="ghost" className="ml-auto rounded-full">
+            <Button asChild variant="ghost" className="ml-auto">
               <Link href={shot.href}>
                 {labels.openPage}
                 <ArrowUpRightIcon size={16} />

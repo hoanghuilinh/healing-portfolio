@@ -22,7 +22,7 @@ export async function CvPage({ locale }: { locale: Locale }) {
         </div>
         <div className="flex gap-2">
           <PrintButton label={t.cv.print} />
-          <Button asChild className="rounded-full">
+          <Button asChild>
             <a href={locale === "vi" ? cv.pdfVi : cv.pdfEn} download>
               <DownloadIcon size={16} />
               {t.cv.download}

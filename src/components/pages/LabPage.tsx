@@ -36,7 +36,7 @@ export async function LabPage({ locale }: { locale: Locale }) {
           <p className="font-semibold">{t.lab.ideaTitle}</p>
           <p className="text-sm text-muted-foreground">{t.lab.ideaText}</p>
         </div>
-        <Button asChild variant="outline" className="rounded-full">
+        <Button asChild variant="outline">
           <Link href={href(locale, "contact")}>{t.lab.ideaCta}</Link>
         </Button>
       </aside>

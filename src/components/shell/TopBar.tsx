@@ -140,10 +140,10 @@ export function TopBar({ locale, labels }: { locale: Locale; labels: Labels }) {
           <SearchCommand locale={locale} labels={labels.search} />
           <LanguageSwitch locale={locale} label={labels.switchTo} />
           <ThemeToggle label={labels.theme} />
-          <Button asChild variant="outline" className="hidden rounded-full px-3.5 sm:inline-flex">
+          <Button asChild variant="outline" className="hidden sm:inline-flex">
             <Link href={href(locale, "cv")}>{labels.nav.cv}</Link>
           </Button>
-          <Button asChild className="rounded-full px-3.5">
+          <Button asChild>
             <Link href={href(locale, "contact")}>
               <span className="max-[399px]:hidden">{labels.nav.contact}</span>
               <span className="min-[400px]:hidden">{labels.nav.contactShort}</span>

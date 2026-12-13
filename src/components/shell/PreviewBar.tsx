@@ -32,7 +32,7 @@ export function PreviewBar({ locale }: { locale: Locale }) {
       <EyeIcon size={18} aria-hidden className="shrink-0 text-brand-foreground" />
       <span className="sm:hidden">{t.short}</span>
       <span className="max-sm:hidden">{t.text}</span>
-      <Button size="sm" className="rounded-full" onClick={exit} disabled={busy}>
+      <Button size="sm" onClick={exit} disabled={busy}>
         {t.exit}
       </Button>
     </div>
