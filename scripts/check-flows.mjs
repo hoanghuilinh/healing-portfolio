@@ -61,6 +61,8 @@ const MENU = [
 const WIDTHS = [375, 1280]
 // Case study có thanh tiến độ đọc (ReadingProgress): 375px cuộn cả trang, 1280px cuộn trong tấm nền.
 const PROGRESS = ["/du-an/healing-ui", "/en/projects/healing-ui"]
+// Thu gọn thanh bên (từ 1024px): nút cạnh breadcrumb, Ctrl+B, nhớ sau khi tải lại.
+const SIDEBAR = ["/", "/en/projects"]
 
 // Bỏ khoá Resend khỏi môi trường của server thử: form không bao giờ gửi mail thật.
 const env = { ...process.env }
@@ -115,7 +117,8 @@ try {
         await p.goto(BASE + home, { waitUntil: "networkidle" })
         if (cmdkLoads.length) fail("cmdk đã tải trước khi mở tìm kiếm (hộp tìm kiếm phải tải khi cần)")
 
-        const button = p.locator("header button[aria-keyshortcuts]")
+        // Nút tìm kiếm: ở header (điện thoại) hoặc đầu thanh bên (máy tính); lấy nút đang hiện.
+        const button = p.locator('button[aria-keyshortcuts~="Control+K"]:visible')
         const dialog = p.getByRole("dialog")
         const input = dialog.getByRole("combobox")
         const open = async (how) => {
@@ -124,7 +127,7 @@ try {
           await dialog.waitFor({ timeout: 5000 })
           await input.waitFor({ timeout: 5000 })
         }
-        const isButtonFocused = () => p.evaluate(() => document.activeElement?.hasAttribute("aria-keyshortcuts") ?? false)
+        const isButtonFocused = () => p.evaluate(() => document.activeElement?.getAttribute("aria-keyshortcuts")?.includes("Control+K") ?? false)
 
         // Mở lần đầu: bấm ở điện thoại, Ctrl+K ở máy tính.
         await open(width < 1024 ? "click" : "key")
@@ -478,9 +481,57 @@ try {
     }
   const progressCount = checked - searchCount - formCount - lightboxCount - menuCount
 
+  // 6. Thu gọn / mở rộng thanh bên
+  for (const path of SIDEBAR) {
+    const at = `thanh bên ${path} @1280px`
+    const fail = (m) => errors.push(`${at}: ${m}`)
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" })
+    ctx.setDefaultTimeout(5000)
+    const p = await ctx.newPage()
+    try {
+      await p.goto(BASE + path, { waitUntil: "networkidle" })
+      const bar = p.locator('[data-slot="sidebar"][data-state]')
+      const trigger = p.locator('header [data-sidebar="trigger"]')
+      const state = () => bar.getAttribute("data-state")
+      const panelLeft = () => p.locator("#main").evaluate((m) => Math.round(m.closest("[data-panel-scroll]")?.parentElement?.getBoundingClientRect().left ?? -1))
+      if ((await state()) !== "expanded") fail("mới vào mà thanh bên không mở")
+      if ((await trigger.getAttribute("aria-expanded")) !== "true") fail("thanh bên mở mà nút không có aria-expanded=true")
+      const wide = await panelLeft()
+
+      await trigger.click()
+      if ((await state()) !== "collapsed") fail("bấm nút mà thanh bên không thu gọn")
+      if ((await trigger.getAttribute("aria-expanded")) !== "false") fail("thu gọn mà nút không có aria-expanded=false")
+      const narrow = await panelLeft()
+      if (!(narrow < wide - 100)) fail(`thu gọn mà tấm nền không rộng ra (mép trái ${wide} → ${narrow})`)
+      const v = await runAxe(p)
+      if (v.length) fail(`axe khi thu gọn: ${v.join(", ")}`)
+      const link = bar.locator("nav a").nth(1)
+      await link.hover()
+      const tip = p.getByRole("tooltip")
+      await tip.waitFor().catch(() => fail("thu gọn mà rê chuột lên icon không hiện tên mục"))
+      if ((await tip.textContent())?.trim() !== (await link.textContent())?.trim()) fail("tooltip khác tên mục")
+
+      // Tải lại: trạng thái thu gọn có ngay trong HTML trước khi React chạy (không nháy, không xê dịch).
+      await p.reload({ waitUntil: "domcontentloaded" })
+      if ((await state()) !== "collapsed") fail("tải lại mà thanh bên không giữ trạng thái thu gọn")
+
+      await p.waitForLoadState("load")
+      await p.waitForTimeout(500)
+      await p.mouse.click(700, 400)
+      await p.keyboard.press("Control+b")
+      if ((await state()) !== "expanded") fail("Ctrl+B không mở lại thanh bên")
+    } catch (e) {
+      fail(`dừng giữa chừng: ${e.message.split("\n")[0]}`)
+    } finally {
+      checked++
+      await ctx.close()
+    }
+  }
+  const sidebarCount = checked - searchCount - formCount - lightboxCount - menuCount - progressCount
+
   await browser.close()
   console.log(
-    `Đã kiểm ${searchCount} luồng tìm kiếm, ${formCount} luồng form Cộng tác, ${lightboxCount} luồng xem ảnh (VI, EN × ${WIDTHS.join(", ")} px), ${menuCount} luồng menu điện thoại, ${progressCount} luồng thanh tiến độ đọc.`,
+    `Đã kiểm ${searchCount} luồng tìm kiếm, ${formCount} luồng form Cộng tác, ${lightboxCount} luồng xem ảnh (VI, EN × ${WIDTHS.join(", ")} px), ${menuCount} luồng menu điện thoại, ${progressCount} luồng thanh tiến độ đọc, ${sidebarCount} luồng thu gọn thanh bên.`,
   )
 } catch (e) {
   errors.push(e.message)
@@ -492,4 +543,4 @@ if (errors.length) {
   console.error(`Luồng tương tác lỗi (${errors.length}):\n` + errors.map((e) => `  ${e}`).join("\n"))
   process.exit(1)
 }
-console.log("OK: tìm kiếm, form Cộng tác, xem ảnh, menu điện thoại, tiến độ đọc: focus đúng, bàn phím đủ, axe 0 lỗi.")
+console.log("OK: tìm kiếm, form Cộng tác, xem ảnh, menu điện thoại, tiến độ đọc, thanh bên: focus đúng, bàn phím đủ, axe 0 lỗi.")

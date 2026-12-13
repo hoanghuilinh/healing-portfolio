@@ -6,28 +6,31 @@ import { usePathname } from "next/navigation"
 import dynamic from "next/dynamic"
 import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { ThemeToggle } from "@/components/shell/ThemeToggle"
-import { LanguageSwitch } from "@/components/shell/LanguageSwitch"
-import { SearchCommand } from "@/components/shell/SearchCommand"
+import { SearchTrigger } from "@/components/shell/SearchCommand"
+import type { SidebarLabels, SidebarProfile } from "@/components/shell/SidebarNav"
+import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar"
+import { Separator } from "@/components/ui/separator"
 import { MenuIcon } from "@healing-icons/react"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { cn } from "@/lib/utils"
 import { href, parsePath, type Locale } from "@/lib/routes"
-import type { Dict } from "@/i18n/vi"
 
 // Menu điện thoại chỉ tải khi cần: bớt Radix Dialog (khoảng 11 KB gzip) khỏi mọi trang.
 const loadMenu = () => import("@/components/shell/MobileMenu")
 const MobileMenu = dynamic(loadMenu, { ssr: false })
 
-type Labels = {
-  nav: Dict["nav"]
-  theme: string
-  switchTo: string
+export function TopBar({
+  locale,
+  labels,
+  detail,
+  profile,
+}: {
+  locale: Locale
+  labels: SidebarLabels
   detail: string
-  search: Dict["search"]
-}
-
-export function TopBar({ locale, labels }: { locale: Locale; labels: Labels }) {
+  profile: SidebarProfile
+}) {
+  const { open: sidebarOpen } = useSidebar()
   const pathname = usePathname()
   const { section, slug } = parsePath(pathname)
   const [open, setOpen] = useState(false)
@@ -87,7 +90,13 @@ export function TopBar({ locale, labels }: { locale: Locale; labels: Labels }) {
         >
           <MenuIcon size={20} />
         </Button>
-        {used && <MobileMenu locale={locale} nav={labels.nav} open={open} setOpen={setOpen} returnFocus={menuButton} />}
+        {used && (
+          <MobileMenu locale={locale} labels={labels} profile={profile} open={open} setOpen={setOpen} returnFocus={menuButton} />
+        )}
+
+        {/* Từ lg: nút thu gọn / mở rộng thanh bên (Ctrl+B / ⌘B), như SidebarTrigger của shadcn */}
+        <SidebarTrigger className="hidden lg:inline-flex" label={sidebarOpen ? labels.nav.collapse : labels.nav.expand} />
+        <Separator orientation="vertical" className="hidden data-vertical:h-4 data-vertical:self-center lg:block" />
 
         {/* Dưới 400px chỉ còn logo (chữ Healing vẫn là tên của link cho trình đọc màn hình), để nút bên phải không bị đẩy tràn. */}
         <Link
@@ -125,7 +134,7 @@ export function TopBar({ locale, labels }: { locale: Locale; labels: Labels }) {
                     !current?.shown && "translate-y-1 opacity-0 motion-reduce:translate-y-0",
                   )}
                 >
-                  <BreadcrumbPage className="max-w-[48ch] truncate font-medium">{current?.text || labels.detail}</BreadcrumbPage>
+                  <BreadcrumbPage className="max-w-[48ch] truncate font-medium">{current?.text || detail}</BreadcrumbPage>
                 </BreadcrumbItem>
               </>
             ) : (
@@ -137,12 +146,8 @@ export function TopBar({ locale, labels }: { locale: Locale; labels: Labels }) {
         </Breadcrumb>
 
         <div className="ml-auto flex items-center gap-1 sm:gap-1.5">
-          <SearchCommand locale={locale} labels={labels.search} />
-          <LanguageSwitch locale={locale} label={labels.switchTo} />
-          <ThemeToggle label={labels.theme} />
-          <Button asChild variant="outline" className="hidden sm:inline-flex">
-            <Link href={href(locale, "cv")}>{labels.nav.cv}</Link>
-          </Button>
+          {/* Điện thoại: tìm kiếm ở header; máy tính: ô tìm kiếm ở đầu thanh bên */}
+          <SearchTrigger variant="icon" className="lg:hidden" />
           <Button asChild>
             <Link href={href(locale, "contact")}>
               <span className="max-[399px]:hidden">{labels.nav.contact}</span>

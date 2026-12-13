@@ -23,6 +23,12 @@ export const vi = {
     closeMenu: "Đóng menu",
     primary: "Điều hướng chính",
     skip: "Bỏ qua, tới nội dung",
+    collapse: "Thu gọn thanh bên",
+    expand: "Mở rộng thanh bên",
+    language: "Ngôn ngữ",
+    themeGroup: "Giao diện",
+    /** Dòng trạng thái ngắn dưới tên ở đáy thanh bên. */
+    availableShort: "Nhận dự án từ 01/2027",
   },
   search: {
     open: "Tìm kiếm",

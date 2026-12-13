@@ -2,9 +2,8 @@
 
 import type { RefObject } from "react"
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
-import { SidebarNav } from "@/components/shell/SidebarNav"
+import { SidebarNav, type SidebarLabels, type SidebarProfile } from "@/components/shell/SidebarNav"
 import type { Locale } from "@/lib/routes"
-import type { Dict } from "@/i18n/vi"
 
 /**
  * Menu trượt trên điện thoại. TopBar chỉ tải file này (và Radix Dialog) khi người dùng
@@ -12,13 +11,15 @@ import type { Dict } from "@/i18n/vi"
  */
 export default function MobileMenu({
   locale,
-  nav,
+  labels,
+  profile,
   open,
   setOpen,
   returnFocus,
 }: {
   locale: Locale
-  nav: Dict["nav"]
+  labels: SidebarLabels
+  profile: SidebarProfile
   open: boolean
   setOpen: (open: boolean) => void
   returnFocus: RefObject<HTMLButtonElement | null>
@@ -33,8 +34,10 @@ export default function MobileMenu({
           returnFocus.current?.focus()
         }}
       >
-        <SheetTitle className="sr-only">{nav.primary}</SheetTitle>
-        <SidebarNav locale={locale} nav={nav} onNavigate={() => setOpen(false)} />
+        <SheetTitle className="sr-only">{labels.nav.primary}</SheetTitle>
+        <div className="flex h-full flex-col">
+          <SidebarNav locale={locale} labels={labels} profile={profile} onNavigate={() => setOpen(false)} />
+        </div>
       </SheetContent>
     </Sheet>
   )

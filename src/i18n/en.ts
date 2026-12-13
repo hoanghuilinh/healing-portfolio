@@ -24,6 +24,11 @@ export const en: Dict = {
     closeMenu: "Close menu",
     primary: "Main navigation",
     skip: "Skip to content",
+    collapse: "Collapse sidebar",
+    expand: "Expand sidebar",
+    language: "Language",
+    themeGroup: "Theme",
+    availableShort: "Available from 01/2027",
   },
   search: {
     open: "Search",
