@@ -116,6 +116,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 13/12/2026 | Nhánh `claude/*` không deploy lên Vercel (`vercel.json` `git.deploymentEnabled`); PR merge khi CI `check` xanh. Linh duyệt giao diện qua ảnh `npm run review` và video trước/sau gửi trong app | Preview tốn lượt trong 100 deploy/ngày của Hobby, đã hai lần chặn production; web chưa mở cho người dùng nên không cần link preview |
 | 13/12/2026 | Hover thẻ quay về kiểu v01 (nhấc 2px, bóng nhạt, ảnh 103%), bỏ viền, vệt sáng, mũi tên của v02 | Linh chọn sau khi so demo `reviews/animation_v02_card-hover.html` |
 | 13/12/2026 | Chuyển trang luôn mở trang mới ở đầu ngay, không hiện ở độ cuộn cũ rồi nhảy; `ViewTransition` bọc vùng cuộn thay vì `main`; `check:flows` kiểm vị trí cuộn | Linh thấy phải "cuộn từ trang đang đọc lên đầu trang mới" sau khi đọc bài dài |
 | 13/12/2026 | Hover thẻ làm lại rõ hơn (`reviews/animation_v02_card-hover.html`): nhấc 4px, viền màu chính, bóng hai lớp, vệt sáng theo con trỏ, ảnh 104%, tên và mũi tên đổi màu; không làm B3, G3, H2 | Linh thấy thẻ không có hiệu ứng (production chưa có PR #69 vì Vercel hết hạn mức deploy) và bản 2px quá nhẹ |
