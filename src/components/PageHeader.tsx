@@ -5,7 +5,7 @@ export function PageHeader({ title, lead, children, className }: { title: string
   return (
     <header className={cn("flex flex-col gap-3 pt-10 pb-8 sm:pt-14", className)}>
       <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h1>
-      {lead && <p className="max-w-2xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">{lead}</p>}
+      {lead && <p className="rise-in max-w-2xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">{lead}</p>}
       {children}
     </header>
   )

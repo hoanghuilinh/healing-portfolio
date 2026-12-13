@@ -1,4 +1,5 @@
-import Image from "next/image";
+import Image from "next/image"
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPosts, getProject, getProjects, headings, readingTime } from "@/lib/content";
@@ -73,18 +74,21 @@ export async function ProjectDetail({
       </div>
 
       <div className={`${CONTAINER_WIDE} mt-8`}>
-        <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-border bg-muted">
-          <Image
-            src={p.cover}
-            alt={pick(p.coverAlt, locale)!}
-            fill
-            preload
-            fetchPriority="high"
-            sizes={WIDE_IMAGE_SIZES}
-            quality={COVER_QUALITY}
-            className="object-cover"
-          />
-        </div>
+        {/* B2: ảnh bìa nối từ thẻ dự án sang trang chi tiết (shared element, cùng tên với ProjectCard). */}
+        <ViewTransition name={`cover-${p.slug}`} share="cover-morph" default="none">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-border bg-muted">
+            <Image
+              src={p.cover}
+              alt={pick(p.coverAlt, locale)!}
+              fill
+              preload
+              fetchPriority="high"
+              sizes={WIDE_IMAGE_SIZES}
+              quality={COVER_QUALITY}
+              className="object-cover"
+            />
+          </div>
+        </ViewTransition>
       </div>
 
       <div
@@ -151,7 +155,7 @@ export async function ProjectDetail({
               </div>
               <ArrowRightIcon
                 size={20}
-                className="shrink-0 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+                className="shrink-0 transition-transform duration-fast ease-standard motion-safe:group-hover:translate-x-0.5"
               />
             </Link>
           )}

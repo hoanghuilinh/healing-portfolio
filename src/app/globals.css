@@ -233,6 +233,92 @@
   .stagger > :nth-child(n + 6) { --i: 5; }
 }
 
+/* D2: dòng giới thiệu ở hero và đoạn dẫn đầu trang hiện lần lượt khi tải: mờ vào, nhích lên 6px,
+   mỗi dòng trễ 60ms theo --i. Tiêu đề h1 không bao giờ bị ẩn. Chỉ khi không giảm chuyển động. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in {
+    animation: rise-in var(--duration-slow) var(--ease-emphasized) both;
+    animation-delay: calc(var(--i, 1) * 60ms); /* motion-ok: bước 60ms giữa các dòng */
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+/* G1: thẻ nhấc 2px khi rê chuột; bóng vẽ sẵn trong ::after, chỉ đổi opacity (không animate
+   box-shadow). Chỉ với chuột; giảm chuyển động thì không nhấc, bóng vẫn hiện. */
+.card-lift {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  height: 100%;
+}
+.card-lift::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: min(var(--radius-4xl), 24px);
+  box-shadow: 0 12px 28px -12px color-mix(in oklch, black 22%, transparent);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover::after {
+    opacity: 1;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card-lift {
+    transition: translate var(--duration-base) var(--ease-emphasized);
+  }
+  .card-lift:hover {
+    translate: 0 -2px;
+  }
+}
+
+/* B2: ảnh bìa dự án nối từ thẻ sang trang chi tiết. E3: thẻ trượt về chỗ mới khi đổi bộ lọc.
+   E4: thanh bên và tấm nền đổi cỡ khi thu gọn, ảnh chụp cắt (không kéo giãn). */
+::view-transition-group(.cover-morph),
+::view-transition-group(.filter-item),
+::view-transition-group(shell-sidebar),
+::view-transition-group(shell-panel) {
+  animation-duration: var(--duration-base);
+  animation-timing-function: var(--ease-emphasized);
+}
+::view-transition-group(.cover-morph) {
+  animation-duration: var(--duration-slow);
+}
+::view-transition-old(.cover-morph),
+::view-transition-new(.cover-morph) {
+  height: 100%;
+  object-fit: cover;
+}
+::view-transition-old(.filter-item) {
+  animation: var(--duration-fast) var(--ease-exit) both page-out;
+}
+::view-transition-new(.filter-item) {
+  animation: var(--duration-base) var(--ease-emphasized) both page-in;
+}
+[data-vt-sidebar] [data-slot="sidebar-container"] {
+  view-transition-name: shell-sidebar;
+}
+[data-vt-sidebar] [data-shell-panel] {
+  view-transition-name: shell-panel;
+}
+::view-transition-old(shell-sidebar),
+::view-transition-new(shell-sidebar),
+::view-transition-old(shell-panel),
+::view-transition-new(shell-panel) {
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+
 /* B1: đổi trang trong khung, sidebar và header đứng yên. Trang cũ mờ đi (fast, exit),
    trang mới mờ vào và nhích lên 8px (base, emphasized). Trình duyệt không hỗ trợ View
    Transitions thì đổi tức thì. */
