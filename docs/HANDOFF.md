@@ -163,7 +163,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 ## Việc tiếp theo
 
 0. Xong 13/12/2026: PR #54 và #55 đã lên production (Vercel hồi lượt lúc 04:16 UTC). Đã kiểm 200 và không ảnh hỏng ở `/khoanh-khac` (6 Khoảnh khắc thật), `/hieu-ung` (ảnh demo thật), `/du-an-ca-nhan` (2 mục thật), case study Healing UI VI và EN (mục "Từ Figma tới code", video trang Button, 1.345 biến).
-0a. Trang chủ healing-ui.vercel.app: giao cho phiên Claude riêng "Healing UI: trang chủ" (13/12/2026, repo `healing-ui`, nhánh `claude/trang-chu`). Khi PR đó merge: đổi link Healing UI trong `content/lab/healing-ui/index.yaml` và `content/projects/healing-ui/index.yaml` từ `/docs` về trang gốc, chụp lại ảnh đại diện nếu trang chủ đẹp hơn trang Badge.
+0a. Xong 13/12/2026: phiên "Healing UI: trang chủ" làm trang chủ healing-ui.vercel.app (healing-ui PR #31). Link Healing UI ở thẻ Dự án cá nhân và case study trỏ lại trang gốc; ảnh đại diện chụp trang chủ mới. `check:healing-ui` đếm component Stable giống trang chủ đó (chỉ tính component có trang docs): 7, không tính Button loading icon.
 1. Nhận kết quả duyệt app v06 và rà soát UX/UI v01, làm các mục được duyệt.
 2. Đọc kết quả Lighthouse và Speed Insights trên bản thật; quyết định có cần tự host hoặc thu nhỏ font Inter không.
 3. Bật `ALLOW_INDEX=1` khi `npm run check:launch` không còn việc trong repo (Linh gửi link mạng xã hội, email, số liệu trang chủ; thay nội dung mẫu).
