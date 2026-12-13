@@ -81,7 +81,7 @@ export function FigureZoom({
           {/* Dấu hiệu bấm để phóng to: hiện khi rê chuột hoặc focus; máy cảm ứng (không có hover) luôn hiện. */}
           <span
             aria-hidden="true"
-            className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full border border-border bg-background/90 text-foreground opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none [@media(hover:none)]:opacity-100"
+            className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full border border-border bg-background/90 text-foreground opacity-0 shadow-sm transition-opacity duration-fast group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none [@media(hover:none)]:opacity-100"
           >
             <ArrowsExpandDiagonalIcon size={18} />
           </span>

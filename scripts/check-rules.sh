@@ -18,5 +18,9 @@ check "button, input, select, textarea tự viết (dùng component shadcn)" bas
 check "ảnh trên 350 KB trong public/images" find public/images -type f -size +350k
 # Video tự phát trên trang: giữ ngắn và nhẹ (quay lại bằng npm run video:record, hoặc giảm độ dài, cỡ khung).
 check "video trên 1 MB trong public/videos" find public/videos -type f -size +1024k
+# Chuyển động (reviews/animation_v01.html, A3): chỉ animate transform và opacity (đổi màu được phép), thời lượng và easing lấy từ token
+# (duration-fast|base|slow, ease-standard|emphasized|exit). Ngoại lệ có lý do: ghi /* motion-ok: lý do */ trên cùng dòng.
+check "chuyển động viết tay hoặc animate thuộc tính gây layout, paint (dùng token, xem docs/ui-rules.md)" bash -c 'grep -rnE "transition-all|transition-shadow|[\"'"'"' ]transition[\"'"'"' ]|transition-\[[^]]*(width|height|left|right|top|bottom|inset|margin|padding|shadow|all)|duration-([0-9]|\[)|\bease-(linear|in|out|in-out)\b|\bease-\[" src --include=*.tsx --include=*.ts | grep -v motion-ok'
+check "transition, animation trong CSS viết số tay hoặc animate thuộc tính gây layout, paint" bash -c 'grep -rnE "(transition|animation)(-duration|-property)?:[^;]*([0-9.]+m?s\b|\ball\b|width|height|\btop\b|\bleft\b|margin|box-shadow)" src --include=*.css | grep -v motion-ok'
 [ $fail -eq 0 ] && echo "OK: không vi phạm quy tắc."
 exit $fail

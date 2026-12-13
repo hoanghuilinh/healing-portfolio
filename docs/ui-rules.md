@@ -43,6 +43,15 @@ Phiên bản: v01 (11/12/2026). Nguồn gốc: bản Framer dang dở của Linh
 - Mọi điều khiển dùng được bằng bàn phím, có vòng focus `ring-ring`.
 - Demo hiệu ứng tôn trọng `prefers-reduced-motion`.
 
+## Chuyển động
+
+Bảng đề xuất đã duyệt: `reviews/animation_v01.html`.
+
+- Token (trong `globals.css`): `duration-fast` 150ms (hover, tooltip, đóng), `duration-base` 250ms (mở hộp thoại, đổi trang), `duration-slow` 400ms (hiện khi cuộn); `ease-standard` (đổi trạng thái), `ease-emphasized` (vào, mở), `ease-exit` (ra, đóng). CSS dùng `var(--duration-*)`, `var(--ease-*)`.
+- Chỉ animate `transform`, `translate`, `scale`, `opacity`; đổi màu (`transition-colors`) được phép. Không `transition-all`, không animate width, height, top, left, margin, padding, box-shadow. Vòng focus hiện tức thì, không chuyển động.
+- `check:rules` chặn `transition-all`, `transition-shadow`, `transition` trơn, `transition-[...]` có thuộc tính gây layout, `duration-200`, `duration-[...]`, `ease-in`, `ease-out`, `ease-linear`, `ease-[...]`, và CSS `transition`, `animation` viết số tay. Ngoại lệ có lý do: `/* motion-ok: lý do */` trên cùng dòng.
+- Giảm chuyển động: `globals.css` đưa biến trượt, phóng to, xoay, nhoè của tw-animate-css về 0 và thời lượng về `fast`, nên Dialog, Sheet, Tooltip chỉ còn mờ dần. Hiệu ứng tự viết đặt trong `motion-safe:` hoặc `@media (prefers-reduced-motion: no-preference)`. `check:flows` kiểm: mở menu, tìm kiếm, tooltip khi giảm chuyển động thì không phần tử nào còn đổi transform.
+
 ## Component shadcn đang dùng (11/12/2026)
 
 - Thẻ (dự án, khoảnh khắc, hiệu ứng, dự án cá nhân): `Card`, cả thẻ bấm được nhờ link phủ đặt trên tiêu đề (tên link là tiêu đề, không đọc cả thẻ).
@@ -55,7 +64,7 @@ Phiên bản: v01 (11/12/2026). Nguồn gốc: bản Framer dang dở của Linh
 - Ảnh ưu tiên tải (`priority`, `fetchPriority="high"`) chỉ cho ảnh nằm trong màn hình đầu. Trang chủ không có: khối Dự án tiêu biểu nằm dưới phần giới thiệu.
 - Tìm kiếm ⌘K / Ctrl+K: `CommandDialog` (`SearchCommand`), chỉ mục JSON tạo lúc build ở `/search-index/{vi,en}`, tải khi mở lần đầu; lọc theo chữ đã bỏ dấu.
 - Ảnh OG: vẽ lúc build ở `/og/{locale}/{section}/{slug|index}` (`next/og`, font Inter trong `src/assets/fonts`), màu ở `src/lib/og-theme.ts` (bản rgb của token, Satori không đọc biến CSS; đổi token thì đổi luôn ở đây).
-- Chuyển động: đổi trang mờ dần 100/150ms qua `ViewTransition` bọc `main` (sidebar, header đứng yên); khối có lớp `reveal` hiện dần một lần khi cuộn tới (`RevealOnScroll`, 400ms, trượt 8px). Cả hai tắt khi giảm chuyển động; không có JS thì nội dung hiện sẵn.
+- Chuyển động: đổi trang mờ dần (`fast` ra, `base` vào) qua `ViewTransition` bọc `main` (sidebar, header đứng yên); khối có lớp `reveal` hiện dần một lần khi cuộn tới (`RevealOnScroll`, `slow`, trượt 8px). Cả hai tắt khi giảm chuyển động; không có JS thì nội dung hiện sẵn.
 - Nút chính (`Button` default) khi rê chuột: đậm lên 14% ở nền sáng, sáng lên 14% ở nền tối (`color-mix` với token). Không dùng `bg-primary/80`: nhạt đi chỉ đạt tương phản 3.56:1.
 - Form Cộng tác: nút "Copy email" (`CopyButton`, báo qua `aria-live`), dòng thời gian phản hồi ngay trên nút gửi; sau lần gửi lỗi, ô nào sửa đúng thì lỗi tự mất; lỗi máy chủ kèm email để gửi tay.
 - RSS Bài viết: `/bai-viet/rss.xml`, `/en/writing/rss.xml` (tạo lúc build, `src/lib/rss.ts`), có thẻ `link rel="alternate"` trên mọi trang và link ở chân trang.

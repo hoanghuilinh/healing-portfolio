@@ -24,7 +24,7 @@ export default function SpotlightCard() {
         >
           <div
             aria-hidden
-            className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none"
+            className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-slow group-hover:opacity-100 motion-reduce:transition-none"
             style={{ background: "radial-gradient(240px circle at var(--x) var(--y), color-mix(in oklch, var(--chart-1) 22%, transparent), transparent 70%)" }}
           />
           <SparkleIcon size={22} className="relative text-primary" />
