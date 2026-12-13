@@ -158,12 +158,13 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 - (Tuỳ chọn) Vẽ icon RSS trong file [HL] Icons và phát hành `@healing-icons/react` bản mới; báo Claude để thay `BellPlusIcon`.
 - Xác nhận hoặc sửa `content/singletons/experience.yaml` và `education.yaml` (kinh nghiệm, học vấn trên trang Giới thiệu và CV); Claude không tự điền thông tin cá nhân.
 - 4 mục Dự án cá nhân đang Nháp (Claude Cert Prep, Component Lab, Gradient Maker, Prompt Studio): web nào có thật thì gửi link, Claude viết lại và chụp ảnh; không thì cứ để Nháp hoặc xoá.
+- Duyệt bản thử thanh bên dựng bằng `Sidebar` shadcn (PR nháp `claude/sidebar-shadcn-thu`, link preview Vercel trong PR): giao diện giữ nguyên, khác ở code. Ổn thì báo Claude merge, không thì đóng PR.
 - Dần thay nội dung mẫu: `npm run check:sample` liệt kê file cần thay. Case study gửi theo `docs/case-study-brief.md`.
 
 ## Việc tiếp theo
 
 0. Xong 13/12/2026: PR #54 và #55 đã lên production (Vercel hồi lượt lúc 04:16 UTC). Đã kiểm 200 và không ảnh hỏng ở `/khoanh-khac` (6 Khoảnh khắc thật), `/hieu-ung` (ảnh demo thật), `/du-an-ca-nhan` (2 mục thật), case study Healing UI VI và EN (mục "Từ Figma tới code", video trang Button, 1.345 biến).
-0b. Xong 13/12/2026: rà soát component shadcn (Linh hỏi vì bộ lọc trông như nút mà không phải nút). Bộ lọc sang `ToggleGroup`, nhãn sang `Badge`, nút video sang `Button`, sáng tối và VI/EN có `Tooltip`, `Separator`, so sánh ảnh sang `Slider`, gỡ `sonner` không dùng; `check:rules` chặn nút, ô nhập tự viết. Chi tiết ở `docs/ui-rules.md`. Bản thử `Sidebar` shadcn ở PR riêng, chờ Linh duyệt.
+0b. Xong 13/12/2026: rà soát component shadcn (Linh hỏi vì bộ lọc trông như nút mà không phải nút). Bộ lọc sang `ToggleGroup`, nhãn sang `Badge`, nút video sang `Button`, sáng tối và VI/EN có `Tooltip`, `Separator`, so sánh ảnh sang `Slider`, gỡ `sonner` không dùng; `check:rules` chặn nút, ô nhập tự viết. Chi tiết ở `docs/ui-rules.md`. Bản thử `Sidebar` shadcn ở PR riêng (`claude/sidebar-shadcn-thu`), chờ Linh duyệt: giao diện như cũ, thêm khoảng 4 KB JS; nhánh điện thoại của `sidebar.tsx` tách sang `sidebar-sheet.tsx` (tải khi cần) để trang không tải sẵn Radix Dialog; `use-mobile.ts` viết lại bằng `useSyncExternalStore` cho qua lint.
 0a. Xong 13/12/2026: phiên "Healing UI: trang chủ" làm trang chủ healing-ui.vercel.app (healing-ui PR #31). Link Healing UI ở thẻ Dự án cá nhân và case study trỏ lại trang gốc; ảnh đại diện chụp trang chủ mới. `check:healing-ui` đếm component Stable giống trang chủ đó (chỉ tính component có trang docs): 7, không tính Button loading icon.
 1. Nhận kết quả duyệt app v06 và rà soát UX/UI v01, làm các mục được duyệt.
 2. Lighthouse trên production đã đo lại 13/12/2026 (xem mục Trạng thái): trung vị mọi trang từ 96 trở lên, chưa cần tối ưu font. Còn chờ Speed Insights của người dùng thật.
