@@ -43,7 +43,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
             className="size-16 rounded-block object-cover sm:size-[72px]"
           />
           {profile.availability !== "busy" && (
-            <Badge variant="outline" className="h-auto max-w-full min-w-0 shrink gap-2 justify-start px-3 py-1 text-left whitespace-normal wrap-anywhere">
+            <Badge variant="outline" className="h-auto max-w-full min-w-0 shrink whitespace-normal wrap-anywhere">
               <span className="relative flex size-2 shrink-0">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60 motion-reduce:hidden" />
                 <span className="relative inline-flex size-2 rounded-full bg-brand" />
@@ -66,13 +66,13 @@ export async function HomePage({ locale }: { locale: Locale }) {
           </ul>
         )}
         <div className="flex flex-wrap gap-2">
-          <Button asChild size="lg" className="rounded-full px-5">
+          <Button asChild size="lg">
             <Link href={href(locale, "projects")}>
               {t.home.viewProjects}
               <ArrowRightIcon size={16} />
             </Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="rounded-full px-5">
+          <Button asChild size="lg" variant="outline">
             <a href={locale === "vi" ? cv.pdfVi : cv.pdfEn} download>
               <DownloadIcon size={16} />
               {t.home.downloadCv}
@@ -171,7 +171,7 @@ export function ContactCta({ locale }: { locale: Locale }) {
         <h2 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{t.home.ctaTitle}</h2>
         <p className="max-w-xl text-sidebar-muted-foreground">{t.home.ctaText}</p>
         <div className="mt-3">
-          <Button asChild size="lg" className="rounded-full bg-sidebar-primary px-5 text-sidebar hover:bg-sidebar-primary/90">
+          <Button asChild size="lg" variant="secondary">
             <Link href={href(locale, "contact")}>
               {t.nav.contact}
               <ArrowRightIcon size={16} />

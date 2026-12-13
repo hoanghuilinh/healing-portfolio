@@ -22,10 +22,10 @@ export function SectionTitle({ children, action, id }: { children: React.ReactNo
   )
 }
 
-/** Nhãn nhỏ (thẻ, kỹ năng, tag): `Badge` outline của shadcn, chữ nhạt. */
+/** Nhãn nhỏ (thẻ, kỹ năng, tag): `Badge` outline gốc của shadcn. Chỉ thêm class cho chữ dài xuống dòng, không đổi giao diện. */
 export function Chip({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <Badge variant="outline" className={cn("h-auto min-h-5 max-w-full px-2.5 font-normal whitespace-normal wrap-anywhere text-muted-foreground", className)}>
+    <Badge variant="outline" className={cn("h-auto max-w-full whitespace-normal wrap-anywhere", className)}>
       {children}
     </Badge>
   )
@@ -34,7 +34,7 @@ export function Chip({ children, className }: { children: React.ReactNode; class
 /** Nhãn "Nội dung mẫu": hiện khi mục đang là dữ liệu giả, nhắc thay trước khi công khai. */
 export function SampleBadge({ locale }: { locale: "vi" | "en" }) {
   return (
-    <Badge variant="secondary" className="bg-muted text-[10px] tracking-wide text-muted-foreground uppercase">
+    <Badge variant="secondary">
       {locale === "vi" ? "Mẫu" : "Sample"}
     </Badge>
   )

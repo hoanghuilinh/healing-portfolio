@@ -11,7 +11,6 @@ import { BUDGETS, SERVICES, type ContactResult } from "@/lib/contact-schema"
 import { sendContact } from "@/lib/actions/contact"
 import type { Dict } from "@/i18n/vi"
 import type { Locale } from "@/lib/routes"
-import { cn } from "@/lib/utils"
 import { CircleCheckIcon, ClockIcon, LoaderIcon, PaperPlaneIcon } from "@healing-icons/react"
 
 type Field = "name" | "email" | "message" | "link"
@@ -152,8 +151,8 @@ export function ContactForm({ locale, t, email }: { locale: Locale; t: Dict["con
         <Input id="company" name="company" autoComplete="organization" />
       </FormField>
 
-      <FieldSet className="gap-2.5">
-        <FieldLegend variant="label" className="mb-2.5">
+      <FieldSet>
+        <FieldLegend variant="label">
           {t.services} <span className="font-normal text-muted-foreground">({t.servicesHint})</span>
         </FieldLegend>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -169,8 +168,8 @@ export function ContactForm({ locale, t, email }: { locale: Locale; t: Dict["con
         </div>
       </FieldSet>
 
-      <FieldSet className="gap-2.5">
-        <FieldLegend variant="label" className="mb-2.5">
+      <FieldSet>
+        <FieldLegend variant="label">
           {t.budget} {optional}
         </FieldLegend>
         <RadioGroup name="budget" aria-label={t.budget} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -208,7 +207,7 @@ export function ContactForm({ locale, t, email }: { locale: Locale; t: Dict["con
           </p>
           <p>{t.privacy}</p>
         </div>
-        <Button type="submit" size="lg" disabled={pending} className={cn("rounded-full px-6")}>
+        <Button type="submit" size="lg" disabled={pending}>
           {pending ? <LoaderIcon size={16} className="animate-spin" /> : <PaperPlaneIcon size={16} />}
           {pending ? t.sending : t.submit}
         </Button>

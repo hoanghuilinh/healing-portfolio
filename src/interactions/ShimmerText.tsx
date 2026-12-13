@@ -12,7 +12,7 @@ export default function ShimmerText() {
       <p key={run} className="text-4xl font-semibold tracking-tight sm:text-5xl">
         Healing <span className="text-shimmer">Portfolio</span>
       </p>
-      <Button variant="outline" className="rounded-full" onClick={() => setRun((n) => n + 1)}>
+      <Button variant="outline" onClick={() => setRun((n) => n + 1)}>
         <RefreshIcon size={16} />
         Replay
       </Button>

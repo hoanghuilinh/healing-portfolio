@@ -5,7 +5,7 @@ import { PrintIcon } from "@healing-icons/react"
 
 export function PrintButton({ label }: { label: string }) {
   return (
-    <Button variant="outline" className="rounded-full" onClick={() => window.print()}>
+    <Button variant="outline" onClick={() => window.print()}>
       <PrintIcon size={16} />
       {label}
     </Button>

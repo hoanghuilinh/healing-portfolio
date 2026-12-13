@@ -190,6 +190,9 @@ function inspect() {
       const [a, b] = [A.r, B.r]
       const x = Math.min(a.right, b.right) - Math.max(a.left, b.left)
       const y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)
+      // Nhóm dính liền của shadcn (ToggleGroup spacing={0}): các mục cố ý sát nhau, chỉ còn bắt lỗi chồng lên nhau.
+      const joined = A.el.closest('[data-slot="toggle-group"][data-spacing="0"]')
+      if (joined && joined === B.el.closest('[data-slot="toggle-group"][data-spacing="0"]') && !(x > 1 && y > 1)) continue
       if ((x > 1 && y > 1) || (y > 4 && x > -2 && x <= 1)) mark(A.el, B.el)
       if (x > 1 && y > 1) out.push(`"${A.name}" chồng lên "${B.name}" ${Math.round(x)}×${Math.round(y)}px`)
       // Cùng hàng mà khoảng hở dưới 2px: dính sát nhìn như chồng.

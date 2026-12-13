@@ -7,7 +7,7 @@ Phiên bản: v01 (11/12/2026). Nguồn gốc: bản Framer dang dở của Linh
 - Desktop (từ 1024px): sidebar tối `w-64` cố định bên trái, nền `bg-sidebar` + lớp `.shell-glow` (ánh `--brand`, `--brand-2`, `--brand-3` ở đáy). Nội dung trong tấm nền `bg-background` cố định, cách mép trên, phải, dưới 8px, bo `rounded-panel` (12px như Framer). Khối lớn và thẻ trong trang dùng `rounded-block` (12px, không tròn hơn tấm nền); chi tiết nhỏ (logo, ô chọn) `rounded-lg`. Hai token ở `@theme` trong `globals.css`; không viết tay `rounded-[...]`. Header đứng yên ở đầu tấm nền; chỉ phần nội dung bên trong cuộn (`PanelScroll`, tự nhớ vị trí khi Back / Forward). Trang không cuộn.
 - Mobile và tablet: không có sidebar, không có khung; cả trang cuộn như thường, header dính trên cùng (cuộn trong khung trên điện thoại làm hỏng thanh địa chỉ thu gọn và kéo để tải lại). Nút menu mở Sheet bên trái chứa đúng nội dung sidebar.
 - Thanh trên (sticky, mờ nền): breadcrumb (desktop), logo (mobile), đổi VI/EN, sáng tối, nút CV viền, nút "Cộng tác" xanh. Nút trong thanh trên luôn `rounded-full`.
-- Sidebar: logo + "Healing", nhóm menu có nhãn nhỏ: Trang chủ; Tác phẩm (Dự án thực tế, Khoảnh khắc thiết kế, Hiệu ứng tương tác); Chia sẻ (Bài viết, Dự án cá nhân); Giới thiệu, CV. Mục Lab trong code (`key: "lab"`) hiển thị là "Dự án cá nhân" / "Side projects" (`/du-an-ca-nhan`, `/en/side-projects`; `/lab` chuyển hướng). mục đang mở có nền `bg-sidebar-accent` và icon fill màu `text-sidebar-primary`, mục thường icon outline.
+- Sidebar: logo + "Healing", nhóm menu có nhãn nhỏ: Trang chủ; Tác phẩm (Dự án thực tế, Khoảnh khắc thiết kế, Hiệu ứng tương tác); Chia sẻ (Bài viết, Lab); Giới thiệu, CV. Mục Lab trong code (`key: "lab"`) hiển thị là "Lab" ở cả VI và EN (đổi 13/12/2026 để khỏi trùng nhãn "Dự án cá nhân" trên thẻ dự án) (`/du-an-ca-nhan`, `/en/side-projects`; `/lab` chuyển hướng). mục đang mở có nền `bg-sidebar-accent` và icon fill màu `text-sidebar-primary`, mục thường icon outline.
 - Có link "Bỏ qua, tới nội dung" ở đầu trang.
 
 ## Khổ nội dung
@@ -63,12 +63,13 @@ Phiên bản: v01 (11/12/2026). Nguồn gốc: bản Framer dang dở của Linh
 - Callout trong MDX: `Alert` (`role="note"`). 404: `Empty`.
 - Form Cộng tác: `Field`, `FieldLabel`, `FieldError`, `FieldSet`; Dịch vụ `Checkbox`, Ngân sách `RadioGroup` dạng ô chọn.
 - Không dùng `Avatar` vì cần `next/image` để tối ưu ảnh chân dung (LCP).
+- **Dùng component shadcn với style gốc** (Linh chốt 13/12/2026): không chèn class màu, bo góc, cỡ chữ, padding lên component (`rounded-full`, `px-*`, `bg-*`...). Chỉ được thêm class bố cục (vị trí, `ml-auto`, `hidden sm:inline-flex`), `sr-only`, hoặc class cho chữ dài xuống dòng. Muốn đổi giao diện thì đổi token hoặc variant của chính component trong `src/components/ui/`, để mọi chỗ đổi theo. Ngoại lệ đã duyệt: hover thẻ (`CARD`) và bo góc 12px của thẻ, khung.
 - Rà soát 13/12/2026, phần nào khớp component shadcn thì dùng component đó:
-  - Bộ lọc (Dự án, Khoảnh khắc, Lab): `ToggleGroup` chọn một, viền, mục đang chọn nền `primary`; focus vào mục nào thì chọn mục đó (phím mũi tên chọn luôn như nhóm radio). Radix chuyển focus sau `setTimeout`: bài kiểm tra phải chờ trạng thái đổi, không đọc ngay.
-  - Nhãn nhỏ (`Chip`, `SampleBadge`, "Đang nhận dự án", nhãn Trước/Sau): `Badge`. Nhãn có thể dài thì thêm `h-auto whitespace-normal wrap-anywhere`, nằm trong hàng flex thì thêm `min-w-0 shrink` (Badge mặc định không xuống dòng, không co).
-  - Nút tròn trên video: `Button` outline `size="icon-lg"`. Nút đổi sáng tối, nút VI/EN: `Tooltip` (tên nút vẫn ở `aria-label`, Tooltip chỉ để người dùng chuột thấy).
+  - Bộ lọc (Dự án, Khoảnh khắc, Lab): `ToggleGroup` chọn một, style gốc `variant="outline"` `spacing={0}` (các mục dính liền, mục đang chọn nền `muted`; `check:layout` cho phép các mục trong nhóm này sát nhau); focus vào mục nào thì chọn mục đó (phím mũi tên chọn luôn như nhóm radio). Radix chuyển focus sau `setTimeout`: bài kiểm tra phải chờ trạng thái đổi, không đọc ngay.
+  - Nhãn nhỏ: `Badge` gốc (`Chip` và "Đang nhận dự án" dùng `outline`, "Mẫu" và nhãn Trước/Sau dùng `secondary`). Nhãn có thể dài thì thêm `h-auto whitespace-normal wrap-anywhere`, nằm trong hàng flex thì thêm `min-w-0 shrink` (Badge mặc định không xuống dòng, không co).
+  - Nút trên video: `Button` `secondary` `size="icon-lg"` (nền đặc, thấy rõ trên mọi khung hình). Nút đổi sáng tối, nút VI/EN: `Tooltip` (tên nút vẫn ở `aria-label`, Tooltip chỉ để người dùng chuột thấy).
   - Đường phân cách đứng riêng (chân trang, điều hướng ảnh trước/sau): `Separator`. Viền của khung (header dính, mục lục, khối số liệu, đầu CV) vẫn là `border`.
-  - So sánh trước/sau: `Slider` phủ cả khung; đường chia tính cùng độ lệch Radix giữ nút kéo trong khung.
+  - So sánh trước/sau: `Slider` gốc đặt dưới ảnh. Callout trong bài: `Alert` gốc, hai loại chỉ khác icon.
   - Ngoại lệ có ghi lý do `/* shadcn-ok: ... */`: ảnh bấm để phóng to (cả ảnh là nút), ô bẫy spam của form. `npm run check:rules` báo lỗi khi có `button`, `input`, `select`, `textarea` tự viết ngoài `src/components/ui/` mà không có ghi chú này.
   - Thanh bên trái vẫn tự dựng (theo Framer); bản thử `Sidebar` shadcn làm ở PR riêng chờ Linh duyệt.
 - Case study từ 1280px: mục lục dính cột phải (`TocNav`, sáng mục đang đọc), thanh tiến độ đọc dưới header (`ReadingProgress`); ảnh khổ rộng không tràn sang cột mục lục.

@@ -8,18 +8,19 @@ import { CircleInfoIcon, LightbulbIcon, QuoteIcon } from "@healing-icons/react"
 import { Compare } from "@/components/mdx/Compare"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 
+// Alert gốc của shadcn; hai loại chỉ khác icon.
 const TONES = {
-  insight: { icon: LightbulbIcon, cls: "border-brand/30 bg-brand-soft" },
-  note: { icon: CircleInfoIcon, cls: "border-border bg-muted" },
+  insight: { icon: LightbulbIcon },
+  note: { icon: CircleInfoIcon },
 } as const
 
 export function Callout({ tone = "note", children }: { tone?: keyof typeof TONES; children: React.ReactNode }) {
   const t = TONES[tone] ?? TONES.note
   const Icon = t.icon
   return (
-    <Alert role="note" className={cn("not-prose rounded-block p-4 text-[0.95rem] leading-relaxed sm:p-5", t.cls)}>
-      <Icon size={20} className="text-brand-foreground" />
-      <AlertDescription className="!text-pretty text-[0.95rem] leading-relaxed text-foreground [&>p+p]:mt-2">{children}</AlertDescription>
+    <Alert role="note" className="not-prose">
+      <Icon size={20} />
+      <AlertDescription className="[&>p+p]:mt-2">{children}</AlertDescription>
     </Alert>
   )
 }

@@ -14,7 +14,7 @@ export function LanguageSwitch({ locale, label }: { locale: Locale; label: strin
     <TooltipProvider delayDuration={300}>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button asChild variant="ghost" size="sm" className="text-xs font-semibold tracking-wide">
+          <Button asChild variant="ghost" size="sm">
             <Link href={switchLocale(pathname, to)} hrefLang={to} lang={to} prefetch={false}>
               {to.toUpperCase()}
               <span className="sr-only"> ({label})</span>

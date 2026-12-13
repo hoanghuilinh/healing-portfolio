@@ -104,8 +104,6 @@ export function VideoPlayer({
   const t = LABELS[lang]
   const Icon = playing ? MediaPauseIcon : MediaPlayIcon
 
-  // Nút tròn nổi trên video: Button outline của shadcn, nền mờ để đọc được trên mọi khung hình.
-  const ROUND = "size-10 rounded-full bg-background/90 shadow-sm backdrop-blur-sm hover:bg-background dark:bg-background/90 dark:hover:bg-background"
 
   return (
     <div>
@@ -148,7 +146,7 @@ export function VideoPlayer({
               }}
             >
               <DialogTrigger asChild>
-                <Button type="button" variant="outline" size="icon-lg" aria-label={t.zoom} className={ROUND}>
+                <Button type="button" variant="secondary" size="icon-lg" aria-label={t.zoom}>
                   <ArrowsExpandDiagonalIcon size={18} aria-hidden="true" />
                 </Button>
               </DialogTrigger>
@@ -181,7 +179,7 @@ export function VideoPlayer({
               </DialogContent>
             </Dialog>
           )}
-          <Button type="button" variant="outline" size="icon-lg" onClick={toggle} aria-label={playing ? t.pause : t.play} className={ROUND}>
+          <Button type="button" variant="secondary" size="icon-lg" onClick={toggle} aria-label={playing ? t.pause : t.play}>
             <Icon size={20} aria-hidden="true" />
           </Button>
         </div>
