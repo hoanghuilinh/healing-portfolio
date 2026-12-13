@@ -64,7 +64,7 @@ export async function ProjectDetail({
           <span>{t.enums.industry[p.industry]}</span>
           {p.sample && <SampleBadge locale={locale} />}
         </div>
-        <h1 className="mt-3 text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-[2.5rem]">
+        <h1 className="mt-3 text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
           {pick(p.title, locale)}
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-pretty text-muted-foreground">

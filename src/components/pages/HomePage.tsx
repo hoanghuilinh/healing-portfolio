@@ -40,7 +40,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
             width={72}
             height={72}
             loading="eager"
-            className="size-16 rounded-lg object-cover sm:size-[72px]"
+            className="size-16 rounded-lg object-cover sm:size-18"
           />
           {profile.availability !== "busy" && (
             <Badge variant="outline" className="h-auto max-w-full min-w-0 shrink whitespace-normal wrap-anywhere">
@@ -52,7 +52,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
             </Badge>
           )}
         </div>
-        <h1 id="hello" className="text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-[2.5rem]">
+        <h1 id="hello" className="text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
           {t.home.hello} {rest}
           <span className="text-shimmer">{first}</span>
         </h1>

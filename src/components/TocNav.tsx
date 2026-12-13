@@ -1,7 +1,8 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { cn } from "@/lib/utils"
+import { Progress } from "@/components/ui/progress"
 
 type Item = { id: string; text: string }
 
@@ -58,18 +59,17 @@ export function TocNav({ items, label }: { items: Item[]; label: string }) {
 
 /** Thanh tiến độ đọc mảnh, dính ngay dưới header (cuộn cả trang hoặc trong tấm nền đều chạy). */
 export function ReadingProgress({ targetId }: { targetId: string }) {
-  const bar = useRef<HTMLDivElement>(null)
+  const [value, setValue] = useState(0)
   useEffect(() => {
     let raf = 0
     const update = () => {
       raf = 0
       const el = document.getElementById(targetId)
-      if (!el || !bar.current) return
+      if (!el) return
       const r = el.getBoundingClientRect()
       const scroller = document.querySelector<HTMLElement>("[data-panel-scroll]")
       const view = scroller && scroller.scrollHeight > scroller.clientHeight ? scroller.clientHeight : window.innerHeight
-      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - view * 0.6)))
-      bar.current.style.transform = `scaleX(${p})`
+      setValue(Math.round(100 * Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - view * 0.6)))))
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
@@ -83,9 +83,10 @@ export function ReadingProgress({ targetId }: { targetId: string }) {
       cancelAnimationFrame(raf)
     }
   }, [targetId])
+  // `Progress` gốc của shadcn; ẩn khỏi trình đọc màn hình vì chỉ là chỉ báo thị giác (mục lục đã cho biết đang đọc tới đâu).
   return (
-    <div aria-hidden className="sticky top-14 z-20 h-0.5 lg:top-0">
-      <div ref={bar} className="h-full origin-left bg-brand" style={{ transform: "scaleX(0)" }} />
+    <div aria-hidden className="sticky top-14 z-20 lg:top-0">
+      <Progress size="thin" value={value} />
     </div>
   )
 }
