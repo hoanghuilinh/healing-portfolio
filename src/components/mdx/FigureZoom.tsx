@@ -87,10 +87,7 @@ export function FigureZoom({
           </span>
         </button>
       </DialogTrigger>
-      <DialogContent
-        closeLabel={t.close}
-        className="flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-none flex-col gap-3 overflow-hidden p-3 sm:max-w-[min(96vw,1600px)] sm:p-4"
-      >
+      <DialogContent closeLabel={t.close} size="media" className="max-h-[calc(100dvh-2rem)] overflow-hidden">
         <DialogTitle className="sr-only">{t.hint}</DialogTitle>
         <DialogDescription className="sr-only">{alt}</DialogDescription>
         <div className="min-h-0 overflow-auto pt-8" tabIndex={0}>

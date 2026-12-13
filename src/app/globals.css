@@ -248,55 +248,24 @@
   }
 }
 
-/* Thẻ (reviews/animation_v02_card-hover.html). Lớp bọc .card-lift quanh Card gốc:
-   G1 nhấc 4px; viền nhấn màu chính + bóng hai lớp vẽ sẵn trong ::after, chỉ đổi opacity
-   (không animate box-shadow). G5 vệt sáng theo con trỏ trong .card-spot (CardSpotlight đặt
-   --spot-x, --spot-y; chỉ dịch bằng transform). G6 trên cảm ứng: nhấn thì thu 98%.
-   Bàn phím: focus vào link trong thẻ cũng nhấc và hiện viền như rê chuột.
-   Giảm chuyển động: không nhấc, không thu, không vệt sáng; viền và bóng vẫn hiện (chỉ mờ). */
+/* Thẻ: kiểu v01 (Linh chọn 13/12/2026 sau khi xem demo v01 và v02 trong
+   reviews/animation_v02_card-hover.html). Lớp bọc .card-lift quanh Card gốc: nhấc 2px, bóng
+   vẽ sẵn trong ::after chỉ đổi opacity (không animate box-shadow). Focus bằng bàn phím vào
+   link trong thẻ cũng như rê chuột. Chỉ với chuột; giảm chuyển động thì không nhấc, bóng vẫn hiện. */
 .card-lift {
   position: relative;
   isolation: isolate;
   display: grid;
   height: 100%;
-  --lift-ring: color-mix(in oklch, var(--primary) 45%, transparent);
-  --lift-shadow: color-mix(in oklch, black 16%, transparent);
-  --lift-shadow-far: color-mix(in oklch, black 22%, transparent);
-}
-.dark .card-lift {
-  --lift-ring: color-mix(in oklch, var(--primary) 60%, transparent);
-  --lift-shadow: color-mix(in oklch, black 45%, transparent);
-  --lift-shadow-far: color-mix(in oklch, black 55%, transparent);
 }
 .card-lift::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: -1;
   border-radius: min(var(--radius-4xl), 24px);
-  box-shadow:
-    0 0 0 1px var(--lift-ring),
-    0 2px 6px -2px var(--lift-shadow),
-    0 18px 36px -14px var(--lift-shadow-far);
+  box-shadow: 0 12px 28px -12px color-mix(in oklch, black 22%, transparent);
   opacity: 0;
-  transition: opacity var(--duration-base) var(--ease-standard);
-  pointer-events: none;
-}
-.card-lift > [data-slot="card"] {
-  height: 100%;
-}
-.card-spot {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  width: 28rem;
-  height: 28rem;
-  margin: -14rem 0 0 -14rem;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in oklch, var(--chart-1) 16%, transparent), transparent);
-  opacity: 0;
-  transform: translate(var(--spot-x, 50%), var(--spot-y, 50%));
   transition: opacity var(--duration-base) var(--ease-standard);
   pointer-events: none;
 }
@@ -310,27 +279,14 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .card-lift {
-    transition:
-      translate var(--duration-base) var(--ease-emphasized),
-      scale var(--duration-fast) var(--ease-standard);
+    transition: translate var(--duration-base) var(--ease-emphasized);
   }
   .card-lift:has(a:focus-visible) {
-    translate: 0 -4px;
+    translate: 0 -2px;
   }
   @media (hover: hover) and (pointer: fine) {
     .card-lift:hover {
-      translate: 0 -4px;
-    }
-    .card-lift:hover .card-spot {
-      opacity: 1;
-    }
-    .card-lift:active {
       translate: 0 -2px;
-    }
-  }
-  @media (hover: none) {
-    .card-lift:active {
-      scale: 0.98;
     }
   }
 }
@@ -392,6 +348,13 @@
 }
 ::view-transition-new(.page-fade) {
   animation: var(--duration-base) var(--ease-emphasized) 50ms both page-in; /* motion-ok: trễ 50ms cho bản cũ mờ trước, tránh chồng hai trang */
+}
+/* Dưới lg cả trang cuộn, vùng cuộn cao cả trang: bỏ tên để chỉ còn mờ chéo toàn màn hình
+   (ảnh chụp đúng phần đang nhìn), không có khối nào trượt theo độ cuộn. */
+@media not (min-width: 64rem) {
+  [data-panel-scroll] {
+    view-transition-name: none !important;
+  }
 }
 ::view-transition-group(root) {
   animation-duration: var(--duration-fast);

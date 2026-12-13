@@ -150,10 +150,7 @@ export function VideoPlayer({
                   <ArrowsExpandDiagonalIcon size={18} aria-hidden="true" />
                 </Button>
               </DialogTrigger>
-              <DialogContent
-                closeLabel={t.close}
-                className="flex w-[calc(100vw-2rem)] max-w-none flex-col gap-3 p-3 sm:max-w-[min(96vw,1600px)] sm:p-4"
-              >
+              <DialogContent closeLabel={t.close} size="media">
                 <DialogTitle className="sr-only">{t.zoom}</DialogTitle>
                 <DialogDescription className="sr-only">{label}</DialogDescription>
                 {/* Trong Dialog có thanh điều khiển của trình duyệt; tự phát vì người xem đã chủ động bấm, trừ khi máy bật giảm chuyển động. */}

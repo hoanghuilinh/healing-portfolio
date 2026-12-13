@@ -7,7 +7,6 @@ import { TopBar } from "@/components/shell/TopBar"
 import { SiteFooter } from "@/components/shell/SiteFooter"
 import { PanelScroll } from "@/components/shell/PanelScroll"
 import { RevealOnScroll } from "@/components/shell/RevealOnScroll"
-import { CardSpotlight } from "@/components/shell/CardSpotlight"
 import { SearchProvider } from "@/components/shell/SearchCommand"
 import { Sidebar, SidebarProvider } from "@/components/ui/sidebar"
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -46,16 +45,18 @@ export async function SiteShell({ locale, children }: { locale: Locale; children
           </Sidebar>
           <div data-shell-panel className="flex min-h-dvh w-full min-w-0 flex-col bg-background lg:fixed lg:w-auto lg:inset-y-2 lg:right-2 lg:left-(--sidebar-width) lg:min-h-0 lg:overflow-hidden lg:rounded-lg lg:shadow-sm lg:peer-data-[state=collapsed]:left-[calc(var(--sidebar-width-icon)+(--spacing(4)))] print:static print:block">
             <TopBar locale={locale} labels={labels} detail={t.ui.detail} profile={sidebarProfile} />
-            <PanelScroll>
-              <ViewTransition update="page-fade" default="none">
+            {/* Đổi trang mờ dần trên cả vùng cuộn: từ lg vùng này đúng bằng khung nhìn nên ảnh chụp
+                trang cũ là đúng đoạn đang đọc và khối không trượt khi đổi trang (gắn vào main thì
+                main cao cả trang, trình duyệt cho nó trượt từ vị trí đã cuộn về đầu, trông như tự cuộn). */}
+            <ViewTransition update="page-fade" default="none">
+              <PanelScroll>
                 <main id="main" tabIndex={-1} className="flex-1 outline-none">
                   {children}
                 </main>
-              </ViewTransition>
-              <SiteFooter locale={locale} />
-              <RevealOnScroll />
-              <CardSpotlight />
-            </PanelScroll>
+                <SiteFooter locale={locale} />
+                <RevealOnScroll />
+              </PanelScroll>
+            </ViewTransition>
           </div>
         </SidebarProvider>
       </TooltipProvider>
