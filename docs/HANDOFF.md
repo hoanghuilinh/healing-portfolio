@@ -141,6 +141,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 | 11/12/2026 | Thêm `sharp` vào dependencies | Đã dùng ở `image-size.ts` qua Next; script nén ảnh cần nó chạy chắc chắn trong CI |
 | 11/12/2026 | CI được quyền ghi repo (`contents: write`) để commit ảnh đã nén | Ảnh tải qua Keystatic không cần nén tay |
 | 11/12/2026 | Poster video giữ khung đang dùng (FanPlus 6.5 s, Healing UI 7.4 s; video Healing UI quay lại 12/12/2026, poster 6.8 s là Violet sáng) | Linh duyệt theo đề xuất ở poster v01 |
+| 13/12/2026 | Vercel Hobby giữ tới khi mua tên miền; lúc đó Linh cân nhắc Pro (Hobby hết 100 lượt ngày 12/12 chặn production gần 13 giờ) | Linh duyệt theo đề xuất; chi phí do Linh quyết |
 | 12/12/2026 | Gom nhiều thay đổi nhỏ vào một PR, mỗi PR push một lần | Gói Hobby hết 100 lượt deploy ngày 12/12/2026, chặn cả production lẫn preview 24 giờ |
 | 12/12/2026 | Mục mẫu chưa có sản phẩm thật chuyển Nháp, không viết bịa | Linh duyệt theo đề xuất |
 | 11/12/2026 | Web chặn index tới khi đặt `ALLOW_INDEX=1` | Nội dung đang là mẫu |
@@ -160,7 +161,8 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 ## Việc tiếp theo
 
-0. PR #54 đã merge 12/12/2026 (Vercel build xong commit có toàn bộ code; commit cuối chỉ đổi HANDOFF bị Vercel bỏ vì hết lượt). Sau khi production deploy: kiểm tra `/khoanh-khac` hiện "Một icon, bốn kiểu", `/hieu-ung` và `/du-an-ca-nhan` hiện ảnh thật, case study Healing UI có mục "Từ Figma tới code".
+0. Xong 13/12/2026: PR #54 và #55 đã lên production (Vercel hồi lượt lúc 04:16 UTC). Đã kiểm 200 và không ảnh hỏng ở `/khoanh-khac` (6 Khoảnh khắc thật), `/hieu-ung` (ảnh demo thật), `/du-an-ca-nhan` (2 mục thật), case study Healing UI VI và EN (mục "Từ Figma tới code", video trang Button, 1.345 biến).
+0a. Trang chủ healing-ui.vercel.app: giao cho phiên Claude riêng "Healing UI: trang chủ" (13/12/2026, repo `healing-ui`, nhánh `claude/trang-chu`). Khi PR đó merge: đổi link Healing UI trong `content/lab/healing-ui/index.yaml` và `content/projects/healing-ui/index.yaml` từ `/docs` về trang gốc, chụp lại ảnh đại diện nếu trang chủ đẹp hơn trang Badge.
 1. Nhận kết quả duyệt app v06 và rà soát UX/UI v01, làm các mục được duyệt.
 2. Đọc kết quả Lighthouse và Speed Insights trên bản thật; quyết định có cần tự host hoặc thu nhỏ font Inter không.
 3. Bật `ALLOW_INDEX=1` khi `npm run check:launch` không còn việc trong repo (Linh gửi link mạng xã hội, email, số liệu trang chủ; thay nội dung mẫu).
