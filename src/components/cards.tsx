@@ -35,7 +35,7 @@ export function ProjectCard({ p, locale, priority, large }: { p: Entry<Project>;
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <span className="font-medium text-foreground">{p.client}</span>
+          <span className="font-medium text-foreground">{p.personal ? t.projects.personal : p.client}</span>
           <span aria-hidden>·</span>
           <span>{t.enums.industry[p.industry]}</span>
         </div>

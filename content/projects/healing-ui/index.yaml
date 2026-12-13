@@ -6,6 +6,7 @@ lead:
   vi: "Mình muốn mỗi dự án mới bắt đầu từ một nền đã chín, không vẽ lại nút bấm lần thứ mười. Healing UI là design system trong Figma với 1.565 biến, 10 màu thương hiệu, sáng và tối, và bộ quy tắc đủ rõ để cả designer lẫn AI dựng màn hình đúng chuẩn."
   en: "I wanted every new project to start from a mature base, not redraw buttons for the tenth time. Healing UI is a Figma design system with 1,565 variables, 10 brand colors, light and dark modes, and rules clear enough for both designers and AI to build screens correctly."
 client: Healing
+personal: true
 role: { vi: "Thiết kế hệ thống, component và tài liệu", en: "System design, components and documentation" }
 start: "2026-10"
 platforms: [design-system, web]

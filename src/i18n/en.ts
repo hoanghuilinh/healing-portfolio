@@ -81,6 +81,7 @@ export const en: Dict = {
     title: "Projects",
     lead: "Case studies of products I designed for clients: the problem, the process and measurable results.",
     client: "Client",
+    personal: "Personal project",
     role: "Role",
     timeline: "Timeline",
     team: "Team",

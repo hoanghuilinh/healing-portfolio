@@ -13,6 +13,7 @@ export const ProjectSchema = z.object({
     title: Text2,
     lead: Text2,
     client: z.string().min(1),
+    personal: z.boolean().default(false),
     role: Text2,
     team: Text.optional(),
     start: Month,
