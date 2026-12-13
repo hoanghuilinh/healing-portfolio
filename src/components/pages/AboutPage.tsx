@@ -47,7 +47,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
           <SectionTitle id="values">{t.about.values}</SectionTitle>
           <ul className="grid gap-3 sm:grid-cols-2">
             {profile.values.map((v, i) => (
-              <li key={i} className="rounded-lg bg-brand-soft p-5 text-pretty italic">
+              <li key={i} className="rounded-lg bg-primary/10 p-5 text-pretty italic">
                 {pick(v, locale)}
               </li>
             ))}
@@ -72,7 +72,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
                 </p>
                 <p className="text-sm leading-relaxed">{pick(e.summary, locale)}</p>
                 {e.highlights.length > 0 && (
-                  <ul className="mt-1 flex list-disc flex-col gap-1 pl-5 text-sm text-muted-foreground marker:text-brand">
+                  <ul className="mt-1 flex list-disc flex-col gap-1 pl-5 text-sm text-muted-foreground marker:text-primary">
                     {e.highlights.map((h, i) => (
                       <li key={i}>{pick(h, locale)}</li>
                     ))}
@@ -90,7 +90,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
           <ol className="grid gap-3 sm:grid-cols-2">
             {profile.process.map((s, i) => (
               <li key={i} className="rounded-lg border border-border p-4">
-                <span className="text-xs font-semibold text-brand-foreground tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-xs font-semibold text-primary tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <p className="mt-1 font-semibold">{pick(s.title, locale)}</p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{pick(s.text, locale)}</p>
               </li>

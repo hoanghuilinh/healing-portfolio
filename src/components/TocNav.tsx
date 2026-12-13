@@ -45,7 +45,7 @@ export function TocNav({ items, label }: { items: Item[]; label: string }) {
               aria-current={active === h.id ? "location" : undefined}
               className={cn(
                 "-ml-px block border-l-2 border-transparent py-1 pl-3 text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground focus-visible:underline motion-reduce:transition-none",
-                active === h.id && "border-brand font-medium text-foreground",
+                active === h.id && "border-primary font-medium text-foreground",
               )}
             >
               {h.text}

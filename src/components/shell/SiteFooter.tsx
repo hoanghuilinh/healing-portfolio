@@ -49,7 +49,7 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
             </a>
           </li>
           <li>
-            <Link href={href(locale, "contact")} className="font-medium text-brand-foreground underline-offset-4 hover:underline">
+            <Link href={href(locale, "contact")} className="font-medium text-primary underline-offset-4 hover:underline">
               {t.nav.contact}
             </Link>
           </li>

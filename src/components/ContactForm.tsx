@@ -79,9 +79,9 @@ export function ContactForm({ locale, t, email }: { locale: Locale; t: Dict["con
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className="flex flex-col items-start gap-3 rounded-lg bg-brand-soft p-6 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:p-8"
+        className="flex flex-col items-start gap-3 rounded-lg bg-primary/10 p-6 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:p-8"
       >
-        <CircleCheckIcon size={28} className="text-brand-foreground" />
+        <CircleCheckIcon size={28} className="text-primary" />
         <p className="text-xl font-semibold">{t.successTitle}</p>
         <p className="text-muted-foreground">{t.successText}</p>
         <Button
@@ -159,7 +159,7 @@ export function ContactForm({ locale, t, email }: { locale: Locale; t: Dict["con
           {SERVICES.map((s) => (
             <label
               key={s}
-              className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-border px-3 py-2.5 text-sm has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-brand-soft"
+              className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-border px-3 py-2.5 text-sm has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/10"
             >
               <Checkbox name="services" value={s} />
               {t.serviceOptions[s]}
@@ -176,7 +176,7 @@ export function ContactForm({ locale, t, email }: { locale: Locale; t: Dict["con
           {BUDGETS.map((b) => (
             <label
               key={b}
-              className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-border px-3 py-2.5 text-sm has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-brand-soft"
+              className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-border px-3 py-2.5 text-sm has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/10"
             >
               <RadioGroupItem value={b} />
               {t.budgetOptions[b]}

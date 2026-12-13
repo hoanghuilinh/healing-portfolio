@@ -37,7 +37,7 @@ export async function CvPage({ locale }: { locale: Locale }) {
           <Image src={profile.avatar} alt="" width={80} height={80} className="size-20 rounded-lg object-cover" />
           <div className="flex min-w-0 flex-1 flex-col gap-1 wrap-break-word">
             <p className="text-2xl font-semibold tracking-tight">{profile.name}</p>
-            <p className="font-medium text-brand-foreground">{pick(profile.headline, locale)}</p>
+            <p className="font-medium text-primary">{pick(profile.headline, locale)}</p>
             <p className="text-sm text-muted-foreground">
               {pick(profile.location, locale)} · {profile.email} · {SITE_URL.replace(/^https?:\/\//, "")}
             </p>
@@ -63,7 +63,7 @@ export async function CvPage({ locale }: { locale: Locale }) {
                     </div>
                     <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{pick(e.summary, locale)}</p>
                     {e.highlights.length > 0 && (
-                      <ul className="mt-1.5 list-disc pl-5 text-sm marker:text-brand">
+                      <ul className="mt-1.5 list-disc pl-5 text-sm marker:text-primary">
                         {e.highlights.map((h, i) => (
                           <li key={i}>{pick(h, locale)}</li>
                         ))}
