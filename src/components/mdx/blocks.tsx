@@ -6,6 +6,7 @@ import { imageSize } from "@/lib/image-size"
 import { slugify } from "@/lib/text"
 import { CircleInfoIcon, LightbulbIcon, QuoteIcon } from "@healing-icons/react"
 import { Compare } from "@/components/mdx/Compare"
+import { HickCurve, PricingAnchor } from "@/components/mdx/diagrams"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 
 // Alert gốc của shadcn; hai loại chỉ khác icon.
@@ -196,4 +197,4 @@ function A(props: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
   return <a {...props} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} />
 }
 
-export const mdxComponents = { Callout, Figure, Video, Quote, Steps, Metrics, Gallery, Compare, h2: H2, a: A }
+export const mdxComponents = { Callout, Figure, Video, Quote, Steps, Metrics, Gallery, Compare, PricingAnchor, HickCurve, h2: H2, a: A }

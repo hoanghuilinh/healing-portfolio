@@ -118,6 +118,8 @@ export const en: Dict = {
     lead: "Notes on design craft, career and life.",
     filter: "Filter by topic",
     rss: "Follow new posts via RSS",
+    keepReading: "Keep reading",
+    relatedProject: "Related project",
   },
   lab: {
     unit: ["project", "projects"],

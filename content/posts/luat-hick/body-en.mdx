@@ -10,6 +10,8 @@ In 1952, British psychologist William Edmund Hick published *On the rate of gain
 
 Their results fit into one formula: decision time T = a + b × log₂(n + 1), where n is the number of equally likely choices. The detail worth remembering is the log₂: time does not grow in a straight line but logarithmically. Doubling the number of choices does not double the time; it adds a roughly fixed amount. Going from 2 to 4 options costs about that much extra, and going from 16 to 32 costs only about that much as well.
 
+<HickCurve alt="Chart of decision time against the number of choices from 1 to 32. The Hick's law curve rises quickly at first, then flattens; the dashed straight line for scanning a messy list item by item rises steadily and overtakes it from about 16 choices." caption="Illustration from the formula, not measured data: doubling the choices adds a nearly fixed amount (solid line). When people must scan item by item, time grows in a straight line (dashed)." x="Number of choices" y="Decision time" hick="Hick's law" linear="Scanning" />
+
 Jon Yablonski's [Laws of UX](https://lawsofux.com/hicks-law/) sums it up for product people: the time it takes to make a decision increases with the number and complexity of choices. The word "complexity" matters as much as "number", and the next section explains why.
 
 ## Why do more choices slow us down?
@@ -58,7 +60,7 @@ First, Hick's law holds under fairly narrow conditions: familiar, equally likely
 
 Second, hiding options has a cost too. Thomas Landauer and D. W. Nachbar's study of touch-screen menus (CHI, 1985) found that broad, shallow menus usually performed better than narrow, deep ones. Every extra menu level adds a wait, a read and a chance to tap the wrong thing. Turning ten buttons into three plus a submenu can end up slower.
 
-Third, "choice overload" is less certain than the stories suggest. Sheena Iyengar and Mark Lepper's famous jam study (2000) found that a tasting table with 6 jams sold more than one with 24. But a meta-analysis of 50 experiments by Benjamin Scheibehenne, Rainer Greifeneder and Peter Todd (2010) found an average effect close to zero. A later analysis by Alexander Chernev, Ulf Böckenholt and Joseph Goodman (2015) explains that overload shows up clearly only when the options are complex, the task is hard and people do not yet know what they prefer. In other words, the problem is rarely the number, but whether we help people understand the options.
+Third, "choice overload" is less certain than the stories suggest. Sheena Iyengar and Mark Lepper's famous jam study (2000) found that a tasting table with 6 jams sold more than one with 24. But a meta-analysis of 50 experiments by Benjamin Scheibehenne, Rainer Greifeneder and Peter Todd (2010) found an average effect close to zero. A later analysis by Alexander Chernev, Ulf Böckenholt and Joseph Goodman (2015) explains that overload shows up clearly only when the options are complex, the task is hard and people do not yet know what they prefer. In other words, the problem is rarely the number, but whether we help people understand the options. The arrangement even sets the ruler people compare with, as the post on the [anchoring effect](/en/writing/hieu-ung-mo-neo) discusses for pricing pages.
 
 ## Closing thoughts
 
@@ -68,10 +70,10 @@ Every option added to a screen has a cost, but how much it costs depends on how 
 
 ## References
 
-- Hick, W. E. (1952). On the rate of gain of information. *Quarterly Journal of Experimental Psychology*, 4(1), 11 to 26.
-- Hyman, R. (1953). Stimulus information as a determinant of reaction time. *Journal of Experimental Psychology*, 45(3), 188 to 196.
+- Hick, W. E. (1952). [On the rate of gain of information](https://doi.org/10.1080/17470215208416600). *Quarterly Journal of Experimental Psychology*, 4(1), 11 to 26.
+- Hyman, R. (1953). [Stimulus information as a determinant of reaction time](https://doi.org/10.1037/h0056940). *Journal of Experimental Psychology*, 45(3), 188 to 196.
 - Yablonski, J. [Hick's Law](https://lawsofux.com/hicks-law/). Laws of UX.
 - Landauer, T. K. and Nachbar, D. W. (1985). [Selection from alphabetic and numeric menu trees using a touch screen: breadth, depth, and width](https://researchr.org/publication/LandauerN85). *CHI '85*.
-- Iyengar, S. S. and Lepper, M. R. (2000). When choice is demotivating: Can one desire too much of a good thing? *Journal of Personality and Social Psychology*, 79(6).
+- Iyengar, S. S. and Lepper, M. R. (2000). [When choice is demotivating: Can one desire too much of a good thing?](https://doi.org/10.1037/0022-3514.79.6.995) *Journal of Personality and Social Psychology*, 79(6), 995 to 1006.
 - Scheibehenne, B., Greifeneder, R. and Todd, P. M. (2010). [Can There Ever Be Too Many Options? A Meta-Analytic Review of Choice Overload](https://ideas.repec.org/a/oup/jconrs/v37y2010i3p409-425.html). *Journal of Consumer Research*, 37(3).
 - Chernev, A., Böckenholt, U. and Goodman, J. (2015). [Choice overload: A conceptual review and meta-analysis](https://www.kellogg.northwestern.edu/faculty/research/detail/2015/when-product-assortment-leads-to-choice-overload-a-conceptual). *Journal of Consumer Psychology*, 25(2).

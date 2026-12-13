@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { getPosts, headings, readingTime } from "@/lib/content"
+import { getPosts, getProjects, headings, readingTime } from "@/lib/content"
 import { formatDate, getDict, pick } from "@/i18n"
 import { href, type Locale } from "@/lib/routes"
 import { CONTAINER, COVER_QUALITY } from "@/lib/site"
@@ -9,11 +9,20 @@ import { MDX } from "@/components/mdx/MDX"
 import { Chip, SampleBadge } from "@/components/PageHeader"
 import { ArrowLeftIcon } from "@healing-icons/react"
 import { ContactCta } from "@/components/pages/HomePage"
+import { PostRow, ProjectCard } from "@/components/cards"
 
 export async function PostDetail({ locale, slug }: { locale: Locale; slug: string }) {
   const t = getDict(locale)
-  const p = (await getPosts(locale)).find((x) => x.slug === slug)
+  const posts = await getPosts(locale)
+  const p = posts.find((x) => x.slug === slug)
   if (!p) notFound()
+  // Đọc tiếp: tối đa 2 bài chung nhiều tag nhất (mới hơn đứng trước khi bằng nhau), rồi dự án bài nhắc tới.
+  const shared = (x: (typeof posts)[number]) => x.tags.filter((tag) => p.tags.includes(tag)).length
+  const more = posts
+    .filter((x) => x.slug !== p.slug && shared(x) > 0)
+    .sort((a, b) => shared(b) - shared(a) || b.date.localeCompare(a.date))
+    .slice(0, 2)
+  const projects = (await getProjects(locale)).filter((x) => p.projects.includes(x.slug))
   const body = pick(p.body, locale) ?? ""
   const toc = headings(body)
   return (
@@ -60,6 +69,30 @@ export async function PostDetail({ locale, slug }: { locale: Locale; slug: strin
             <Chip key={tag}>#{tag}</Chip>
           ))}
         </div>
+      )}
+      {more.length > 0 && (
+        <section aria-labelledby="keep-reading" className="mt-16">
+          <h2 id="keep-reading" className="text-xl font-semibold tracking-tight">
+            {t.posts.keepReading}
+          </h2>
+          <div className="mt-3 divide-y divide-border">
+            {more.map((x) => (
+              <PostRow key={x.slug} p={x} locale={locale} minutes={readingTime(pick(x.body, locale))} />
+            ))}
+          </div>
+        </section>
+      )}
+      {projects.length > 0 && (
+        <section aria-labelledby="related-project" className="mt-12">
+          <h2 id="related-project" className="text-xl font-semibold tracking-tight">
+            {t.posts.relatedProject}
+          </h2>
+          <div className="mt-4 grid gap-6 sm:grid-cols-2">
+            {projects.map((x) => (
+              <ProjectCard key={x.slug} p={x} locale={locale} />
+            ))}
+          </div>
+        </section>
       )}
       <div className="mt-16">
         <ContactCta locale={locale} />
