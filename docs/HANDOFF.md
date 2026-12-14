@@ -1,6 +1,15 @@
 # HANDOFF, Healing Portfolio
 
-Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/HANDOFF_phien1.md`.
+Cập nhật: 14/12/2026 (bàn giao sang tài khoản Claude mới, làm trên máy). Bản phiên 1: `docs/archive/HANDOFF_phien1.md`.
+
+## Bàn giao 14/12/2026
+
+- Tài khoản Claude cũ sắp hết token; Linh chuyển sang tài khoản khác và **làm trên máy** (Claude Code cục bộ), không dùng phiên đám mây nữa. Cách cài máy, tài khoản mới, skill riêng và prompt mở đầu: `docs/chuyen-tai-khoan.md`.
+- `main` mới nhất gồm PR #67 đến #76 (đã merge hết, không còn nhánh hay PR đang mở của Claude). Phiên cuối làm: hệ chuyển động (#67 đến #69), hover thẻ v01 và chuyển trang mở ở đầu trang (#70, #71), tắt deploy nhánh `claude/*` và `npm run review` (#72), `docs/chay-tren-may.md` (#73), rà soát bài viết (#74, #75: khối Đọc tiếp, hình minh hoạ, nguồn có DOI).
+- **Production chưa có các PR từ #69**: Vercel hết 100 lượt/ngày lúc khoảng 10:20 UTC 13/12. Việc đầu tiên: Linh bấm Redeploy bản `main` mới nhất (mục Việc Linh cần làm), rồi Claude kiểm production (mục Việc tiếp theo, 0g).
+- Lịch tự kiểm production của phiên cũ (scheduled task) đã xoá vì gắn với tài khoản cũ; việc đó chuyển thành mục 0g.
+- Đang chờ Linh: P6 của `reviews/bai-viet_v01.html` (chuyện thật cho mỗi bài), kết quả duyệt app v06 và rà soát UX/UI v01 (mục 1), các thông tin cá nhân ở mục Việc Linh cần làm.
+
 
 ## Trạng thái
 
@@ -168,6 +177,8 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 
 ## Việc Linh cần làm
 
+- **Ngay khi mở máy mới:** Redeploy bản `main` mới nhất tại https://vercel.com/hoanghuilinhs-projects/healing-portfolio/deployments (bản mới nhất, nút ba chấm, Redeploy). Hạn mức Vercel mở lại từ khoảng 10:20 UTC 14/12 (17:20 giờ Việt Nam). Một lần là đủ cho PR #69 đến #76.
+- Làm theo `docs/chuyen-tai-khoan.md` mục 1 và 2 (cài máy, dán tuỳ chọn cá nhân, cài skill từ `healing-skills.zip`).
 - Xem Speed Insights sau vài ngày có người truy cập: https://vercel.com/hoanghuilinhs-projects/healing-portfolio/speed-insights
 - Khoảng 1 tháng nữa: mua tên miền, rồi tạo Resend (https://resend.com/signup) và Cloudflare Turnstile (https://dash.cloudflare.com/?to=/:account/turnstile).
 - Keystatic trên web: client secret đã đổi (Linh xác nhận 11/12/2026). Khi có tên miền: sửa Homepage URL và Callback URL của app ở https://github.com/settings/apps/healing-portfolio-cms.
@@ -187,7 +198,7 @@ Cập nhật: 11/12/2026 (phiên 2, dựng app). Bản phiên 1: `docs/archive/H
 0d. Xong 13/12/2026: trả mọi component shadcn về style gốc (Linh thấy bộ lọc vẫn trông như nút): bộ lọc là `ToggleGroup` outline dính liền, bỏ `rounded-full`, padding, màu tự chèn trên `Button`, `Badge`, `Alert`, nút video, `Slider` (đặt dưới ảnh), CTA cuối trang chủ dùng `Button` `secondary`. Mục "Dự án cá nhân" trên thanh bên đổi tên thành "Lab" (VI và EN; đường dẫn giữ nguyên). Luật ở `docs/ui-rules.md`.
 0c. Xong 13/12/2026: Dự án có trường `personal` (Keystatic: "Dự án cá nhân"). Bật thì thẻ và đầu trang ghi "Dự án cá nhân" / "Personal project" thay tên khách, trang chi tiết bỏ dòng Khách hàng. Healing Icons và Healing UI đã bật.
 0a. Xong 13/12/2026: phiên "Healing UI: trang chủ" làm trang chủ healing-ui.vercel.app (healing-ui PR #31). Link Healing UI ở thẻ Dự án cá nhân và case study trỏ lại trang gốc; ảnh đại diện chụp trang chủ mới. `check:healing-ui` đếm component Stable giống trang chủ đó (chỉ tính component có trang docs): 7, không tính Button loading icon.
-0g. 14/12/2026 sau khi Linh Redeploy `main` (hạn mức Vercel mở lại khoảng 10:20 UTC): kiểm production có `card-lift`, chuyển trang mở ở đầu trang; đo Lighthouse điện thoại trên production (cách đo như mục Trạng thái, 3 lần mỗi trang) và gửi bảng điểm (lần đầu hệ chuyển động lên bản thật). Từ PR #72 nhánh `claude/*` không deploy nữa: mỗi merge vào `main` là một deploy.
+0g. **Việc đầu tiên của tài khoản mới**, sau khi Linh Redeploy `main` (hạn mức Vercel mở lại khoảng 10:20 UTC): kiểm production có `card-lift`, chuyển trang mở ở đầu trang; đo Lighthouse điện thoại trên production cho `/`, `/du-an`, `/en/projects/healing-ui`, `/bai-viet/luat-hick` (cách đo như mục Trạng thái, 3 lần mỗi trang; `node_modules/.bin/lighthouse <URL> --form-factor=mobile --only-categories=performance,accessibility,best-practices,seo`) và gửi bảng điểm (lần đầu hệ chuyển động lên bản thật). Từ PR #72 nhánh `claude/*` không deploy nữa: mỗi merge vào `main` là một deploy.
 0h. Xong 13/12/2026: `docs/chay-tren-may.md` hướng dẫn Linh chạy web trên máy, kéo code mới, xem PR. Remote Control không có trong trang Cài đặt, Code của app Linh (13/12/2026), nên Claude chưa sửa thẳng trên máy Linh được.
 0i. Xong 13/12/2026 (Linh duyệt tất cả): `reviews/bai-viet_v01.html` P1 khối Đọc tiếp và Dự án liên quan cuối bài; P2 hình bảng giá (mỏ neo), đường cong Hick, ảnh 10 màu thương hiệu từ case study Healing UI (thẩm mỹ); P3 sửa câu Frederick, Lee và Baskin (2014) theo tóm tắt gốc; P4 13 nguồn có link DOI (đã đối chiếu tác giả, năm, tạp chí qua Crossref) và số trang; P5 liên kết chéo mỏ neo và Hick. Chờ Linh: P6 (chuyện thật từ công việc cho mỗi bài). Ảnh OG bài viết vẫn là ảnh chữ: muốn có hình thì cần ảnh bìa raster cho từng bài (trường `cover`), chưa làm.
 1. Nhận kết quả duyệt app v06 và rà soát UX/UI v01, làm các mục được duyệt.
