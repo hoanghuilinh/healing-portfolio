@@ -5,7 +5,7 @@ Portfolio cá nhân của Linh (Hoàng Huy Linh), UX/UI Designer 10 năm kinh ng
 ## Mở đầu mỗi phiên
 
 1. `git pull`
-2. Đọc file này, rồi `docs/HANDOFF.md`, rồi `docs/ui-rules.md` nếu việc có đụng giao diện.
+2. Đọc file này, rồi `docs/HANDOFF.md`, rồi `docs/ui-rules.md` nếu việc có đụng giao diện. Máy mới hoặc tài khoản Claude mới: `docs/chuyen-tai-khoan.md`.
 3. Mọi quyết định ghi vào repo. Không dựa vào trí nhớ phiên cũ.
 
 ## Nguồn tham khảo
@@ -47,7 +47,7 @@ Portfolio cá nhân của Linh (Hoàng Huy Linh), UX/UI Designer 10 năm kinh ng
 - Việc lớn: đề xuất kế hoạch, chờ Linh duyệt. Việc nhỏ: cứ làm.
 - "Duyệt tất cả theo đề xuất của bạn" nghĩa là làm hết mục "Đề xuất thêm" gần nhất.
 - Mỗi việc một nhánh `claude/<chủ-đề>`, PR nháp; CI xanh (job `check`: lint, typecheck, build, check:404, check:layout, check:flows) mới chuyển ready và squash merge. Nhánh `claude/*` không deploy lên Vercel (`vercel.json` `git.deploymentEnabled`, chốt 13/12/2026 sau khi hết 100 deploy/ngày của gói Hobby), nên PR không có link preview và không chờ Vercel; chỉ `main` deploy, mỗi lần merge một deploy. Vẫn kiểm tra hết trên máy rồi mới push, mỗi PR cố gắng push một lần (đỡ tốn lượt chạy CI).
-- Linh duyệt giao diện qua file gửi thẳng trong app, không qua link deploy: mỗi thay đổi giao diện gửi ảnh `npm run review` của các trang bị ảnh hưởng, và với chuyển động hoặc tương tác thì thêm video ngắn trước và sau (quay bằng Playwright `recordVideo`, nén mp4 bằng ffmpeg, mỗi video vài giây, ở 375 hoặc 1280px tuỳ chỗ đổi). Gửi trước khi merge để Linh kịp bảo sửa.
+- Linh duyệt giao diện trước khi merge, không qua link deploy. Làm trên máy (từ 14/12/2026, xem `docs/chuyen-tai-khoan.md`): Linh mở http://localhost:3000 trên nhánh đang làm, Claude chạy `npm run review` và chỉ đường dẫn ảnh trong `shots/review/`. Phiên đám mây: gửi ảnh `npm run review` của các trang bị ảnh hưởng thẳng trong app, và với chuyển động hoặc tương tác thì thêm video ngắn trước và sau (quay bằng Playwright `recordVideo`, nén mp4 bằng ffmpeg, mỗi video vài giây, ở 375 hoặc 1280px tuỳ chỗ đổi). Gửi trước khi merge để Linh kịp bảo sửa.
 - Tác giả commit: Hoàng Huy Linh <87406594+hoanghuilinh@users.noreply.github.com> (email noreply của tài khoản GitHub chủ project: Vercel Hobby nhận, repo public không lộ email cá nhân; đã thử 11/12/2026), cuối commit có dòng `Co-Authored-By` của Claude. Lời commit và PR tiếng Việt, ngắn, nói thay đổi gì và vì sao.
 - Báo cáo tiếng Việt, thuật ngữ kỹ thuật giữ tiếng Anh: rõ cái đã xong và đã kiểm tra, cái chưa thử thật, cái bị chặn và vì sao. Việc Linh phải tự làm trên dịch vụ ngoài: gửi link thẳng tới trang cài đặt.
 - Luôn kết thúc báo cáo bằng **Đề xuất thêm**: 2 đến 4 cải tiến, mỗi mục có lý do ngắn.
