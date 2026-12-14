@@ -1,0 +1,54 @@
+# Xoá nhánh thay cho Claude: phiên Claude trên đám mây không được xoá nhánh trên GitHub.
+# 1. Khi `main` có thay đổi ở .github/xoa-nhanh.txt: xoá các nhánh ghi trong file (mỗi dòng một tên).
+# 2. Mỗi thứ Hai: xoá nhánh `claude/*` có PR đã đóng mà không merge, không còn PR mở, cũ hơn 7 ngày.
+#    (Nhánh có PR đã merge thì GitHub tự xoá: cài đặt "Automatically delete head branches" đang bật.)
+# Không bao giờ xoá `main` và `lighthouse-history`.
+name: Xoá nhánh
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/xoa-nhanh.txt]
+  schedule:
+    - cron: "17 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  xoa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xoá nhánh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          giu() { [ "$1" = "main" ] || [ "$1" = "lighthouse-history" ]; }
+          xoa() {
+            if giu "$1"; then echo "Bỏ qua nhánh được giữ: $1"; return; fi
+            if gh api "repos/$REPO/branches/$1" --silent 2>/dev/null; then
+              gh api -X DELETE "repos/$REPO/git/refs/heads/$1" && echo "Đã xoá: $1"
+            else
+              echo "Không còn: $1"
+            fi
+          }
+          if [ "$EVENT" != "schedule" ] && [ -f .github/xoa-nhanh.txt ]; then
+            grep -v '^\s*#' .github/xoa-nhanh.txt | sed 's/\s//g' | grep -v '^$' | while read -r b; do xoa "$b"; done
+          fi
+          if [ "$EVENT" != "push" ]; then
+            han=$(date -u -d '7 days ago' +%s)
+            gh api "repos/$REPO/branches?per_page=100" --paginate --jq '.[].name' | grep '^claude/' | while read -r b; do
+              mo=$(gh api "repos/$REPO/pulls?state=open&head=${REPO%%/*}:$b" --jq length)
+              [ "$mo" = "0" ] || continue
+              dong=$(gh api "repos/$REPO/pulls?state=closed&head=${REPO%%/*}:$b" --jq '[.[]|select(.merged_at==null)]|length')
+              [ "$dong" != "0" ] || continue
+              ngay=$(gh api "repos/$REPO/branches/$b" --jq .commit.commit.committer.date)
+              [ "$(date -u -d "$ngay" +%s)" -lt "$han" ] && xoa "$b"
+            done
+          fi

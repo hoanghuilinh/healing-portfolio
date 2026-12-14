@@ -1,0 +1,4 @@
+# Nhánh cần xoá trên GitHub, mỗi dòng một tên. Workflow "Xoá nhánh" xoá khi file này lên `main`.
+# Claude thêm tên vào đây (qua PR) vì phiên đám mây không được tự xoá nhánh.
+test
+claude/sidebar-shadcn-thu
