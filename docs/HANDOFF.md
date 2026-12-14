@@ -107,7 +107,7 @@ Cập nhật: 14/12/2026 (bàn giao sang tài khoản Claude mới, làm trên m
 - Đã làm thêm: F1 tìm kiếm ⌘K, F3 ảnh OG cho mọi trang, tên trang trên header điện thoại, E1 chuyển trang mờ dần, E3 khối hiện dần khi cuộn tới. Trang duyệt app v05: https://claude.ai/artifact/GJva7Hkz5h4QiXAj4tvsjk
 - Đã làm thêm: F2 form Cộng tác, RSS Bài viết, ảnh OG sáng hơn, sửa tương phản nút xanh khi rê chuột; D2 chốt giữ xanh Healing. Rà soát UX/UI v01 đã làm hết 16 mục. Trang duyệt app v06: https://claude.ai/artifact/VG1Sh3s4j8XkPNih3PfUJT
 - Rà soát UX/UI v01 (16 đề xuất): `reviews/ux-review_v01.html`, bản web https://claude.ai/artifact/5G5D2qu4YY8HkLQZ42xknB
-- Repo GitHub: https://github.com/hoanghuilinh/healing-portfolio (đang public, Linh tạo nhầm; chờ Linh quyết định chuyển private). Đã merge #1 (Analytics, Speed Insights) và #2 (Healing Icons 1.0.4).
+- Repo GitHub: https://github.com/hoanghuilinh/healing-portfolio (riêng tư từ trước 14/12/2026; ghi chép cũ "public" trong file này là trạng thái lúc đó). Đã merge #1 (Analytics, Speed Insights) và #2 (Healing Icons 1.0.4).
 - GitHub từ phiên cloud: dùng `env -u GH_TOKEN gh api ...` (REST, không GraphQL); biến `GH_TOKEN` của môi trường bị hỏng. Proxy chặn ghi cài đặt repo, luật bảo vệ nhánh và xoá nhánh: những việc này Linh làm tay. Linh đã bật (12/12/2026): tự xoá nhánh sau merge; luật bảo vệ `main` bắt buộc check `check` (nguồn GitHub Actions), không cho admin vượt, không bắt cập nhật nhánh, không cần người duyệt, cấm force push và xoá. Vì vậy merge qua API khi CI đỏ sẽ bị GitHub từ chối. 12/12/2026 Linh xoá 49 nhánh `claude/*` cũ bằng Codespaces (`git fetch --prune && git branch -r | grep origin/claude/ | sed ... | xargs git push origin --delete`); repo còn `main`, `lighthouse-history`, `test`. Cách này dùng lại được khi cần việc proxy chặn.
 - Bộ lọc ở Dự án, Khoảnh khắc, Bài viết, Dự án cá nhân: trình đọc màn hình đọc "6 khoảnh khắc" / "6 moments" thay vì số trơn (prop `unit` của `FilterGrid`, chữ ở `unit` trong `src/i18n`).
 
@@ -125,6 +125,7 @@ Cập nhật: 14/12/2026 (bàn giao sang tài khoản Claude mới, làm trên m
 
 | Ngày | Quyết định | Lý do |
 |---|---|---|
+| 14/12/2026 | Repo `healing-portfolio` là riêng tư; Claude tự chờ CI rồi merge (không dùng auto-merge của GitHub vì gói miễn phí không có cho repo riêng tư); xoá nhánh qua `.github/xoa-nhanh.txt` và workflow `xoa-nhanh.yml` | Proxy phiên đám mây chặn Claude xoá nhánh; Linh muốn việc tự chạy, không cần hỗ trợ |
 | 13/12/2026 | Nhánh `claude/*` không deploy lên Vercel (`vercel.json` `git.deploymentEnabled`); PR merge khi CI `check` xanh. Linh duyệt giao diện qua ảnh `npm run review` và video trước/sau gửi trong app | Preview tốn lượt trong 100 deploy/ngày của Hobby, đã hai lần chặn production; web chưa mở cho người dùng nên không cần link preview |
 | 13/12/2026 | Hover thẻ quay về kiểu v01 (nhấc 2px, bóng nhạt, ảnh 103%), bỏ viền, vệt sáng, mũi tên của v02 | Linh chọn sau khi so demo `reviews/animation_v02_card-hover.html` |
 | 13/12/2026 | Chuyển trang luôn mở trang mới ở đầu ngay, không hiện ở độ cuộn cũ rồi nhảy; `ViewTransition` bọc vùng cuộn thay vì `main`; `check:flows` kiểm vị trí cuộn | Linh thấy phải "cuộn từ trang đang đọc lên đầu trang mới" sau khi đọc bài dài |

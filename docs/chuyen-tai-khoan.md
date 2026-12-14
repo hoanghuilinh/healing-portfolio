@@ -28,7 +28,7 @@ claude.ai, Settings, Profile, ô "What personal preferences should Claude consid
 
 ### Skill riêng của Linh
 
-Claude gửi kèm file `healing-skills.zip` (7 skill: `hl-icons`, `vietcetera-blog`, `hl-design-system`, `hl-component-doc`, `figma-icon-card-grid`, `mga-live-sync`, `mobbin-flow-tree`). Bộ icon là tài sản riêng của Linh: **không** đưa vào repo này (repo public).
+Claude gửi kèm file `healing-skills.zip` (7 skill: `hl-icons`, `vietcetera-blog`, `hl-design-system`, `hl-component-doc`, `figma-icon-card-grid`, `mga-live-sync`, `mobbin-flow-tree`). Bộ icon là tài sản riêng của Linh: **không** đưa vào repo này (repo đã riêng tư từ 14/12/2026, nhưng vẫn giữ bộ icon ở nơi riêng của Linh).
 
 - Dùng trong Claude Code trên máy: giải nén từng file con vào `~/.claude/skills/` để có `~/.claude/skills/hl-icons/SKILL.md`, `~/.claude/skills/vietcetera-blog/SKILL.md`... Mac:
 
