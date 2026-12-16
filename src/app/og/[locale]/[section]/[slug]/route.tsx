@@ -62,7 +62,7 @@ async function renderOg(l: string, s: string, slug: string): Promise<Uint8Array 
     readFile(path.join(root, "src/assets/fonts/Inter-Regular.ttf")),
     readFile(path.join(root, "src/assets/fonts/Inter-SemiBold.ttf")),
   ])
-  const logo = await dataUri("/images/brand/logo.png", 96)
+  const logo = await dataUri("/images/brand/logo-orange.png", 96)
 
   const res = new ImageResponse(
     (

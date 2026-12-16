@@ -103,7 +103,7 @@ export function TopBar({
           href={href(locale, "home")}
           className={cn("flex shrink-0 items-center gap-2 rounded-lg lg:hidden", current?.shown && "hidden")}
         >
-          <Image src="/images/brand/logo.png" alt="" width={24} height={24} className="size-6" />
+          <Image src="/images/brand/logo-orange.png" alt="" width={24} height={24} className="size-6" />
           <span className="font-semibold tracking-tight max-[399px]:sr-only">Healing</span>
         </Link>
         {/* Điện thoại: tên trang thay logo khi tiêu đề lớn đã cuộn khỏi khung */}

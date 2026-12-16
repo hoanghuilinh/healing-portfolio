@@ -68,7 +68,7 @@ export function SidebarNav({
           <SidebarMenuItem>
             <SidebarMenuButton asChild size="lg" tooltip={tip("Healing")}>
               <Link href={href(locale, "home")} onClick={onNavigate}>
-                <Image src="/images/brand/logo.png" alt="" width={32} height={32} className="size-8" loading="eager" />
+                <Image src="/images/brand/logo-orange.png" alt="" width={32} height={32} className="size-8" loading="eager" />
                 <span className="text-lg font-semibold tracking-tight">Healing</span>
               </Link>
             </SidebarMenuButton>
