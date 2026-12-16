@@ -120,6 +120,7 @@ Cập nhật: 14/12/2026 (bàn giao sang tài khoản Claude mới, làm trên m
 
 - Đăng 12/12/2026 (Linh giao: "các việc cần tôi đều duyệt và làm giúp tôi"): "Luật Hick" và "Hiệu ứng thẩm mỹ và khả dụng" (VI và EN). Trước khi đăng, Claude đối chiếu mọi câu nói về FanPlus Live và Healing UI với case study và ảnh màn hình (bảng 参加者 có ba tab 出演中, リクエスト, 視聴者); viết lại một câu diễn giải ở bài Hick cho bám đúng màn hình (hai đường mời fan gắn với thứ nghệ sĩ đang xem). axe 0 lỗi, `check:layout` đạt ở cả hai bài, RSS VI và EN 3 bài.
 - `npm run shots -- /du-an /en/writing/luat-hick`: chụp trang ở 375 và 1280px, sáng và tối, cả trang (từ lg kéo cao khung nhìn cho đủ nội dung trong tấm nền), vào `shots/` (không đưa vào git). Dùng để Linh duyệt khi không có link preview.
+- 16/12/2026: Xoá hẳn 6 mục mẫu đang Nháp (Lab: Claude Cert Prep, Component Lab, Gradient Maker, Prompt Studio; Dự án: Creator Hub, Đặt lịch phòng khám) cùng ảnh, script `gen-sample-images.ts` (`npm run sample:images`) và file đánh dấu `public/images/.sample`. Linh duyệt theo đề xuất; muốn xem lại thì tìm trong lịch sử git trước commit này. Nội dung mẫu còn lại chỉ là Hồ sơ, kinh nghiệm, học vấn (chờ Linh xác nhận).
 
 ## Quyết định đã chốt
 
@@ -187,7 +188,6 @@ Cập nhật: 14/12/2026 (bàn giao sang tài khoản Claude mới, làm trên m
 - (Tuỳ chọn) Đọc 3 bài đã đăng ("Hiệu ứng mỏ neo", "Luật Hick", "Hiệu ứng thẩm mỹ và khả dụng"); chưa ưng bài nào thì gỡ về Nháp trong Keystatic hoặc báo Claude. Hết bài Nháp.
 - (Tuỳ chọn) Vẽ icon RSS trong file [HL] Icons và phát hành `@healing-icons/react` bản mới; báo Claude để thay `BellPlusIcon`.
 - Xác nhận hoặc sửa `content/singletons/experience.yaml` và `education.yaml` (kinh nghiệm, học vấn trên trang Giới thiệu và CV); Claude không tự điền thông tin cá nhân.
-- 4 mục Dự án cá nhân đang Nháp (Claude Cert Prep, Component Lab, Gradient Maker, Prompt Studio): web nào có thật thì gửi link, Claude viết lại và chụp ảnh; không thì cứ để Nháp hoặc xoá.
 - Dần thay nội dung mẫu: `npm run check:sample` liệt kê file cần thay. Case study gửi theo `docs/case-study-brief.md`.
 
 ## Việc tiếp theo

@@ -74,6 +74,5 @@ Portfolio cá nhân của Linh (Hoàng Huy Linh), UX/UI Designer 10 năm kinh ng
 - `npm run check:healing-ui`: so số liệu code trong case study Healing UI (số component Stable, số collection và số biến token) với repo `healing-ui` clone cạnh repo này (đổi bằng `HEALING_UI_DIR`); chạy ở máy vì repo đó riêng tư, chạy lại mỗi khi `healing-ui` có component mới lên Stable
 - `npm run check:sample`: liệt kê nội dung còn là mẫu
 - `npm run check:launch`: danh sách việc còn lại trước khi bật cho Google index (`ALLOW_INDEX=1`)
-- `npm run sample:images`: sinh lại ảnh mẫu
 - `npm run video:record -- fanplus <prototype.html>` hoặc `-- healing-ui [URL]`: quay lại video case study (cần ffmpeg; xem đầu file `scripts/record-video.mjs`)
 - `npm run cv:pdf`: tạo 2 file PDF CV từ `/cv` và `/en/cv` (cần server đang chạy; đổi địa chỉ bằng `BASE_URL`)
