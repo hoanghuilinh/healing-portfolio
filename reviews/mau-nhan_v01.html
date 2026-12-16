@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Màu nhấn v01: xanh hay cam</title>
+<meta name="claude:search" content="Trang duyệt so sánh màu nhấn của một web portfolio: phương án xanh hiện tại và phương án cam theo logo mới, ảnh chụp trang chủ, case study và điện thoại ở chế độ sáng và tối, bảng độ tương phản, nút chọn A hoặc B, Ổn hoặc Cần sửa và Copy kết quả. Song ngữ Việt và Anh.">
+<style>
+/* So sánh màu nhấn của web: A xanh Healing (đang dùng) và B cam theo logo mới.
+   Changelog: v01 (16/12/2026) 3 cảnh x sáng/tối, bảng tương phản, 4 mục duyệt. */
+:root{color-scheme:light;--bg:#fcfcfc;--card:#fff;--ink:#252525;--muted:#666;--line:#e8e8e8;--brand:#ca3500;--brand-ink:#fff;--warn:#b45309}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1e1e1e;--card:#262626;--ink:#f5f5f5;--muted:#b0b0b0;--line:rgba(255,255,255,.12);--brand:#ff8904;--brand-ink:#111;--warn:#f59e0b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:28px max(3vw,16px) 140px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:20px;margin:36px 0 8px}
+.lead{color:var(--muted);margin:0 0 12px;max-width:80ch}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--muted);font:600 14px Inter,sans-serif;padding:0 14px;min-height:40px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.pair{grid-template-columns:1fr}}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:14px;color:var(--muted)}
+figcaption b{color:var(--ink)}
+.narrow .pair{grid-template-columns:repeat(2,minmax(0,375px));justify-content:start}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--bg)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.items{display:grid;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.item h3{margin:0 0 4px;font-size:16px}
+.item p{margin:0 0 10px;color:var(--muted)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.acts button,.copy{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px Inter,sans-serif;padding:0 12px;min-height:36px;border-radius:10px;cursor:pointer}
+.acts button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.acts button[data-v=fix][aria-pressed=true]{background:var(--warn);border-color:var(--warn);color:#fff}
+textarea{display:none;width:100%;margin-top:8px;min-height:60px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:15px/1.5 Inter,sans-serif;background:var(--bg);color:var(--ink)}
+.item[data-s=fix] textarea{display:block}
+.bar{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);padding:12px max(3vw,16px);display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.copy{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);min-height:40px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+[data-en]{display:none}
+:root[lang=en] [data-vi]{display:none}:root[lang=en] [data-en]{display:revert}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1><span data-vi>Màu nhấn của web: xanh hay cam?</span><span data-en>Accent color: green or orange?</span></h1>
+      <p class="lead" data-vi>Logo đã đổi sang cam (PR #85), còn màu nhấn của web vẫn là xanh Healing. Ảnh dưới là web thật, chỉ đổi token màu: <b>A</b> giữ xanh như hiện tại, <b>B</b> đổi sang cam theo logo (nút, chữ "Linh", mục đang chọn, ánh sáng ở đáy thanh bên). Ảnh bìa dự án là ảnh nội dung nên giữ nguyên.</p>
+      <p class="lead" data-en>The logo is now orange (PR #85) while the site accent is still Healing green. The shots below are the real site with only the color tokens changed: <b>A</b> keeps green, <b>B</b> switches to orange to match the logo (buttons, the "Linh" name, the active menu item, the glow at the bottom of the sidebar). Project covers are content images and stay as they are.</p>
+    </div>
+    <div class="ctrls">
+      <div class="seg" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi" aria-pressed="true">VI</button><button data-lang="en" aria-pressed="false">EN</button></div>
+      <div class="seg" role="group" aria-label="Ảnh sáng tối / Shot theme"><button data-shot="light" aria-pressed="true"><span data-vi>Sáng</span><span data-en>Light</span></button><button data-shot="dark" aria-pressed="false"><span data-vi>Tối</span><span data-en>Dark</span></button></div>
+    </div>
+  </div>
+
+  <h2><span data-vi>1. Trang chủ, 1280px</span><span data-en>1. Home, 1280px</span></h2>
+  <div class="pair">
+    <figure><img data-src="home-1280" data-v="a-xanh" alt="" width="1280" height="820"><figcaption><b>A</b> <span data-vi>xanh Healing (đang dùng)</span><span data-en>Healing green (current)</span></figcaption></figure>
+    <figure><img data-src="home-1280" data-v="b-cam" alt="" width="1280" height="820"><figcaption><b>B</b> <span data-vi>cam theo logo</span><span data-en>orange from the logo</span></figcaption></figure>
+  </div>
+
+  <h2><span data-vi>2. Case study FanPlus Live, 1280px</span><span data-en>2. FanPlus Live case study, 1280px</span></h2>
+  <div class="pair">
+    <figure><img data-src="project-1280" data-v="a-xanh" alt="" width="1280" height="820"><figcaption><b>A</b></figcaption></figure>
+    <figure><img data-src="project-1280" data-v="b-cam" alt="" width="1280" height="820"><figcaption><b>B</b></figcaption></figure>
+  </div>
+
+  <div class="narrow">
+    <h2><span data-vi>3. Trang chủ, điện thoại 375px</span><span data-en>3. Home, phone 375px</span></h2>
+    <div class="pair">
+      <figure><img data-src="home-375" data-v="a-xanh" alt="" width="375" height="760"><figcaption><b>A</b></figcaption></figure>
+      <figure><img data-src="home-375" data-v="b-cam" alt="" width="375" height="760"><figcaption><b>B</b></figcaption></figure>
+    </div>
+  </div>
+
+  <h2><span data-vi>4. Token và độ tương phản</span><span data-en>4. Tokens and contrast</span></h2>
+  <table>
+    <tr><th>Token</th><th>A</th><th>B</th><th><span data-vi>Tương phản</span><span data-en>Contrast</span></th></tr>
+    <tr><td><code>--primary</code> <span data-vi>sáng</span><span data-en>light</span></td><td><span class="sw" style="background:#007a55"></span>#007a55</td><td><span class="sw" style="background:#ca3500"></span>#ca3500 (orange-700)</td><td><span data-vi>chữ trắng trên nút: A 5,37, B 5,23 (đạt AA 4,5)</span><span data-en>white text on button: A 5.37, B 5.23 (passes AA 4.5)</span></td></tr>
+    <tr><td><code>--primary</code> <span data-vi>tối</span><span data-en>dark</span></td><td><span class="sw" style="background:#00d492"></span>#00d492</td><td><span class="sw" style="background:#ff8904"></span>#ff8904 (orange-400)</td><td><span data-vi>trên nền tối: A 9,76, B 7,93</span><span data-en>on dark background: A 9.76, B 7.93</span></td></tr>
+    <tr><td><code>--chart-1..3</code></td><td><span data-vi>xanh lá, ngọc, xanh dương</span><span data-en>green, teal, blue</span></td><td><span class="sw" style="background:#f54900"></span><span data-vi>cam logo, cam sáng, hồng</span><span data-en>logo orange, light orange, rose</span></td><td><span data-vi>chỉ trang trí (ánh sáng, chữ chuyển màu)</span><span data-en>decoration only (glow, gradient text)</span></td></tr>
+  </table>
+  <p class="lead" data-vi>Màu cam đúng của logo (#f54900) chỉ đạt 3,59 với chữ trắng, không đủ cho nút, nên B dùng cam đậm hơn một bậc cho nút và chữ nhấn, còn cam logo dùng cho trang trí.</p>
+  <p class="lead" data-en>The exact logo orange (#f54900) only reaches 3.59 with white text, not enough for buttons, so B uses one step darker for buttons and accent text and keeps the logo orange for decoration.</p>
+
+  <h2><span data-vi>Duyệt</span><span data-en>Review</span></h2>
+  <div class="items">
+    <div class="item" data-id="M1"><h3>M1. <span data-vi>Chọn màu nhấn</span><span data-en>Pick the accent</span></h3>
+      <p data-vi>A giữ xanh (logo cam đứng riêng), hay B đổi cả web sang cam.</p><p data-en>A keeps green (the orange logo stands alone), or B switches the whole site to orange.</p>
+      <div class="acts" role="group" aria-label="M1"><button data-v="A" aria-pressed="false">A</button><button data-v="B" aria-pressed="false">B</button><button data-v="fix" aria-pressed="false"><span data-vi>Cần sửa</span><span data-en>Needs changes</span></button></div>
+      <textarea aria-label="Ghi chú M1"></textarea></div>
+    <div class="item" data-id="M2"><h3>M2. <span data-vi>Nếu chọn B: chữ "Linh" chuyển màu cam sang hồng</span><span data-en>If B: the "Linh" gradient goes orange to rose</span></h3>
+      <p data-vi>Đang thay xanh lá, ngọc, xanh dương bằng cam, cam sáng, hồng.</p><p data-en>Green, teal, blue are replaced by orange, light orange, rose.</p>
+      <div class="acts" role="group" aria-label="M2"><button data-v="ok" aria-pressed="false"><span data-vi>Ổn</span><span data-en>Good</span></button><button data-v="fix" aria-pressed="false"><span data-vi>Cần sửa</span><span data-en>Needs changes</span></button></div>
+      <textarea aria-label="Ghi chú M2"></textarea></div>
+    <div class="item" data-id="M3"><h3>M3. <span data-vi>Nếu chọn B: ánh sáng ở đáy thanh bên chuyển cam</span><span data-en>If B: the sidebar glow turns orange</span></h3>
+      <p data-vi>Thay cho ánh xanh lấy từ bản Framer.</p><p data-en>Replaces the green glow from the Framer version.</p>
+      <div class="acts" role="group" aria-label="M3"><button data-v="ok" aria-pressed="false"><span data-vi>Ổn</span><span data-en>Good</span></button><button data-v="fix" aria-pressed="false"><span data-vi>Cần sửa</span><span data-en>Needs changes</span></button></div>
+      <textarea aria-label="Ghi chú M3"></textarea></div>
+    <div class="item" data-id="M4"><h3>M4. <span data-vi>Nếu chọn B: đổi cả ảnh OG, trang duyệt và Keystatic sang cam</span><span data-en>If B: also switch OG images, review pages and Keystatic to orange</span></h3>
+      <p data-vi>Ảnh chia sẻ link đang có ánh xanh ở đáy; ảnh bìa dự án (nền xanh FanPlus) giữ nguyên.</p><p data-en>Link preview images have a green glow at the bottom; project covers (green FanPlus background) stay.</p>
+      <div class="acts" role="group" aria-label="M4"><button data-v="ok" aria-pressed="false"><span data-vi>Ổn</span><span data-en>Good</span></button><button data-v="fix" aria-pressed="false"><span data-vi>Cần sửa</span><span data-en>Needs changes</span></button></div>
+      <textarea aria-label="Ghi chú M4"></textarea></div>
+  </div>
+</div>
+<div class="bar"><span id="msg" role="status" style="color:var(--muted)"></span><button class="copy" id="copy"><span data-vi>Copy kết quả</span><span data-en>Copy results</span></button></div>
+<script>
+const root=document.documentElement;let shot='light';
+const setImgs=()=>document.querySelectorAll('img[data-src]').forEach(i=>{i.src=`mau-nhan_v01/${i.dataset.src}-${shot}-${i.dataset.v}.webp`;i.alt=`${i.dataset.src} ${shot} ${i.dataset.v}`});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{root.lang=b.dataset.lang;document.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.querySelectorAll('[data-shot]').forEach(b=>b.onclick=()=>{shot=b.dataset.shot;root.dataset.theme=shot;document.querySelectorAll('[data-shot]').forEach(x=>x.setAttribute('aria-pressed',x===b));setImgs()});
+document.querySelectorAll('.item').forEach(it=>it.querySelectorAll('.acts button').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';it.querySelectorAll('.acts button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));it.dataset.s=on?b.dataset.v:'';if(on&&b.dataset.v==='fix')it.querySelector('textarea').focus()}));
+document.getElementById('copy').onclick=async()=>{const en=root.lang==='en';const lines=['Màu nhấn v01'];document.querySelectorAll('.item').forEach(it=>{const s=it.dataset.s||'';const v=s==='ok'?(en?'Good':'Ổn'):s==='fix'?(en?'Needs changes':'Cần sửa'):s||(en?'not reviewed':'chưa duyệt');const n=it.querySelector('textarea').value.trim();lines.push(`${it.dataset.id}: ${v}${n?' ('+n+')':''}`)});const t=lines.join('\n');try{await navigator.clipboard.writeText(t);document.getElementById('msg').textContent=en?'Copied':'Đã copy'}catch{document.getElementById('msg').textContent=t}};
+setImgs();
+</script>
+</body>
+</html>

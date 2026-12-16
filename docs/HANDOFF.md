@@ -8,7 +8,7 @@ Cập nhật: 14/12/2026 (bàn giao sang tài khoản Claude mới, làm trên m
 - `main` mới nhất gồm PR #67 đến #76 (đã merge hết, không còn nhánh hay PR đang mở của Claude). Phiên cuối làm: hệ chuyển động (#67 đến #69), hover thẻ v01 và chuyển trang mở ở đầu trang (#70, #71), tắt deploy nhánh `claude/*` và `npm run review` (#72), `docs/chay-tren-may.md` (#73), rà soát bài viết (#74, #75: khối Đọc tiếp, hình minh hoạ, nguồn có DOI).
 - Production đã có các PR #69 đến #76 (kiểm 14/12/2026, 07:45 UTC: khối Đọc tiếp, nguồn DOI, `card-lift` có trên bản thật). Tài khoản mới tiếp nhận trên **phiên đám mây** (không phải trên máy như dự kiến), môi trường cloud riêng `healing-portfolio` cho phép host production `healing-portfolio-rho.vercel.app` để kiểm và đo Lighthouse.
 - Lịch tự kiểm production của phiên cũ (scheduled task) đã xoá vì gắn với tài khoản cũ; việc đó chuyển thành mục 0g.
-- Đang chờ Linh: P6 của `reviews/bai-viet_v01.html` (chuyện thật cho mỗi bài), các thông tin cá nhân ở mục Việc Linh cần làm.
+- Đang chờ Linh: chọn màu nhấn xanh hay cam (`reviews/mau-nhan_v01.html`, bản web https://claude.ai/artifact/V5WCDmVqcSgs2agaCx4jHb); P6 của `reviews/bai-viet_v01.html` (chuyện thật cho mỗi bài), các thông tin cá nhân ở mục Việc Linh cần làm.
 
 
 ## Trạng thái
