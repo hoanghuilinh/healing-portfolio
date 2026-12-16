@@ -151,7 +151,7 @@ export default config({
       name: "Healing",
       // Logo của web ở góc trang quản trị, để nhận ra đúng tab khi mở nhiều tab.
       // eslint-disable-next-line @next/next/no-img-element -- giao diện Keystatic không chạy next/image
-      mark: () => <img src="/images/brand/logo.png" alt="" width={24} height={24} />,
+      mark: () => <img src="/images/brand/logo-orange.png" alt="" width={24} height={24} />,
     },
     // Xếp theo tần suất sửa: mục hay thêm mới lên đầu, hồ sơ ít đổi xuống cuối.
     navigation: {

@@ -121,6 +121,7 @@ Cập nhật: 14/12/2026 (bàn giao sang tài khoản Claude mới, làm trên m
 - Đăng 12/12/2026 (Linh giao: "các việc cần tôi đều duyệt và làm giúp tôi"): "Luật Hick" và "Hiệu ứng thẩm mỹ và khả dụng" (VI và EN). Trước khi đăng, Claude đối chiếu mọi câu nói về FanPlus Live và Healing UI với case study và ảnh màn hình (bảng 参加者 có ba tab 出演中, リクエスト, 視聴者); viết lại một câu diễn giải ở bài Hick cho bám đúng màn hình (hai đường mời fan gắn với thứ nghệ sĩ đang xem). axe 0 lỗi, `check:layout` đạt ở cả hai bài, RSS VI và EN 3 bài.
 - `npm run shots -- /du-an /en/writing/luat-hick`: chụp trang ở 375 và 1280px, sáng và tối, cả trang (từ lg kéo cao khung nhìn cho đủ nội dung trong tấm nền), vào `shots/` (không đưa vào git). Dùng để Linh duyệt khi không có link preview.
 - 16/12/2026: Xoá hẳn 6 mục mẫu đang Nháp (Lab: Claude Cert Prep, Component Lab, Gradient Maker, Prompt Studio; Dự án: Creator Hub, Đặt lịch phòng khám) cùng ảnh, script `gen-sample-images.ts` (`npm run sample:images`) và file đánh dấu `public/images/.sample`. Linh duyệt theo đề xuất; muốn xem lại thì tìm trong lịch sử git trước commit này. Nội dung mẫu còn lại chỉ là Hồ sơ, kinh nghiệm, học vấn (chờ Linh xác nhận).
+- 16/12/2026: Logo và favicon đổi sang logo cam của Linh (`public/images/brand/logo-orange.svg` gốc, `logo-orange.png` 128px cho thanh bên, header điện thoại, ảnh OG, Keystatic; `src/app/icon.png` 96px, `src/app/apple-icon.png` 180px). Màu giao diện vẫn xanh Healing (chờ Linh quyết có đổi theo không).
 
 ## Quyết định đã chốt
 
