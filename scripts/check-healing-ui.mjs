@@ -12,14 +12,20 @@ if (!existsSync(path.join(dir, "docs/figma-map.md"))) {
   process.exit(1)
 }
 
-// Cùng cách đếm với trang chủ healing-ui: component Stable trong figma-map có trang docs trong DOCS_NAV (src/lib/site.ts).
+// Cùng cách đếm với trang chủ healing-ui (src/app/page.tsx): component nhóm "components" có trang docs
+// (src/lib/generated/components.ts, hasPage) và cột Trạng thái trong docs/figma-map.md là Stable.
+// Bản cũ đọc label trong src/lib/site.ts; từ 12/2026 healing-ui sinh danh sách component từ bảng mapping.
 const map = readFileSync(path.join(dir, "docs/figma-map.md"), "utf8")
-const docs = new Set([...readFileSync(path.join(dir, "src/lib/site.ts"), "utf8").matchAll(/label: "([^"]+)"/g)].map((m) => m[1]))
-const stable = map
-  .split("\n")
-  .filter((l) => /\|\s*Stable\s*\|\s*[^|]*\|\s*$/.test(l))
-  .map((l) => l.split("|")[2].trim())
-  .filter((name) => docs.has(name)).length
+const status = new Map()
+for (const line of map.split("\n")) {
+  if (!line.startsWith("| ")) continue
+  const cells = line.split("|").map((c) => c.trim())
+  const [, , name, , , , , , state] = cells
+  if (name && /^(Planned|Aligned|Stable)$/.test(state ?? "")) status.set(name.replace(/^\./, ""), state)
+}
+const generated = readFileSync(path.join(dir, "src/lib/generated/components.ts"), "utf8")
+const list = JSON.parse(generated.slice(generated.indexOf("= [", generated.indexOf("COMPONENTS")) + 2, generated.lastIndexOf("]") + 1))
+const stable = list.filter((c) => c.group === "components" && c.hasPage && status.get(c.name) === "Stable").length
 
 const tokenFiles = readdirSync(path.join(dir, "tokens")).filter((f) => f.endsWith(".json"))
 let variables = 0
