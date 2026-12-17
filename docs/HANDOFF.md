@@ -165,6 +165,7 @@ Cập nhật: 14/12/2026 (bàn giao sang tài khoản Claude mới, làm trên m
 | 11/12/2026 | Tác giả commit dùng hoanghuilinh123@gmail.com (đổi lại 4 commit trước khi đẩy lần đầu) | Vercel Hobby chặn deploy nếu người commit không phải chủ project, như repo Healing Icons |
 | 11/12/2026 | Giữ font Inter `display: swap`, đo lại trên Vercel trước khi đổi | Kiểu chữ quan trọng với portfolio thiết kế |
 | 11/12/2026 | UI bám và nâng cấp từ bản Framer dang dở | Linh yêu cầu |
+| 17/12/2026 | Giữ Keystatic, không chuyển sang Payload CMS | Payload miễn phí (MIT) nhưng cần cơ sở dữ liệu và chỗ lưu ảnh riêng, bỏ nội dung YAML/MDX trong Git và các lệnh check:content; một người biên tập thì Keystatic đủ |
 | 17/12/2026 | Theo 100% preset shadcn `b27I2r68` (nhấn Blue, chart Neutral, sidebar theo chế độ), thay xanh lá Healing và bỏ phương án cam | Linh đổi ý; giữ icon `@healing-icons/react` (preset ghi Lucide), chữ nhấn `text-sidebar-primary` và `--muted-foreground` 0.5 để đạt tương phản |
 | 11/12/2026 | Brand xanh lá Healing (thay terracotta) | Linh chọn, đúng bản Framer |
 | 11/12/2026 | Tên miền mua sau khoảng 1 tháng; việc liên quan tên miền chờ tới lúc đó | Linh chọn |
