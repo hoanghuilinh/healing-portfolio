@@ -117,7 +117,7 @@ export async function Video({
 export function Quote({ who, role, children }: { who: string; role?: string; children: React.ReactNode }) {
   return (
     <figure className="not-prose rounded-lg border border-border p-5 sm:p-6">
-      <QuoteIcon size={22} className="text-primary" />
+      <QuoteIcon size={22} className="text-sidebar-primary" />
       <blockquote className="mt-3 text-lg leading-relaxed font-medium tracking-tight text-balance">{children}</blockquote>
       <figcaption className="mt-4 text-sm text-muted-foreground">
         <span className="font-medium text-foreground">{who}</span>
@@ -132,7 +132,7 @@ export function Steps({ items }: { items: { title: string; text: string }[] }) {
     <ol className="not-prose grid gap-3 sm:grid-cols-2">
       {items.map((s, i) => (
         <li key={i} className="rounded-lg border border-border p-4">
-          <span className="text-xs font-semibold text-primary tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+          <span className="text-xs font-semibold text-sidebar-primary tabular-nums">{String(i + 1).padStart(2, "0")}</span>
           <p className="mt-1 font-semibold">{s.title}</p>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
         </li>
@@ -147,7 +147,7 @@ export function Metrics({ items }: { items: { value: string; label: string }[] }
       {items.map((m, i) => (
         <div key={i} className="rounded-lg bg-primary/10 p-4">
           <dt className="sr-only">{m.label}</dt>
-          <dd className="text-2xl font-semibold tracking-tight text-primary">{m.value}</dd>
+          <dd className="text-2xl font-semibold tracking-tight text-sidebar-primary">{m.value}</dd>
           <dd className="mt-1 text-sm text-muted-foreground">{m.label}</dd>
         </div>
       ))}

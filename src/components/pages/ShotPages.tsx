@@ -104,7 +104,7 @@ export async function ShotDetail({
           {project && (
             <Link
               href={href(locale, "projects", project.slug)}
-              className="ml-auto text-sm font-medium text-primary underline-offset-4 hover:underline"
+              className="ml-auto text-sm font-medium text-sidebar-primary underline-offset-4 hover:underline"
             >
               {t.shots.fromProject}: {pick(project.title, locale)}
             </Link>
@@ -116,7 +116,7 @@ export async function ShotDetail({
           {prev ? (
             <Link
               href={href(locale, "shots", prev.slug)}
-              className="inline-flex items-center gap-1.5 rounded-md hover:text-primary"
+              className="inline-flex items-center gap-1.5 rounded-md hover:text-sidebar-primary"
             >
               <ArrowLeftIcon size={16} />
               {pick(prev.title, locale)}
@@ -127,7 +127,7 @@ export async function ShotDetail({
           {next && (
             <Link
               href={href(locale, "shots", next.slug)}
-              className="inline-flex items-center gap-1.5 rounded-md text-right hover:text-primary"
+              className="inline-flex items-center gap-1.5 rounded-md text-right hover:text-sidebar-primary"
             >
               {pick(next.title, locale)}
               <ArrowRightIcon size={16} />
