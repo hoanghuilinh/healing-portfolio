@@ -95,7 +95,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                 <span className="size-7 rounded-lg bg-muted" />
               )}
               {e.company}
-              {!e.end && <span className="text-xs font-normal text-primary">/{t.home.current}</span>}
+              {!e.end && <span className="text-xs font-normal text-sidebar-primary">/{t.home.current}</span>}
             </li>
           ))}
         </ul>

@@ -31,7 +31,7 @@ export async function LabPage({ locale }: { locale: Locale }) {
         ))}
       </FilterGrid>
       <aside className="mt-10 flex flex-col items-start gap-3 rounded-lg border border-dashed border-border p-6 sm:flex-row sm:items-center">
-        <LightbulbIcon size={24} className="text-primary" />
+        <LightbulbIcon size={24} className="text-sidebar-primary" />
         <div className="flex-1">
           <p className="font-semibold">{t.lab.ideaTitle}</p>
           <p className="text-sm text-muted-foreground">{t.lab.ideaText}</p>

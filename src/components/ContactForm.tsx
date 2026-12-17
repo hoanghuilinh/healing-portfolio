@@ -81,7 +81,7 @@ export function ContactForm({ locale, t, email }: { locale: Locale; t: Dict["con
         role="status"
         className="flex flex-col items-start gap-3 rounded-lg bg-primary/10 p-6 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:p-8"
       >
-        <CircleCheckIcon size={28} className="text-primary" />
+        <CircleCheckIcon size={28} className="text-sidebar-primary" />
         <p className="text-xl font-semibold">{t.successTitle}</p>
         <p className="text-muted-foreground">{t.successText}</p>
         <Button

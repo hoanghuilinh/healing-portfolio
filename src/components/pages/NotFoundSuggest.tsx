@@ -13,7 +13,7 @@ export function NotFoundSuggest({ items, label }: { items: SuggestItem[]; label:
   return (
     <p className="text-sm text-muted-foreground">
       {label}{" "}
-      <Link href={hit.href} className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+      <Link href={hit.href} className="font-medium text-foreground underline underline-offset-4 hover:text-sidebar-primary">
         {hit.title}
       </Link>
       ?

@@ -68,7 +68,7 @@ export function ProjectCard({ p, locale, priority, large }: { p: Entry<Project>;
               {p.metrics.slice(0, 2).map((m) => (
                 <div key={m.value} className="flex items-baseline gap-1.5">
                   <dt className="sr-only">{pick(m.label, locale)}</dt>
-                  <dd className="font-semibold text-primary">{m.value}</dd>
+                  <dd className="font-semibold text-sidebar-primary">{m.value}</dd>
                   <dd className="text-xs text-muted-foreground">{pick(m.label, locale)}</dd>
                 </div>
               ))}

@@ -29,7 +29,7 @@ export function PreviewBar({ locale }: { locale: Locale }) {
       role="status"
       className="fixed inset-x-0 bottom-4 z-50 mx-auto flex w-fit max-w-[calc(100vw-2rem)] items-center gap-3 rounded-full border border-border bg-background py-1.5 pr-1.5 pl-4 text-sm text-foreground shadow-lg"
     >
-      <EyeIcon size={18} aria-hidden className="shrink-0 text-primary" />
+      <EyeIcon size={18} aria-hidden className="shrink-0 text-sidebar-primary" />
       <span className="sm:hidden">{t.short}</span>
       <span className="max-sm:hidden">{t.text}</span>
       <Button size="sm" onClick={exit} disabled={busy}>

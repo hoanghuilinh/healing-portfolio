@@ -8,7 +8,7 @@ Cập nhật: 14/12/2026 (bàn giao sang tài khoản Claude mới, làm trên m
 - `main` mới nhất gồm PR #67 đến #76 (đã merge hết, không còn nhánh hay PR đang mở của Claude). Phiên cuối làm: hệ chuyển động (#67 đến #69), hover thẻ v01 và chuyển trang mở ở đầu trang (#70, #71), tắt deploy nhánh `claude/*` và `npm run review` (#72), `docs/chay-tren-may.md` (#73), rà soát bài viết (#74, #75: khối Đọc tiếp, hình minh hoạ, nguồn có DOI).
 - Production đã có các PR #69 đến #76 (kiểm 14/12/2026, 07:45 UTC: khối Đọc tiếp, nguồn DOI, `card-lift` có trên bản thật). Tài khoản mới tiếp nhận trên **phiên đám mây** (không phải trên máy như dự kiến), môi trường cloud riêng `healing-portfolio` cho phép host production `healing-portfolio-rho.vercel.app` để kiểm và đo Lighthouse.
 - Lịch tự kiểm production của phiên cũ (scheduled task) đã xoá vì gắn với tài khoản cũ; việc đó chuyển thành mục 0g.
-- Đang chờ Linh: chọn màu nhấn xanh hay cam (`reviews/mau-nhan_v01.html`, bản web https://claude.ai/artifact/V5WCDmVqcSgs2agaCx4jHb); P6 của `reviews/bai-viet_v01.html` (chuyện thật cho mỗi bài), các thông tin cá nhân ở mục Việc Linh cần làm.
+- Đang chờ Linh: P6 của `reviews/bai-viet_v01.html` (chuyện thật cho mỗi bài), các thông tin cá nhân ở mục Việc Linh cần làm.
 
 
 ## Trạng thái
@@ -121,7 +121,8 @@ Cập nhật: 14/12/2026 (bàn giao sang tài khoản Claude mới, làm trên m
 - Đăng 12/12/2026 (Linh giao: "các việc cần tôi đều duyệt và làm giúp tôi"): "Luật Hick" và "Hiệu ứng thẩm mỹ và khả dụng" (VI và EN). Trước khi đăng, Claude đối chiếu mọi câu nói về FanPlus Live và Healing UI với case study và ảnh màn hình (bảng 参加者 có ba tab 出演中, リクエスト, 視聴者); viết lại một câu diễn giải ở bài Hick cho bám đúng màn hình (hai đường mời fan gắn với thứ nghệ sĩ đang xem). axe 0 lỗi, `check:layout` đạt ở cả hai bài, RSS VI và EN 3 bài.
 - `npm run shots -- /du-an /en/writing/luat-hick`: chụp trang ở 375 và 1280px, sáng và tối, cả trang (từ lg kéo cao khung nhìn cho đủ nội dung trong tấm nền), vào `shots/` (không đưa vào git). Dùng để Linh duyệt khi không có link preview.
 - 16/12/2026: Xoá hẳn 6 mục mẫu đang Nháp (Lab: Claude Cert Prep, Component Lab, Gradient Maker, Prompt Studio; Dự án: Creator Hub, Đặt lịch phòng khám) cùng ảnh, script `gen-sample-images.ts` (`npm run sample:images`) và file đánh dấu `public/images/.sample`. Linh duyệt theo đề xuất; muốn xem lại thì tìm trong lịch sử git trước commit này. Nội dung mẫu còn lại chỉ là Hồ sơ, kinh nghiệm, học vấn (chờ Linh xác nhận).
-- 16/12/2026: Logo và favicon đổi sang logo cam của Linh (`public/images/brand/logo-orange.svg` gốc, `logo-orange.png` 128px cho thanh bên, header điện thoại, ảnh OG, Keystatic; `src/app/icon.png` 96px, `src/app/apple-icon.png` 180px). Màu giao diện vẫn xanh Healing (chờ Linh quyết có đổi theo không).
+- 16/12/2026: Logo và favicon đổi sang logo cam của Linh (`public/images/brand/logo-orange.svg` gốc, `logo-orange.png` 128px cho thanh bên, header điện thoại, ảnh OG, Keystatic; `src/app/icon.png` 96px, `src/app/apple-icon.png` 180px). Màu giao diện: xem dòng 17/12.
+- 17/12/2026: Giao diện theo 100% preset shadcn `b27I2r68` (Rhea, Neutral, Blue, chart Neutral, Inter, bo 0.625rem) bằng `shadcn apply --only theme`; sidebar theo chế độ sáng tối; chữ nhấn sang `text-sidebar-primary`; giữ `--muted-foreground` 0.5 để axe 0 lỗi; ảnh OG đổi theo (`src/lib/og-theme.ts`). Trang `mau-nhan_v01` (xanh hay cam) không còn dùng.
 
 ## Quyết định đã chốt
 
@@ -163,6 +164,7 @@ Cập nhật: 14/12/2026 (bàn giao sang tài khoản Claude mới, làm trên m
 | 11/12/2026 | Tác giả commit dùng hoanghuilinh123@gmail.com (đổi lại 4 commit trước khi đẩy lần đầu) | Vercel Hobby chặn deploy nếu người commit không phải chủ project, như repo Healing Icons |
 | 11/12/2026 | Giữ font Inter `display: swap`, đo lại trên Vercel trước khi đổi | Kiểu chữ quan trọng với portfolio thiết kế |
 | 11/12/2026 | UI bám và nâng cấp từ bản Framer dang dở | Linh yêu cầu |
+| 17/12/2026 | Theo 100% preset shadcn `b27I2r68` (nhấn Blue, chart Neutral, sidebar theo chế độ), thay xanh lá Healing và bỏ phương án cam | Linh đổi ý; giữ icon `@healing-icons/react` (preset ghi Lucide), chữ nhấn `text-sidebar-primary` và `--muted-foreground` 0.5 để đạt tương phản |
 | 11/12/2026 | Brand xanh lá Healing (thay terracotta) | Linh chọn, đúng bản Framer |
 | 11/12/2026 | Tên miền mua sau khoảng 1 tháng; việc liên quan tên miền chờ tới lúc đó | Linh chọn |
 | 11/12/2026 | Dựng thẳng UI cả dự án bằng nội dung mẫu, thay thông tin thật sau | Linh chọn |

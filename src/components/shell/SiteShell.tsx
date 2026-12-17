@@ -12,7 +12,7 @@ import { Sidebar, SidebarProvider } from "@/components/ui/sidebar"
 import { TooltipProvider } from "@/components/ui/tooltip"
 
 /**
- * Khung lấy từ Framer: sidebar tối bên trái (shadcn `Sidebar`, `inset`, thu gọn còn icon bằng nút cạnh
+ * Khung lấy từ Framer: sidebar bên trái (shadcn `Sidebar`, `inset`, thu gọn còn icon bằng nút cạnh
  * breadcrumb hoặc Ctrl+B / ⌘B), ánh xanh ở đáy. Từ lg: tấm nền cố định (cách mép 8px), header đứng yên,
  * chỉ nội dung trong tấm nền cuộn; mép trái tấm nền theo bề rộng thanh bên (`peer-data-[state=collapsed]`).
  * Dưới lg: không có thanh bên (menu trượt ở header), cuộn cả trang, header dính trên cùng.
