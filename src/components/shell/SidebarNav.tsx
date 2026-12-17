@@ -62,7 +62,7 @@ export function SidebarNav({
   const tip = (text: string) => (onNavigate ? undefined : text)
 
   return (
-    <div className="contents text-sidebar-foreground">
+    <div className="dark contents text-sidebar-foreground">
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>

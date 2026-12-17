@@ -28,7 +28,7 @@ export default function MobileMenu({
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetContent
         side="left"
-        className="w-72 border-sidebar-border bg-sidebar p-0 text-sidebar-foreground shell-glow [&>[data-slot=sheet-close]]:text-sidebar" /* shadcn-ok: menu điện thoại là bản sao thanh bên, dùng token sidebar và nội dung tự canh lề */
+        className="dark w-72 border-sidebar-border bg-sidebar p-0 text-sidebar-foreground shell-glow" /* shadcn-ok: menu điện thoại là bản sao thanh bên luôn đen (lớp dark cho cả nút đóng), dùng token sidebar và nội dung tự canh lề */
         onCloseAutoFocus={(e) => {
           e.preventDefault()
           returnFocus.current?.focus()
