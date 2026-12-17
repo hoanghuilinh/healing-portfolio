@@ -123,6 +123,7 @@ Cập nhật: 14/12/2026 (bàn giao sang tài khoản Claude mới, làm trên m
 - 16/12/2026: Xoá hẳn 6 mục mẫu đang Nháp (Lab: Claude Cert Prep, Component Lab, Gradient Maker, Prompt Studio; Dự án: Creator Hub, Đặt lịch phòng khám) cùng ảnh, script `gen-sample-images.ts` (`npm run sample:images`) và file đánh dấu `public/images/.sample`. Linh duyệt theo đề xuất; muốn xem lại thì tìm trong lịch sử git trước commit này. Nội dung mẫu còn lại chỉ là Hồ sơ, kinh nghiệm, học vấn (chờ Linh xác nhận).
 - 16/12/2026: Logo và favicon đổi sang logo cam của Linh (`public/images/brand/logo-orange.svg` gốc, `logo-orange.png` 128px cho thanh bên, header điện thoại, ảnh OG, Keystatic; `src/app/icon.png` 96px, `src/app/apple-icon.png` 180px). Màu giao diện: xem dòng 17/12.
 - 17/12/2026: Giao diện theo 100% preset shadcn `b27I2r68` (Rhea, Neutral, Blue, chart Neutral, Inter, bo 0.625rem) bằng `shadcn apply --only theme`; sidebar theo chế độ sáng tối; chữ nhấn sang `text-sidebar-primary`; giữ `--muted-foreground` 0.5 để axe 0 lỗi; ảnh OG đổi theo (`src/lib/og-theme.ts`). Trang `mau-nhan_v01` (xanh hay cam) không còn dùng.
+- 17/12/2026: Ánh ở đáy, chữ "Linh" chuyển màu và ảnh OG pha xanh dương (`--sidebar-primary`, `--chart-2`, `--primary`) cho bớt nhạt, Linh duyệt; ảnh README chụp lại. Vercel báo "Deployment rate limited, retry in 24 hours" cho commit của PR #87: production còn màu xanh lá tới khi lượt deploy mở lại (lần merge sau tự deploy cả hai).
 
 ## Quyết định đã chốt
 
