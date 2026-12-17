@@ -124,6 +124,8 @@ Cập nhật: 14/12/2026 (bàn giao sang tài khoản Claude mới, làm trên m
 - 16/12/2026: Logo và favicon đổi sang logo cam của Linh (`public/images/brand/logo-orange.svg` gốc, `logo-orange.png` 128px cho thanh bên, header điện thoại, ảnh OG, Keystatic; `src/app/icon.png` 96px, `src/app/apple-icon.png` 180px). Màu giao diện: xem dòng 17/12.
 - 17/12/2026: Giao diện theo 100% preset shadcn `b27I2r68` (Rhea, Neutral, Blue, chart Neutral, Inter, bo 0.625rem) bằng `shadcn apply --only theme`; sidebar theo chế độ sáng tối; chữ nhấn sang `text-sidebar-primary`; giữ `--muted-foreground` 0.5 để axe 0 lỗi; ảnh OG đổi theo (`src/lib/og-theme.ts`). Trang `mau-nhan_v01` (xanh hay cam) không còn dùng.
 - 17/12/2026: Ánh ở đáy, chữ "Linh" chuyển màu và ảnh OG pha xanh dương (`--sidebar-primary`, `--chart-2`, `--primary`) cho bớt nhạt, Linh duyệt; ảnh README chụp lại. Vercel báo "Deployment rate limited, retry in 24 hours" cho commit của PR #87: production còn màu xanh lá tới khi lượt deploy mở lại (lần merge sau tự deploy cả hai).
+- 17/12/2026: Linh lưu Vercel token (phạm vi team hoanghuilinh's projects) vào Network secrets của môi trường healing-portfolio cho host `api.vercel.com`; Claude deploy lại `main` bằng API, production lên preset. Khi GitHub không tự deploy: `curl -X POST "https://api.vercel.com/v13/deployments?teamId=team_wrLYCEMMhBzcuOUbEjdhFcVf"` với `project` `prj_Gp09tAgTRLnXaIWuaTW9p5rjlDA3`, `target` production, `gitSource` github `hoanghuilinh/healing-portfolio` ref `main` (proxy tự gắn token). Lượt deploy 24 giờ trước lúc bị chặn: cả team 58, healing-ui 37, healing-portfolio 5.
+- 17/12/2026: Sidebar quay lại luôn đen ở cả hai chế độ (Linh duyệt bản thử), menu điện thoại cũng đen, nút đóng đồng nhất.
 
 ## Quyết định đã chốt
 
@@ -165,6 +167,7 @@ Cập nhật: 14/12/2026 (bàn giao sang tài khoản Claude mới, làm trên m
 | 11/12/2026 | Tác giả commit dùng hoanghuilinh123@gmail.com (đổi lại 4 commit trước khi đẩy lần đầu) | Vercel Hobby chặn deploy nếu người commit không phải chủ project, như repo Healing Icons |
 | 11/12/2026 | Giữ font Inter `display: swap`, đo lại trên Vercel trước khi đổi | Kiểu chữ quan trọng với portfolio thiết kế |
 | 11/12/2026 | UI bám và nâng cấp từ bản Framer dang dở | Linh yêu cầu |
+| 17/12/2026 | Sidebar luôn đen ở cả hai chế độ, chỉ nội dung đổi sáng tối | Linh thấy sidebar sáng theo preset là sai kỳ vọng; giữ như bản Framer |
 | 17/12/2026 | Giữ Keystatic, không chuyển sang Payload CMS | Payload miễn phí (MIT) nhưng cần cơ sở dữ liệu và chỗ lưu ảnh riêng, bỏ nội dung YAML/MDX trong Git và các lệnh check:content; một người biên tập thì Keystatic đủ |
 | 17/12/2026 | Theo 100% preset shadcn `b27I2r68` (nhấn Blue, chart Neutral, sidebar theo chế độ), thay xanh lá Healing và bỏ phương án cam | Linh đổi ý; giữ icon `@healing-icons/react` (preset ghi Lucide), chữ nhấn `text-sidebar-primary` và `--muted-foreground` 0.5 để đạt tương phản |
 | 11/12/2026 | Brand xanh lá Healing (thay terracotta) | Linh chọn, đúng bản Framer |
