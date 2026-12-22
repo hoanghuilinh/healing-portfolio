@@ -52,7 +52,9 @@ From version 2.0.0 (27/10/2026) I rebuilt it as a long-term design system for an
 
 ## From Figma to code
 
-The [coded Healing UI](https://healing-ui.vercel.app/docs) builds each component through a six step process, with Figma first. Claude reads every variant of the Figma set, drafts a prop mapping table for me to approve, and only then writes code on a shadcn (Base UI) base and wires in the tokens. I review by eye on a page that puts the Figma frame next to the live render, in light, dark, several brands, at 375 and 1280 px. Only after that does a component become **Stable**.
+The [coded Healing UI](https://healing-ui.vercel.app/docs) builds each component through a six step process, with Figma first. Claude reads every variant of the Figma set, drafts a prop mapping table, and only then writes code on a shadcn (Base UI) base and wires in the tokens. Next comes a page that puts the Figma frame beside the live render, to compare every detail. Only after that does a component become **Stable**.
+
+For the first components, such as Button and the Badge family, I approved every table and every comparison page myself. Since 16/12/2026 I have let Claude approve its own work through that same process, and the comparison pages are kept for me to look back on. What I keep are the decisions that are hard to undo: deleting or renaming things in Figma, changing the API of a Stable component, adding a new library.
 
 <Figure src="/images/projects/healing-ui/badge-docs.webp" alt="The Badge docs page of the coded Healing UI, marked Stable: a grid of 6 types, outline-pill, outline, soft, strong, solid, modern, by 12 colors, with the Foundations and Components menu on the left" caption="The Badge page on the docs site: a Stable label, a link back to the Figma set, one row per type in all 12 colors." size="wide" />
 
@@ -68,7 +70,7 @@ The [coded Healing UI](https://healing-ui.vercel.app/docs) builds each component
   { value: "875", label: "changelog lines recording each round of changes" }
 ]} />
 
-The audit score is my own, using the same 12 axes each time so runs are comparable; it is not an external review. The system is now moving into code: tokens are exported to JSON (13 collections, 1,345 variables), 316 components are planned, 103 components are Stable (from Button, Input and Select to Dialog, Table and Sidebar, as of 22/12/2026), and a Code sync page in Figma tracks changes in both directions.
+The audit score is my own, using the same 12 axes each time so runs are comparable; it is not an external review. The system is now moving into code: tokens are exported to JSON (13 collections, 1,345 variables), 325 Figma components are planned for code, 103 components are Stable (from Button, Input and Select to Dialog, Table and Sidebar, as of 22/12/2026), and a Code sync page in Figma tracks changes in both directions.
 
 ## Lessons
 
