@@ -44,6 +44,7 @@ Portfolio cá nhân của Linh (Hoàng Huy Linh), UX/UI Designer 10 năm kinh ng
 
 ## Cách làm việc
 
+- **Phạm vi phiên: chỉ làm Healing Portfolio** (Linh chốt 22/12/2026). Không đề xuất, không sửa code, không mở PR hay merge ở repo khác của Linh (`healing-ui`, `Healing-Icons`...), kể cả khi viết bài hay case study mà thấy lỗi bên đó. Mỗi dự án có phiên riêng. Repo khác chỉ được đọc để lấy số liệu, ảnh cho portfolio. "Duyệt tất cả theo đề xuất" cũng chỉ tính việc của portfolio, và mục "Đề xuất thêm" chỉ ghi việc của portfolio.
 - Việc lớn: đề xuất kế hoạch, chờ Linh duyệt. Việc nhỏ: cứ làm.
 - "Duyệt tất cả theo đề xuất của bạn" nghĩa là làm hết mục "Đề xuất thêm" gần nhất.
 - Mỗi việc một nhánh `claude/<chủ-đề>`, PR nháp; CI xanh (job `check`: lint, typecheck, build, check:404, check:layout, check:flows) mới chuyển ready và squash merge. Nhánh `claude/*` không deploy lên Vercel (`vercel.json` `git.deploymentEnabled`, chốt 13/12/2026 sau khi hết 100 deploy/ngày của gói Hobby), nên PR không có link preview và không chờ Vercel; chỉ `main` deploy, mỗi lần merge một deploy. Vẫn kiểm tra hết trên máy rồi mới push, mỗi PR cố gắng push một lần (đỡ tốn lượt chạy CI).

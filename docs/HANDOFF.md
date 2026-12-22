@@ -5,7 +5,6 @@ Cập nhật: 22/12/2026 (phiên đám mây). Bản đầy đủ trước khi d�
 ## Hiện tại (22/12/2026)
 
 - Production https://healing-portfolio-rho.vercel.app chạy bản mới nhất của `main`, vẫn chặn Google index.
-- Việc liên quan ở healing-ui (22/12/2026): CI chuyển sang chạy mọi file test (healing-ui#440), Combobox chọn nhiều giữ lựa chọn khi bấm Escape; quyết định và bài học ghi trong repo đó.
 - Nội dung thật: 3 case study, 6 Khoảnh khắc, 3 Hiệu ứng, 2 mục Lab, 6 bài viết (hết bài Nháp). Còn là mẫu: `profile.yaml`, `experience.yaml`, `education.yaml`. Linh chọn để nguyên ba link mạng xã hội mẫu và các số liệu trên web cho tới khi gửi thông tin thật (22/12/2026).
 - Làm việc trên phiên đám mây, không phải trên máy như dự kiến ngày 14/12.
 - Ba lịch tự chạy, giờ Việt Nam: mỗi sáng 6:41 deploy healing-ui; thứ Hai 14:23 so số liệu Healing UI và ảnh thẻ Lab, lệch thì mở PR sửa; thứ Tư 15:47 kiểm production, Lighthouse, link ngoài (chỉ báo).
