@@ -72,7 +72,7 @@ Bảng đề xuất đã duyệt: `reviews/animation_v01.html`.
 - Form Cộng tác: nút "Copy email" (`CopyButton`, báo qua `aria-live`), dòng thời gian phản hồi ngay trên nút gửi; sau lần gửi lỗi, ô nào sửa đúng thì lỗi tự mất; lỗi máy chủ kèm email để gửi tay.
 - RSS Bài viết: `/bai-viet/rss.xml`, `/en/writing/rss.xml` (tạo lúc build, `src/lib/rss.ts`), có thẻ `link rel="alternate"` trên mọi trang và link ở chân trang.
 - Callout trong MDX: `Alert` (`role="note"`). 404: `Empty`.
-- Hình minh hoạ trong bài viết: `src/components/mdx/diagrams.tsx` (`PricingAnchor`, `HickCurve`), SVG vẽ bằng token (`fill-primary`, `stroke-border`...) nên tự đổi theo sáng tối; chữ trong hình truyền từ MDX theo từng ngôn ngữ; khối ngoài `role="img"` với `aria-label` là mô tả đầy đủ, SVG `aria-hidden`. Sơ đồ theo công thức phải ghi "Hình minh hoạ theo công thức, không phải số đo" trong chú thích.
+- Hình minh hoạ trong bài viết: `src/components/mdx/diagrams.tsx` (`PricingAnchor`, `HickCurve`, `PercentBars` cho số liệu thật có nguồn), SVG vẽ bằng token (`fill-primary`, `stroke-border`...) nên tự đổi theo sáng tối; chữ trong hình truyền từ MDX theo từng ngôn ngữ; khối ngoài `role="img"` với `aria-label` là mô tả đầy đủ, SVG `aria-hidden`. Sơ đồ theo công thức phải ghi "Hình minh hoạ theo công thức, không phải số đo" trong chú thích.
 - Cuối bài viết: khối Đọc tiếp (tối đa 2 bài chung nhiều tag nhất, dùng `PostRow`) và Dự án liên quan (`ProjectCard` của các dự án trong trường `projects`), đặt trước khối Cộng tác.
 - Form Cộng tác: `Field`, `FieldLabel`, `FieldError`, `FieldSet`; Dịch vụ `Checkbox`, Ngân sách `RadioGroup` dạng ô chọn.
 - Không dùng `Avatar` vì cần `next/image` để tối ưu ảnh chân dung (LCP).

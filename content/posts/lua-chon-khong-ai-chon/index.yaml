@@ -1,0 +1,18 @@
+handle: "Lựa chọn không ai chọn"
+title:
+  vi: "Lựa chọn không ai chọn: vì sao thiết lập mặc định mạnh đến thế"
+  en: "The choice nobody made: why default settings are so powerful"
+lead:
+  vi: "Phần lớn thiết lập trên máy bạn không phải do bạn chọn, và có khi cũng chẳng ai thật sự chọn. Bài này giải thích hiệu ứng mặc định từ một tính năng tự lưu bị tắt oan và một thí nghiệm về hiến tạng. Và làm sao để biết một mặc định đang giúp người dùng hay đang lợi dụng họ."
+  en: "You didn't choose most of the settings on your devices, and sometimes nobody really did. This post explains the default effect through an autosave feature that was off by accident and an experiment on organ donation. It also looks at how to tell whether a default is helping people or using them."
+category: thiet-ke
+cover: /images/posts/lua-chon-khong-ai-chon/cover.webp
+coverAlt:
+  vi: "Ba thẻ lựa chọn giống nhau, thẻ ở giữa đã được chọn sẵn với viền xanh và chấm tròn xanh"
+  en: "Three identical option cards, the middle one already selected with a blue outline and a blue dot"
+tags: [tam-ly-hoc, mac-dinh, ux]
+projects: [fanplus-live]
+date: "2026-12-22"
+featured: false
+status: published
+sample: false
