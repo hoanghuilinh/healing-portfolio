@@ -134,7 +134,7 @@ export const ExperienceSchema = z.object({
 
 export const EducationSchema = z.object({
   schools: z.array(z.object({ school: Text2, degree: Text2, start: Month, end: Month, note: Text2.optional() })),
-  certifications: z.array(z.object({ name: z.string(), issuer: z.string(), date: Month, url: z.url().optional() })),
+  certifications: z.array(z.object({ name: z.string(), issuer: z.string(), date: Month, url: z.url().optional() })).default([]),
   sample: z.boolean().default(false),
 })
 
