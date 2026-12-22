@@ -8,8 +8,8 @@ Cập nhật: 22/12/2026 (phiên đám mây). Bản đầy đủ trước khi d�
 - Việc liên quan ở healing-ui (22/12/2026): CI chuyển sang chạy mọi file test (healing-ui#440), Combobox chọn nhiều giữ lựa chọn khi bấm Escape; quyết định và bài học ghi trong repo đó.
 - Nội dung thật: 3 case study, 6 Khoảnh khắc, 3 Hiệu ứng, 2 mục Lab, 6 bài viết (hết bài Nháp). Còn là mẫu: `profile.yaml`, `experience.yaml`, `education.yaml`. Linh chọn để nguyên ba link mạng xã hội mẫu và các số liệu trên web cho tới khi gửi thông tin thật (22/12/2026).
 - Làm việc trên phiên đám mây, không phải trên máy như dự kiến ngày 14/12.
-- Hai lịch tự chạy, giờ Việt Nam: thứ Hai 14:23 so số liệu Healing UI và ảnh thẻ Lab, lệch thì mở PR sửa; thứ Tư 15:47 kiểm production, Lighthouse, link ngoài (chỉ báo).
-- Vercel Hobby giới hạn 100 deploy mỗi ngày cho mọi dự án của Linh. healing-ui merge nhiều nên có thể hết lượt; Linh chọn giữ cách deploy theo từng lần merge (22/12/2026). Hết lượt thì chờ mở lại rồi deploy commit mới nhất của `main`.
+- Ba lịch tự chạy, giờ Việt Nam: mỗi sáng 6:41 deploy healing-ui; thứ Hai 14:23 so số liệu Healing UI và ảnh thẻ Lab, lệch thì mở PR sửa; thứ Tư 15:47 kiểm production, Lighthouse, link ngoài (chỉ báo).
+- Vercel Hobby giới hạn 100 deploy mỗi ngày cho mọi dự án của Linh. healing-ui merge nhiều nên có thể hết lượt; Linh chọn cho healing-ui deploy mỗi sáng một lần (22/12/2026, thay lựa chọn deploy theo từng lần merge trước đó trong ngày): lịch "Deploy Healing UI mỗi sáng" 6:41. Merge vào healing-ui xong thì sáng hôm sau web mới đổi. Portfolio vẫn deploy theo từng lần merge.
 
 ## Trạng thái
 
