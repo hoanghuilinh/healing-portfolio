@@ -1,0 +1,83 @@
+You join an online meeting, turn to say something very private to someone at home, and then notice your name glowing on the screen. The mic is on. You don't know since when, or who heard what.
+
+Have you ever left a meeting and still looked back once more, just to be sure you were really out? The odd part is that nobody forced your mic on. Quite possibly you pressed "Join" yourself. You did agree. You just didn't know what you were agreeing to.
+
+In a meeting of ten people, that gap between *pressed* and *understood* costs you an awkward minute. In a live show, it costs a lot more.
+
+## A stranger, a microphone, and everyone watching
+
+[FanPlus Live](/en/projects/fanplus-live) is a live feature for several people at once: a few artists stream together, fans watch and comment, and an artist can invite a fan on stage to talk. It is the most memorable part of the product. It is also the easiest part to get wrong.
+
+For an artist, being on air is work. For a fan, it may be the first time ever. They could be lying in bed or sitting on a train, with family walking past behind them. One second they are watching; the next, their picture and voice reach everyone who is.
+
+And a live broadcast has no undo. You can mute the next second, not the last one. So for this feature I put safety before the interface: first settle what a fan needs to know before going live, then decide how good the screen should look.
+
+## Consent is not a button
+
+### We have been trained to click through
+
+In 2010, Rainer Böhme and Stefan Köpsell published a field experiment with 80,000 users of an online privacy tool. They showed the same consent dialog in several versions, with different wording and presentation. The closer it looked to a licence agreement, the more people accepted it blindly. The authors suggest we are so used to dialogs that block our way that agreeing has become a reflex.
+
+My favourite detail points the other way. When the button text suggested a voluntary decision, consent went *down*. On a growth chart that is bad news. From the user's side, it may be a sign that they had just noticed they had a choice.
+
+If the FanPlus invitation looked like one of those familiar dialogs, with a grey paragraph and an "OK" button, many fans would press it on reflex, at the very moment when reflex is the wrong tool.
+
+### Show it, don't just say it
+
+<Figure src="/images/projects/fanplus-live/stage.webp" alt="Three fan screens: waiting for a request to be approved, the invitation sheet with a camera preview and two switches, and being on stage with a green notice bar" caption="Left to right: asking to join, receiving the invitation, on air. The middle screen is the few seconds this post is about." size="wide" frame="none" />
+
+The invitation sheet shows the fan's own camera right away. "Your camera will be turned on" is information; seeing yourself with uncombed hair and a pile of laundry behind you is a fact. People can skim a sentence. It is hard to skim your own face.
+
+Next to it are two switches, camera and mic, so fans can set them before going up instead of hunting for them once they are there. Then one sentence states the consequence plainly: if you join, your video and audio will be broadcast to all viewers. Not "the app needs access", but who will see you, and what they will see.
+
+The buttons also name what they do. The main one says "Agree and join". Below it is "Decline this time". *This time* is a small phrase, but it gives fans a polite way out: saying no today doesn't mean saying no to an artist they love.
+
+### Silence means no
+
+The invitation has a countdown. On the screen above, the line reads: declines automatically in 23 seconds. Countdowns are usually there to make people buy before it's too late, so at first glance one seems out of place here. The difference is what happens at zero.
+
+When time runs out, the fan does *not* go live. Putting the phone down to get some water, feeling flustered, not finishing the text: all of it leads to the safe side. The clock is there so an artist isn't left waiting for someone who has walked away, not to rush a fan past thinking.
+
+<Callout tone="insight">
+To find out whose side a design is on, look at what happens when the user does nothing at all.
+</Callout>
+
+## After the press
+
+Good consent doesn't end with the press. Someone can understand perfectly well when they press, and forget ten minutes later.
+
+So the whole time a fan is on stage, a coloured bar stays at the top: "You're on stage. Your video and audio are being broadcast to everyone." The buttons for camera, mic and leaving the stage sit below, always in the same place. Going up takes a confirmation sheet; coming down is always within reach. Someone asks at the way in, and the way out stays open.
+
+Artists need their own way out too. Muting a guest or asking one to leave takes a single tap, because when something goes wrong on air, nobody is calm enough to search a three-level menu. Every action is logged for the operations team.
+
+And when the network stutters, the first thing to appear is a notice that doesn't block anything, saying the show is still running and to hold on. Only after ten seconds does it become an error. A nervous person facing a screen full of ERROR will press at random, and random presses on air are something nobody wants.
+
+## Don't add steps just to feel safe
+
+It would be easy to conclude from all this that more confirmation means more safety. I think it's the opposite.
+
+Every safety step has a price. Nielsen Norman Group brings up the boy who cried wolf: ask too often about routine things and people stop paying attention, and the dialog loses its power to prevent errors. Asking five times is not five times safer than asking once. Sometimes it is only safer for the product team, who can later say "but the user agreed".
+
+The sheet above isn't the final answer either. In the current design, both the camera and mic switches start on. The reasoning is sensible: if you're invited to talk, you need picture and sound, and you can see both switches before pressing. But you could also argue that the mic should start off, so that the first sound to go out is always one the fan chose to turn on. The price would be guests talking happily while nobody hears them. Which argument wins depends on watching real fans use it, not on guessing.
+
+I'm more certain about how to choose where friction goes. Comments, hearts: let people act at once and fix mistakes later. Save the slowing down for the one place where a press can't be taken back.
+
+## Three questions to take with you
+
+Not every product has a stage and an audience. But nearly every product has a button that is hard to take back: emailing a whole list, sending money, posting publicly, sharing a location. Before drawing that button, it helps to ask three things.
+
+1. Right before pressing, can people *see* the consequence, or only read about it?
+2. If they do nothing, what happens, and who does that benefit?
+3. After pressing, do they know they are in that state, and is the way out easier than the way in?
+
+## In closing
+
+Back to the meeting at the start. What you needed then was not another dialog asking "Are you sure you want to join?". You needed to see that the mic was on, before the words left your mouth.
+
+The seconds before going live are so short that nobody remembers them later, but long enough for a person to decide for themselves. A designer's job is not to take those seconds away.
+
+## References
+
+- Böhme, R. and Köpsell, S. (2010). [Trained to accept? A field experiment on consent dialogs](https://doi.org/10.1145/1753326.1753689). *CHI '10*, 2403 to 2406.
+- Nielsen, J. [Confirmation Dialogs Can Prevent User Errors, If Not Overused](https://www.nngroup.com/articles/confirmation-dialog/). Nielsen Norman Group.
+- Screens and stage rules come from the [FanPlus Live case study](/en/projects/fanplus-live).
