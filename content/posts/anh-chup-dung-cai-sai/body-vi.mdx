@@ -1,0 +1,88 @@
+Cuối ngày, bạn sửa thêm một chút rồi đẩy code lên. Vài phút sau, một hàng dấu tích xanh hiện ra. Bạn gập máy, nhẹ người. Sáng hôm sau, có người gửi cho bạn một tấm ảnh chụp màn hình, kèm đúng một câu: "Chỗ này là cố ý hả?"
+
+Đã bao giờ bạn nhìn hàng dấu xanh ấy rồi tự hỏi, rốt cuộc nó đang nói điều gì? Ta hay đọc nó thành "mọi thứ đều ổn". Thật ra nó chỉ nói: những gì được hỏi thì đã trả lời đúng. Còn những gì chưa ai hỏi, nó im lặng, và sự im lặng ấy cũng màu xanh.
+
+## Một trò chơi tìm điểm khác nhau
+
+[Healing UI](/du-an/healing-ui) dùng cách kiểm gọi là so ảnh (*visual regression testing*). Lần đầu, máy chụp từng phần của trang và cất đi làm ảnh gốc. Từ đó, mỗi lần code thay đổi, máy chụp lại rồi đặt hai tấm cạnh nhau, dò từng điểm ảnh. Khác nhau quá mức cho phép thì báo đỏ.
+
+Nó giống trò tìm điểm khác nhau trên báo thiếu nhi, chỉ là người chơi không bao giờ mỏi mắt. Nhưng trò chơi nào cũng có luật, và ở đây luật do ta đặt: khác bao nhiêu mới tính là khác, tấm nào được đem ra so. Ba câu chuyện dưới đây đều bắt đầu từ một chỗ hở trong luật.
+
+## Lần một: máy thấy khác, nhưng cho qua
+
+Một số nút của Healing UI có viền chuyển màu rất mảnh. Có lần, một dòng CSS viết tắt lặng lẽ xoá mất thiết lập của dòng khác, làm lớp chuyển màu tràn ra phủ kín cả nút thay vì chỉ nằm ở viền. Lỗi lộ ra khi đặt nút cạnh bản Figma, rồi được sửa.
+
+Bộ so ảnh ra đời ngay sau đó. Trước khi tin nó, có một việc nên làm: đem chính lỗi cũ trở lại, xem nó có kêu không. Kết quả là 28 trên 29 bài kiểm vẫn xanh.
+
+Lý do nằm ở một con số không ai để ý. Playwright, công cụ dùng để so ảnh, có một ngưỡng cho biết hai màu lệch nhau bao nhiêu thì mới tính là khác, và [mặc định là 0,2](https://playwright.dev/docs/test-snapshots) trên thang từ 0 đến 1. Mức đó hợp lý cho nhiều trang web. Với một lớp chuyển màu nhạt phủ lên nút, nó quá dễ dãi. Hạ xuống 0,02, vẫn lỗi ấy, 27 trên 29 bài kiểm chuyển sang đỏ.
+
+<Metrics items={[
+  { value: "1/29", label: "bài kiểm bắt được lỗi, với ngưỡng màu mặc định 0,2" },
+  { value: "27/29", label: "bài kiểm bắt được cùng lỗi đó, với ngưỡng 0,02" }
+]} />
+
+Chuông báo cháy cũng vậy. Ta không biết nó có kêu hay không cho tới khi thử thổi khói vào.
+
+## Lần hai: lỗi quá nhỏ so với bức ảnh
+
+Badge group là một nhãn nhỏ có một chấm tròn bên trong, rộng 6 pixel. Chấm ấy đổi sang màu khác, và bộ kiểm vẫn xanh.
+
+Lần này ngưỡng màu không có lỗi. Vấn đề là cách đếm: khi ấy một tấm ảnh chỉ bị coi là khác nếu hơn 0,5% số điểm ảnh thay đổi. Nghe chặt chẽ, cho tới khi bạn nhớ rằng phần trăm luôn phải hỏi thêm "của cái gì". Trang màu của Healing UI cao gần 9.000 pixel, 0,5% của nó là hàng chục nghìn điểm. Cả một ô màu có thể biến mất mà vẫn nằm trong mức cho phép.
+
+Một chấm 6 pixel chỉ có khoảng 28 điểm ảnh. Vì vậy luật mới không tính theo phần trăm nữa, mà đếm hẳn: tối đa 25 điểm, ít hơn đúng cái chấm nhỏ nhất cần bảo vệ. Con số này không lấy từ tài liệu nào. Nó đến từ câu hỏi: chi tiết nhỏ nhất mà mình không chấp nhận mất là gì?
+
+## Lần ba: tấm ảnh chụp đúng cái sai
+
+Hai lần trước, máy ít ra còn có cơ hội. Lần thứ ba thì không.
+
+Checkbox group và Radio group có một kiểu xếp gọi là responsive: trên điện thoại các lựa chọn xếp dọc, trên màn hình rộng thì xếp ngang. Trang tài liệu ghi rõ như thế. Nhưng mở ở cỡ nào, chúng cũng xếp dọc.
+
+<Figure src="/images/posts/anh-chup-dung-cai-sai/ngang-doc.webp" alt="Hai khung màn hình rộng giống nhau. Khung trái có ba lựa chọn xếp trên một hàng ngang. Khung phải có đúng ba lựa chọn đó xếp chồng thành một cột" caption="Minh hoạ dựng lại. Bên trái là điều tài liệu hứa trên màn hình rộng, bên phải là điều thật sự xảy ra. Nếu chỉ nhìn khung phải, không có gì trông sai cả." />
+
+Code dùng tên `sm:` để nói "từ màn hình này trở lên thì xếp ngang". Đó là tên quen tay của Tailwind, nhưng Healing UI đã bỏ bộ mốc mặc định và chỉ giữ hai mốc riêng là `tablet:` và `desktop:`. Gặp một mốc không tồn tại, công cụ không báo lỗi. Nó chỉ lẳng lặng không làm gì.
+
+Kiểu dọc có bài kiểm. Kiểu ngang cũng có. Riêng kiểu responsive, thứ nối hai kiểu kia lại, thì không, vì rất dễ nghĩ nó chỉ là tổng của hai phần đã đúng.
+
+Điều trớ trêu là đã có ảnh. Mỗi lần chạy, máy vẫn chụp mọi trang tài liệu ở hai cỡ 375 và 1280 pixel để người xem lại. Những tấm ảnh ấy chụp đúng cái sai, rõ nét, và nằm yên trong thư mục. Chúng không được đem so với gì cả, còn ai lướt qua thì cũng chỉ thấy các lựa chọn xếp dọc ngay ngắn. Một lỗi trông gọn gàng thì hiếm khi bị hỏi giấy tờ.
+
+Nó chỉ lộ ra khi một component khác, Dialog, dùng lại đúng cái mốc ấy. Hàng nút ở chân hộp thoại đáng lẽ nằm ngang thì không chịu nằm ngang, và ở đó thì nhìn là thấy.
+
+Bản sửa có hai phần. Một bài kiểm không chụp ảnh mà hỏi thẳng trình duyệt: ở 375 pixel đang xếp dọc phải không, ở 1280 pixel đang xếp ngang phải không. Và một luật quét code, chặn luôn mọi mốc màn hình không có trong hệ thống, để lần sau lỗi này không cần tới ai tinh mắt.
+
+<Callout tone="insight">
+So ảnh trả lời câu "có khác lần trước không". Nó không trả lời được câu "có đúng không". Nếu lần đầu đã sai, nó sẽ trung thành canh giữ cái sai ấy cho bạn.
+</Callout>
+
+## Vậy cứ siết hết cỡ là xong?
+
+Đọc tới đây, dễ có cảm giác câu trả lời là hạ mọi ngưỡng về 0 và chụp mọi thứ. Healing UI cũng từng nếm thử mặt kia của sự chặt chẽ.
+
+Một hôm, bộ kiểm báo đỏ vì lệch 51 điểm ảnh ở vòng sáng quanh một nút. Chạy lại, không sửa gì, nó xanh. Trên máy làm việc, chụp 72 lần thì 72 tấm giống hệt nhau. Giả thuyết đầu tiên, rằng các máy kiểm dùng chip khác nhau, nghe rất hợp lý và sai. Phải cho sáu máy cùng chụp, mỗi máy năm lần, thủ phạm mới lộ mặt: hiệu ứng làm mờ nền được vẽ ra hai, ba kiểu khác nhau, ngay trên cùng một máy.
+
+Chuông kêu bừa còn nguy hiểm hơn chuông không kêu, vì nó dạy người ta thói quen bấm chạy lại cho tới khi xanh. Cách dễ nhất lúc đó là nới ngưỡng ra một chút. Healing UI chọn cách khác: tắt hiệu ứng làm mờ trong lúc chụp và giữ nguyên ngưỡng. Cái giá là độ mờ từ nay phải kiểm bằng mắt, và điều đó được ghi hẳn vào code, ngay cạnh dòng tắt nó đi.
+
+Bộ kiểm nào cũng có điểm mù. Khác biệt nằm ở chỗ điểm mù ấy có được viết ra hay không.
+
+## Ba câu hỏi trước khi tin một màu xanh
+
+**Nó đã từng đỏ chưa?** Đem một lỗi có thật trở lại và xem nó có kêu không. Một bài kiểm chưa từng đỏ là một lời hứa chưa ai thử.
+
+**Lỗi nhỏ nhất mình muốn bắt là gì?** Chọn chi tiết ấy trước, rồi mới đặt ngưỡng nhỏ hơn nó. Đừng nhận con số mặc định chỉ vì nó có sẵn.
+
+**Điều gì chưa được hỏi?** Tìm những chỗ "chắc là đúng thôi, vì hai phần kia đều đúng". Lời hứa nào có trong tài liệu thì nên có một bài kiểm hỏi đúng lời hứa đó.
+
+Nếu bạn là designer và không viết test, ba câu này vẫn dùng được khi duyệt một bản giao diện. Thay "bài kiểm" bằng "danh sách kiểm tra" là đủ.
+
+## Lời kết
+
+Khi viết tới lần thứ ba, mình mở lại sổ bài học của dự án. Dòng ghi hôm đó nói bộ so ảnh "không bắt được" lỗi. Tìm trong kho ảnh gốc thì phần này chưa từng có tấm nào. Đến cả ghi chép về một điểm mù cũng có điểm mù của nó.
+
+Dấu tích xanh vẫn là thứ dễ chịu để nhìn vào cuối ngày. Mình chỉ tập đọc nó chậm hơn một chút: không phải "mọi thứ đều ổn", mà là "những gì ta đã nghĩ tới thì đang ổn". Phần còn lại vẫn cần một người tò mò.
+
+## Nguồn tham khảo
+
+- Playwright. [Visual comparisons](https://playwright.dev/docs/test-snapshots): ngưỡng màu, số điểm ảnh cho phép, và lưu ý ảnh có thể khác nhau giữa các máy.
+- Tailwind CSS. [Responsive design](https://tailwindcss.com/docs/responsive-design): bộ mốc màn hình mặc định và cách thay bằng mốc riêng.
+- Healing UI: [sổ bài học](https://github.com/hoanghuilinh/healing-ui/blob/main/docs/lessons.md).
+- Healing UI: [bộ so ảnh](https://github.com/hoanghuilinh/healing-ui/blob/main/tests/visual.spec.ts).
+- Healing UI: [bài kiểm hướng xếp](https://github.com/hoanghuilinh/healing-ui/blob/main/tests/field-responsive.spec.ts).

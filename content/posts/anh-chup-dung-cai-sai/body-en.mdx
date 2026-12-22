@@ -1,0 +1,88 @@
+At the end of the day you make one last change and push the code. A few minutes later a row of green ticks appears. You close the laptop, relieved. The next morning someone sends you a screenshot with a single line: "Is this on purpose?"
+
+Have you ever looked at that green row and wondered what it is actually saying? We tend to read it as "everything is fine". What it really says is that the questions we asked got the right answers. About the questions nobody asked it stays silent, and that silence is green too.
+
+## A game of spot the difference
+
+[Healing UI](/en/projects/healing-ui) uses a kind of check called *visual regression testing*. The first time, the machine photographs each part of a page and stores it as the reference. From then on, whenever the code changes, it takes the photo again, puts the two side by side and compares them pixel by pixel. If they differ more than allowed, it turns red.
+
+It is the spot-the-difference puzzle from a children's magazine, played by someone whose eyes never tire. But every game has rules, and here we write them: how different counts as different, and which pictures get compared at all. All three stories below begin with a gap in the rules.
+
+## Story one: the machine saw it and let it pass
+
+Some Healing UI buttons have a very thin gradient border. At one point a CSS shorthand quietly wiped out a setting from another line, and the gradient spilled over the whole button instead of staying on its edge. It showed up when the button was placed next to its Figma version, and it was fixed.
+
+The screenshot check was built right after that. Before trusting it, there was one thing worth doing: bring the old bug back and see whether the alarm rings. 28 of 29 tests stayed green.
+
+The reason was a number nobody had looked at. Playwright, the tool that compares the images, has a threshold for how far apart two colors must be before they count as different, and [the default is 0.2](https://playwright.dev/docs/test-snapshots) on a scale from 0 to 1. That is reasonable for many websites. For a faint gradient laid over a button, it is far too forgiving. With the threshold lowered to 0.02, the same bug turned 27 of 29 tests red.
+
+<Metrics items={[
+  { value: "1/29", label: "tests caught the bug with the default color threshold of 0.2" },
+  { value: "27/29", label: "tests caught the same bug with a threshold of 0.02" }
+]} />
+
+Smoke alarms are like that. You do not know whether one works until you blow some smoke at it.
+
+## Story two: a bug too small for its picture
+
+Badge group is a small label with a round dot inside, 6 pixels wide. The dot changed to a different color, and the check stayed green.
+
+This time the color threshold was not to blame. The problem was the counting: back then, a picture only counted as different if more than 0.5% of its pixels had changed. That sounds strict until you remember that a percentage always needs the question "of what?" The Healing UI colors page is almost 9,000 pixels tall, and 0.5% of it is tens of thousands of pixels. An entire swatch could vanish and still be within the limit.
+
+A 6 pixel dot is only about 28 pixels in total. So the new rule dropped percentages and simply counts: 25 pixels at most, just under the smallest dot it has to protect. That number did not come from any documentation. It came from a question: what is the smallest detail I am not willing to lose?
+
+## Story three: a perfect picture of the wrong thing
+
+In the first two stories the machine at least had a chance. In the third it did not.
+
+Checkbox group and Radio group have a layout called responsive: options stack on a phone and sit in a row on a wide screen. The documentation page says so clearly. Yet at every size, they stacked.
+
+<Figure src="/images/posts/anh-chup-dung-cai-sai/ngang-doc.webp" alt="Two identical wide screen frames. In the left one, three options sit in a single row. In the right one, the same three options are stacked in a column" caption="A redrawn illustration. On the left, what the documentation promised on a wide screen; on the right, what really happened. If you only saw the right frame, nothing would look wrong." />
+
+The code used the name `sm:` to say "from this screen size up, use a row". It is a familiar Tailwind name, but Healing UI had removed the default set of breakpoints and kept only two of its own, `tablet:` and `desktop:`. When it meets a breakpoint that does not exist, the tool raises no error. It quietly does nothing.
+
+The stacked layout had a test. So did the row. The responsive one, the thing connecting the two, had none, because it was easy to assume it was just the sum of two parts that already worked.
+
+The irony is that there were pictures. On every run, the machine still photographs each documentation page at 375 and 1280 pixels for a person to look through. Those pictures captured the wrong thing perfectly, in sharp focus, and sat in their folder. They were not compared with anything, and anyone skimming them would only have seen options in a neat column. A bug that looks tidy is rarely asked for its papers.
+
+It only surfaced when another component, Dialog, used the same breakpoint. The row of buttons at the bottom of the dialog refused to become a row, and there you could see it at a glance.
+
+The fix had two parts. One is a test that takes no picture and asks the browser directly: at 375 pixels, are you stacking? At 1280 pixels, are you in a row? The other is a rule that scans the code and blocks any breakpoint the system does not have, so that next time this bug will not depend on someone with sharp eyes.
+
+<Callout tone="insight">
+A screenshot comparison answers "is this different from last time?" It cannot answer "is this right?" If the first picture was wrong, it will guard that mistake for you faithfully.
+</Callout>
+
+## So just tighten everything?
+
+By now it is tempting to conclude that every threshold should be zero and everything should be photographed. Healing UI has tasted the other side of strictness too.
+
+One day the check turned red over 51 pixels in the ring around a button. Run again with nothing changed, it was green. On the working machine, 72 photos in a row came out identical. The first theory, that the test machines had different chips, sounded very sensible and was wrong. It took six machines, each taking five photos, to expose the culprit: the background blur effect was being drawn in two or three different ways on the very same machine.
+
+An alarm that rings at random is more dangerous than one that stays silent, because it teaches people to press "run again" until it turns green. The easy way out was to loosen the threshold a little. Healing UI chose another: switch the blur off while taking the photo and leave the threshold alone. The price is that blur now has to be checked by eye, and that is written in the code, right next to the line that turns it off.
+
+Every set of tests has blind spots. The difference is whether they are written down.
+
+## Three questions before you trust a green tick
+
+**Has it ever been red?** Bring back a real bug and see whether it rings. A test that has never failed is a promise nobody has tried.
+
+**What is the smallest bug I want to catch?** Choose that detail first, then set the threshold below it. Do not accept the default just because it is there.
+
+**What has not been asked?** Look for the places that are "probably fine, since the other two parts are fine". Any promise made in the documentation deserves a test that asks about that exact promise.
+
+If you are a designer who does not write tests, these three still work when you review a screen. Replace "test" with "checklist" and you are set.
+
+## Closing thoughts
+
+When I got to the third story, I reopened the project's lessons log. The note from that day says the screenshot comparison "did not catch" the bug. In the folder of reference images, there had never been a single one of that part. Even a note about a blind spot had a blind spot of its own.
+
+A green tick is still a pleasant thing to see at the end of the day. I am just learning to read it a little more slowly: not "everything is fine", but "the things we thought of are fine". The rest still needs someone curious.
+
+## References
+
+- Playwright. [Visual comparisons](https://playwright.dev/docs/test-snapshots): the color threshold, the allowed number of pixels, and a note that images can differ between machines.
+- Tailwind CSS. [Responsive design](https://tailwindcss.com/docs/responsive-design): the default breakpoints and how to replace them with your own.
+- Healing UI: [lessons log](https://github.com/hoanghuilinh/healing-ui/blob/main/docs/lessons.md) (in Vietnamese).
+- Healing UI: [the screenshot comparison](https://github.com/hoanghuilinh/healing-ui/blob/main/tests/visual.spec.ts).
+- Healing UI: [the layout direction test](https://github.com/hoanghuilinh/healing-ui/blob/main/tests/field-responsive.spec.ts).
