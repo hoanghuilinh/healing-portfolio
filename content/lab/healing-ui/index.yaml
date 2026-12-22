@@ -4,10 +4,10 @@ tagline:
   vi: "Design system Figma 1.565 biến, 10 màu thương hiệu, sáng và tối; tài liệu code đang dựng từng component."
   en: "A Figma design system with 1,565 variables, 10 brand colors, light and dark; code docs built one component at a time."
 url: "https://healing-ui.vercel.app"
-thumbnail: /images/lab/healing-ui/thumb-v2.webp
+thumbnail: /images/lab/healing-ui/thumb-103.webp
 thumbnailAlt:
-  vi: "Trang chủ Healing UI: câu giới thiệu Figma đi trước, code đi theo, ba con số và danh sách component Stable"
-  en: "The Healing UI home page: a Figma first, code follows intro, three numbers and the list of Stable components"
+  vi: "Trang chủ Healing UI: câu giới thiệu Figma đi trước, code đi theo, 103 component Stable, 6 trang foundations, 10 màu brand và danh sách component"
+  en: "The Healing UI home page: a Figma first, code follows intro, 103 Stable components, 6 foundations pages, 10 brand colors and the component list"
 category: design-system
 state: beta
 launchedAt: "2026-10"
