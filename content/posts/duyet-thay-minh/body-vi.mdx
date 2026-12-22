@@ -1,1 +1,83 @@
-Bài đang ở dạng dàn ý, nằm trong trường "Ý chính" của mục này. Thân bài viết sau khi Linh duyệt dàn ý và trả lời câu hỏi.
+Có một câu mình gõ nhiều đến mức thuộc lòng: "Duyệt tất cả theo đề xuất của bạn". Claude gửi một trang so sánh, liệt kê những chỗ cần quyết, kèm đề xuất cho từng chỗ. Mình trả lời bằng đúng câu đó. Hôm sau, thêm một trang nữa, thêm một lần câu đó.
+
+Đã bao giờ bạn bấm "Đồng ý" nhiều lần liên tiếp, rồi chợt tự hỏi mình đang quyết định, hay chỉ đang làm cái nút bấm? Nghe có vẻ ngược đời, nhưng một quy trình có người duyệt ở mọi bước vẫn có thể là quy trình chẳng ai thật sự xem gì.
+
+Ngày 16/12/2026, mình ghi vào bộ luật của [Healing UI](/du-an/healing-ui) một mục mới: chế độ tự chạy. Từ đó Claude tự duyệt việc của chính nó. Thứ mình giao đi không phải công việc, mà là quyền nói câu "ổn rồi".
+
+{/* LINH BỔ SUNG (câu a): lúc quyết định giao quyền, bạn nghĩ gì, có ngại gì không? Một hai câu là đủ. */}
+
+## Những ngày duyệt bằng tay
+
+Healing UI là design system của mình trong Figma, và bản code được dựng lại từ đó. Ở những ngày đầu, mỗi component phải dừng chờ mình hai lần. Lần một là bảng so sánh: Figma gọi thuộc tính này là gì, code sẽ gọi là gì, chỗ nào khác và vì sao. Lần hai là trang đặt ảnh Figma cạnh bản chạy thật. Qua cả hai, component mới được gắn nhãn Stable.
+
+Tới hết ngày 15/12, có 8 component Stable, gồm Button và họ Badge. Mười hai component khác đã có code nhưng chưa qua hết các bước. Phần viết code không còn là chỗ tắc. Chỗ tắc là mình.
+
+## Trước khi giao quyền, viết ra thế nào là "ổn"
+
+### Lằn ranh nằm ở chỗ có quay lại được không
+
+Phản xạ đầu tiên khi giao việc là chia theo độ khó: việc dễ để máy làm, việc khó giữ lại. Bộ luật của Healing UI chia theo cách khác, gần với hình ảnh hai loại cửa mà Jeff Bezos dùng trong [thư gửi cổ đông Amazon năm 2015](https://ir.aboutamazon.com/files/doc_financials/annual/2015-Letter-to-Shareholders.PDF): cửa một chiều, bước qua rồi khó quay lại, và cửa hai chiều, thấy không ổn thì mở cửa đi ra.
+
+Viết một component mới là cửa hai chiều, dù nó phức tạp tới đâu. Sai thì sửa. Đổi tên một thuộc tính trong Figma chỉ mất vài giây, nhưng là cửa một chiều, vì những màn hình đang dùng nó có thể hỏng theo. Vì thế Claude được tự quyết việc thứ nhất và phải dừng chờ mình ở việc thứ hai, cùng với việc xoá trong Figma, đổi API của component đã Stable, thêm thư viện và sửa chính bộ luật.
+
+### Bỏ bước chờ, không bỏ bước làm
+
+Trang so sánh vẫn được làm đủ cho từng component, chỉ khác là không ai phải ngồi đợi nó được duyệt. Tài liệu của từng component ghi rõ ai đã duyệt. Khi cần, mình mở lại được đúng thứ Claude đã nhìn thấy lúc nó nói "ổn".
+
+## Rồi con số nhảy vọt
+
+<Metrics items={[
+  { value: "8", label: "component Stable, hết ngày 15/12" },
+  { value: "131", label: "hết ngày 17/12, ngày thứ hai sau khi giao quyền" },
+  { value: "208", label: "hết ngày 21/12" }
+]} />
+
+Số này đếm theo từng component trong file Figma, kể cả những phần con nằm trong component lớn hơn. Đếm theo trang tài liệu thì ngày 22/12 có 103 component Stable. Cách đếm nào cũng cho thấy cùng một điều: khi bước chờ biến mất, phần còn lại chạy rất nhanh.
+
+Đây cũng là lúc nên dừng lại hỏi: những chữ "Stable" ấy đáng tin tới đâu?
+
+## Ảnh chụp đúng cái sai
+
+Healing UI có một lớp canh gác tự động: máy chụp ảnh từng trang component rồi so với ảnh gốc, lệch là báo. Nghe rất chắc chắn. Nhưng ngày 16/12, thanh nút của hộp thoại (Dialog) không chịu nằm ngang trên màn hình rộng. Lần theo nó, Claude tìm ra một lỗi cũ hơn: quy ước kích thước màn hình `sm:` không hề tồn tại trong hệ thống, nên mọi chỗ dùng nó đều im lặng không làm gì. Nhóm ô chọn (Checkbox group, Radio group) đáng lẽ xếp ngang trên màn hình lớn thì luôn xếp dọc.
+
+Vì sao máy so ảnh không báo? Vì ảnh gốc cũng được chụp lúc nhóm ô ấy đang xếp dọc. Máy so cái sai hôm nay với cái sai hôm qua, thấy giống hệt, và gật đầu.
+
+Công bằng mà nói, chuyện này không bắt đầu từ lúc máy tự duyệt. Ngày 12/12, khi mình còn duyệt từng component, Claude dựng lại một lỗi viền có thật để thử bộ so ảnh: 28 trên 29 bài kiểm tra vẫn xanh. Phải siết ngưỡng màu, 27 bài mới chuyển đỏ. Một ngày sau, lần quét định kỳ phát hiện 88 đoạn mô tả trong Figma đã hỏng ký tự sau một loạt lần sửa hàng loạt. Cả hai đều lọt qua lúc quy trình vẫn có người đứng gác.
+
+<Callout tone="insight">
+Máy so với cái đã có. Nó không biết cái đã có là sai.
+</Callout>
+
+## Người duyệt cũng biết lơ đãng
+
+Ngành hàng không gọi tên chuyện này từ lâu: tự mãn vì tự động hoá (*automation complacency*). Năm 1993, [một nghiên cứu](https://ntrs.nasa.gov/citations/19930055574) của Raja Parasuraman, Robert Molloy và Indramani Singh cho người tham gia làm nhiều việc cùng lúc, trong đó có việc trông một hệ thống tự động. Khi hệ thống có độ tin cậy đều đều, họ phát hiện lỗi của nó kém hẳn so với khi độ tin cậy lên xuống, chỉ sau khoảng 20 phút.
+
+Năm 2010, Parasuraman và Dietrich Manzey [tổng hợp lại các nghiên cứu](https://doi.org/10.1177/0018720810376055) và kết luận rằng cả người mới lẫn chuyên gia đều mắc, và luyện tập đơn thuần không chữa được.
+
+Đặt cạnh câu "Duyệt tất cả theo đề xuất của bạn", điều này khá khó chịu. Một người gật đầu lần thứ ba mươi trong ngày không phải lớp bảo vệ mạnh hơn máy bao nhiêu. Sự chú ý là thứ có hạn, và rải đều nó lên mọi quyết định cũng là một cách lãng phí. Giữ nó cho những cánh cửa một chiều thì hợp lý hơn.
+
+{/* LINH BỔ SUNG (câu b): từ 16/12, bạn có mở lại trang so nào không, có thấy cái nào chưa ổn không? */}
+
+## Đừng đọc con số như một lời khuyên
+
+Sẽ rất dễ kết bài bằng câu "hãy để AI tự duyệt, bạn sẽ nhanh gấp hai mươi lần". Mình không nghĩ vậy, vì hai lẽ.
+
+Thứ nhất, tốc độ ấy được trả trước. Trước dòng code đầu tiên, file Figma đã được làm lại từ cuối tháng 10, với quy tắc đặt tên thống nhất và một bộ hướng dẫn viết riêng cho AI đọc. Giao quyền duyệt cho máy trên một nền còn lộn xộn thì thứ được nhân lên là sự lộn xộn.
+
+Thứ hai, Stable do máy duyệt và Stable do người duyệt không giống nhau, và người dùng thư viện nên được biết điều đó. Việc của mình không biến mất, nó đổi chỗ: từ xem từng component sang đặt câu hỏi cho chính thước đo. Bài kiểm tra này có bắt được lỗi không, hay chỉ đang xanh? Ảnh gốc kia ai đã nhìn, và nhìn lúc nào?
+
+{/* LINH BỔ SUNG (câu c): một việc bạn sẽ không bao giờ giao cho AI duyệt là gì? */}
+
+## Lời kết
+
+Câu "ổn rồi" ngắn đến mức ta quên nó là một quyết định. Khi nói nó theo thói quen, ta đã giao nó đi từ lâu, chỉ là chưa viết ra giao cho ai và tới đâu.
+
+Viết ra được điều đó, thì người hay máy bấm nút không còn là câu hỏi quan trọng nhất. Câu hỏi còn lại là: nếu cái "ổn" ấy sai, ta sẽ biết bằng cách nào?
+
+## Nguồn tham khảo
+
+- Bezos, J. (2016). [2015 Letter to Shareholders](https://ir.aboutamazon.com/files/doc_financials/annual/2015-Letter-to-Shareholders.PDF). Amazon.
+- Parasuraman, R., Molloy, R. và Singh, I. L. (1993). [Performance consequences of automation-induced "complacency"](https://ntrs.nasa.gov/citations/19930055574). *International Journal of Aviation Psychology*, 3.
+- Parasuraman, R. và Manzey, D. H. (2010). [Complacency and Bias in Human Use of Automation: An Attentional Integration](https://doi.org/10.1177/0018720810376055). *Human Factors*, 52(3), 381 đến 410.
+- Healing UI: [bộ luật dự án, mục A13](https://github.com/hoanghuilinh/healing-ui/blob/main/CLAUDE.md).
+- Healing UI: [sổ bài học](https://github.com/hoanghuilinh/healing-ui/blob/main/docs/lessons.md).

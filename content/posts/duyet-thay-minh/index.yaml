@@ -3,8 +3,8 @@ title:
   vi: "Khi mình để AI tự duyệt: chuyện hậu trường Healing UI"
   en: "Letting AI approve its own work: behind Healing UI"
 lead:
-  vi: "Trong những ngày đầu làm Healing UI, mình duyệt từng component một. Rồi mình giao luôn việc duyệt cho Claude, và số component Stable tăng từ 8 lên 208 trong sáu ngày. Bài này kể điều gì khiến việc đó làm được, và chỗ nào máy vẫn duyệt sai."
-  en: "In the first days of Healing UI I approved every component myself. Then I handed approval to Claude, and Stable components went from 8 to 208 in six days. This post looks at what made that possible, and where the machine still approved the wrong thing."
+  vi: "Trong những ngày đầu làm Healing UI, mình duyệt từng component một. Rồi mình giao luôn việc duyệt cho Claude, và số component Stable tăng từ 8 lên 208 trong sáu ngày. Bài này kể điều gì khiến việc đó làm được, và vì sao một chữ \"ổn\" vẫn có thể sai, dù người hay máy nói ra."
+  en: "In the first days of Healing UI I approved every component myself. Then I handed approval to Claude, and Stable components went from 8 to 208 in six days. This post looks at what made that possible, and why a \"fine\" can still be wrong, whether a person or a machine says it."
 category: code
 tags: [design-system, ai, vibe-code]
 projects: [healing-ui]
@@ -13,7 +13,7 @@ featured: false
 status: draft
 sample: false
 ideas: |
-  DÀN Ý v1 (Claude lập 22/12/2026 từ lịch sử repo healing-ui, chờ Linh duyệt và trả lời câu hỏi)
+  DÀN Ý v1 (Claude lập 22/12/2026 từ lịch sử repo healing-ui, Linh duyệt dàn ý cùng ngày; thân bài VI, EN đã viết, còn chờ Linh trả lời câu hỏi a, b, c)
 
   Góc bài: giao việc cho AI không khó, giao quyền duyệt mới khó. Chỉ khai thác góc này, không kể lại cả dự án (case study đã kể).
 
@@ -36,14 +36,14 @@ ideas: |
      - Theo trang tài liệu: 103 component Stable ngày 22/12.
      - Ghi rõ cách đếm khi viết: 208 gồm cả phần con; không so với 103.
 
-  5. Chỗ máy duyệt sai (phần quan trọng nhất)
+  5. Vì sao chữ "ổn" vẫn sai (phần quan trọng nhất). Sửa khi viết: hai ví dụ sau xảy ra 12 và 13/12, trước khi giao quyền, nên không kể như lỗi của máy tự duyệt.
      - Ảnh so chụp đúng cái sai: class "sm:" không sinh ra CSS, nhóm Checkbox và Radio luôn xếp dọc, ảnh gốc cũng dọc nên test xanh. Lộ ra nhờ một chỗ khác: footer Dialog không nằm ngang ở 1000 px.
      - Test chưa chắc bắt được lỗi: dựng lại một lỗi viền thật, 28 trên 29 test vẫn xanh; hạ ngưỡng màu thì 27 trên 29 báo đỏ.
      - Sửa hàng loạt thì sai hàng loạt: 88 mô tả trong Figma bị mã hoá thêm một lớp, tới lần quét sau mới thấy.
      - Điểm chung: máy so với cái đã có, không biết cái đã có là sai.
 
   6. Phản biện: đừng đọc con số như bằng chứng AI thay được người duyệt
-     - Tốc độ tới từ file Figma đã dọn nhiều tháng và từ bộ luật viết sẵn.
+     - Tốc độ tới từ file Figma đã dọn từ bản 2.0.0 (27/10/2026) và từ bộ luật viết sẵn.
      - Stable do máy duyệt khác Stable do người duyệt; người đọc nên biết điều đó.
 
   7. Lời kết: quay lại câu sapo.
@@ -52,4 +52,3 @@ ideas: |
   a. Lúc quyết định để Claude tự duyệt, bạn nghĩ gì, có ngại gì không?
   b. Từ 16/12, bạn có mở lại trang so nào không? Có thấy cái nào chưa ổn không?
   c. Một việc bạn sẽ không bao giờ giao cho AI duyệt là gì?
-  d. Trước đó bạn đã dọn file Figma trong bao lâu? (ý 6 đang ghi "nhiều tháng", cần xác nhận)
