@@ -32,7 +32,9 @@ item(sample.length === 0, `Thay hoặc xoá nội dung mẫu (${sample.length} m
 // 2. Hồ sơ: mạng xã hội, email, số liệu trang chủ
 const profile = read("content/singletons/profile.yaml")
 const fakeSocials = (profile.socials ?? []).filter((s) => /example/.test(s.url)).map((s) => `${s.platform}: ${s.url}`)
-item(fakeSocials.length === 0, "Link mạng xã hội thật", fakeSocials)
+// Link mẫu đã ẩn (22/12/2026): chưa có link nào ngoài GitHub thì vẫn là việc còn thiếu, không tính là xong
+const hasRealSocial = (profile.socials ?? []).some((s) => s.platform !== "github" && !/example/.test(s.url))
+item(fakeSocials.length === 0 && hasRealSocial, "Link mạng xã hội thật", hasRealSocial ? fakeSocials : [...fakeSocials, "chưa có LinkedIn, Behance hay Dribbble (chân trang chỉ hiện GitHub)"])
 item(profile.sample !== true, 'Xác nhận email liên hệ và số liệu trang chủ, rồi bỏ tick "Nội dung mẫu" ở Hồ sơ', [
   `email: ${profile.email}`,
   ...(profile.stats ?? []).map((s) => `${s.value} ${s.label?.vi}`),
