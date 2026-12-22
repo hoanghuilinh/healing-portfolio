@@ -129,19 +129,21 @@ export async function AboutPage({ locale }: { locale: Locale }) {
             ))}
           </ul>
         </div>
-        <div>
-          <SectionTitle>{t.about.certifications}</SectionTitle>
-          <ul className="flex flex-col gap-3">
-            {education.certifications.map((c) => (
-              <li key={c.name}>
-                <p className="font-medium">{c.name}</p>
-                <p className="text-sm text-muted-foreground">
-                  {c.issuer} · {formatMonth(c.date, locale)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {education.certifications.length > 0 && (
+          <div>
+            <SectionTitle>{t.about.certifications}</SectionTitle>
+            <ul className="flex flex-col gap-3">
+              {education.certifications.map((c) => (
+                <li key={c.name}>
+                  <p className="font-medium">{c.name}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {c.issuer} · {formatMonth(c.date, locale)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       <ContactCta locale={locale} />

@@ -97,19 +97,21 @@ export async function CvPage({ locale }: { locale: Locale }) {
                 </div>
               ))}
             </section>
-            <section>
-              <h2 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">{t.about.certifications}</h2>
-              <ul className="mt-2 flex flex-col gap-2">
-                {education.certifications.map((c) => (
-                  <li key={c.name} className="text-sm">
-                    <p className="font-medium">{c.name}</p>
-                    <p className="text-muted-foreground">
-                      {c.issuer}, {formatMonth(c.date, locale)}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            {education.certifications.length > 0 && (
+              <section>
+                <h2 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">{t.about.certifications}</h2>
+                <ul className="mt-2 flex flex-col gap-2">
+                  {education.certifications.map((c) => (
+                    <li key={c.name} className="text-sm">
+                      <p className="font-medium">{c.name}</p>
+                      <p className="text-muted-foreground">
+                        {c.issuer}, {formatMonth(c.date, locale)}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </aside>
         </div>
       </article>

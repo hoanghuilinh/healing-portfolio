@@ -5,7 +5,7 @@ Cập nhật: 22/12/2026 (phiên đám mây). Bản đầy đủ trước khi d�
 ## Hiện tại (22/12/2026)
 
 - Production https://healing-portfolio-rho.vercel.app chạy bản mới nhất của `main`, vẫn chặn Google index.
-- Nội dung thật: 3 case study, 6 Khoảnh khắc, 3 Hiệu ứng, 2 mục Lab, 9 bài viết (hết bài Nháp). Còn là mẫu: `profile.yaml`, `experience.yaml`, `education.yaml`. Ba link mạng xã hội mẫu đã ẩn (Linh duyệt 22/12/2026), chân trang còn GitHub; có link thật thì thêm lại vào `socials`. Số liệu, kinh nghiệm, học vấn, chứng chỉ giữ nguyên cho tới khi Linh gửi thông tin thật.
+- Nội dung thật: 3 case study, 6 Khoảnh khắc, 3 Hiệu ứng, 2 mục Lab, 9 bài viết (hết bài Nháp). Còn là mẫu: `profile.yaml`, `experience.yaml`, `education.yaml`. Ba link mạng xã hội mẫu đã ẩn (Linh duyệt 22/12/2026), chân trang còn GitHub; có link thật thì thêm lại vào `socials`. Mục Chứng chỉ mẫu cũng đã ẩn ở Giới thiệu, CV và file PDF (Linh duyệt 22/12/2026); điền `certifications` trong `education.yaml` thì mục tự hiện lại, nhớ chạy `npm run cv:pdf`. Số liệu, kinh nghiệm, học vấn giữ nguyên cho tới khi Linh gửi thông tin thật.
 - Làm việc trên phiên đám mây, không phải trên máy như dự kiến ngày 14/12.
 - Ba lịch tự chạy, giờ Việt Nam: mỗi sáng 6:41 deploy healing-ui; thứ Hai 14:23 so số liệu Healing UI và ảnh thẻ Lab, lệch thì mở PR sửa; thứ Tư 15:47 kiểm production, Lighthouse, link ngoài (chỉ báo).
 - Vercel Hobby giới hạn 100 deploy mỗi ngày cho mọi dự án của Linh. healing-ui merge nhiều nên có thể hết lượt; Linh chọn cho healing-ui deploy mỗi sáng một lần (22/12/2026, thay lựa chọn deploy theo từng lần merge trước đó trong ngày): lịch "Deploy Healing UI mỗi sáng" 6:41. Merge vào healing-ui xong thì sáng hôm sau web mới đổi. Portfolio vẫn deploy theo từng lần merge.
