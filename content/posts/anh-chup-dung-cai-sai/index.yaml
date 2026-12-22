@@ -1,0 +1,18 @@
+handle: "Ảnh chụp đúng cái sai"
+title:
+  vi: "Ảnh chụp đúng cái sai: khi bộ kiểm báo xanh mà giao diện vẫn lỗi"
+  en: "A perfect picture of the wrong thing: when tests pass on a broken screen"
+lead:
+  vi: "Healing UI có một bộ so ảnh tự động: giao diện lệch đi là báo đỏ. Vậy mà vẫn có lỗi đi qua giữa một hàng dấu tích xanh. Bài này kể ba lần như thế, cách siết lại sau mỗi lần, và vì sao siết hết cỡ cũng không phải câu trả lời."
+  en: "Healing UI has an automated screenshot check: when the interface shifts, it turns red. And still, some bugs walked straight through a row of green ticks. This post tells three of those stories, what was tightened after each one, and why tightening everything is not the answer either."
+category: code
+cover: /images/posts/anh-chup-dung-cai-sai/cover.webp
+coverAlt:
+  vi: "Một khung màn hình có ba ô, ô giữa bị lệch khỏi hàng, nhưng góc khung vẫn gắn dấu tích xanh"
+  en: "A screen frame with three tiles, the middle one knocked out of line, still wearing a blue tick in the corner"
+tags: [design-system, kiem-thu, quy-trinh]
+projects: [healing-ui]
+date: "2026-12-22"
+featured: false
+status: published
+sample: false
