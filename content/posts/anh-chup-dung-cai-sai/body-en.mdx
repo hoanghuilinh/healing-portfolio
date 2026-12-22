@@ -77,6 +77,10 @@ If you are a designer who does not write tests, these three still work when you 
 
 When I got to the third story, I reopened the project's lessons log. The note from that day says the screenshot comparison "did not catch" the bug. In the folder of reference images, there had never been a single one of that part. Even a note about a blind spot had a blind spot of its own.
 
+And there is one more thing, which I only found out after publishing this post. The test from story three, the one that asks the browser directly and was written so that bug could never come back, had never run on the automated test machine. The machine only runs files named in a list, and nobody had added this one. Of 119 test files, 105 were not on that list. The row of ticks stayed green for six days.
+
+So the three questions above need another one in front of them: **is it actually being run?**
+
 A green tick is still a pleasant thing to see at the end of the day. I am just learning to read it a little more slowly: not "everything is fine", but "the things we thought of are fine". The rest still needs someone curious.
 
 ## References
