@@ -23,6 +23,7 @@
     "shots": "node scripts/shots.mjs",
     "review": "node scripts/review.mjs",
     "check:healing-ui": "node scripts/check-healing-ui.mjs",
+    "check:links": "node scripts/check-links.mjs",
     "lab:thumb": "node scripts/lab-thumb.mjs"
   },
   "dependencies": {
