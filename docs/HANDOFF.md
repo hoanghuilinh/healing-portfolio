@@ -1,17 +1,18 @@
 # HANDOFF, Healing Portfolio
 
-Cập nhật: 22/12/2026 (tài khoản Claude mới, phiên đám mây). Bàn giao 14/12/2026 ở mục dưới. Bản phiên 1: `docs/archive/HANDOFF_phien1.md`.
+Cập nhật: 22/12/2026 (phiên đám mây). Bản đầy đủ trước khi dọn, gồm Bàn giao 14/12 và mọi việc đã xong: `docs/archive/HANDOFF_phien2.md`. Phiên 1: `docs/archive/HANDOFF_phien1.md`.
 
-## Bàn giao 14/12/2026
+## Hiện tại (22/12/2026)
 
-- Tài khoản Claude cũ sắp hết token; Linh chuyển sang tài khoản khác và **làm trên máy** (Claude Code cục bộ), không dùng phiên đám mây nữa. Cách cài máy, tài khoản mới, skill riêng và prompt mở đầu: `docs/chuyen-tai-khoan.md`.
-- `main` mới nhất gồm PR #67 đến #76 (đã merge hết, không còn nhánh hay PR đang mở của Claude). Phiên cuối làm: hệ chuyển động (#67 đến #69), hover thẻ v01 và chuyển trang mở ở đầu trang (#70, #71), tắt deploy nhánh `claude/*` và `npm run review` (#72), `docs/chay-tren-may.md` (#73), rà soát bài viết (#74, #75: khối Đọc tiếp, hình minh hoạ, nguồn có DOI).
-- Production đã có các PR #69 đến #76 (kiểm 14/12/2026, 07:45 UTC: khối Đọc tiếp, nguồn DOI, `card-lift` có trên bản thật). Tài khoản mới tiếp nhận trên **phiên đám mây** (không phải trên máy như dự kiến), môi trường cloud riêng `healing-portfolio` cho phép host production `healing-portfolio-rho.vercel.app` để kiểm và đo Lighthouse.
-- Lịch tự kiểm production của phiên cũ (scheduled task) đã xoá vì gắn với tài khoản cũ; việc đó chuyển thành mục 0g.
-- Đang chờ Linh: P6 của `reviews/bai-viet_v01.html` (chuyện thật cho mỗi bài), các thông tin cá nhân ở mục Việc Linh cần làm.
-
+- Production https://healing-portfolio-rho.vercel.app chạy bản mới nhất của `main` (tới PR #99), vẫn chặn Google index. Không có PR nào đang mở.
+- Nội dung thật: 3 case study, 6 Khoảnh khắc, 3 Hiệu ứng, 2 mục Lab, 5 bài viết (hết bài Nháp). Còn là mẫu: `profile.yaml`, `experience.yaml`, `education.yaml`. Linh chọn để nguyên ba link mạng xã hội mẫu và các số liệu trên web cho tới khi gửi thông tin thật (22/12/2026).
+- Làm việc trên phiên đám mây, không phải trên máy như dự kiến ngày 14/12.
+- Hai lịch tự chạy, giờ Việt Nam: thứ Hai 14:23 so số liệu Healing UI và ảnh thẻ Lab, lệch thì mở PR sửa; thứ Tư 15:47 kiểm production, Lighthouse, link ngoài (chỉ báo).
+- Vercel Hobby giới hạn 100 deploy mỗi ngày cho mọi dự án của Linh. healing-ui merge nhiều nên có thể hết lượt; Linh chọn giữ cách deploy theo từng lần merge (22/12/2026). Hết lượt thì chờ mở lại rồi deploy commit mới nhất của `main`.
 
 ## Trạng thái
+
+Ghi theo thời gian, mục cũ giữ nguyên để tra. Chỗ nào khác với "Hiện tại" hoặc `CLAUDE.md` thì theo hai nơi đó.
 
 - App Next.js 16 chạy được, đủ giao diện mọi trang ở VI và EN với **nội dung mẫu**: Trang chủ, Dự án (danh sách + 3 case study), Khoảnh khắc (6), Hiệu ứng (3 demo chạy thật), Bài viết (3), Tài nguyên (3, có file tải), Lab (6), Giới thiệu, CV (web + 2 PDF), Cộng tác (form), 404, sitemap, robots.
 - Giao diện bám bản Framer: sidebar tối, ánh xanh ở đáy, tấm nền bo 20px, tên "Linh" chuyển màu. Brand xanh Healing.
@@ -189,35 +190,28 @@ Cập nhật: 22/12/2026 (tài khoản Claude mới, phiên đám mây). Bàn gi
 
 ## Việc Linh cần làm
 
-- **Ngay khi mở máy mới:** Redeploy bản `main` mới nhất tại https://vercel.com/hoanghuilinhs-projects/healing-portfolio/deployments (bản mới nhất, nút ba chấm, Redeploy). Hạn mức Vercel mở lại từ khoảng 10:20 UTC 14/12 (17:20 giờ Việt Nam). Một lần là đủ cho PR #69 đến #76.
-- Làm theo `docs/chuyen-tai-khoan.md` mục 1 và 2 (cài máy, dán tuỳ chọn cá nhân, cài skill từ `healing-skills.zip`).
-- Xem Speed Insights sau vài ngày có người truy cập: https://vercel.com/hoanghuilinhs-projects/healing-portfolio/speed-insights
-- Khoảng 1 tháng nữa: mua tên miền, rồi tạo Resend (https://resend.com/signup) và Cloudflare Turnstile (https://dash.cloudflare.com/?to=/:account/turnstile).
-- Keystatic trên web: client secret đã đổi (Linh xác nhận 11/12/2026). Khi có tên miền: sửa Homepage URL và Callback URL của app ở https://github.com/settings/apps/healing-portfolio-cms.
-- Gửi link LinkedIn, Behance, Dribbble (nếu có), email liên hệ muốn hiện trên web, và xác nhận các con số ở trang chủ (năm kinh nghiệm, số dự án, số khách Nhật) để thay `profile.yaml`.
-- (Tuỳ chọn) Đọc 3 bài đã đăng ("Hiệu ứng mỏ neo", "Luật Hick", "Hiệu ứng thẩm mỹ và khả dụng"); chưa ưng bài nào thì gỡ về Nháp trong Keystatic hoặc báo Claude. Hết bài Nháp.
-- (Tuỳ chọn) Vẽ icon RSS trong file [HL] Icons và phát hành `@healing-icons/react` bản mới; báo Claude để thay `BellPlusIcon`.
-- Xác nhận hoặc sửa `content/singletons/experience.yaml` và `education.yaml` (kinh nghiệm, học vấn trên trang Giới thiệu và CV); Claude không tự điền thông tin cá nhân.
-- Dần thay nội dung mẫu: `npm run check:sample` liệt kê file cần thay. Case study gửi theo `docs/case-study-brief.md`.
+Nên làm sớm:
+
+- Trước thứ Hai 28/12/2026: thêm repo `hoanghuilinh/healing-portfolio` vào nguồn của lịch "Kiểm số liệu Healing UI trong portfolio" tại https://claude.ai/code. Thiếu thì lịch không đẩy được bản sửa.
+- Hồ sơ, để thay `profile.yaml`: link LinkedIn, Behance, Dribbble (nếu có), email hiện trên web, các con số ở trang chủ.
+- Xác nhận hoặc sửa `experience.yaml`, `education.yaml` (kinh nghiệm, học vấn, chứng chỉ). Claude không tự điền thông tin cá nhân.
+
+Khi có tên miền:
+
+- Tạo Resend (https://resend.com/signup) và Cloudflare Turnstile (https://dash.cloudflare.com/?to=/:account/turnstile).
+- Sửa Homepage URL và Callback URL của app Keystatic: https://github.com/settings/apps/healing-portfolio-cms.
+
+Tuỳ chọn:
+
+- Xem Speed Insights: https://vercel.com/hoanghuilinhs-projects/healing-portfolio/speed-insights
+- Chuyện thật từ công việc cho các bài đã đăng (P6 của `reviews/bai-viet_v01.html`). Chưa ưng bài nào thì chuyển về Nháp trong Keystatic.
+- Vẽ icon RSS trong file [HL] Icons và phát hành `@healing-icons/react` bản mới, để thay `BellPlusIcon`.
 
 ## Việc tiếp theo
 
-0f. Xong 13/12/2026: hệ chuyển động theo `reviews/animation_v01.html` (PR #67 đến #69), hover thẻ chốt kiểu v01 sau khi Linh so demo v02; sửa vị trí cuộn khi chuyển trang. Lượt deploy production từ PR #69 bị Vercel từ chối vì hết 100 lượt/ngày (13/12, khoảng 10:20 UTC): sau khi hạn mức mở lại phải Redeploy bản mới nhất của `main` trên Vercel. Tuỳ chọn B3, G3, H2 chốt không làm.
-0. Xong 13/12/2026: PR #54 và #55 đã lên production (Vercel hồi lượt lúc 04:16 UTC). Đã kiểm 200 và không ảnh hỏng ở `/khoanh-khac` (6 Khoảnh khắc thật), `/hieu-ung` (ảnh demo thật), `/du-an-ca-nhan` (2 mục thật), case study Healing UI VI và EN (mục "Từ Figma tới code", video trang Button, 1.345 biến).
-0b. Xong 13/12/2026: rà soát component shadcn (Linh hỏi vì bộ lọc trông như nút mà không phải nút). Bộ lọc sang `ToggleGroup`, nhãn sang `Badge`, nút video sang `Button`, sáng tối và VI/EN có `Tooltip`, `Separator`, so sánh ảnh sang `Slider`, gỡ `sonner` không dùng; `check:rules` chặn nút, ô nhập tự viết. Chi tiết ở `docs/ui-rules.md`. Bản thử `Sidebar` shadcn (PR #59) đã đóng, không merge: giao diện y như cũ mà thêm khoảng 4 KB JS, phải sửa file shadcn và mất phím Ctrl/⌘ + B; làm lại khi cần thanh bên thu gọn. Nhánh `claude/sidebar-shadcn-thu` còn trên GitHub.
-0e. Xong 13/12/2026: thẻ (Dự án, Khoảnh khắc, Hiệu ứng, Lab) dùng đủ bộ `Card` gốc, bỏ hover nhấc thẻ, phóng ảnh; bỏ token `--radius-block`, `--radius-panel` (thay `rounded-lg`, cùng 12px); `command.tsx`, `slider.tsx` về bo góc, màu gốc. Mục Lab đổi đường dẫn sang `/lab`, `/en/lab` (`/du-an-ca-nhan`, `/en/side-projects` chuyển hướng 308).
-0d. Xong 13/12/2026: trả mọi component shadcn về style gốc (Linh thấy bộ lọc vẫn trông như nút): bộ lọc là `ToggleGroup` outline dính liền, bỏ `rounded-full`, padding, màu tự chèn trên `Button`, `Badge`, `Alert`, nút video, `Slider` (đặt dưới ảnh), CTA cuối trang chủ dùng `Button` `secondary`. Mục "Dự án cá nhân" trên thanh bên đổi tên thành "Lab" (VI và EN; đường dẫn giữ nguyên). Luật ở `docs/ui-rules.md`.
-0c. Xong 13/12/2026: Dự án có trường `personal` (Keystatic: "Dự án cá nhân"). Bật thì thẻ và đầu trang ghi "Dự án cá nhân" / "Personal project" thay tên khách, trang chi tiết bỏ dòng Khách hàng. Healing Icons và Healing UI đã bật.
-0a. Xong 13/12/2026: phiên "Healing UI: trang chủ" làm trang chủ healing-ui.vercel.app (healing-ui PR #31). Link Healing UI ở thẻ Dự án cá nhân và case study trỏ lại trang gốc; ảnh đại diện chụp trang chủ mới. `check:healing-ui` đếm component Stable giống trang chủ đó (chỉ tính component có trang docs): 7, không tính Button loading icon.
-0g. Xong 14/12/2026 (tài khoản mới, phiên đám mây): production đã có bản mới. Chuyển trang từ cuối `/du-an` sang trang chi tiết và sang `/bai-viet` mở ở đầu trang (375 và 1280px), thẻ có `card-lift`. Lighthouse điện thoại trên production (máy cloud, 3 lần mỗi trang, Performance): `/` 93/93/91, `/du-an` 94/96/94, `/en/projects/healing-ui` 92/92/97, `/bai-viet/luat-hick` 93/96/91; Accessibility, Best Practices 100; SEO 69 chỉ vì `is-crawlable`. CLS 0, LCP 2,0 đến 3,0 giây. **Thấp hơn lần đo 13/12** (trang chủ 99 còn 93) chủ yếu do TBT: trang chủ 260 đến 285 ms (trước dưới 125 ms), bài Hick 190 đến 295 ms. Nghi do JS của hệ chuyển động (#67 đến #69); chưa tìm nguyên nhân, xem mục 2a.
-2a. Xong 14/12/2026: không thấy hệ chuyển động làm chậm. So 3 bản build trên cùng máy cloud (`npm start`): trước PR #66, trước PR #67, `main`. JS ban đầu trang chủ (gzip): 239 KB, 248 KB, 249 KB (+10 KB do thanh bên thu gọn #66, hệ chuyển động chưa tới 1 KB). Lighthouse điện thoại trang chủ, 8 lần mỗi bản: `main` 89 đến 97 (trung vị 95 đến 96), trước #66 91 đến 99 (trung vị 97); TBT ngang nhau (khoảng 70 đến 215 ms, dao động theo tải máy). Cả hai bản đều có LCP là chữ ở hero, render delay 2 đến 3 giây trong mô phỏng của Lighthouse (font đã preload, không có tài nguyên chặn render), nên điểm dao động chủ yếu do máy đo. Khác biệt duy nhất: `.rise-in` làm đoạn giới thiệu hiện dần, nên phần tử LCP chuyển sang h1 và Speed Index tăng (khoảng 1.000 lên 1.400 ms), điểm giảm 1 đến 2. Điểm production thấp hôm 14/12 phần lớn do máy đo; chờ Speed Insights của người dùng thật trước khi đổi gì.
-0h. Xong 13/12/2026: `docs/chay-tren-may.md` hướng dẫn Linh chạy web trên máy, kéo code mới, xem PR. Remote Control không có trong trang Cài đặt, Code của app Linh (13/12/2026), nên Claude chưa sửa thẳng trên máy Linh được.
-0i. Xong 13/12/2026 (Linh duyệt tất cả): `reviews/bai-viet_v01.html` P1 khối Đọc tiếp và Dự án liên quan cuối bài; P2 hình bảng giá (mỏ neo), đường cong Hick, ảnh 10 màu thương hiệu từ case study Healing UI (thẩm mỹ); P3 sửa câu Frederick, Lee và Baskin (2014) theo tóm tắt gốc; P4 13 nguồn có link DOI (đã đối chiếu tác giả, năm, tạp chí qua Crossref) và số trang; P5 liên kết chéo mỏ neo và Hick. Chờ Linh: P6 (chuyện thật từ công việc cho mỗi bài). Ảnh OG bài viết vẫn là ảnh chữ: muốn có hình thì cần ảnh bìa raster cho từng bài (trường `cover`), chưa làm.
-1. Xong 16/12/2026: không còn chờ duyệt app v06 và rà soát UX/UI v01 (Linh duyệt app v03 đến v06 ngày 12/12, 16 mục rà soát đã làm); các trang duyệt đã chốt chuyển vào `reviews/archive/`.
-2. Lighthouse trên production đã đo lại 13/12/2026 (xem mục Trạng thái): trung vị mọi trang từ 96 trở lên, chưa cần tối ưu font. Còn chờ Speed Insights của người dùng thật.
-3. Bật `ALLOW_INDEX=1` khi `npm run check:launch` không còn việc trong repo (Linh gửi link mạng xã hội, email, số liệu trang chủ; thay nội dung mẫu).
-4. Xong 12/12/2026: mục "Từ Figma tới code" và video trang Button trong case study Healing UI. Khi `healing-ui` có thêm component Stable (Icon button đang Aligned), chạy `npm run check:healing-ui` rồi sửa số theo lời báo. Lần chạy đầu (13/12/2026) bắt được số biến token cũ: 1.344, repo đang có 1.345. Chạy lại 13/12/2026 sau khi pull healing-ui: vẫn 7 Stable, 13 collection, 1.345 biến, khớp. Chạy lại 16/12/2026: `healing-ui` sinh danh sách component từ bảng mapping (`src/lib/generated/components.ts`, `hasPage`), lệnh cũ đọc `site.ts` nên đếm ra 0; đã sửa lệnh theo cách đếm của trang chủ healing-ui (`src/app/page.tsx`). Kết quả 9 Stable (thêm Checkbox, Kbd), 13 collection, 1.345 biến; case study VI và EN đã sửa số. Chạy lại 22/12/2026: healing-ui chạy chế độ tự làm (A13), lên **103 Stable** (cách đếm vẫn khớp `src/app/page.tsx` của healing-ui), 13 collection, 1.345 biến; case study sửa thành 103. Cùng ngày: `check:healing-ui` kiểm thêm số component Figma đã lên kế hoạch sang code (dòng trong `docs/figma-map.md` của healing-ui có cột Đợt khác `Không`): 316 lúc viết bài 11/12, nay 325. Lời kể về bước duyệt sửa theo A13 của healing-ui (từ 16/12/2026 Claude tự duyệt, Linh giữ quyết định khó đảo ngược); Linh duyệt sửa, có thể chỉnh lại lời.
-4a. Nếu `check:lighthouse` trên CI hay cảnh báo Performance dưới 95: xem LCP và TBT trong log; so với Speed Insights của người dùng thật trước khi tối ưu.
-4b. Bài viết: sửa bài mỏ neo theo góp ý của Linh (lưu bản mới trong lịch sử git, không ghi đè ý cũ ở PR); đọc trường "Ý chính" của các bài Nháp để viết tiếp. **22/12/2026:** đã đăng bài `duyet-thay-minh` (để AI tự duyệt, Healing UI), VI và EN; Linh duyệt dàn ý và chọn đăng không cần bổ sung trải nghiệm riêng. Muốn gỡ: Keystatic, Bài viết, Trạng thái về Nháp. Ảnh bìa: Button trong Figma cạnh bản code (22/12/2026), hai nửa dựng cùng kích thước. Cùng ngày: bài `loi-khi-doi-mau` (hai lỗi màu thật của Healing UI: dấu tích trắng ở Amber, Yellow, Lime và FB-13 hover Dark), VI và EN, Linh duyệt dàn ý; số liệu lấy từ `docs/contrast.md`, `FIGMA_FEEDBACK.md` mục 13 của healing-ui, ảnh dựng lại từ mã màu token. Ảnh case study Healing UI đã rà hết (22/12/2026): thay `button-v2.webp` (bộ Button hiện tại, Figma 3287:427074), `dashboard-v2.webp` (Analytics desktop 17162:2981 và mobile 17163:6185) và ảnh thẻ Lab (trang chủ hiện tại, 103 Stable; từ nay `check:healing-ui` báo khi số trong alt lệch từ 10%, chụp lại bằng `npm run lab:thumb`); ảnh 10 thương hiệu, ảnh OG, video đổi màu, ảnh bìa đã đúng kiểu, giữ nguyên.
-5. Thử ảnh OG thật bằng công cụ xem trước link khi có tên miền.
-6. Sau khi có tên miền: Resend, mail tự trả lời, Turnstile, `SITE_URL`, Search Console.
+1. Có thông tin hồ sơ thì điền VI và EN, bỏ `sample`, chạy `npm run cv:pdf`, rồi `npm run check:launch`.
+2. Bật `ALLOW_INDEX=1` khi `check:launch` không còn việc trong repo.
+3. Có tên miền: Resend, mail tự trả lời, Turnstile, `NEXT_PUBLIC_SITE_URL`, Search Console, thử ảnh OG bằng công cụ xem trước link.
+4. Số liệu Healing UI: lần cuối 22/12/2026 là 103 Stable, 325 component đã lên kế hoạch, 13 collection, 1.345 biến. Lịch thứ Hai ghi thêm một dòng vào đây khi sửa.
+5. Bài viết mới: chọn chủ đề, dàn ý chờ Linh duyệt, viết VI và EN, Linh đọc rồi mới merge.
+6. Performance trên CI hay dưới 95 thì so với Speed Insights của người dùng thật trước khi tối ưu (đo 14/12/2026: phần lớn do máy đo).
