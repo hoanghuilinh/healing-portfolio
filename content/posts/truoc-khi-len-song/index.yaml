@@ -1,0 +1,18 @@
+handle: "Trước khi lên sóng"
+title:
+  vi: "Vài giây trước khi lên sóng: thiết kế cho lúc một người lạ cầm mic"
+  en: "The seconds before going live: designing for a stranger with a microphone"
+lead:
+  vi: "Trong FanPlus Live, một fan có thể được nghệ sĩ mời lên sân khấu, trước toàn bộ người đang xem. Giữa lời mời và lúc lên sóng chỉ có một bảng nhỏ và vài giây. Bài này nhìn kỹ bảng đó: thế nào là một lời đồng ý thật, và thêm bao nhiêu bước an toàn thì đủ."
+  en: "In FanPlus Live, an artist can invite a fan on stage, in front of everyone watching. Between the invitation and going live there is one small sheet and a few seconds. This post looks closely at that sheet: what makes a yes a real yes, and how many safety steps are enough."
+category: thiet-ke
+cover: /images/posts/truoc-khi-len-song/cover.webp
+coverAlt:
+  vi: "Một bảng lời mời đơn giản: ô xem trước, một công tắc đang bật, một công tắc đang tắt và nút đồng ý màu xanh"
+  en: "A simplified invitation sheet: a preview tile, one switch on, one switch off, and a blue accept button"
+tags: [ux, an-toan, live]
+projects: [fanplus-live]
+date: "2026-12-22"
+featured: false
+status: published
+sample: false
