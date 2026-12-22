@@ -6,6 +6,10 @@ lead:
   vi: "Người dùng tin rằng một giao diện đẹp thì cũng dễ dùng, kể cả khi chưa bấm vào nút nào. Bài này giải thích hiệu ứng thẩm mỹ và khả dụng từ thí nghiệm máy ATM năm 1995, vì sao cái đẹp che được lỗi, và vì sao chính điều đó khiến người thiết kế phải cẩn thận hơn."
   en: "People believe a beautiful interface is also easy to use, even before they tap a single button. This post explains the aesthetic-usability effect from the 1995 ATM experiment, why beauty hides problems, and why that is exactly what should make designers more careful."
 category: thiet-ke
+cover: /images/posts/giao-dien-dep-de-dung/cover.webp
+coverAlt:
+  vi: "Hai nút cùng cỡ cạnh nhau: một nút xanh bo tròn, có bóng mềm; một nút xám vuông, viền nổi kiểu cũ và chữ lệch tâm"
+  en: "Two buttons of the same size: one blue, rounded, with a soft shadow; one gray and square, with an old beveled edge and an off-center label"
 tags: [tam-ly-hoc, laws-of-ux, ux]
 projects: [healing-ui]
 date: "2026-12-12"
