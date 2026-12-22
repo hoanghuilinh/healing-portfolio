@@ -6,6 +6,10 @@ lead:
   vi: "Con số đầu tiên bạn nhìn thấy âm thầm trở thành thước đo cho mọi con số sau nó. Bài này giải thích vì sao hiệu ứng mỏ neo bền đến vậy, nó hiện diện ở đâu trong bảng giá và form nhập liệu, và ranh giới giữa dùng nó tử tế với dùng nó để lừa."
   en: "The first number you see quietly becomes the ruler for every number after it. This post explains why anchoring is so persistent, where it shows up in pricing pages and forms, and where the line sits between using it honestly and using it to deceive."
 category: thiet-ke
+cover: /images/posts/hieu-ung-mo-neo/cover.webp
+coverAlt:
+  vi: "Hai cặp cột: cùng một cột xanh trông thấp khi đứng sau cột xám cao, và trông cao khi đứng sau cột xám thấp"
+  en: "Two pairs of bars: the same blue bar looks short after a tall gray bar and tall after a short gray one"
 tags: [tam-ly-hoc, pricing, ux]
 date: "2026-12-12"
 featured: false
