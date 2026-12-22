@@ -426,7 +426,7 @@ export default config({
             start: month("Bắt đầu"),
             end: month("Kết thúc (trống là hiện tại)", false),
             location: biOptional("Nơi làm"),
-            summary: bi("Tóm tắt", { multiline: true }),
+            summary: biOptional("Tóm tắt", true),
             highlights: fields.array(bi("Điểm nổi bật", { multiline: true }), { label: "Điểm nổi bật", itemLabel: (p) => p.fields.vi.value }),
           }),
           { label: "Công việc", itemLabel: (p) => p.fields.company.value },

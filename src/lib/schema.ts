@@ -125,7 +125,8 @@ export const ExperienceSchema = z.object({
       start: Month,
       end: Month.optional(),
       location: Text2.optional(),
-      summary: Text2,
+      /** Trống thì trang Giới thiệu và CV chỉ hiện công ty, chức danh, thời gian. */
+      summary: Text2.optional(),
       highlights: z.array(Text2).default([]),
     }),
   ),

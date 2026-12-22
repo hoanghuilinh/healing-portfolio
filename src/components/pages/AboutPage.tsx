@@ -70,7 +70,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
                   {formatRange(e.start, e.end, locale, t.ui.present)}
                   {e.location && ` · ${pick(e.location, locale)}`}
                 </p>
-                <p className="text-sm leading-relaxed">{pick(e.summary, locale)}</p>
+                {e.summary && <p className="text-sm leading-relaxed">{pick(e.summary, locale)}</p>}
                 {e.highlights.length > 0 && (
                   <ul className="mt-1 flex list-disc flex-col gap-1 pl-5 text-sm text-muted-foreground marker:text-sidebar-primary">
                     {e.highlights.map((h, i) => (
