@@ -4,6 +4,8 @@
 // Đếm: component Stable có trang docs (như trang chủ healing-ui), component Figma đã xếp đợt sang code
 // (docs/figma-map.md, cột Đợt khác "Không"), số file collection và số biến trong tokens/*.json.
 // Lệch thì báo dòng cần sửa trong content/projects/healing-ui/body-{vi,en}.mdx và thoát mã 1.
+// Ảnh thẻ Lab: alt ghi số Stable thấy trong ảnh; lệch từ 10% so với repo thì báo chụp lại (npm run lab:thumb).
+// Không đòi khớp từng số, để khỏi phải thay ảnh mỗi tuần.
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 
@@ -68,5 +70,18 @@ for (const [lang, re, keys] of checks) {
     }
   })
 }
+
+const LAB = "content/lab/healing-ui/index.yaml"
+const lab = readFileSync(LAB, "utf8")
+for (const re of [/(\d+) component Stable/, /(\d+) Stable components/]) {
+  const m = lab.match(re)
+  if (!m) {
+    console.error(`${LAB}: alt ảnh thẻ không có câu khớp ${re}`)
+    bad++
+  } else if (Math.abs(stable - num(m[1])) >= num(m[1]) * 0.1) {
+    console.error(`${LAB}: ảnh thẻ còn "${m[0]}", repo đang có ${stable}. Chụp lại: npm run lab:thumb`)
+    bad++
+  }
+}
 if (bad) process.exit(1)
-console.log("OK: số liệu case study Healing UI khớp repo healing-ui.")
+console.log("OK: số liệu case study Healing UI và ảnh thẻ Lab khớp repo healing-ui.")
