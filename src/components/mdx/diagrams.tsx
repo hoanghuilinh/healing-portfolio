@@ -149,3 +149,33 @@ export function HickCurve({
     </Frame>
   )
 }
+
+/** Tỉ lệ phần trăm của vài nhóm, thanh ngang có ghi số ở đầu thanh. Số liệu thật, nguồn ghi trong caption. */
+export function PercentBars({
+  alt,
+  caption,
+  items,
+}: {
+  alt: string
+  caption?: string
+  /** `highlight`: thanh cần chú ý, tô màu nhấn; các thanh còn lại màu trung tính. */
+  items: { label: string; value: number; highlight?: boolean }[]
+}) {
+  return (
+    <Frame alt={alt} caption={caption}>
+      <div aria-hidden="true" className="mx-auto flex max-w-[520px] flex-col gap-4">
+        {items.map((it) => (
+          <div key={it.label} className="flex flex-col gap-1.5">
+            <span className="text-sm text-muted-foreground">{it.label}</span>
+            <div className="flex items-center gap-3">
+              <svg viewBox="0 0 100 5" preserveAspectRatio="none" className="h-5 min-w-0 flex-1">
+                <rect x="0" y="0" width={it.value} height="5" className={it.highlight ? "fill-primary" : "fill-muted-foreground/50"} />
+              </svg>
+              <span className="w-12 text-sm font-semibold text-foreground tabular-nums">{it.value}%</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Frame>
+  )
+}
