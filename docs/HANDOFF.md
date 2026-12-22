@@ -1,6 +1,6 @@
 # HANDOFF, Healing Portfolio
 
-Cập nhật: 14/12/2026 (bàn giao sang tài khoản Claude mới, làm trên máy). Bản phiên 1: `docs/archive/HANDOFF_phien1.md`.
+Cập nhật: 22/12/2026 (tài khoản Claude mới, phiên đám mây). Bàn giao 14/12/2026 ở mục dưới. Bản phiên 1: `docs/archive/HANDOFF_phien1.md`.
 
 ## Bàn giao 14/12/2026
 
@@ -216,7 +216,7 @@ Cập nhật: 14/12/2026 (bàn giao sang tài khoản Claude mới, làm trên m
 1. Xong 16/12/2026: không còn chờ duyệt app v06 và rà soát UX/UI v01 (Linh duyệt app v03 đến v06 ngày 12/12, 16 mục rà soát đã làm); các trang duyệt đã chốt chuyển vào `reviews/archive/`.
 2. Lighthouse trên production đã đo lại 13/12/2026 (xem mục Trạng thái): trung vị mọi trang từ 96 trở lên, chưa cần tối ưu font. Còn chờ Speed Insights của người dùng thật.
 3. Bật `ALLOW_INDEX=1` khi `npm run check:launch` không còn việc trong repo (Linh gửi link mạng xã hội, email, số liệu trang chủ; thay nội dung mẫu).
-4. Xong 12/12/2026: mục "Từ Figma tới code" và video trang Button trong case study Healing UI. Khi `healing-ui` có thêm component Stable (Icon button đang Aligned), chạy `npm run check:healing-ui` rồi sửa số theo lời báo. Lần chạy đầu (13/12/2026) bắt được số biến token cũ: 1.344, repo đang có 1.345. Chạy lại 13/12/2026 sau khi pull healing-ui: vẫn 7 Stable, 13 collection, 1.345 biến, khớp. Chạy lại 16/12/2026: `healing-ui` sinh danh sách component từ bảng mapping (`src/lib/generated/components.ts`, `hasPage`), lệnh cũ đọc `site.ts` nên đếm ra 0; đã sửa lệnh theo cách đếm của trang chủ healing-ui (`src/app/page.tsx`). Kết quả 9 Stable (thêm Checkbox, Kbd), 13 collection, 1.345 biến; case study VI và EN đã sửa số.
+4. Xong 12/12/2026: mục "Từ Figma tới code" và video trang Button trong case study Healing UI. Khi `healing-ui` có thêm component Stable (Icon button đang Aligned), chạy `npm run check:healing-ui` rồi sửa số theo lời báo. Lần chạy đầu (13/12/2026) bắt được số biến token cũ: 1.344, repo đang có 1.345. Chạy lại 13/12/2026 sau khi pull healing-ui: vẫn 7 Stable, 13 collection, 1.345 biến, khớp. Chạy lại 16/12/2026: `healing-ui` sinh danh sách component từ bảng mapping (`src/lib/generated/components.ts`, `hasPage`), lệnh cũ đọc `site.ts` nên đếm ra 0; đã sửa lệnh theo cách đếm của trang chủ healing-ui (`src/app/page.tsx`). Kết quả 9 Stable (thêm Checkbox, Kbd), 13 collection, 1.345 biến; case study VI và EN đã sửa số. Chạy lại 22/12/2026: healing-ui chạy chế độ tự làm (A13), lên **103 Stable** (cách đếm vẫn khớp `src/app/page.tsx` của healing-ui), 13 collection, 1.345 biến; case study sửa thành 103. Chưa kiểm: con số "316 component đã lên kế hoạch" (lệnh không so; bảng mapping hiện có 114 component nhóm Components) và câu "Mình duyệt bằng mắt... mới lên Stable" (từ 16/12 Claude bên healing-ui tự duyệt theo A13): chờ Linh quyết có sửa lời kể không.
 4a. Nếu `check:lighthouse` trên CI hay cảnh báo Performance dưới 95: xem LCP và TBT trong log; so với Speed Insights của người dùng thật trước khi tối ưu.
 4b. Bài viết: sửa bài mỏ neo theo góp ý của Linh (lưu bản mới trong lịch sử git, không ghi đè ý cũ ở PR); đọc trường "Ý chính" của các bài Nháp để viết tiếp.
 5. Thử ảnh OG thật bằng công cụ xem trước link khi có tên miền.
