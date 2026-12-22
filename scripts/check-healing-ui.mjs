@@ -1,7 +1,8 @@
-// So số liệu code trong case study Healing UI với repo healing-ui (repo riêng tư, nên chạy ở máy, không chạy trên CI).
+// So số liệu code trong case study Healing UI với repo healing-ui (repo khác, nên chạy ở máy hoặc theo lịch, không chạy trên CI).
 //   npm run check:healing-ui                 (repo healing-ui nằm cạnh repo này: ../healing-ui)
 //   HEALING_UI_DIR=/duong/dan npm run check:healing-ui
-// Đếm: component Stable có trang docs (như trang chủ healing-ui), số file collection và số biến trong tokens/*.json.
+// Đếm: component Stable có trang docs (như trang chủ healing-ui), component Figma đã xếp đợt sang code
+// (docs/figma-map.md, cột Đợt khác "Không"), số file collection và số biến trong tokens/*.json.
 // Lệch thì báo dòng cần sửa trong content/projects/healing-ui/body-{vi,en}.mdx và thoát mã 1.
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
@@ -17,11 +18,14 @@ if (!existsSync(path.join(dir, "docs/figma-map.md"))) {
 // Bản cũ đọc label trong src/lib/site.ts; từ 12/2026 healing-ui sinh danh sách component từ bảng mapping.
 const map = readFileSync(path.join(dir, "docs/figma-map.md"), "utf8")
 const status = new Map()
+let planned = 0
 for (const line of map.split("\n")) {
   if (!line.startsWith("| ")) continue
   const cells = line.split("|").map((c) => c.trim())
-  const [, , name, , , , , , state] = cells
-  if (name && /^(Planned|Aligned|Stable)$/.test(state ?? "")) status.set(name.replace(/^\./, ""), state)
+  const [, wave, name, , , , , , state] = cells
+  if (!name || !/^(Planned|Aligned|Stable)$/.test(state ?? "")) continue
+  status.set(name.replace(/^\./, ""), state)
+  if (wave !== "Không") planned++
 }
 const generated = readFileSync(path.join(dir, "src/lib/generated/components.ts"), "utf8")
 const list = JSON.parse(generated.slice(generated.indexOf("= [", generated.indexOf("COMPONENTS")) + 2, generated.lastIndexOf("]") + 1))
@@ -36,17 +40,19 @@ const walk = (o) => {
 }
 for (const f of tokenFiles) walk(JSON.parse(readFileSync(path.join(dir, "tokens", f), "utf8")))
 
-const actual = { stable, collections: tokenFiles.length, variables }
+const actual = { stable, planned, collections: tokenFiles.length, variables }
 const num = (s) => Number(s.replace(/[.,]/g, ""))
 const checks = [
   ["vi", /(\d+) collection, ([\d.]+) biến/, ["collections", "variables"]],
+  ["vi", /(\d+) component Figma đã lên kế hoạch/, ["planned"]],
   ["vi", /(\d+) component đã Stable/, ["stable"]],
   ["en", /(\d+) collections, ([\d,]+) variables/, ["collections", "variables"]],
+  ["en", /(\d+) Figma components are planned/, ["planned"]],
   ["en", /(\d+) components are Stable/, ["stable"]],
 ]
 
 let bad = 0
-console.log(`healing-ui (${dir}): ${stable} component Stable, ${tokenFiles.length} collection, ${variables} biến`)
+console.log(`healing-ui (${dir}): ${stable} component Stable, ${planned} component Figma đã lên kế hoạch, ${tokenFiles.length} collection, ${variables} biến`)
 for (const [lang, re, keys] of checks) {
   const file = `content/projects/healing-ui/body-${lang}.mdx`
   const m = readFileSync(file, "utf8").match(re)

@@ -52,7 +52,9 @@ Từ bản 2.0.0 (27/10/2026), mình làm lại thành một design system dùng
 
 ## Từ Figma tới code
 
-[Healing UI bản code](https://healing-ui.vercel.app/docs) dựng từng component theo một quy trình sáu bước, Figma đi trước. Claude đọc mọi biến thể của set trong Figma, lập bảng ánh xạ prop để mình duyệt, rồi mới viết code trên khung shadcn (Base UI) và gắn token. Mình duyệt bằng mắt trên trang đặt ảnh Figma cạnh bản render thật, ở sáng, tối, vài thương hiệu, 375 và 1280 px. Chỉ khi qua bước đó component mới lên **Stable**.
+[Healing UI bản code](https://healing-ui.vercel.app/docs) dựng từng component theo một quy trình sáu bước, Figma đi trước. Claude đọc mọi biến thể của set trong Figma, lập bảng ánh xạ prop, rồi mới viết code trên khung shadcn (Base UI) và gắn token. Sau đó là một trang đặt ảnh Figma cạnh bản render thật để so từng chi tiết. Chỉ khi qua bước đó component mới lên **Stable**.
+
+Với những component đầu tiên, như Button và họ Badge, mình tự duyệt từng bảng và từng trang so. Từ 16/12/2026 mình giao cho Claude tự duyệt theo đúng quy trình đó, các trang so vẫn được lưu để mình xem lại. Phần mình giữ là các quyết định khó đảo ngược: xoá hay đổi tên trong Figma, đổi API của component đã Stable, thêm thư viện mới.
 
 <Figure src="/images/projects/healing-ui/badge-docs.webp" alt="Trang tài liệu Badge của Healing UI bản code, có nhãn Stable: bảng 6 kiểu outline-pill, outline, soft, strong, solid, modern nhân 12 màu, bên trái là mục lục Foundations và Components" caption="Trang Badge trên docs site: nhãn Stable, nguồn dẫn về set trong Figma, mỗi kiểu một hàng đủ 12 màu." size="wide" />
 
@@ -68,7 +70,7 @@ Từ bản 2.0.0 (27/10/2026), mình làm lại thành một design system dùng
   { value: "875", label: "dòng changelog ghi lại từng đợt thay đổi" }
 ]} />
 
-Điểm audit là mình tự chấm theo cùng một bộ 12 trục để so được giữa các lần, không phải đánh giá bên ngoài. Hệ thống đang được đưa sang code: token đã xuất ra JSON (13 collection, 1.345 biến), 316 component đã lên kế hoạch, 103 component đã Stable (từ Button, Input, Select tới Dialog, Table, Sidebar, tính tới 22/12/2026), và trang Code sync trong Figma theo dõi hai chiều giữa file và code.
+Điểm audit là mình tự chấm theo cùng một bộ 12 trục để so được giữa các lần, không phải đánh giá bên ngoài. Hệ thống đang được đưa sang code: token đã xuất ra JSON (13 collection, 1.345 biến), 325 component Figma đã lên kế hoạch sang code, 103 component đã Stable (từ Button, Input, Select tới Dialog, Table, Sidebar, tính tới 22/12/2026), và trang Code sync trong Figma theo dõi hai chiều giữa file và code.
 
 ## Bài học
 
