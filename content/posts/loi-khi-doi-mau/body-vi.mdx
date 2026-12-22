@@ -1,0 +1,88 @@
+Bạn thiết kế xong một ô tích. Nền xanh, dấu tích trắng, thêm một lớp bóng nhẹ cho có chiều sâu. Bạn phóng to, thu nhỏ, ngắm thêm một lúc rồi gật đầu. Vài tuần sau, một dự án khác cần màu vàng. Bạn đổi đúng một biến màu, và dấu tích chìm vào nền.
+
+Đã bao giờ bạn đổi màu một giao diện rồi thấy nó "sai sai", dù chẳng động vào thứ gì khác? Nghe có vẻ vô lý, vì cả hệ thống được dựng lên chính là để đổi màu cho dễ. Nhưng lỗi ấy không sinh ra lúc bạn đổi màu. Nó nằm sẵn ở đó từ đầu, chỉ là màu xanh che giúp.
+
+## Màu mặc định là màu dễ tính nhất
+
+[Healing UI](/du-an/healing-ui) có 10 màu thương hiệu, và Blue là màu mặc định. Mọi thứ được vẽ ở Blue trước, được ngắm ở Blue nhiều nhất, nên cũng được duyệt ở Blue.
+
+Khi mình thử một kiểu nút bóng mới cho Checkbox, Radio và Switch, ở Blue mọi thứ đều ổn. Đổi sang Amber, Yellow và Lime ở chế độ sáng, dấu tích trắng chỉ còn đạt độ tương phản 1,5 đến 1,7:1. Hướng dẫn trợ năng WCAG [đòi ít nhất 3:1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) cho phần hình ảnh giúp nhận ra một thành phần và trạng thái của nó. Với ô tích, dấu tích chính là phần đó: không thấy nó thì không biết ô đã được chọn hay chưa.
+
+<Figure src="/images/posts/loi-khi-doi-mau/tick-trang.webp" alt="Hai hàng bốn ô tích có dấu trắng. Hàng trên: dấu rõ trên nền xanh dương, mờ hẳn trên nền hổ phách, vàng và xanh chanh. Hàng dưới: ba màu sau đậm hơn hẳn và dấu trắng nổi rõ ở cả bốn ô" caption="Minh hoạ dựng lại từ mã màu của Healing UI, thứ tự Blue, Amber, Yellow, Lime. Hàng trên: 5,25, 1,72, 1,57 và 1,53:1. Hàng dưới là màu ô tích đang dùng: 5,25, 5,03, 4,93 và 4,98:1. Ở cỡ thật, ô tích chỉ rộng cỡ một chữ cái, dấu trắng còn khó thấy hơn trong ảnh." />
+
+Cách sửa khá đơn giản: ô tích giữ bộ màu nền riêng, đậm hơn, và chỉ chép lớp hiệu ứng bóng từ nút. Phần đáng nghĩ hơn là vì sao chuyện này xảy ra.
+
+## Vì sao vàng không cư xử như xanh
+
+Các bảng màu hiện nay thường chia mỗi màu thành nhiều bậc, từ nhạt tới đậm. Healing UI lấy bảng gốc từ [Tailwind CSS](https://tailwindcss.com/docs/colors), với các bậc 50, 100, 200 cho tới 950. Cách đánh số ấy gợi một lời hứa ngầm: cùng bậc thì đậm nhạt như nhau, thay màu này bằng màu kia là xong.
+
+Lời hứa đó không đúng. Đặt chữ trắng lên bậc 600, Blue đạt 5,25:1 còn Yellow chỉ được 2,94:1. Cùng một con số 600, một bên dư sức đọc, một bên trượt cả mức dành cho icon.
+
+Lý do nằm ở mắt người. Ta không cảm nhận đỏ, lục và lam sáng như nhau, nên công thức độ sáng của WCAG cũng không chia đều: lục chiếm khoảng 72%, đỏ 21%, lam chỉ 7%. Màu vàng là đỏ cộng lục, tức gần như gom trọn phần sáng nhất. Màu xanh dương thì ngược lại, trông rực rỡ mà vẫn tối. Vì thế vàng muốn "ra vàng" thì phải sáng, còn đủ tối để đỡ được chữ trắng thì nó đã ngả sang nâu.
+
+Đổi thương hiệu, vì vậy, không phải là thay sơn. Nó giống đổi giọng một bài hát hơn: giai điệu còn nguyên, nhưng có những nốt người hát không với tới nữa.
+
+## Lỗi thứ hai, lần này mắt cũng chịu
+
+Lỗi đầu tiên ít ra còn nhìn thấy được. Lỗi thứ hai kín hơn nhiều.
+
+Ở chế độ sáng, khi rê chuột vào một nút, ta thường cho nó đậm lên một chút. Quy ước ấy được mang nguyên sang chế độ tối: rê chuột thì đậm hơn một bậc, nhấn xuống đậm hơn hai bậc. Trên nền tối, đậm hơn nghĩa là gần nền hơn. Ô tích đang bật, rê chuột vào, lại mờ đi.
+
+Lỗi này rất dễ bỏ qua, vì nó chỉ xảy ra trong tích tắc, ở một chế độ, khi con trỏ nằm đúng chỗ. Phép đo thì không cần may mắn như vậy. Ở chế độ tối có 50 tổ hợp màu, gồm 10 thương hiệu nhân 5 tông xám, và màu rê chuột trượt mốc 3:1 ở 31 tổ hợp. Tệ nhất là 2,42:1.
+
+### Cách sửa hợp lý, và cũng sai
+
+Đề xuất đầu tiên được ghi vào sổ góp ý ngay lúc đó: ở chế độ tối thì đảo chiều, rê chuột cho sáng lên. Nhiều hệ thống làm vậy, và nghe hoàn toàn thuận tai.
+
+Đo lại thì hỏng ở đầu kia. Nền sáng lên sẽ tách khỏi nền trang, nhưng lại tiến gần dấu tích trắng, kéo tương phản của dấu tích xuống còn 1,3 đến 2,9:1. Màu của ô tích bị kẹp giữa hai phía: đủ sáng để nổi trên nền tối, và đủ tối để dấu trắng nổi trên nó. Với đa số thương hiệu, chỉ đúng một bậc màu thoả cả hai.
+
+Cách cuối cùng kém hấp dẫn hơn hẳn: ở chế độ tối, tám trên mười thương hiệu không đổi màu khi rê chuột nữa. Mình mất một chi tiết nhỏ dễ chịu để giữ thứ quan trọng hơn, là người dùng luôn thấy ô nào đang được chọn. Đánh đổi ấy được ghi hẳn vào tài liệu, để sau này không ai "sửa" nó trở lại.
+
+<Callout tone="insight">
+Một màu nằm giữa hai màu khác thì phải đo cả hai phía. Sửa một phía mà không đo lại phía kia là đổi lỗi này lấy lỗi khác.
+</Callout>
+
+## Để máy đo thay mắt
+
+Không ai đủ kiên nhẫn mở từng component ở 10 thương hiệu, 5 tông xám, sáng và tối, rồi rê chuột vào từng chỗ. Healing UI giao việc đó cho một script. Nó giữ một danh sách những cặp màu thật sự đi với nhau, chữ nào trên nền nào, rồi tính tỉ lệ của từng cặp ở mọi tổ hợp.
+
+<Metrics items={[
+  { value: "296", label: "cặp màu được khai báo" },
+  { value: "100", label: "tổ hợp mỗi cặp: 10 thương hiệu, 5 tông xám, sáng và tối" },
+  { value: "0", label: "cặp dưới mốc, đo ngày 22/12/2026" }
+]} />
+
+Với mỗi cặp, [bảng kết quả](https://github.com/hoanghuilinh/healing-ui/blob/main/docs/contrast.md) chỉ ghi tổ hợp tệ nhất. Đây là chi tiết mình thích nhất. Một con số trung bình sẽ cho cảm giác yên tâm, còn con số tệ nhất cho biết ai là người đang phải chịu thiệt.
+
+## Nhưng đừng tin số không quá mức
+
+"0 cặp dưới mốc" là câu rất dễ chụp màn hình đem khoe. Nó đúng, và nó hẹp hơn vẻ ngoài.
+
+Thứ nhất, script chỉ đo những cặp đã được khai báo. Ngày 17/12, một ô chọn (Native select) tự mờ đi một nửa, vì quy tắc "mờ khi bị khoá" bắt nhầm một phần tử con nằm bên trong. Chữ chỉ còn 1,96:1. Bảng cặp màu không thể thấy lỗi này, bởi từng màu một đều đúng, chỉ có lớp mờ phủ lên là sai. Lỗi ấy do axe tìm ra, một công cụ khác, đo trên trang đã chạy thật.
+
+Thứ hai, "đạt" không có nghĩa là thoải mái. Dấu tích trắng trên màu Lime ở chế độ tối đạt 3,06:1, vừa qua vạch. Một vạch kẻ sẵn cho biết chỗ nào chắc chắn hỏng, chứ không cam đoan rằng phần còn lại dễ nhìn với người lớn tuổi, trên một màn hình cũ, dưới nắng trưa. Phần đó vẫn cần một đôi mắt.
+
+## Mang về dự án của bạn
+
+**Thử màu khó nhất trước.** Nếu hệ thống đặt chữ hoặc icon trắng trên màu thương hiệu, hãy mở vàng hoặc xanh chanh trước khi mở xanh dương. Còn nếu dùng chữ tối thì ngược lại, xanh dương và tím mới là bài thử khó.
+
+**Đo cả những khoảnh khắc ngắn.** Rê chuột, nhấn, đang được chọn: mỗi trạng thái là một màu nền mới, và hiếm khi có ai chụp màn hình đúng lúc đó.
+
+**Sửa xong thì đo lại từ đầu.** Đo cả cặp vừa sửa lẫn những cặp dùng chung màu với nó.
+
+Bạn không cần viết script ngay. Một bảng tính với hai cột chữ và nền, kèm một công cụ đo tương phản bất kỳ, đã đủ để bắt được lỗi đầu tiên trong bài này.
+
+## Lời kết
+
+Màu mặc định là màu ta nhìn nhiều nhất, nên cũng là màu ta ít nghi ngờ nhất. Nó không nói dối, chỉ là nó chưa bao giờ bị hỏi khó.
+
+Lần tới, khi thấy một thiết kế trông ổn, thử đổi nó sang màu bạn ít thích nhất. Nếu nó vẫn đứng vững, chữ "ổn" ấy mới bắt đầu có trọng lượng.
+
+## Nguồn tham khảo
+
+- W3C. [Understanding Success Criterion 1.4.11: Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). WCAG 2.2.
+- W3C. [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/), định nghĩa độ sáng tương đối (*relative luminance*).
+- Tailwind CSS. [Colors](https://tailwindcss.com/docs/colors).
+- Healing UI: [bảng tương phản](https://github.com/hoanghuilinh/healing-ui/blob/main/docs/contrast.md).
+- Healing UI: [sổ góp ý Figma, mục 13](https://github.com/hoanghuilinh/healing-ui/blob/main/FIGMA_FEEDBACK.md).
+- Healing UI: [sổ bài học](https://github.com/hoanghuilinh/healing-ui/blob/main/docs/lessons.md).
