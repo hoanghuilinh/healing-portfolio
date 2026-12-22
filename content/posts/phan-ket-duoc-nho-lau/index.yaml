@@ -1,0 +1,17 @@
+handle: "Phần kết được nhớ lâu hơn"
+title:
+  vi: "Phần kết được nhớ lâu hơn: quy tắc đỉnh và kết trong sản phẩm số"
+  en: "Endings stay with us: designing for the peak and the end"
+lead:
+  vi: "Ta không nhớ một trải nghiệm như nó đã diễn ra, ta nhớ lúc mạnh nhất và lúc cuối. Bài này đi từ một thí nghiệm nhúng tay vào nước lạnh tới ba phần kết hay bị bỏ quên trong sản phẩm số. Và vì sao một cái kết đẹp không cứu được một quá trình tệ."
+  en: "We don't remember an experience the way it happened. We remember its strongest moment and its last one. This post goes from an experiment with cold water to three endings that digital products often forget, and to why a lovely ending can't rescue a bad process."
+category: thiet-ke
+cover: /images/posts/phan-ket-duoc-nho-lau/cover.webp
+coverAlt:
+  vi: "Một hàng cột xám cao thấp khác nhau, chỉ cột cao nhất và cột cuối cùng có màu xanh"
+  en: "A row of grey bars of different heights, with only the tallest and the last one in blue"
+tags: [tam-ly-hoc, laws-of-ux, ux]
+date: "2026-12-22"
+featured: false
+status: published
+sample: false
