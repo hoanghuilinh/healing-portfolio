@@ -63,7 +63,7 @@ Mở Claude Code trong thư mục repo rồi dán:
 Mình là Linh, chủ dự án Healing Portfolio (repo hoanghuilinh/healing-portfolio). Mình vừa chuyển từ tài khoản Claude khác sang và giờ làm trên máy (môi trường cục bộ), không dùng phiên đám mây nữa.
 
 Hãy:
-1. git pull, rồi đọc CLAUDE.md, docs/HANDOFF.md (đặc biệt mục "Bàn giao 14/12/2026" và "Việc tiếp theo"), docs/chuyen-tai-khoan.md, docs/ui-rules.md.
+1. git pull, rồi đọc CLAUDE.md, docs/HANDOFF.md (đặc biệt mục "Hiện tại" và "Việc tiếp theo"), docs/chuyen-tai-khoan.md, docs/ui-rules.md.
 2. Kiểm tra môi trường: node -v, gh auth status, git config user.name và user.email đúng như docs/chuyen-tai-khoan.md, skill hl-icons có trong phiên không. Thiếu gì thì chỉ mình cách cài, đừng tự đoán.
 3. npm install, cài công cụ kiểm tra theo docs/chuyen-tai-khoan.md mục 1.5, rồi chạy npm run lint, npm run typecheck, npm run check:rules, npm run check:content, npm run build, npm run check:404 để xác nhận máy chạy được.
 4. Báo lại ngắn: môi trường đã sẵn sàng chưa, việc đang dở là gì, và đề xuất làm gì tiếp theo theo HANDOFF.
