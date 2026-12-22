@@ -116,10 +116,10 @@ export async function ShotDetail({
           {prev ? (
             <Link
               href={href(locale, "shots", prev.slug)}
-              className="inline-flex items-center gap-1.5 rounded-md hover:text-sidebar-primary"
+              className="inline-flex min-w-0 items-center gap-1.5 rounded-md hover:text-sidebar-primary"
             >
-              <ArrowLeftIcon size={16} />
-              {pick(prev.title, locale)}
+              <ArrowLeftIcon size={16} className="shrink-0" />
+              <span className="min-w-0 wrap-anywhere">{pick(prev.title, locale)}</span>
             </Link>
           ) : (
             <span />
@@ -127,10 +127,10 @@ export async function ShotDetail({
           {next && (
             <Link
               href={href(locale, "shots", next.slug)}
-              className="inline-flex items-center gap-1.5 rounded-md text-right hover:text-sidebar-primary"
+              className="inline-flex min-w-0 items-center gap-1.5 rounded-md text-right hover:text-sidebar-primary"
             >
-              {pick(next.title, locale)}
-              <ArrowRightIcon size={16} />
+              <span className="min-w-0 wrap-anywhere">{pick(next.title, locale)}</span>
+              <ArrowRightIcon size={16} className="shrink-0" />
             </Link>
           )}
         </nav>

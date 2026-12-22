@@ -1,7 +1,7 @@
 // Kiểm tra bố cục ở màn hẹp (chạy sau npm run build, CI chạy sau check:404):
 //   ở mỗi bề rộng điện thoại và máy tính bảng, trên mọi trang danh sách và một trang chi tiết mỗi mục, VI và EN,
 //   các link, nút, ô nhập không chồng lên nhau, không tràn khỏi màn hình, không dính sát nhau, và trang không cuộn ngang.
-//   Bài viết thì kiểm mọi bài (EXTRA_WIDTHS), không chỉ một bài đại diện: mỗi bài có ảnh, bảng, trích dẫn riêng.
+//   Các trang chi tiết còn lại (bài viết, case study, hiệu ứng, khoảnh khắc) kiểm ở EXTRA_WIDTHS: mỗi trang có ảnh, bảng, trích dẫn riêng.
 //   Thêm một lượt có cookie Xem trước để kiểm cả thanh Xem trước và bài nháp.
 // axe không bắt được lỗi chữ chồng chữ: lỗi "Healing" dính icon tìm kiếm ở bản EN 375px đã lọt qua như vậy.
 // Đổi chữ trên nút (i18n), thêm nút hay bộ lọc thì lệnh này báo ngay.
@@ -32,7 +32,7 @@ const PREVIEW_WIDTHS = [320, 375]
 // Lượt nội dung dài: chữ nội dung trong <main> được nhân đôi và thêm một từ dài, giả lập tên dự án, tiêu đề bài dài
 // mà Linh có thể nhập qua Keystatic. Chữ giao diện (dưới 12 ký tự, nút, kể cả link dạng nút) giữ nguyên.
 const STRESS_WIDTHS = [320, 375, 1024]
-// Các bài viết ngoài bài đại diện: chỉ các bề rộng dễ lỗi nhất, thường và nội dung dài.
+// Các trang chi tiết ngoài trang đại diện: chỉ các bề rộng dễ lỗi nhất, thường và nội dung dài.
 const EXTRA_WIDTHS = [320, 375, 1024]
 const WORKERS = 4
 
@@ -264,7 +264,7 @@ try {
   const xml = await (await fetch(BASE + "/sitemap.xml")).text()
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
   const pages = pickPages(urls)
-  const extraPosts = [...new Set(urls)].filter((u) => /^(\/bai-viet|\/en\/writing)\/[^/]+$/.test(u) && !pages.includes(u))
+  const extraPages = [...new Set(urls)].filter((u) => !pages.includes(u))
   if (pages.length < 4) throw new Error(`sitemap chỉ có ${pages.length} trang`)
 
   // Lượt Xem trước: trang chủ và bài nháp đầu tiên (nếu có) mỗi ngôn ngữ, có thanh Xem trước.
@@ -279,7 +279,7 @@ try {
     ...PREVIEW_WIDTHS.flatMap((width) => previewPages.map((page) => ({ width, page, preview: true }))),
     ...STRESS_WIDTHS.flatMap((width) => pages.map((page) => ({ width, page, stress: true }))),
     ...EXTRA_WIDTHS.flatMap((width) =>
-      extraPosts.flatMap((page) => [false, true].map((stress) => ({ width, page, stress }))),
+      extraPages.flatMap((page) => [false, true].map((stress) => ({ width, page, stress }))),
     ),
     // Bản in CV (A4, 794px ở 96dpi), cả nội dung thật và nội dung dài: CV in ra là thứ khách hay lưu lại.
     ...pages
@@ -334,7 +334,7 @@ try {
   await browser.close()
   for (const [page, n] of Object.entries(printPages)) console.log(`Bản in ${page}: ${n} trang A4.`)
   console.log(
-    `Đã kiểm ${checked} trường hợp${only ? ` (chỉ trang chứa "${only}")` : ""}: ${pages.length} trang × ${WIDTHS.join(", ")} px, cộng ${extraPosts.length} bài viết còn lại × ${EXTRA_WIDTHS.join(", ")} px, cộng ${previewPages.length} trang xem trước × ${PREVIEW_WIDTHS.join(", ")} px, cộng nội dung dài × ${STRESS_WIDTHS.join(", ")} px, cộng bản in CV (A4), thường và nội dung dài.`,
+    `Đã kiểm ${checked} trường hợp${only ? ` (chỉ trang chứa "${only}")` : ""}: ${pages.length} trang × ${WIDTHS.join(", ")} px, cộng ${extraPages.length} trang chi tiết còn lại × ${EXTRA_WIDTHS.join(", ")} px, cộng ${previewPages.length} trang xem trước × ${PREVIEW_WIDTHS.join(", ")} px, cộng nội dung dài × ${STRESS_WIDTHS.join(", ")} px, cộng bản in CV (A4), thường và nội dung dài.`,
   )
 } catch (e) {
   errors.push(e.message)
