@@ -61,7 +61,7 @@ export async function CvPage({ locale }: { locale: Locale }) {
                       </p>
                       <p className="text-xs text-muted-foreground tabular-nums">{formatRange(e.start, e.end, locale, t.ui.present)}</p>
                     </div>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{pick(e.summary, locale)}</p>
+                    {e.summary && <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{pick(e.summary, locale)}</p>}
                     {e.highlights.length > 0 && (
                       <ul className="mt-1.5 list-disc pl-5 text-sm marker:text-sidebar-primary">
                         {e.highlights.map((h, i) => (
