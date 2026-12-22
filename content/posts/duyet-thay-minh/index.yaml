@@ -1,0 +1,14 @@
+handle: "Khi mình để AI tự duyệt"
+title:
+  vi: "Khi mình để AI tự duyệt: chuyện hậu trường Healing UI"
+  en: "Letting AI approve its own work: behind Healing UI"
+lead:
+  vi: "Trong những ngày đầu làm Healing UI, mình duyệt từng component một. Rồi mình giao luôn việc duyệt cho Claude, và số component Stable tăng từ 8 lên 208 trong sáu ngày. Bài này kể điều gì khiến việc đó làm được, và vì sao một chữ \"ổn\" vẫn có thể sai, dù người hay máy nói ra."
+  en: "In the first days of Healing UI I approved every component myself. Then I handed approval to Claude, and Stable components went from 8 to 208 in six days. This post looks at what made that possible, and why a \"fine\" can still be wrong, whether a person or a machine says it."
+category: code
+tags: [design-system, ai, vibe-code]
+projects: [healing-ui]
+date: "2026-12-22"
+featured: false
+status: published
+sample: false

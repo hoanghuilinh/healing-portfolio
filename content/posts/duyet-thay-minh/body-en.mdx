@@ -1,0 +1,77 @@
+There is one sentence I have typed so often that I know it by heart: "Approve everything as you proposed." Claude sends a comparison page listing the decisions to make, with a proposal for each. I answer with that sentence. The next day there is another page, and the same sentence again.
+
+Have you ever pressed "Approve" several times in a row, then wondered whether you were deciding anything or just being the button? It sounds backwards, but a process with a human approving every step can still be a process where nobody is really looking.
+
+On 16/12/2026 I added a new section to the rulebook of [Healing UI](/en/projects/healing-ui): autonomous mode. From then on, Claude approved its own work. What I handed over was not the work. It was the right to say "this is fine".
+
+## The days of approving by hand
+
+Healing UI is my design system in Figma, and the coded version is built from it. In the first days, every component stopped and waited for me twice. First came a comparison table: what Figma calls this property, what code will call it, where they differ and why. Then came a page with the Figma frame next to the live version. Only after both did a component get its Stable label.
+
+By the end of 15/12 there were 8 Stable components: Button and the Badge family. Another twelve had code but had not cleared every step. Writing code was no longer the bottleneck. I was.
+
+## Before handing over, write down what "fine" means
+
+### The line is whether you can walk back
+
+The first instinct when delegating is to split by difficulty: easy work for the machine, hard work for me. The Healing UI rulebook splits it differently, closer to the two kinds of doors Jeff Bezos described in Amazon's [2015 letter to shareholders](https://ir.aboutamazon.com/files/doc_financials/annual/2015-Letter-to-Shareholders.PDF): one-way doors, which are hard to come back through, and two-way doors, where you can simply walk out again.
+
+Writing a new component is a two-way door, however complex it is. If it is wrong, fix it. Renaming a property in Figma takes seconds but is a one-way door, because screens already using it may break. So Claude may decide the first on its own and must stop for me on the second, along with deleting things in Figma, changing the API of a Stable component, adding a library, and editing the rulebook itself.
+
+### Remove the waiting, not the work
+
+The comparison page is still made for every component. The only difference is that nobody has to sit and wait for it to be approved. Each component's notes record who approved it. When I need to, I can open exactly what Claude was looking at when it said "fine".
+
+## Then the numbers jumped
+
+<Metrics items={[
+  { value: "8", label: "Stable components at the end of 15/12" },
+  { value: "131", label: "at the end of 17/12, day two of the handover" },
+  { value: "208", label: "at the end of 21/12" }
+]} />
+
+These figures count every component in the Figma file, including smaller parts that live inside larger components. Counted by documentation page, there were 103 Stable components on 22/12. Either way the story is the same: once the waiting is gone, the rest moves very fast.
+
+It is also the moment to stop and ask how far those Stable labels can be trusted.
+
+## A perfect picture of the wrong thing
+
+Healing UI has an automated guard: a machine takes a screenshot of each component page and compares it with a baseline, and any difference raises a flag. It sounds solid. But on 16/12, the button bar of the Dialog refused to sit in a row on a wide screen. Following that thread, Claude found an older bug: the screen size prefix `sm:` did not exist in the system at all, so everything using it silently did nothing. Checkbox and radio groups that should have been laid out in a row on large screens were always stacked.
+
+Why did the screenshot check say nothing? Because the baseline was also taken while those groups were stacked. The machine compared today's mistake with yesterday's mistake, found them identical, and nodded.
+
+To be fair, this did not start when the machine began approving itself. On 12/12, while I was still approving each component, Claude recreated a real border bug to test the screenshot check: 28 out of 29 tests stayed green. Only after the color threshold was tightened did 27 of them turn red. A day later, a routine scan found that 88 descriptions in Figma had been garbled by a series of bulk edits. Both slipped through while a human was still standing guard.
+
+<Callout tone="insight">
+A machine compares against what already exists. It does not know that what exists is wrong.
+</Callout>
+
+## Human reviewers drift too
+
+Aviation has had a name for this for a long time: automation complacency. In 1993, [a study](https://ntrs.nasa.gov/citations/19930055574) by Raja Parasuraman, Robert Molloy and Indramani Singh asked people to handle several tasks at once, one of which was watching an automated system. When the system's reliability stayed constant, they were much worse at catching its failures than when it varied, after only about 20 minutes.
+
+In 2010, Parasuraman and Dietrich Manzey [reviewed the research](https://doi.org/10.1177/0018720810376055) and concluded that novices and experts are both affected, and that simple practice does not cure it.
+
+Next to "Approve everything as you proposed", that is an uncomfortable read. A person nodding for the thirtieth time in a day is not a much stronger safeguard than a machine. Attention is limited, and spreading it evenly over every decision is one way to waste it. It makes more sense to save it for the one-way doors.
+
+## Do not read the numbers as advice
+
+It would be easy to end with "let AI approve its own work and you will be twenty times faster". I do not believe that, for two reasons.
+
+First, the speed was paid for in advance. Before the first line of code, the Figma file had been under reconstruction since late October, with consistent naming rules and a guide written specifically for AI to read. Hand approval to a machine on top of a mess, and what multiplies is the mess.
+
+Second, Stable approved by a machine and Stable approved by a person are not the same thing, and people using the library deserve to know that. My job did not disappear. It moved, from looking at each component to questioning the yardstick itself. Does this test catch the bug, or is it just green? Who looked at that baseline, and when?
+
+## Closing
+
+"This is fine" is so short that we forget it is a decision. When we say it out of habit, we handed it over long ago. We just never wrote down to whom, or how far.
+
+Once that is written down, whether a person or a machine presses the button is no longer the most important question. The one that remains is: if that "fine" turns out to be wrong, how will we find out?
+
+## References
+
+- Bezos, J. (2016). [2015 Letter to Shareholders](https://ir.aboutamazon.com/files/doc_financials/annual/2015-Letter-to-Shareholders.PDF). Amazon.
+- Parasuraman, R., Molloy, R. and Singh, I. L. (1993). [Performance consequences of automation-induced "complacency"](https://ntrs.nasa.gov/citations/19930055574). *International Journal of Aviation Psychology*, 3.
+- Parasuraman, R. and Manzey, D. H. (2010). [Complacency and Bias in Human Use of Automation: An Attentional Integration](https://doi.org/10.1177/0018720810376055). *Human Factors*, 52(3), 381 to 410.
+- Healing UI: [the project rulebook, section A13](https://github.com/hoanghuilinh/healing-ui/blob/main/CLAUDE.md) (in Vietnamese).
+- Healing UI: [the lessons log](https://github.com/hoanghuilinh/healing-ui/blob/main/docs/lessons.md) (in Vietnamese).
