@@ -1,0 +1,18 @@
+handle: "Một lỗi chỉ lộ ra khi đổi màu thương hiệu"
+title:
+  vi: "Một lỗi chỉ lộ ra khi đổi màu thương hiệu"
+  en: "The bug that only shows when you change the brand color"
+lead:
+  vi: "Một component đẹp ở màu xanh chưa chắc dùng được ở màu vàng. Bài này kể hai lỗi màu có thật trong Healing UI: một lỗi thấy ngay khi đổi thương hiệu, một lỗi chỉ con số mới chỉ ra. Và vì sao cách sửa đầu tiên, nghe rất hợp lý, cũng sai."
+  en: "A component that looks right in blue may not be usable in yellow. This post tells the story of two real color bugs in Healing UI: one that shows as soon as the brand changes, and one that only a measurement could find. It also covers why the first fix, which sounded perfectly sensible, was wrong too."
+category: code
+cover: /images/posts/loi-khi-doi-mau/cover.webp
+coverAlt:
+  vi: "Hai ô tích lớn cạnh nhau: dấu tích trắng nổi rõ trên nền xanh dương, mờ hẳn đi trên nền vàng"
+  en: "Two large checkboxes side by side: the white tick is clear on blue and much fainter on yellow"
+tags: [design-system, mau-sac, a11y]
+projects: [healing-ui]
+date: "2026-12-22"
+featured: false
+status: published
+sample: false

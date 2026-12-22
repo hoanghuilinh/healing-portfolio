@@ -1,0 +1,88 @@
+You finish designing a checkbox. Blue background, white tick, a light gloss for depth. You zoom in, zoom out, look a little longer and nod. A few weeks later another project needs yellow. You change exactly one color variable, and the tick sinks into the background.
+
+Have you ever recolored an interface and felt that something was off, although you touched nothing else? It sounds absurd, because the whole system was built to make recoloring easy. But the bug was not born when you changed the color. It had been there from the start. Blue was just covering for it.
+
+## The default color is the most forgiving one
+
+[Healing UI](/en/projects/healing-ui) has 10 brand colors, and Blue is the default. Everything is drawn in Blue first and looked at in Blue the most, so it also gets approved in Blue.
+
+When I tried a new glossy style on Checkbox, Radio and Switch, everything was fine in Blue. In Amber, Yellow and Lime, in light mode, the white tick only reached a contrast of 1.5 to 1.7:1. The WCAG accessibility guidelines [ask for at least 3:1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) for the visuals that identify a component and its state. In a checkbox, the tick is exactly that: if you cannot see it, you cannot tell whether the box is checked.
+
+<Figure src="/images/posts/loi-khi-doi-mau/tick-trang.webp" alt="Two rows of four checkboxes with white ticks. Top row: the tick is clear on blue and much fainter on amber, yellow and lime. Bottom row: the last three colors are much darker and the white tick is clear in all four" caption="An illustration rebuilt from Healing UI color values, in the order Blue, Amber, Yellow, Lime. Top row: 5.25, 1.72, 1.57 and 1.53:1. The bottom row shows the checkbox colors in use: 5.25, 5.03, 4.93 and 4.98:1. At real size a checkbox is about as wide as a letter, and the white tick is harder to see than it is here." />
+
+The fix was simple enough: the checkbox keeps its own, darker set of backgrounds and only borrows the gloss from the button. The more interesting question is why this happened.
+
+## Why yellow does not behave like blue
+
+Color palettes today usually split each color into steps, from light to dark. Healing UI takes its base palette from [Tailwind CSS](https://tailwindcss.com/docs/colors), with steps 50, 100, 200 and so on up to 950. The numbering makes a quiet promise: the same step is equally dark in every color, so you can swap one for another.
+
+That promise does not hold. Put white text on step 600 and Blue reaches 5.25:1, while Yellow only gets 2.94:1. Same number, 600, yet one is comfortably readable and the other misses even the level meant for icons.
+
+The reason is the human eye. We do not see red, green and blue as equally bright, so the WCAG brightness formula does not weigh them equally either: green counts for about 72%, red 21%, and blue only 7%. Yellow is red plus green, which collects nearly all of the bright part. Blue is the opposite, vivid and still dark. So yellow has to be bright to look yellow, and by the time it is dark enough to carry white text, it has turned brown.
+
+Changing the brand is therefore not a new coat of paint. It is closer to moving a song into another key: the melody is intact, but there are notes the singer can no longer reach.
+
+## The second bug, where eyes gave up too
+
+At least the first bug was visible. The second was far better hidden.
+
+In light mode, we usually make a button slightly darker on hover. That convention was carried straight into dark mode: one step darker on hover, two steps darker on press. On a dark background, darker means closer to the background. You hover over a checked box, and it fades.
+
+It is very easy to miss, because it lasts a split second, in one mode, when the pointer is in the right place. A measurement does not depend on that kind of luck. Dark mode has 50 color combinations, 10 brands times 5 grays, and the hover color missed 3:1 in 31 of them. The worst was 2.42:1.
+
+### A sensible fix that was also wrong
+
+The first proposal went into the feedback log right away: reverse the direction in dark mode, so that hover gets lighter. Many systems do this, and it sounds entirely natural.
+
+Measured again, it broke at the other end. A lighter background moves away from the page, but it moves towards the white tick, and the tick dropped to between 1.3 and 2.9:1. The checkbox color is squeezed from both sides: light enough to stand out on a dark page, dark enough for a white tick to stand out on it. For most brands, exactly one step satisfies both.
+
+The final answer is much less exciting: in dark mode, eight of the ten brands no longer change color on hover. I gave up a small, pleasant detail to keep something more important, which is that people can always see which box is checked. The trade-off is written into the documentation, so that nobody "fixes" it back later.
+
+<Callout tone="insight">
+A color that sits between two others has to be measured on both sides. Fixing one side without measuring the other just trades one bug for another.
+</Callout>
+
+## Let a machine do the measuring
+
+Nobody has the patience to open every component in 10 brands, 5 grays, light and dark, and hover over each part. Healing UI gives that job to a script. It keeps a list of the color pairs that really appear together, which text on which background, and calculates the ratio of each pair in every combination.
+
+<Metrics items={[
+  { value: "296", label: "declared color pairs" },
+  { value: "100", label: "combinations per pair: 10 brands, 5 grays, light and dark" },
+  { value: "0", label: "pairs below the threshold, measured on 22/12/2026" }
+]} />
+
+For each pair, the [results table](https://github.com/hoanghuilinh/healing-ui/blob/main/docs/contrast.md) lists only the worst combination. This is my favorite detail. An average would be reassuring. The worst case tells you who is paying for it.
+
+## But do not trust the zero too much
+
+"0 pairs below the threshold" makes a great screenshot. It is true, and it is narrower than it looks.
+
+First, the script only measures the pairs it has been told about. On 17/12 a Native select faded to half its strength, because the "fade when disabled" rule had matched a child element inside it. The text was left at 1.96:1. The table of color pairs could not see it, because every single color was correct and only the fade on top was wrong. That bug was found by axe, a different tool, which measures the running page.
+
+Second, passing does not mean comfortable. The white tick on Lime in dark mode reaches 3.06:1, just over the line. A line like that tells you what is certainly broken. It does not promise that everything else is easy to see for an older person, on an old screen, in the midday sun. That part still needs a pair of eyes.
+
+## Taking it to your own project
+
+**Try the hardest color first.** If your system puts white text or icons on the brand color, open yellow or lime before you open blue. With dark text it is the other way round, and blue and violet are the hard test.
+
+**Measure the short moments too.** Hover, press, selected: each state is a new background color, and hardly anyone takes a screenshot at that exact moment.
+
+**After a fix, measure again from the start.** Check the pair you fixed and every pair that shares a color with it.
+
+You do not need a script right away. A spreadsheet with a text column and a background column, plus any contrast checker, is enough to catch the first bug in this post.
+
+## Closing thoughts
+
+The default color is the one we look at most, so it is also the one we doubt least. It does not lie. It has simply never been asked a hard question.
+
+Next time a design looks fine, try switching it to the color you like least. If it still holds up, that "fine" starts to carry some weight.
+
+## References
+
+- W3C. [Understanding Success Criterion 1.4.11: Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). WCAG 2.2.
+- W3C. [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/), definition of relative luminance.
+- Tailwind CSS. [Colors](https://tailwindcss.com/docs/colors).
+- Healing UI: [contrast table](https://github.com/hoanghuilinh/healing-ui/blob/main/docs/contrast.md) (in Vietnamese).
+- Healing UI: [Figma feedback log, item 13](https://github.com/hoanghuilinh/healing-ui/blob/main/FIGMA_FEEDBACK.md) (in Vietnamese).
+- Healing UI: [lessons log](https://github.com/hoanghuilinh/healing-ui/blob/main/docs/lessons.md) (in Vietnamese).
